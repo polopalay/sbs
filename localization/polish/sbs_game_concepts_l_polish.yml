@@ -1,0 +1,11 @@
+﻿l_polish:
+ game_concept_puppet: "Marionetka"
+ game_concept_puppets: "Marionetki"
+ game_concept_puppet_possessive: "marionetki"
+ game_concept_puppets_possessive: "marionetek"
+ game_concept_puppet_desc: "[puppet|E] to postac, ktorej wola jest zwiazana z [master|E]. Sile tego zwiazania mierzy #bold Soul Grip#!. Rozkazy go zuzywaja; gdy spadnie do zera, wiez peka."
+ game_concept_master: "Pan"
+ game_concept_masters: "Panowie"
+ game_concept_master_possessive: "pana"
+ game_concept_masters_possessive: "panow"
+ game_concept_master_desc: "[master|E] ma okultystyczne prawo do jednej lub wielu [puppets|E] i moze wydawac coraz twardsze rozkazy, gdy rosnie Soul Grip."

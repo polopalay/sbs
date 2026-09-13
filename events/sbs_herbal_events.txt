@@ -1,0 +1,135 @@
+﻿namespace = sbs_herbal
+
+# Hidden dispatcher: three different encounters, one per week.
+sbs_herbal.0001 = {
+	hidden = yes
+	type = activity_event
+	trigger = {
+		is_alive = yes
+		has_character_flag = sbs_herbal_active
+		has_variable = sbs_herbal_round
+		var:sbs_herbal_round < 3
+	}
+	immediate = {
+		change_variable = { name = sbs_herbal_round add = 1 }
+		if = {
+			limit = { var:sbs_herbal_round < 3 }
+			trigger_event = { id = sbs_herbal.0001 days = 7 }
+		}
+		random_list = {
+			10 = { trigger = { NOT = { has_character_flag = sbs_herbal_seen_thorns } } add_character_flag = sbs_herbal_seen_thorns trigger_event = sbs_herbal.0100 }
+			10 = { trigger = { NOT = { has_character_flag = sbs_herbal_seen_rat_king } } add_character_flag = sbs_herbal_seen_rat_king trigger_event = sbs_herbal.0200 }
+			10 = { trigger = { NOT = { has_character_flag = sbs_herbal_seen_blood } } add_character_flag = sbs_herbal_seen_blood trigger_event = sbs_herbal.0300 }
+			10 = { trigger = { NOT = { has_character_flag = sbs_herbal_seen_plant } } add_character_flag = sbs_herbal_seen_plant trigger_event = sbs_herbal.0400 }
+			10 = { trigger = { NOT = { has_character_flag = sbs_herbal_seen_crow } } add_character_flag = sbs_herbal_seen_crow trigger_event = sbs_herbal.0500 }
+		}
+	}
+}
+
+sbs_herbal.0100 = {
+	type = activity_event
+	title = sbs_herbal.0100.t
+	desc = sbs_herbal.0100.desc
+	theme = travel
+	left_portrait = root
+	option = {
+		name = sbs_herbal.0100.a
+		sbs_refill_herbal_vessel_effect = yes
+		random = { chance = 25 add_trait = wounded_1 }
+	}
+	option = { name = sbs_herbal.safe }
+}
+
+sbs_herbal.0200 = {
+	type = activity_event
+	title = sbs_herbal.0200.t
+	desc = sbs_herbal.0200.desc
+	theme = travel
+	left_portrait = root
+	option = {
+		name = sbs_herbal.0200.a
+		sbs_refill_herbal_vessel_effect = yes
+		if = {
+			limit = { NOT = { has_game_rule = epidemic_frequency_disabled } }
+			random = {
+				chance = 15
+				location = { create_epidemic_outbreak = { type = typhus intensity = minor } }
+			}
+		}
+	}
+	option = { name = sbs_herbal.safe }
+}
+
+sbs_herbal.0300 = {
+	type = activity_event
+	title = sbs_herbal.0300.t
+	desc = sbs_herbal.0300.desc
+	theme = diplomacy
+	left_portrait = root
+	option = {
+		name = sbs_herbal.0300.a
+		duel = {
+			skill = diplomacy
+			value = medium_skill_rating
+			60 = {
+				compare_modifier = { value = scope:duel_value multiplier = 3 min = -40 max = 40 }
+				desc = sbs_herbal.0300.a.success
+				sbs_refill_herbal_vessel_effect = yes
+			}
+			40 = {
+				compare_modifier = { value = scope:duel_value multiplier = -3 min = -40 max = 40 }
+				desc = sbs_herbal.0300.a.failure
+			}
+		}
+	}
+	option = { name = sbs_herbal.safe }
+}
+
+sbs_herbal.0400 = {
+	type = activity_event
+	title = sbs_herbal.0400.t
+	desc = sbs_herbal.0400.desc
+	theme = learning
+	left_portrait = root
+	immediate = {
+		random_courtier_or_guest = {
+			limit = { is_adult = yes is_alive = yes is_imprisoned = no this != root }
+			save_scope_as = sbs_herbal_companion
+		}
+	}
+	option = {
+		name = sbs_herbal.0400.a
+		random = { chance = 25 add_trait = ill }
+		duel = {
+			skill = learning
+			value = medium_skill_rating
+			60 = { compare_modifier = { value = scope:duel_value multiplier = 3 min = -40 max = 40 } desc = sbs_herbal.0400.success sbs_refill_herbal_vessel_effect = yes }
+			40 = { compare_modifier = { value = scope:duel_value multiplier = -3 min = -40 max = 40 } desc = sbs_herbal.0400.failure }
+		}
+	}
+	option = {
+		name = sbs_herbal.0400.b
+		trigger = { exists = scope:sbs_herbal_companion }
+		scope:sbs_herbal_companion = { random = { chance = 25 add_trait = ill } }
+		duel = {
+			skill = learning
+			value = medium_skill_rating
+			60 = { compare_modifier = { value = scope:duel_value multiplier = 3 min = -40 max = 40 } desc = sbs_herbal.0400.success sbs_refill_herbal_vessel_effect = yes }
+			40 = { compare_modifier = { value = scope:duel_value multiplier = -3 min = -40 max = 40 } desc = sbs_herbal.0400.failure }
+		}
+	}
+	option = { name = sbs_herbal.safe }
+}
+
+sbs_herbal.0500 = {
+	type = activity_event
+	title = sbs_herbal.0500.t
+	desc = sbs_herbal.0500.desc
+	theme = travel
+	left_portrait = root
+	option = {
+		name = sbs_herbal.0500.a
+		sbs_refill_herbal_vessel_effect = yes
+	}
+	option = { name = sbs_herbal.safe }
+}

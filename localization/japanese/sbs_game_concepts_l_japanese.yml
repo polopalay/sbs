@@ -1,0 +1,11 @@
+﻿l_japanese:
+ game_concept_puppet: "傀儡"
+ game_concept_puppets: "傀儡"
+ game_concept_puppet_possessive: "傀儡の"
+ game_concept_puppets_possessive: "傀儡たちの"
+ game_concept_puppet_desc: "[puppet|E]は意志を[master|E]に縛られた人物である。その束縛の強さは#bold Soul Grip#!で表される。命令はこれを消費し、零になれば束縛は解ける。"
+ game_concept_master: "主"
+ game_concept_masters: "主"
+ game_concept_master_possessive: "主の"
+ game_concept_masters_possessive: "主たちの"
+ game_concept_master_desc: "[master|E]は一人以上の[puppets|E]に秘術的な権を持ち、Soul Gripが増すほど強い命令を下せる。"

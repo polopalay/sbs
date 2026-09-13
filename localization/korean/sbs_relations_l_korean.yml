@@ -1,0 +1,7 @@
+﻿l_korean:
+ puppet: "[puppet|El]"
+ relation_puppet: "꼭두각시"
+ relation_puppet_possessive: "꼭두각시의"
+ master: "[master|El]"
+ relation_master: "주인"
+ relation_master_possessive: "주인의"

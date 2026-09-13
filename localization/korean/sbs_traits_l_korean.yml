@@ -34,3 +34,9 @@
  sbs_lesser_demon_character_desc: "파괴와 혼돈을 세계로 가져오는 아바돈의 하인들."
  trait_track_sbs_lesser_demon: "타락"
  trait_track_sbs_lesser_demon_desc: "파괴의 씨앗은 발아하는 데 시간이 필요하다."
+
+ trait_sbs_puppet: "꼭두각시"
+ trait_sbs_puppet_desc: "이 인물의 의지는 타인에게 묶여 있다."
+ trait_sbs_puppet_character_desc: "[ROOT.GetCharacter.GetFirstNamePossessiveNoTooltip]의 의지는 [master|E]에게 묶여 있으나, 그 속박의 세기는 소모될 수 있다."
+ trait_track_soul_grip: "Soul Grip"
+ trait_track_soul_grip_desc: "[master|E]가 이 [puppet|E]를 얼마나 완전히 지배하는지를 나타낸다."

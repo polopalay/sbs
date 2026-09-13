@@ -1,4 +1,4 @@
-sbs_true_demon = {
+﻿sbs_true_demon = {
 	category = health
 	icon = sbs_true_demon.dds
 
@@ -292,4 +292,24 @@ sbs_lesser_demon = {
 	}
 
 	ruler_designer_cost = 200
+}
+
+sbs_puppet = {
+	category = health
+	icon = possessed_1.dds
+	minimum_age = 16
+	tracks = {
+		soul_grip = {
+			50 = { }
+			100 = { }
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = { trigger = { NOT = { exists = this } } desc = trait_sbs_puppet_desc }
+			desc = trait_sbs_puppet_character_desc
+		}
+	}
+	ruler_designer_cost = 0
+	shown_in_ruler_designer = no
 }

@@ -1,9 +1,9 @@
 ﻿l_english:
- demonic_religion: "Satansim"
+ demonic_religion: "Satanism"
  demonic_religion_adj: "Satanic"
  demonic_religion_adherent: "Satanist"
  demonic_religion_adherent_plural: "Satanists"
- demonic_religion_desc: "Satansim is a religion that worships demons. It is often associated with the worship of Satan, but not all demonists worship Satan."
+ demonic_religion_desc: "Satanism is a religion that worships demons. It is often associated with the worship of Satan, but not all demonists worship Satan."
  satan: "Satanism"
 
  nature: "Naturism"
@@ -45,7 +45,7 @@
  succubus_high_god_name: "Satan"
  succubus_high_god_name_2: "$succubus_high_god_name$"
  succubus_high_god_name_3: "$succubus_high_god_name$"
- succubus_high_god_name_possessive: "Satant's"
+ succubus_high_god_name_possessive: "Satan's"
  succubus_high_god_name_alternate: "The Lord"
  succubus_high_god_name_alternate_possessive: "The Lord's"
  succubus_good_god_1: "$succubus_health_god_name$"

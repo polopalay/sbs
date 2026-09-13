@@ -1,4 +1,4 @@
-sbs_devils_curse_interaction = {
+﻿sbs_devils_curse_interaction = {
 	desc = sbs_devils_curse_interaction.desc
 	category = interaction_category_hostile
 	scheme = sbs_devils_curse
@@ -11,7 +11,7 @@ sbs_devils_curse_interaction = {
 		scope:recipient != scope:actor
 		scope:actor = {
 			is_adult = yes
-			has_trait_with_flag = sbs_demon_trait
+			sbs_is_magic_user_trigger = yes
 		}
 		scope:recipient = {
 			is_adult = yes
@@ -24,10 +24,12 @@ sbs_devils_curse_interaction = {
 
 	is_valid = {
 		scope:actor = {
+			OR = { NOT = { has_trait = witch } has_trait_with_flag = sbs_demon_trait sbs_has_tier_1_reagent_trigger = yes }
 			OR = {
 				has_trait = sbs_true_demon
 				has_trait = sbs_demon
 				has_trait = sbs_succubus
+				has_trait = witch
 				has_trait_xp = {
 					trait = sbs_lesser_succubus
 					track = loyalty
@@ -58,6 +60,7 @@ sbs_devils_curse_interaction = {
 				is_ruler = no
 			}
 		}
+		is_valid = { scope:actor = { sbs_is_demon_or_has_tier_1_reagent_trigger = yes } }
 		flag = sbs_seal
 		localization = sbs_seal
 	}
@@ -89,6 +92,7 @@ sbs_devils_curse_interaction = {
 		is_shown = {
 			scope:recipient = { NOT = { has_character_modifier = sbs_debuff } }
 		}
+		is_valid = { scope:actor = { sbs_is_demon_or_has_tier_1_reagent_trigger = yes } }
 		flag = sbs_debuff
 		localization = sbs_debuff
 	}
@@ -97,6 +101,7 @@ sbs_devils_curse_interaction = {
 		is_shown = {
 			scope:recipient = { NOT = { has_character_modifier = stanky_modifier } }
 		}
+		is_valid = { scope:actor = { sbs_is_demon_or_has_tier_1_reagent_trigger = yes } }
 		flag = stanky_modifier
 		localization = stanky_modifier
 	}
@@ -105,6 +110,7 @@ sbs_devils_curse_interaction = {
 		is_shown = {
 			scope:recipient = { NOT = { has_character_modifier = confused_modifier } }
 		}
+		is_valid = { scope:actor = { sbs_is_demon_or_has_tier_1_reagent_trigger = yes } }
 		flag = confused_modifier
 		localization = confused_modifier
 	}
@@ -113,6 +119,7 @@ sbs_devils_curse_interaction = {
 		is_shown = {
 			scope:recipient = { NOT = { has_character_modifier = stress_smelling_of_sweat } }
 		}
+		is_valid = { scope:actor = { sbs_is_demon_or_has_tier_1_reagent_trigger = yes } }
 		flag = stress_smelling_of_sweat
 		localization = stress_smelling_of_sweat
 	}
@@ -379,16 +386,7 @@ sbs_devils_curse_interaction = {
 
 			scope:new_scheme ?= {
 				sbs_store_curse_effect = yes
-				scheme_owner = {
-					if = {
-						limit = { has_trait = sbs_lesser_succubus }
-						add_trait_xp = { trait = sbs_lesser_succubus track = loyalty value = -10 }
-					}
-					else_if = {
-						limit = { has_trait = sbs_lesser_demon }
-						add_trait_xp = { trait = sbs_lesser_demon value = -25 }
-					}
-				}
+				scheme_owner = { sbs_pay_scheme_magic_cost_effect = { TRACK = loyalty } }
 			}
 		}
 	}

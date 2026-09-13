@@ -98,7 +98,7 @@
 				current_weight <= -25
 			}
 		}
-		scope:recipient = { has_trait_with_flag = sbs_demon_trait }
+		scope:recipient = { sbs_is_magic_user_trigger = yes }
 	}
 	is_valid_showing_failures_only = {
 		scope:recipient = {
@@ -106,6 +106,10 @@
 				has_trait = sbs_true_demon
 				has_trait = sbs_demon
 				has_trait = sbs_succubus
+				AND = {
+					has_trait = witch
+					sbs_has_tier_1_reagent_trigger = yes
+				}
 				has_trait_xp = {
 					trait = sbs_lesser_succubus
 					track = power
@@ -125,8 +129,6 @@
 		}
 	}
 	can_send = {
-		# At least one healing/current-condition option must be selected.
-		# Payment options are optional; when none are selected, the payment is 0.
 		OR = {
 			scope:stress = yes
 			scope:weight = yes
@@ -353,10 +355,7 @@
 			scope:actor != scope:recipient
 			scope:actor = {
 				is_adult = yes
-				NOR = {
-					has_trait = deviant
-					any_secret = { type = secret_deviant }
-				}
+				NOT = { has_trait_with_flag = sbs_demon_trait }
 			}
 		}
 		flag = small_price
@@ -376,9 +375,6 @@
 	send_option = {
 		flag = stress
 		localization = "STRESS"
-		is_valid = {
-			scope:recipient = { sbs_has_brothel_1_trigger = yes }
-		}
 		is_shown = {
 			scope:actor = {
 				stress_level >= 1
@@ -398,6 +394,7 @@
 				}
 			}
 		}
+		is_valid = { scope:recipient = { sbs_is_demon_or_has_tier_1_reagent_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -563,6 +560,7 @@
 				has_character_modifier = rejected_from_marriage_bed_modifier
 			}
 		}
+		is_valid = { scope:recipient = { sbs_is_demon_or_has_tier_1_reagent_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -570,6 +568,7 @@
 		flag = sbs_seal
 		localization = sbs_seal
 		is_shown = { scope:actor = { has_character_modifier = sbs_seal } }
+		is_valid = { scope:recipient = { sbs_is_demon_or_has_tier_1_reagent_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -577,6 +576,7 @@
 		flag = sbs_debuff
 		localization = sbs_debuff
 		is_shown = { scope:actor = { has_character_modifier = sbs_debuff } }
+		is_valid = { scope:recipient = { sbs_is_demon_or_has_tier_1_reagent_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -584,6 +584,7 @@
 		flag = stanky_modifier
 		localization = stanky_modifier
 		is_shown = { scope:actor = { has_character_modifier = stanky_modifier } }
+		is_valid = { scope:recipient = { sbs_is_demon_or_has_tier_1_reagent_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -591,6 +592,7 @@
 		flag = confused_modifier
 		localization = confused_modifier
 		is_shown = { scope:actor = { has_character_modifier = confused_modifier } }
+		is_valid = { scope:recipient = { sbs_is_demon_or_has_tier_1_reagent_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -598,6 +600,7 @@
 		flag = stress_smelling_of_sweat
 		localization = stress_smelling_of_sweat
 		is_shown = { scope:actor = { has_character_modifier = stress_smelling_of_sweat } }
+		is_valid = { scope:recipient = { sbs_is_demon_or_has_tier_1_reagent_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -605,6 +608,7 @@
 		flag = party_baron_murdered_the_joy_of_life_modifier
 		localization = party_baron_murdered_the_joy_of_life_modifier
 		is_shown = { scope:actor = { has_character_modifier = party_baron_murdered_the_joy_of_life_modifier } }
+		is_valid = { scope:recipient = { sbs_is_demon_or_has_tier_1_reagent_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -612,6 +616,7 @@
 		flag = totally_lost_modifier
 		localization = totally_lost_modifier
 		is_shown = { scope:actor = { has_character_modifier = totally_lost_modifier } }
+		is_valid = { scope:recipient = { sbs_is_demon_or_has_tier_1_reagent_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -619,6 +624,7 @@
 		flag = bad_omen_modifier
 		localization = bad_omen_modifier
 		is_shown = { scope:actor = { has_character_modifier = bad_omen_modifier } }
+		is_valid = { scope:recipient = { sbs_is_demon_or_has_tier_1_reagent_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -626,6 +632,7 @@
 		flag = lost_in_lust_modifier
 		localization = lost_in_lust_modifier
 		is_shown = { scope:actor = { has_character_modifier = lost_in_lust_modifier } }
+		is_valid = { scope:recipient = { sbs_is_demon_or_has_tier_1_reagent_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -633,6 +640,7 @@
 		flag = intrigue_starved_and_deprived_modifier
 		localization = intrigue_starved_and_deprived_modifier
 		is_shown = { scope:actor = { has_character_modifier = intrigue_starved_and_deprived_modifier } }
+		is_valid = { scope:recipient = { sbs_is_demon_or_has_tier_1_reagent_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -645,6 +653,7 @@
 				has_trait = depressed_1
 			}
 		}
+		is_valid = { scope:recipient = { sbs_is_demon_or_has_tier_1_reagent_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -670,6 +679,7 @@
 				has_trait = lunatic_1
 			}
 		}
+		is_valid = { scope:recipient = { sbs_is_demon_or_has_tier_1_reagent_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -695,6 +705,7 @@
 				has_trait = possessed_1
 			}
 		}
+		is_valid = { scope:recipient = { sbs_is_demon_or_has_tier_1_reagent_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -720,6 +731,7 @@
 				has_trait = scarred
 			}
 		}
+		is_valid = { scope:recipient = { sbs_is_demon_or_has_tier_1_reagent_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -840,9 +852,7 @@
 				has_trait = infirm
 			}
 		}
-		is_valid = {
-			scope:recipient = { sbs_has_alchemy_1_trigger = yes }
-		}
+		is_valid = { scope:recipient = { sbs_has_alchemy_1_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -854,9 +864,7 @@
 				has_trait = incapable
 			}
 		}
-		is_valid = {
-			scope:recipient = { sbs_has_alchemy_1_trigger = yes }
-		}
+		is_valid = { scope:recipient = { sbs_has_alchemy_1_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -915,6 +923,7 @@
 				has_trait = early_great_pox
 			}
 		}
+		is_valid = { scope:recipient = { sbs_is_demon_or_has_tier_1_reagent_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -1021,6 +1030,7 @@
 				has_trait = great_pox
 			}
 		}
+		is_valid = { scope:recipient = { sbs_is_demon_or_has_tier_1_reagent_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -1060,6 +1070,7 @@
 				has_trait = lovers_pox
 			}
 		}
+		is_valid = { scope:recipient = { sbs_is_demon_or_has_tier_1_reagent_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -1267,6 +1278,7 @@
 				has_trait = weak
 			}
 		}
+		is_valid = { scope:recipient = { sbs_is_demon_or_has_tier_1_reagent_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -1278,6 +1290,7 @@
 				has_trait = dull
 			}
 		}
+		is_valid = { scope:recipient = { sbs_is_demon_or_has_tier_1_reagent_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -1424,6 +1437,11 @@
 	send_options_exclusive = no
 
 	on_accept = {
+		if = {
+			limit = { scope:small_price = yes }
+			sbs_add_soul_grip_effect = { MASTER = scope:recipient PUPPET = scope:actor AMOUNT = 20 }
+		}
+		scope:recipient = { sbs_pay_selected_deal_magic_cost_effect = { TRACK = power } }
 		deal_with_the_devil_healing = {
 			DEALER = scope:actor
 			DEVIL = scope:recipient
@@ -1533,23 +1551,6 @@
 				change_to_administrative_effect = yes
 			}
 			if = {
-				limit = { scope:small_price = yes }
-				if = {
-					limit = { NOR = { has_trait = deviant any_secret = { type = secret_deviant } } }
-					if = {
-						limit = { trait_is_shunned_or_criminal_in_faith_or_liege_trigger = { TRAIT = trait:deviant } }
-						add_secret = { type = secret_deviant }
-						random_secret = {
-							type = secret_deviant
-							reveal_to = scope:recipient
-						}
-					}
-					else = {
-						add_trait = deviant
-					}
-				}
-			}
-			if = {
 				limit = { scope:expose_secret = yes }
 				random_secret = {
 					limit = { NOT = { is_known_by = scope:recipient } }
@@ -1557,32 +1558,7 @@
 				}
 			}
 		}
-		scope:recipient = {
-			if = {
-				limit = { has_trait = sbs_lesser_succubus }
-				add_trait_xp = {
-					trait = sbs_lesser_succubus
-					track = power
-					value = {
-						value = 0
-						subtract = scope:actor.succubus_cost_value
-						multiply = 4
-					}
-				}
-			}
-			if = {
-				limit = { has_trait = sbs_lesser_demon }
-				add_trait_xp = {
-					trait = sbs_lesser_demon
-					value = {
-						value = 0
-						subtract = scope:actor.succubus_cost_value
-						multiply = 4
-					}
-				}
-			}
-
-		
+			scope:recipient = {
 			if = {
 				limit = { scope:favor = yes }
 				add_hook = { target = scope:actor type = favor_hook }
@@ -1615,7 +1591,7 @@
 				scope:expose_secret = yes
 			}
 		}
-		modifier = { add = 1 scope:small_price = yes }
+		modifier = { add = 10 scope:small_price = yes }
 		modifier = { add = 2 scope:expose_secret = yes }
 		modifier = { add = 3 scope:favor = yes }
 		modifier = { add = 4 scope:demand_admin = yes }
@@ -1904,7 +1880,7 @@ sbs_devil_dead_interaction = {
 	cooldown_against_recipient = { years = 2 }
 
 	is_shown = {
-		scope:actor = { has_trait_with_flag = sbs_demon_trait }
+		scope:actor = { sbs_is_magic_user_trigger = yes }
 		scope:recipient = {
 			OR = {
 				has_trait = drunkard
@@ -1996,10 +1972,12 @@ sbs_devil_dead_interaction = {
 	}
 	is_valid_showing_failures_only = {
 		scope:actor = {
+			OR = { NOT = { has_trait = witch } has_trait_with_flag = sbs_demon_trait sbs_has_tier_1_reagent_trigger = yes }
 			OR = {
 				has_trait = sbs_true_demon
 				has_trait = sbs_demon
 				has_trait = sbs_succubus
+				has_trait = witch
 				has_trait_xp = {
 					trait = sbs_lesser_succubus
 					track = power
@@ -2019,8 +1997,6 @@ sbs_devil_dead_interaction = {
 		}
 	}
 	can_send = {
-		# At least one healing/current-condition option must be selected.
-		# Payment options are optional; when none are selected, the payment is 0.
 		OR = {
 			scope:stress = yes
 			scope:weight = yes
@@ -2251,10 +2227,7 @@ sbs_devil_dead_interaction = {
 			scope:actor != scope:recipient
 			scope:recipient = {
 				is_adult = yes
-				NOR = {
-					has_trait = deviant
-					any_secret = { type = secret_deviant }
-				}
+				NOT = { has_trait_with_flag = sbs_demon_trait }
 			}
 		}
 		flag = small_price
@@ -2277,9 +2250,6 @@ sbs_devil_dead_interaction = {
 	send_option = {
 		flag = stress
 		localization = "STRESS"
-		is_valid = {
-			scope:actor = { sbs_has_brothel_1_trigger = yes }
-		}
 		is_shown = {
 			scope:recipient = {
 				stress_level >= 1
@@ -2299,6 +2269,7 @@ sbs_devil_dead_interaction = {
 				}
 			}
 		}
+		is_valid = { scope:actor = { sbs_is_demon_or_has_tier_1_reagent_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -2464,6 +2435,7 @@ sbs_devil_dead_interaction = {
 				has_character_modifier = rejected_from_marriage_bed_modifier
 			}
 		}
+		is_valid = { scope:actor = { sbs_is_demon_or_has_tier_1_reagent_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -2471,6 +2443,7 @@ sbs_devil_dead_interaction = {
 		flag = sbs_seal
 		localization = sbs_seal
 		is_shown = { scope:recipient = { has_character_modifier = sbs_seal } }
+		is_valid = { scope:actor = { sbs_is_demon_or_has_tier_1_reagent_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -2478,6 +2451,7 @@ sbs_devil_dead_interaction = {
 		flag = sbs_debuff
 		localization = sbs_debuff
 		is_shown = { scope:recipient = { has_character_modifier = sbs_debuff } }
+		is_valid = { scope:actor = { sbs_is_demon_or_has_tier_1_reagent_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -2485,6 +2459,7 @@ sbs_devil_dead_interaction = {
 		flag = stanky_modifier
 		localization = stanky_modifier
 		is_shown = { scope:recipient = { has_character_modifier = stanky_modifier } }
+		is_valid = { scope:actor = { sbs_is_demon_or_has_tier_1_reagent_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -2492,6 +2467,7 @@ sbs_devil_dead_interaction = {
 		flag = confused_modifier
 		localization = confused_modifier
 		is_shown = { scope:recipient = { has_character_modifier = confused_modifier } }
+		is_valid = { scope:actor = { sbs_is_demon_or_has_tier_1_reagent_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -2499,6 +2475,7 @@ sbs_devil_dead_interaction = {
 		flag = stress_smelling_of_sweat
 		localization = stress_smelling_of_sweat
 		is_shown = { scope:recipient = { has_character_modifier = stress_smelling_of_sweat } }
+		is_valid = { scope:actor = { sbs_is_demon_or_has_tier_1_reagent_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -2506,6 +2483,7 @@ sbs_devil_dead_interaction = {
 		flag = party_baron_murdered_the_joy_of_life_modifier
 		localization = party_baron_murdered_the_joy_of_life_modifier
 		is_shown = { scope:recipient = { has_character_modifier = party_baron_murdered_the_joy_of_life_modifier } }
+		is_valid = { scope:actor = { sbs_is_demon_or_has_tier_1_reagent_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -2513,6 +2491,7 @@ sbs_devil_dead_interaction = {
 		flag = totally_lost_modifier
 		localization = totally_lost_modifier
 		is_shown = { scope:recipient = { has_character_modifier = totally_lost_modifier } }
+		is_valid = { scope:actor = { sbs_is_demon_or_has_tier_1_reagent_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -2520,6 +2499,7 @@ sbs_devil_dead_interaction = {
 		flag = bad_omen_modifier
 		localization = bad_omen_modifier
 		is_shown = { scope:recipient = { has_character_modifier = bad_omen_modifier } }
+		is_valid = { scope:actor = { sbs_is_demon_or_has_tier_1_reagent_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -2527,6 +2507,7 @@ sbs_devil_dead_interaction = {
 		flag = lost_in_lust_modifier
 		localization = lost_in_lust_modifier
 		is_shown = { scope:recipient = { has_character_modifier = lost_in_lust_modifier } }
+		is_valid = { scope:actor = { sbs_is_demon_or_has_tier_1_reagent_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -2534,6 +2515,7 @@ sbs_devil_dead_interaction = {
 		flag = intrigue_starved_and_deprived_modifier
 		localization = intrigue_starved_and_deprived_modifier
 		is_shown = { scope:recipient = { has_character_modifier = intrigue_starved_and_deprived_modifier } }
+		is_valid = { scope:actor = { sbs_is_demon_or_has_tier_1_reagent_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -2546,6 +2528,7 @@ sbs_devil_dead_interaction = {
 				has_trait = depressed_1
 			}
 		}
+		is_valid = { scope:actor = { sbs_is_demon_or_has_tier_1_reagent_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -2571,6 +2554,7 @@ sbs_devil_dead_interaction = {
 				has_trait = lunatic_1
 			}
 		}
+		is_valid = { scope:actor = { sbs_is_demon_or_has_tier_1_reagent_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -2596,6 +2580,7 @@ sbs_devil_dead_interaction = {
 				has_trait = possessed_1
 			}
 		}
+		is_valid = { scope:actor = { sbs_is_demon_or_has_tier_1_reagent_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -2621,6 +2606,7 @@ sbs_devil_dead_interaction = {
 				has_trait = scarred
 			}
 		}
+		is_valid = { scope:actor = { sbs_is_demon_or_has_tier_1_reagent_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -2725,9 +2711,6 @@ sbs_devil_dead_interaction = {
 	send_option = {
 		flag = sickly
 		localization = trait_sickly
-		is_valid = {
-			scope:actor = { sbs_has_alchemy_1_trigger = yes }
-		}
 		is_shown = {
 			scope:recipient = {
 				has_trait = sickly
@@ -2744,6 +2727,7 @@ sbs_devil_dead_interaction = {
 				has_trait = infirm
 			}
 		}
+		is_valid = { scope:actor = { sbs_has_alchemy_1_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -2755,6 +2739,7 @@ sbs_devil_dead_interaction = {
 				has_trait = incapable
 			}
 		}
+		is_valid = { scope:actor = { sbs_has_alchemy_1_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -2813,15 +2798,13 @@ sbs_devil_dead_interaction = {
 				has_trait = early_great_pox
 			}
 		}
+		is_valid = { scope:actor = { sbs_is_demon_or_has_tier_1_reagent_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
 	send_option = {
 		flag = ill
 		localization = trait_ill
-		is_valid = {
-			scope:actor = { sbs_has_alchemy_1_trigger = yes }
-		}
 		is_shown = {
 			scope:recipient = {
 				has_trait = ill
@@ -2922,6 +2905,7 @@ sbs_devil_dead_interaction = {
 				has_trait = great_pox
 			}
 		}
+		is_valid = { scope:actor = { sbs_is_demon_or_has_tier_1_reagent_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -2961,6 +2945,7 @@ sbs_devil_dead_interaction = {
 				has_trait = lovers_pox
 			}
 		}
+		is_valid = { scope:actor = { sbs_is_demon_or_has_tier_1_reagent_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -3168,6 +3153,7 @@ sbs_devil_dead_interaction = {
 				has_trait = weak
 			}
 		}
+		is_valid = { scope:actor = { sbs_is_demon_or_has_tier_1_reagent_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -3179,6 +3165,7 @@ sbs_devil_dead_interaction = {
 				has_trait = dull
 			}
 		}
+		is_valid = { scope:actor = { sbs_is_demon_or_has_tier_1_reagent_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -3325,6 +3312,11 @@ sbs_devil_dead_interaction = {
 	send_options_exclusive = no
 
 	on_accept = {
+		if = {
+			limit = { scope:small_price = yes }
+			sbs_add_soul_grip_effect = { MASTER = scope:actor PUPPET = scope:recipient AMOUNT = 20 }
+		}
+		scope:actor = { sbs_pay_selected_deal_magic_cost_effect = { TRACK = power } }
 		deal_with_the_devil_healing = {
 			DEALER = scope:recipient
 			DEVIL = scope:actor
@@ -3414,31 +3406,6 @@ sbs_devil_dead_interaction = {
 		}
 		scope:actor = {
 			if = {
-				limit = { has_trait = sbs_lesser_succubus }
-				add_trait_xp = {
-					trait = sbs_lesser_succubus
-					track = power
-					value = {
-						value = 0
-						subtract = scope:recipient.succubus_cost_value
-						multiply = 4
-					}
-				}
-			}
-			if = {
-				limit = { has_trait = sbs_lesser_demon }
-				add_trait_xp = {
-					trait = sbs_lesser_demon
-					value = {
-						value = 0
-						subtract = scope:recipient.succubus_cost_value
-						multiply = 4
-					}
-				}
-			}
-
-		
-			if = {
 				limit = { scope:favor = yes }
 				add_hook = { target = scope:recipient type = favor_hook }
 			}
@@ -3471,23 +3438,6 @@ sbs_devil_dead_interaction = {
 					reveal_to = scope:actor
 				}
 			}
-			if = {
-				limit = { scope:small_price = yes }
-				if = {
-					limit = { NOR = { has_trait = deviant any_secret = { type = secret_deviant } } }
-					if = {
-						limit = { trait_is_shunned_or_criminal_in_faith_or_liege_trigger = { TRAIT = trait:deviant } }
-						add_secret = { type = secret_deviant }
-						random_secret = {
-							type = secret_deviant
-							reveal_to = scope:actor
-						}
-					}
-					else = {
-						add_trait = deviant
-					}
-				}
-			}
 		}
 	}
 	auto_accept = { scope:actor = scope:recipient }
@@ -3513,10 +3463,10 @@ sbs_devil_dead_interaction = {
 		modifier = { add = -2 scope:demand_conversion = yes scope:recipient = { ai_zeal > high_positive_ai_value } }
 		modifier = { add = -4 scope:demand_conversion = yes scope:recipient = { ai_zeal > very_high_positive_ai_value } }
 		modifier = { add = -8 scope:demand_conversion = yes scope:recipient = { ai_zeal > dominant_positive_ai_value } }
-		modifier = { add = -1 scope:small_price = yes }
-		modifier = { add = -2 scope:small_price = yes scope:recipient = { ai_zeal > very_high_positive_ai_value faith = { NOR = { has_doctrine = doctrine_witchcraft_accepted has_doctrine = doctrine_deviancy_accepted trait_is_sin = lustful } } } }
-		modifier = { add = -3 scope:small_price = yes scope:recipient = { ai_zeal > very_high_positive_ai_value faith = { NOR = { has_doctrine = doctrine_witchcraft_accepted has_doctrine = doctrine_deviancy_accepted trait_is_sin = lustful } } } }
-		modifier = { add = -4 scope:small_price = yes scope:recipient = { ai_zeal > dominant_positive_ai_value faith = { NOR = { has_doctrine = doctrine_witchcraft_accepted has_doctrine = doctrine_deviancy_accepted trait_is_sin = lustful } } } }
+		modifier = { add = -5 scope:small_price = yes }
+		modifier = { add = -10 scope:small_price = yes scope:recipient = { ai_zeal > very_high_positive_ai_value faith = { NOR = { has_doctrine = doctrine_witchcraft_accepted has_doctrine = doctrine_deviancy_accepted trait_is_sin = lustful } } } }
+		modifier = { add = -15 scope:small_price = yes scope:recipient = { ai_zeal > very_high_positive_ai_value faith = { NOR = { has_doctrine = doctrine_witchcraft_accepted has_doctrine = doctrine_deviancy_accepted trait_is_sin = lustful } } } }
+		modifier = { add = -20 scope:small_price = yes scope:recipient = { ai_zeal > dominant_positive_ai_value faith = { NOR = { has_doctrine = doctrine_witchcraft_accepted has_doctrine = doctrine_deviancy_accepted trait_is_sin = lustful } } } }
 	}
 	ai_frequency = 12
 	ai_targets = {

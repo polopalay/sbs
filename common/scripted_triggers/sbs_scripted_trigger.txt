@@ -1,9 +1,33 @@
+﻿sbs_is_magic_user_trigger = {
+	OR = {
+		has_trait_with_flag = sbs_demon_trait
+		has_trait = witch
+	}
+}
+
+sbs_has_herbal_reagent_trigger = { any_character_artifact = { has_variable = sbs_herbal_vessel artifact_durability >= sbs_cost_tier_1 } }
+sbs_has_essence_reagent_trigger = { any_character_artifact = { has_variable = sbs_essence_vessel artifact_durability >= sbs_cost_tier_2 } }
+sbs_has_ritual_skull_reagent_trigger = { any_character_artifact = { has_variable = sbs_ritual_skull artifact_durability >= sbs_cost_tier_3 } }
+sbs_has_tier_1_reagent_trigger = {
+	OR = {
+		any_character_artifact = { has_variable = sbs_herbal_vessel artifact_durability >= sbs_cost_tier_1 }
+		any_character_artifact = { has_variable = sbs_essence_vessel artifact_durability >= sbs_cost_tier_1 }
+		any_character_artifact = { has_variable = sbs_ritual_skull artifact_durability >= sbs_cost_tier_1 }
+	}
+}
+sbs_is_demon_or_has_tier_1_reagent_trigger = {
+	OR = {
+		has_trait_with_flag = sbs_demon_trait
+		sbs_has_tier_1_reagent_trigger = yes
+	}
+}
+
 is_valid_construction_alchemy_trigger = {
 	OR = {
 		has_trait = sbs_true_demon
 		any_sub_realm_county = { any_county_province = { has_building_or_higher = alchemy1 } }
 		any_realm_county = { any_county_province = { has_building_or_higher = alchemy2 } }
-		any_county_in_region = { any_county_province = { has_building_or_higher = alchemy3 } }
+		any_sub_realm_county = { any_county_province = { has_building_or_higher = alchemy3 } }
 	}
 }
 is_valid_construction_brothel_trigger = {
@@ -11,27 +35,48 @@ is_valid_construction_brothel_trigger = {
 		has_trait = sbs_true_demon
 		any_sub_realm_county = { any_county_province = { has_building_or_higher = brothel1 } }
 		any_realm_county = { any_county_province = { has_building_or_higher = brothel2 } }
-		any_county_in_region = { any_county_province = { has_building_or_higher = brothel3 } }
+		any_sub_realm_county = { any_county_province = { has_building_or_higher = brothel3 } }
 	}
 }
 
 
 sbs_has_alchemy_1_trigger = {
 	OR = {
-		has_trait = sbs_true_demon
-		any_sub_realm_county = { any_county_province = { has_building_or_higher = alchemy1 } }
+		AND = {
+			 has_trait_with_flag = sbs_demon_trait
+			OR = {
+				has_trait = sbs_true_demon
+				any_sub_realm_county = { any_county_province = { has_building_or_higher = alchemy1 } }
+			}
+		}
+		any_character_artifact = { has_variable = sbs_herbal_vessel artifact_durability >= sbs_cost_tier_1 }
+		any_character_artifact = { has_variable = sbs_essence_vessel artifact_durability >= sbs_cost_tier_1 }
+		any_character_artifact = { has_variable = sbs_ritual_skull artifact_durability >= sbs_cost_tier_1 }
 	}
 }
 sbs_has_alchemy_2_trigger = {
 	OR = {
-		has_trait = sbs_true_demon
-		any_sub_realm_county = { any_county_province = { has_building_or_higher = alchemy2 } }
+		AND = {
+			 has_trait_with_flag = sbs_demon_trait
+			OR = {
+				has_trait = sbs_true_demon
+				any_sub_realm_county = { any_county_province = { has_building_or_higher = alchemy2 } }
+			}
+		}
+		any_character_artifact = { has_variable = sbs_essence_vessel artifact_durability >= sbs_cost_tier_2 }
+		any_character_artifact = { has_variable = sbs_ritual_skull artifact_durability >= sbs_cost_tier_2 }
 	}
 }
 sbs_has_alchemy_3_trigger = {
 	OR = {
-		has_trait = sbs_true_demon
-		any_sub_realm_county = { any_county_province = { has_building_or_higher = alchemy3 } }
+		AND = {
+			 has_trait_with_flag = sbs_demon_trait
+			OR = {
+				has_trait = sbs_true_demon
+				any_sub_realm_county = { any_county_province = { has_building_or_higher = alchemy3 } }
+			}
+		}
+		sbs_has_ritual_skull_reagent_trigger = yes
 	}
 }
 sbs_has_brothel_1_trigger = {
@@ -660,4 +705,17 @@ sbs_has_custom_model_trigger = {
 		this = character:wang_738B_twelve_1
 		this = character:wolf_1
 	}
+}
+
+sbs_has_soul_grip_trigger = {
+	has_trait = sbs_puppet
+	has_trait_xp = { trait = sbs_puppet track = soul_grip value >= 1 }
+}
+sbs_has_medium_soul_grip_trigger = {
+	has_trait = sbs_puppet
+	has_trait_xp = { trait = sbs_puppet track = soul_grip value >= 50 }
+}
+sbs_has_max_soul_grip_trigger = {
+	has_trait = sbs_puppet
+	has_trait_xp = { trait = sbs_puppet track = soul_grip value >= 100 }
 }

@@ -1,0 +1,7 @@
+﻿l_polish:
+ puppet: "[puppet|El]"
+ relation_puppet: "marionetka"
+ relation_puppet_possessive: "marionetki"
+ master: "[master|El]"
+ relation_master: "pan"
+ relation_master_possessive: "pana"

@@ -1,14 +1,14 @@
 ﻿l_french:
  sbs_devils_curse: "Malédiction du Diable"
  sbs_devils_curse_action: "Maudire"
- sbs_devils_curse_general_desc: "Accomplir un rituel démoniaque pour poser la malédiction choisie sur la cible. Votre Intrigue détermine les chances de succès."
+ sbs_devils_curse_desc_general: "Accomplir un rituel démoniaque pour poser la malédiction choisie sur la cible. Votre Intrigue détermine les chances de succès."
  sbs_devils_curse_success_desc: "En cas de succès, la malédiction choisie est appliquée à la cible."
  sbs_devils_curse_success_toast: "La malédiction du Diable réussit"
  sbs_devils_curse_failure_toast: "La malédiction du Diable échoue"
 
  sbs_devils_gift: "Don du Diable"
  sbs_devils_gift_action: "Accorder un don du Diable à"
- sbs_devils_gift_general_desc: "Accomplir un rituel démoniaque pour accorder le don choisi à la cible. Votre Érudition détermine les chances de succès."
+ sbs_devils_gift_desc_general: "Accomplir un rituel démoniaque pour accorder le don choisi à la cible. Votre Érudition détermine les chances de succès."
  sbs_devils_gift_success_desc: "En cas de succès, le don choisi est accordé à la cible."
  sbs_devils_gift_success_toast: "Le don du Diable réussit"
  sbs_devils_gift_failure_toast: "Le don du Diable échoue"

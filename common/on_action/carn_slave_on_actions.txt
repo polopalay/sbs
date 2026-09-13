@@ -56,7 +56,7 @@ carn_slave_events = {
 		has_trait = slave
 		is_female = yes
 		is_adult = yes
-		fertility >= 0.1
+		fertility > 0
 	}
 	random_events = {
 		chance_to_happen = 100

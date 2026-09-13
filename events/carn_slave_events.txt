@@ -121,16 +121,19 @@ carn_slave.0006 = {
 		has_trait = slave
 		is_female = yes
 		is_adult = yes
-		fertility >= 0.1
+		fertility > 0
 		any_relation = { type = slave_owner }
 	}
 
 	immediate = {
+		save_scope_as = slave
+		random_relation = { type = slave_owner save_scope_as = slave_owner }
 		random_living_character = {
 			limit = {
 				has_trait = slave
 				this != scope:slave
 				is_female = no
+				is_adult = yes
 				NOT = { is_close_or_extended_family_of = scope:slave }
 			}
 			weight = {

@@ -26,9 +26,9 @@
  carnia_slave_training_interaction: "Wyszkol niewolnika"
  carnia_slave_training_interaction.desc: "Wyszkol [recipient.GetShortUINameNoTooltip] być potulnym niewolnikiem"
 
-carnia_prostitute_interaction: "Prostytucja"
-carnia_prostitute_interaction.desc: "Poproś [recipient.GetShortUIName] o świadczenie usług seksualnych"
-use_contraception: "Stosuj antykoncepcję"
+ carnia_prostitute_interaction: "Prostytucja"
+ carnia_prostitute_interaction.desc: "Poproś [recipient.GetShortUIName] o świadczenie usług seksualnych"
+ use_contraception: "Stosuj antykoncepcję"
  cant_have_sex_without_contraception: "Nie można uprawiać seksu bez antykoncepcji: $VALUE|=+0$"
  can_have_sex_without_contraception: "Seks wymaga rezultatów: $VALUE|=+0$"
  NOT_IS_IMMORTAL_TRIGGER: "Nie jest nieśmiertelny"

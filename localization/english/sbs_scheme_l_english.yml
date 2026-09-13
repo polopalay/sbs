@@ -1,14 +1,14 @@
 ﻿l_english:
  sbs_devils_curse: "Devil's Curse"
  sbs_devils_curse_action: "Curse"
- sbs_devils_curse_general_desc: "Perform a demonic ritual to place the selected curse on the target. Your Intrigue determines the chance of success."
+ sbs_devils_curse_desc_general: "Perform a demonic ritual to place the selected curse on the target. Your Intrigue determines the chance of success."
  sbs_devils_curse_success_desc: "If successful, the selected curse is applied to the target."
  sbs_devils_curse_success_toast: "The Devil's Curse Succeeds"
  sbs_devils_curse_failure_toast: "The Devil's Curse Fails"
 
  sbs_devils_gift: "Devil's Gift"
  sbs_devils_gift_action: "Grant a Devil's Gift to"
- sbs_devils_gift_general_desc: "Perform a demonic ritual to grant the selected gift to the target. Your Learning determines the chance of success."
+ sbs_devils_gift_desc_general: "Perform a demonic ritual to grant the selected gift to the target. Your Learning determines the chance of success."
  sbs_devils_gift_success_desc: "If successful, the selected gift is granted to the target."
  sbs_devils_gift_success_toast: "The Devil's Gift Succeeds"
  sbs_devils_gift_failure_toast: "The Devil's Gift Fails"

@@ -9,3 +9,9 @@
   sbs_seal_desc: "Diese Person wurde vom Teufel versiegelt."
   sbs_generals: "Teufelsgeneral"
   sbs_generals_desc: "Die Krieger des Teufels werden gerufen, um der Herrin des Teufels zu dienen."
+
+ sbs_essence_seal: "Essenz entzogen"
+ sbs_essence_seal_desc: "Ein jüngstes Ritual hat die Lebenskraft dieses Charakters erschöpft. Ihre Essenz kann erst wieder sicher geerntet werden, wenn das Mal vergeht."
+ sbs_herbal_route_safety: "Vorsichtige Sammelroute"
+ sbs_herbal_route_safety_desc: "Die Expedition bewegt sich langsam und aufmerksam und nimmt sichererere Wege durch unsicheres Land."
+ sbs_puppet_broken_opinion: "Brach meinen Willen"

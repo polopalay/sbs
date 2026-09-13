@@ -1,7 +1,7 @@
 brothel1 = {
 	type_icon = "icon_brothel.dds"
 	construction_time = slow_construction_time
-	cost = { gold = expensive_building_tier_6_cost prestige = expensive_building_tier_1_cost }
+	cost = { gold = expensive_building_tier_3_cost prestige = expensive_building_tier_1_cost piety = expensive_building_tier_1_cost }
 	type = duchy_capital
 
 	next_building = brothel2
@@ -33,14 +33,14 @@ brothel1 = {
 		modifier = {
 			add = 100
 			scope:holder = {
-				NOT = { any_county_in_region = { any_county_province = { has_building_or_higher = brothel1 } } }
+				NOT = { any_sub_realm_county = { any_county_province = { has_building_or_higher = brothel1 } } }
 				has_trait_with_flag = sbs_demon_trait
 			}
 		}
 		modifier = {
 			add = 1000
 			scope:holder = {
-				NOT = { any_county_in_region = { any_county_province = { has_building_or_higher = brothel1 } } }
+				NOT = { any_sub_realm_county = { any_county_province = { has_building_or_higher = brothel1 } } }
 				has_trait = sbs_lesser_succubus
 			}
 		}
@@ -50,7 +50,7 @@ brothel1 = {
 brothel2 = {
 	type_icon = "icon_brothel.dds"
 	construction_time = slow_construction_time
-	cost = { gold = expensive_building_tier_7_cost prestige = expensive_building_tier_2_cost }
+	cost = { gold = expensive_building_tier_4_cost prestige = expensive_building_tier_2_cost piety = expensive_building_tier_2_cost }
 	type = duchy_capital
 
 	next_building = brothel3
@@ -81,14 +81,14 @@ brothel2 = {
 		modifier = {
 			add = 100
 			scope:holder = {
-				NOT = { any_county_in_region = { any_county_province = { has_building_or_higher = brothel2 } } }
+				NOT = { any_sub_realm_county = { any_county_province = { has_building_or_higher = brothel2 } } }
 				has_trait_with_flag = sbs_demon_trait
 			}
 		}
 		modifier = {
 			add = 1000
 			scope:holder = {
-				NOT = { any_county_in_region = { any_county_province = { has_building_or_higher = brothel2 } } }
+				NOT = { any_sub_realm_county = { any_county_province = { has_building_or_higher = brothel2 } } }
 				has_trait = sbs_lesser_succubus
 			}
 		}
@@ -98,7 +98,7 @@ brothel2 = {
 brothel3 = {
 	type_icon = "icon_brothel.dds"
 	construction_time = slow_construction_time
-	cost = { gold = expensive_building_tier_8_cost prestige = expensive_building_tier_3_cost }
+	cost = { gold = expensive_building_tier_5_cost prestige = expensive_building_tier_3_cost piety = expensive_building_tier_3_cost }
 	type = duchy_capital
 
 	can_construct_potential = {
@@ -127,14 +127,14 @@ brothel3 = {
 		modifier = {
 			add = 100
 			scope:holder = {
-				NOT = { any_county_in_region = { any_county_province = { has_building_or_higher = brothel3 } } }
+				NOT = { any_sub_realm_county = { any_county_province = { has_building_or_higher = brothel3 } } }
 				has_trait_with_flag = sbs_demon_trait
 			}
 		}
 		modifier = {
 			add = 1000
 			scope:holder = {
-				NOT = { any_county_in_region = { any_county_province = { has_building_or_higher = brothel3 } } }
+				NOT = { any_sub_realm_county = { any_county_province = { has_building_or_higher = brothel3 } } }
 				has_trait = sbs_lesser_succubus
 			}
 		}
@@ -144,7 +144,7 @@ brothel3 = {
 alchemy1 = {
 	type_icon = "icon_alchemy.dds"
 	construction_time = slow_construction_time
-	cost = { gold = expensive_building_tier_6_cost piety = expensive_building_tier_1_cost }
+	cost = { gold = expensive_building_tier_3_cost prestige = expensive_building_tier_1_cost piety = expensive_building_tier_1_cost }
 	type = duchy_capital
 
 	next_building = alchemy2
@@ -172,14 +172,14 @@ alchemy1 = {
 		modifier = {
 			add = 100
 			scope:holder = {
-				NOT = { any_county_in_region = { any_county_province = { has_building_or_higher = alchemy1 } } }
+				NOT = { any_sub_realm_county = { any_county_province = { has_building_or_higher = alchemy1 } } }
 				has_trait_with_flag = sbs_demon_trait
 			}
 		}
 		modifier = {
 			add = 1000
 			scope:holder = {
-				NOT = { any_county_in_region = { any_county_province = { has_building_or_higher = alchemy1 } } }
+				NOT = { any_sub_realm_county = { any_county_province = { has_building_or_higher = alchemy1 } } }
 				has_trait = sbs_lesser_demon
 			}
 		}
@@ -189,7 +189,7 @@ alchemy1 = {
 alchemy2 = {
 	type_icon = "icon_alchemy.dds"
 	construction_time = slow_construction_time
-	cost = { gold = expensive_building_tier_7_cost piety = expensive_building_tier_2_cost }
+	cost = { gold = expensive_building_tier_4_cost prestige = expensive_building_tier_2_cost piety = expensive_building_tier_2_cost }
 	type = duchy_capital
 
 	next_building = alchemy3
@@ -217,14 +217,14 @@ alchemy2 = {
 		modifier = {
 			add = 100
 			scope:holder = {
-				NOT = { any_county_in_region = { any_county_province = { has_building_or_higher = alchemy2 } } }
+				NOT = { any_sub_realm_county = { any_county_province = { has_building_or_higher = alchemy2 } } }
 				has_trait_with_flag = sbs_demon_trait
 			}
 		}
 		modifier = {
 			add = 1000
 			scope:holder = {
-				NOT = { any_county_in_region = { any_county_province = { has_building_or_higher = alchemy2 } } }
+				NOT = { any_sub_realm_county = { any_county_province = { has_building_or_higher = alchemy2 } } }
 				has_trait = sbs_lesser_demon
 			}
 		}
@@ -234,7 +234,7 @@ alchemy2 = {
 alchemy3 = {
 	type_icon = "icon_alchemy.dds"
 	construction_time = slow_construction_time
-	cost = { gold = expensive_building_tier_8_cost piety = expensive_building_tier_3_cost }
+	cost = { gold = expensive_building_tier_5_cost prestige = expensive_building_tier_3_cost piety = expensive_building_tier_3_cost }
 	type = duchy_capital
 
 	can_construct_potential = {
@@ -260,14 +260,14 @@ alchemy3 = {
 		modifier = {
 			add = 100
 			scope:holder = {
-				NOT = { any_county_in_region = { any_county_province = { has_building_or_higher = alchemy3 } } }
+				NOT = { any_sub_realm_county = { any_county_province = { has_building_or_higher = alchemy3 } } }
 				has_trait_with_flag = sbs_demon_trait
 			}
 		}
 		modifier = {
 			add = 1000
 			scope:holder = {
-				NOT = { any_county_in_region = { any_county_province = { has_building_or_higher = alchemy3 } } }
+				NOT = { any_sub_realm_county = { any_county_province = { has_building_or_higher = alchemy3 } } }
 				has_trait = sbs_lesser_demon
 			}
 		}

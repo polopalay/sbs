@@ -1,0 +1,10 @@
+﻿puppet = {
+	corresponding = master
+	special_guest = yes
+	opinion = 25
+}
+
+master = {
+	corresponding = puppet
+	opinion = -25
+}

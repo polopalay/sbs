@@ -1,0 +1,11 @@
+﻿l_simp_chinese:
+ game_concept_puppet: "傀儡"
+ game_concept_puppets: "傀儡"
+ game_concept_puppet_possessive: "傀儡的"
+ game_concept_puppets_possessive: "傀儡们的"
+ game_concept_puppet_desc: "[puppet|E]是意志被绑在[master|E]身上的人物。束缚的强度以#bold Soul Grip#!表示。命令会消耗它；降至零则束缚破裂。"
+ game_concept_master: "主宰"
+ game_concept_masters: "主宰"
+ game_concept_master_possessive: "主宰的"
+ game_concept_masters_possessive: "主宰们的"
+ game_concept_master_desc: "[master|E]对一名或多名[puppets|E]握有秘术主权，Soul Grip越强，命令越能强迫。"

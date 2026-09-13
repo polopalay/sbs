@@ -1,4 +1,4 @@
-succubus_cost_value = {
+﻿succubus_cost_value = {
 	value = 0
 	if = {
 		limit = { scope:drunkard = yes }
@@ -332,3 +332,8 @@ deal_price_value = {
 	value = succubus_cost_value
 	multiply = 5
 }
+
+# Durability / trait XP paid per magic tier. First find starts the vessel at tier 1.
+sbs_cost_tier_1 = 5
+sbs_cost_tier_2 = 10
+sbs_cost_tier_3 = 15

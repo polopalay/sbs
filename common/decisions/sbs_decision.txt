@@ -18,7 +18,6 @@ become_demon = {
 			AND = {
 				has_trait_xp = { trait = sbs_lesser_succubus track = corruption value >= 100 }
 				has_trait_xp = { trait = sbs_lesser_succubus track = loyalty value >= 100 }
-				age >= 100
 			}
 			AND = {
 				has_trait_xp = { trait = sbs_lesser_demon value >= 100 }

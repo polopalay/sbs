@@ -34,3 +34,9 @@
  sbs_lesser_demon_character_desc: "亚巴顿给世界带来毁灭和混乱的仆人。"
  trait_track_sbs_lesser_demon: "小恶魔"
  trait_track_sbs_lesser_demon_desc: "毁灭之种需要时间来发芽。"
+
+ trait_sbs_puppet: "傀儡"
+ trait_sbs_puppet_desc: "此人的意志已被他人束缚。"
+ trait_sbs_puppet_character_desc: "[ROOT.GetCharacter.GetFirstNamePossessiveNoTooltip]的意志绑在一名[master|E]身上，但这份钳制可以被消耗。"
+ trait_track_soul_grip: "Soul Grip"
+ trait_track_soul_grip_desc: "衡量一名[master|E]对这名[puppet|E]的控制有多彻底。"

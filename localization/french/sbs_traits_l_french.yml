@@ -34,3 +34,9 @@
  sbs_lesser_demon_character_desc: "Les serviteurs d'Abaddon, qui apportent la destruction et le chaos dans le monde."
  trait_track_sbs_lesser_demon: "Corruption"
  trait_track_sbs_lesser_demon_desc: "Les graines de destruction ont besoin de temps pour germer."
+
+ trait_sbs_puppet: "Marionnette"
+ trait_sbs_puppet_desc: "La volonté de ce personnage a été liée par un autre."
+ trait_sbs_puppet_character_desc: "La volonté de [ROOT.GetCharacter.GetFirstNamePossessiveNoTooltip] est liée à un [master|E], mais la force de cette emprise peut être dépensée."
+ trait_track_soul_grip: "Soul Grip"
+ trait_track_soul_grip_desc: "Mesure à quel point un [master|E] contrôle cette [puppet|E]."

@@ -1,7 +1,7 @@
-sbs_devils_curse = {
+﻿sbs_devils_curse = {
 	skill = intrigue
 	category = hostile
-	desc = sbs_devils_curse_general_desc
+	desc = sbs_devils_curse_desc_general
 	success_desc = sbs_devils_curse_success_desc
 	icon = icon_scheme_murder
 	illustration = "gfx/interface/illustrations/event_scenes/corridor.dds"
@@ -28,13 +28,13 @@ sbs_devils_curse = {
 	allow = {
 		is_alive = yes
 		is_adult = yes
-		has_trait_with_flag = sbs_demon_trait
+		sbs_is_magic_user_trigger = yes
 		scope:target = {
 			is_alive = yes
 			is_adult = yes
 			NOT = {
 				has_trait = saint
-				has_trait_with_flag = sbs_demon_trait
+				sbs_is_magic_user_trigger = yes
 			}
 		}
 	}
@@ -66,6 +66,7 @@ sbs_devils_curse = {
 		if = {
 			limit = { exists = scope:sbs_ritual_successful }
 			scheme_owner = {
+				sbs_add_soul_grip_effect = { MASTER = scope:owner PUPPET = scope:target AMOUNT = 20 }
 				send_interface_toast = {
 					type = event_toast_effect_good
 					title = sbs_devils_curse_success_toast
@@ -92,7 +93,7 @@ sbs_devils_curse = {
 sbs_devils_gift = {
 	skill = learning
 	category = personal
-	desc = sbs_devils_gift_general_desc
+	desc = sbs_devils_gift_desc_general
 	success_desc = sbs_devils_gift_success_desc
 	icon = icon_scheme_convert_to_witchcraft
 	illustration = "gfx/interface/illustrations/event_scenes/corridor.dds"
@@ -115,7 +116,7 @@ sbs_devils_gift = {
 
 	allow = {
 		is_alive = yes
-		has_trait_with_flag = sbs_demon_trait
+		sbs_is_magic_user_trigger = yes
 		scope:target = { is_alive = yes }
 	}
 

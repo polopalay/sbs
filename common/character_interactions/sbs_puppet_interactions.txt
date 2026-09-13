@@ -1,0 +1,380 @@
+﻿sbs_puppet_set_relation_interaction = {
+	category = interaction_category_diplomacy
+	common_interaction = yes
+	icon = propose_best_friendship_interaction
+	auto_accept = yes
+	ignores_pending_interaction_block = yes
+	send_options_exclusive = yes
+	is_shown = {
+		scope:actor != scope:recipient
+		scope:actor = { has_relation_puppet = scope:recipient }
+		scope:recipient = { has_relation_master = scope:actor sbs_has_soul_grip_trigger = yes }
+	}
+	populate_recipient_list = {
+		scope:actor = {
+			add_to_list = characters
+			every_relation = { add_to_list = characters }
+			every_courtier = { add_to_list = characters }
+			every_courtier_away = { add_to_list = characters }
+			every_vassal = { add_to_list = characters }
+		}
+		scope:recipient = {
+			every_relation = { add_to_list = characters }
+			every_courtier = { add_to_list = characters }
+			every_courtier_away = { add_to_list = characters }
+			every_vassal = { add_to_list = characters }
+		}
+	}
+	can_be_picked = { is_alive = yes this != scope:recipient }
+
+	send_option = { flag = friend localization = sbs_puppet_relation_friend }
+	send_option = { flag = best_friend localization = sbs_puppet_relation_best_friend }
+	send_option = { flag = rival localization = sbs_puppet_relation_rival }
+	send_option = { flag = nemesis localization = sbs_puppet_relation_nemesis }
+	send_option = { flag = lover localization = sbs_puppet_relation_lover }
+	send_option = { flag = soulmate localization = sbs_puppet_relation_soulmate }
+	send_option = { flag = clear_relation localization = sbs_puppet_relation_clear }
+
+	on_accept = {
+		scope:recipient = {
+			switch = {
+				trigger = yes
+				scope:friend = {
+					if = { limit = { has_relation_friend = scope:secondary_recipient } remove_relation_friend = scope:secondary_recipient }
+					else = { set_relation_friend = scope:secondary_recipient }
+				}
+				scope:best_friend = {
+					if = { limit = { has_relation_best_friend = scope:secondary_recipient } remove_relation_best_friend = scope:secondary_recipient }
+					else = { set_relation_best_friend = scope:secondary_recipient }
+				}
+				scope:rival = {
+					if = { limit = { has_relation_rival = scope:secondary_recipient } remove_relation_rival = scope:secondary_recipient }
+					else = { set_relation_rival = scope:secondary_recipient }
+				}
+				scope:nemesis = {
+					if = { limit = { has_relation_nemesis = scope:secondary_recipient } remove_relation_nemesis = scope:secondary_recipient }
+					else = { set_relation_nemesis = scope:secondary_recipient }
+				}
+				scope:lover = {
+					if = { limit = { has_relation_lover = scope:secondary_recipient } remove_relation_lover = scope:secondary_recipient }
+					else = { set_relation_lover = scope:secondary_recipient }
+				}
+				scope:soulmate = {
+					if = { limit = { has_relation_soulmate = scope:secondary_recipient } remove_relation_soulmate = scope:secondary_recipient }
+					else = { set_relation_soulmate = scope:secondary_recipient }
+				}
+				scope:clear_relation = {
+					if = { limit = { has_relation_friend = scope:secondary_recipient } remove_relation_friend = scope:secondary_recipient }
+					if = { limit = { has_relation_best_friend = scope:secondary_recipient } remove_relation_best_friend = scope:secondary_recipient }
+					if = { limit = { has_relation_rival = scope:secondary_recipient } remove_relation_rival = scope:secondary_recipient }
+					if = { limit = { has_relation_nemesis = scope:secondary_recipient } remove_relation_nemesis = scope:secondary_recipient }
+					if = { limit = { has_relation_lover = scope:secondary_recipient } remove_relation_lover = scope:secondary_recipient }
+					if = { limit = { has_relation_soulmate = scope:secondary_recipient } remove_relation_soulmate = scope:secondary_recipient }
+				}
+			}
+			sbs_spend_soul_grip_effect = { AMOUNT = -10 }
+		}
+	}
+	ai_will_do = { base = 0 }
+}
+
+sbs_puppet_intimacy_interaction = {
+	category = interaction_category_diplomacy
+	common_interaction = yes
+	icon = icon_scheme_seduce
+	auto_accept = yes
+	is_shown = {
+		scope:actor != scope:recipient
+		scope:actor = { is_adult = yes has_relation_puppet = scope:recipient }
+		scope:recipient = { is_adult = yes has_relation_master = scope:actor sbs_has_soul_grip_trigger = yes }
+	}
+	on_accept = {
+		scope:actor = { had_sex_with_effect = { CHARACTER = scope:recipient PREGNANCY_CHANCE = pregnancy_chance } }
+		scope:recipient = { sbs_spend_soul_grip_effect = { AMOUNT = -10 } }
+	}
+	ai_will_do = { base = 0 }
+}
+
+sbs_puppet_personality_interaction = {
+	category = interaction_category_diplomacy
+	common_interaction = yes
+	icon = icon_scheme_convert_to_witchcraft
+	auto_accept = yes
+	send_options_exclusive = yes
+	is_shown = {
+		scope:actor = { has_relation_puppet = scope:recipient }
+		scope:recipient = { has_relation_master = scope:actor sbs_has_medium_soul_grip_trigger = yes }
+	}
+	is_valid = {
+		scope:recipient = {
+			OR = {
+				has_trait = chaste has_trait = lustful has_trait = temperate has_trait = gluttonous
+				has_trait = generous has_trait = greedy has_trait = diligent has_trait = lazy
+				has_trait = calm has_trait = wrathful has_trait = patient has_trait = impatient
+				has_trait = humble has_trait = arrogant has_trait = honest has_trait = deceitful
+				has_trait = brave has_trait = craven has_trait = gregarious has_trait = shy
+				has_trait = content has_trait = ambitious has_trait = just has_trait = arbitrary
+				has_trait = zealous has_trait = cynical has_trait = trusting has_trait = paranoid
+				has_trait = compassionate has_trait = callous has_trait = sadistic
+				has_trait = vengeful has_trait = forgiving
+				has_trait = fickle has_trait = stubborn has_trait = eccentric
+			}
+		}
+	}
+
+	send_option = { flag = lustful localization = trait_lustful is_shown = { scope:recipient = { has_trait = chaste } } }
+	send_option = { flag = chaste localization = trait_chaste is_shown = { scope:recipient = { has_trait = lustful } } }
+	send_option = { flag = gluttonous localization = trait_gluttonous is_shown = { scope:recipient = { has_trait = temperate } } }
+	send_option = { flag = temperate localization = trait_temperate is_shown = { scope:recipient = { has_trait = gluttonous } } }
+	send_option = { flag = greedy localization = trait_greedy is_shown = { scope:recipient = { has_trait = generous } } }
+	send_option = { flag = generous localization = trait_generous is_shown = { scope:recipient = { has_trait = greedy } } }
+	send_option = { flag = lazy localization = trait_lazy is_shown = { scope:recipient = { has_trait = diligent } } }
+	send_option = { flag = diligent localization = trait_diligent is_shown = { scope:recipient = { has_trait = lazy } } }
+	send_option = { flag = wrathful localization = trait_wrathful is_shown = { scope:recipient = { has_trait = calm } } }
+	send_option = { flag = calm localization = trait_calm is_shown = { scope:recipient = { has_trait = wrathful } } }
+	send_option = { flag = impatient localization = trait_impatient is_shown = { scope:recipient = { has_trait = patient } } }
+	send_option = { flag = patient localization = trait_patient is_shown = { scope:recipient = { has_trait = impatient } } }
+	send_option = { flag = arrogant localization = trait_arrogant is_shown = { scope:recipient = { has_trait = humble } } }
+	send_option = { flag = humble localization = trait_humble is_shown = { scope:recipient = { has_trait = arrogant } } }
+	send_option = { flag = deceitful localization = trait_deceitful is_shown = { scope:recipient = { has_trait = honest } } }
+	send_option = { flag = honest localization = trait_honest is_shown = { scope:recipient = { has_trait = deceitful } } }
+	send_option = { flag = craven localization = trait_craven is_shown = { scope:recipient = { has_trait = brave } } }
+	send_option = { flag = brave localization = trait_brave is_shown = { scope:recipient = { has_trait = craven } } }
+	send_option = { flag = shy localization = trait_shy is_shown = { scope:recipient = { has_trait = gregarious } } }
+	send_option = { flag = gregarious localization = trait_gregarious is_shown = { scope:recipient = { has_trait = shy } } }
+	send_option = { flag = ambitious localization = trait_ambitious is_shown = { scope:recipient = { has_trait = content } } }
+	send_option = { flag = content localization = trait_content is_shown = { scope:recipient = { has_trait = ambitious } } }
+	send_option = { flag = arbitrary localization = trait_arbitrary is_shown = { scope:recipient = { has_trait = just } } }
+	send_option = { flag = just localization = trait_just is_shown = { scope:recipient = { has_trait = arbitrary } } }
+	send_option = { flag = cynical localization = trait_cynical is_shown = { scope:recipient = { has_trait = zealous } } }
+	send_option = { flag = zealous localization = trait_zealous is_shown = { scope:recipient = { has_trait = cynical } } }
+	send_option = { flag = paranoid localization = trait_paranoid is_shown = { scope:recipient = { has_trait = trusting } } }
+	send_option = { flag = trusting localization = trait_trusting is_shown = { scope:recipient = { has_trait = paranoid } } }
+	send_option = { flag = compassionate localization = trait_compassionate is_shown = { scope:recipient = { OR = { has_trait = callous has_trait = sadistic } } } }
+	send_option = { flag = callous localization = trait_callous is_shown = { scope:recipient = { OR = { has_trait = compassionate has_trait = sadistic } } } }
+	send_option = { flag = sadistic localization = trait_sadistic is_shown = { scope:recipient = { OR = { has_trait = compassionate has_trait = callous } } } }
+	send_option = { flag = forgiving localization = trait_forgiving is_shown = { scope:recipient = { has_trait = vengeful } } }
+	send_option = { flag = vengeful localization = trait_vengeful is_shown = { scope:recipient = { has_trait = forgiving } } }
+	send_option = { flag = stubborn localization = trait_stubborn is_shown = { scope:recipient = { OR = { has_trait = fickle has_trait = eccentric } } } }
+	send_option = { flag = fickle localization = trait_fickle is_shown = { scope:recipient = { OR = { has_trait = stubborn has_trait = eccentric } } } }
+	send_option = { flag = eccentric localization = trait_eccentric is_shown = { scope:recipient = { OR = { has_trait = stubborn has_trait = fickle } } } }
+
+	on_accept = {
+		scope:recipient = {
+			if = { limit = { scope:lustful = yes } remove_trait = chaste add_trait = lustful }
+			else_if = { limit = { scope:chaste = yes } remove_trait = lustful add_trait = chaste }
+			else_if = { limit = { scope:gluttonous = yes } remove_trait = temperate add_trait = gluttonous }
+			else_if = { limit = { scope:temperate = yes } remove_trait = gluttonous add_trait = temperate }
+			else_if = { limit = { scope:greedy = yes } remove_trait = generous add_trait = greedy }
+			else_if = { limit = { scope:generous = yes } remove_trait = greedy add_trait = generous }
+			else_if = { limit = { scope:lazy = yes } remove_trait = diligent add_trait = lazy }
+			else_if = { limit = { scope:diligent = yes } remove_trait = lazy add_trait = diligent }
+			else_if = { limit = { scope:wrathful = yes } remove_trait = calm add_trait = wrathful }
+			else_if = { limit = { scope:calm = yes } remove_trait = wrathful add_trait = calm }
+			else_if = { limit = { scope:impatient = yes } remove_trait = patient add_trait = impatient }
+			else_if = { limit = { scope:patient = yes } remove_trait = impatient add_trait = patient }
+			else_if = { limit = { scope:arrogant = yes } remove_trait = humble add_trait = arrogant }
+			else_if = { limit = { scope:humble = yes } remove_trait = arrogant add_trait = humble }
+			else_if = { limit = { scope:deceitful = yes } remove_trait = honest add_trait = deceitful }
+			else_if = { limit = { scope:honest = yes } remove_trait = deceitful add_trait = honest }
+			else_if = { limit = { scope:craven = yes } remove_trait = brave add_trait = craven }
+			else_if = { limit = { scope:brave = yes } remove_trait = craven add_trait = brave }
+			else_if = { limit = { scope:shy = yes } remove_trait = gregarious add_trait = shy }
+			else_if = { limit = { scope:gregarious = yes } remove_trait = shy add_trait = gregarious }
+			else_if = { limit = { scope:ambitious = yes } remove_trait = content add_trait = ambitious }
+			else_if = { limit = { scope:content = yes } remove_trait = ambitious add_trait = content }
+			else_if = { limit = { scope:arbitrary = yes } remove_trait = just add_trait = arbitrary }
+			else_if = { limit = { scope:just = yes } remove_trait = arbitrary add_trait = just }
+			else_if = { limit = { scope:cynical = yes } remove_trait = zealous add_trait = cynical }
+			else_if = { limit = { scope:zealous = yes } remove_trait = cynical add_trait = zealous }
+			else_if = { limit = { scope:paranoid = yes } remove_trait = trusting add_trait = paranoid }
+			else_if = { limit = { scope:trusting = yes } remove_trait = paranoid add_trait = trusting }
+			else_if = { limit = { scope:compassionate = yes } remove_trait = callous remove_trait = sadistic add_trait = compassionate }
+			else_if = { limit = { scope:callous = yes } remove_trait = compassionate remove_trait = sadistic add_trait = callous }
+			else_if = { limit = { scope:sadistic = yes } remove_trait = compassionate remove_trait = callous add_trait = sadistic }
+			else_if = { limit = { scope:forgiving = yes } remove_trait = vengeful add_trait = forgiving }
+			else_if = { limit = { scope:vengeful = yes } remove_trait = forgiving add_trait = vengeful }
+			else_if = { limit = { scope:stubborn = yes } remove_trait = fickle remove_trait = eccentric add_trait = stubborn }
+			else_if = { limit = { scope:fickle = yes } remove_trait = stubborn remove_trait = eccentric add_trait = fickle }
+			else_if = { limit = { scope:eccentric = yes } remove_trait = stubborn remove_trait = fickle add_trait = eccentric }
+			sbs_spend_soul_grip_effect = { AMOUNT = -20 }
+		}
+	}
+	ai_will_do = { base = 0 }
+}
+
+sbs_puppet_convert_faith_interaction = {
+	category = interaction_category_diplomacy
+	common_interaction = yes
+	icon = religious
+	auto_accept = yes
+	is_shown = {
+		scope:actor = { has_relation_puppet = scope:recipient }
+		scope:recipient = { has_relation_master = scope:actor sbs_has_medium_soul_grip_trigger = yes faith != scope:actor.faith }
+	}
+	on_accept = {
+		scope:recipient = {
+			set_character_faith = scope:actor.faith
+			sbs_spend_soul_grip_effect = { AMOUNT = -20 }
+		}
+	}
+	ai_targets = {
+		ai_recipients = scripted_relations
+	}
+	ai_potential = { always = yes }
+	ai_will_do = { base = 50 }
+}
+
+sbs_puppet_bind_alliance_interaction = {
+	category = interaction_category_diplomacy
+	common_interaction = yes
+	icon = alliance
+	auto_accept = yes
+	is_shown = {
+		scope:actor = { is_ruler = yes has_relation_puppet = scope:recipient NOT = { is_allied_to = scope:recipient } }
+		scope:recipient = { is_ruler = yes has_relation_master = scope:actor sbs_has_max_soul_grip_trigger = yes }
+	}
+	on_accept = {
+		scope:actor = {
+			create_alliance = { target = scope:recipient allied_through_owner = scope:actor allied_through_target = scope:recipient }
+		}
+		scope:recipient = { sbs_spend_soul_grip_effect = { AMOUNT = -20 } }
+	}
+	ai_will_do = { base = 0 }
+}
+
+sbs_puppet_call_to_war_interaction = {
+	category = interaction_category_diplomacy
+	common_interaction = yes
+	icon = alliance
+	auto_accept = yes
+	interface = call_ally
+	special_interaction = call_ally_interaction
+	is_shown = {
+		scope:actor = { is_ruler = yes is_at_war = yes has_relation_puppet = scope:recipient is_allied_to = scope:recipient }
+		scope:recipient = { is_ruler = yes has_relation_master = scope:actor sbs_has_max_soul_grip_trigger = yes }
+	}
+	has_valid_target = { exists = scope:target }
+	has_valid_target_showing_failures_only = {
+		scope:target = { is_war_leader = scope:actor }
+		joiner_not_already_in_another_war_with_any_target_war_participants_trigger = { WARRIOR = scope:actor JOINER = scope:recipient }
+	}
+	can_be_picked = {
+		can_join_war_liege_vassal_check_trigger = { WARRIOR = scope:actor JOINER = scope:recipient }
+		scope:target = {
+			is_war_leader = scope:actor
+			NOR = { any_war_attacker = { this = scope:recipient } any_war_defender = { this = scope:recipient } }
+		}
+	}
+	on_accept = {
+		call_ally_interaction_effect = yes
+		scope:recipient = { sbs_spend_soul_grip_effect = { AMOUNT = -20 } }
+	}
+	ai_targets = {
+		ai_recipients = scripted_relations
+	}
+	ai_potential = { always = yes }
+	ai_will_do = { base = 50 }
+}
+
+sbs_puppet_compel_marriage_interaction = {
+	category = interaction_category_diplomacy
+	common_interaction = yes
+	icon = icon_marriage
+	auto_accept = yes
+	special_interaction = arrange_marriage_interaction
+	interface = marriage
+	is_shown = {
+		scope:actor = { has_relation_puppet = scope:recipient }
+		scope:recipient = { has_relation_master = scope:actor sbs_has_max_soul_grip_trigger = yes }
+	}
+	populate_actor_list = {
+		scope:actor = {
+			add_to_list = characters
+			every_courtier = {
+				limit = {
+					trigger_if = {
+						limit = { is_concubine = yes }
+						is_concubine_of = scope:actor
+						can_marry_character_trigger = { CHARACTER = scope:actor }
+					}
+				}
+				add_to_list = characters
+			}
+			every_courtier_away = {
+				limit = {
+					trigger_if = {
+						limit = { is_concubine = yes }
+						is_concubine_of = scope:actor
+						can_marry_character_trigger = { CHARACTER = scope:actor }
+					}
+				}
+				add_to_list = characters
+			}
+			every_child = {
+				even_if_dead = yes
+				if = {
+					limit = { is_alive = yes NOT = { is_in_list = characters } }
+					add_to_list = characters
+				}
+				every_child = {
+					even_if_dead = yes
+					if = {
+						limit = {
+							is_alive = yes
+							NOT = { is_in_list = characters }
+							OR = {
+								top_liege = scope:actor
+								house.house_head = scope:actor
+								dynasty.dynast = scope:actor
+							}
+						}
+						add_to_list = characters
+					}
+				}
+			}
+		}
+	}
+	populate_recipient_list = {
+		scope:recipient = {
+			add_to_list = characters
+			every_courtier = { add_to_list = characters }
+			every_courtier_away = { add_to_list = characters }
+			every_child = {
+				limit = { NOT = { is_in_list = characters } }
+				add_to_list = characters
+			}
+		}
+	}
+	can_be_picked = { marriage_interaction_can_be_picked_trigger = yes }
+	has_valid_target_showing_failures_only = {
+		marriage_interaction_valid_target_trigger = yes
+		OR = { scope:secondary_actor = scope:recipient scope:secondary_recipient = scope:recipient }
+	}
+	on_accept = {
+		marriage_interaction_on_accept_effect = yes
+		scope:recipient = { sbs_spend_soul_grip_effect = { AMOUNT = -25 } }
+	}
+	ai_will_do = { base = 0 }
+}
+
+# Tier III reagent source. The sacrifice must already be under the caster's physical control.
+sbs_ritual_sacrifice_interaction = {
+	category = interaction_category_hostile
+	common_interaction = yes
+	icon = icon_scheme_murder
+	auto_accept = yes
+	is_shown = {
+		scope:actor = { sbs_is_magic_user_trigger = yes }
+		scope:recipient = {
+			is_alive = yes
+			is_adult = yes
+			OR = { is_imprisoned_by = scope:actor has_relation_slave_owner = scope:actor }
+		}
+	}
+	on_accept = {
+		scope:recipient = { death = { death_reason = death_execution killer = scope:actor } }
+		scope:actor = { sbs_refill_ritual_skull_effect = yes }
+	}
+	ai_will_do = { base = 0 }
+}

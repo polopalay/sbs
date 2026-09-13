@@ -1,0 +1,11 @@
+﻿l_german:
+ game_concept_puppet: "Puppe"
+ game_concept_puppets: "Puppen"
+ game_concept_puppet_possessive: "der Puppe"
+ game_concept_puppets_possessive: "der Puppen"
+ game_concept_puppet_desc: "Eine [puppet|E] ist ein Charakter, dessen Wille an einen [master|E] gebunden ist. Die Stärke dieser Bindung ist #bold Soul Grip#!. Befehle verbrauchen ihn; fällt er auf null, reißt die Bindung."
+ game_concept_master: "Meister"
+ game_concept_masters: "Meister"
+ game_concept_master_possessive: "des Meisters"
+ game_concept_masters_possessive: "der Meister"
+ game_concept_master_desc: "Ein [master|E] hat einen okkulten Anspruch auf eine oder mehrere [puppets|E] und kann mit wachsendem Soul Grip immer zwingendere Befehle geben."

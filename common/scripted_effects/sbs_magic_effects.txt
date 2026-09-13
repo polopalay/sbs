@@ -2,6 +2,18 @@
 	$VICTIM$ = { save_scope_as = victim }
 	$STEALER$ = { save_scope_as = stealer }
 
+	# Remember succession status before the victim can be removed.
+	if = {
+		limit = { scope:victim = { is_heir_of = scope:stealer } }
+		scope:stealer = {
+			set_variable = sbs_steal_body_target_was_heir
+			if = {
+				limit = { is_house_head = yes scope:victim.house = scope:stealer.house }
+				set_variable = sbs_steal_body_target_will_become_house_head
+			}
+		}
+	}
+
 	if = {
 		limit = {
 			OR = {
@@ -16,80 +28,19 @@
 			}
 		}
 
-		if = {
-			limit = { scope:stealer = { is_female = yes } }
-			create_character = {
-				faith = scope:victim.faith
-				culture = scope:victim.culture
-				age = 18
-				gender = female
-				random_traits = no
-				after_creation = {
-					clear_traits = yes
-					copy_traits = scope:victim
-				}
-				save_scope_as = victim_traits
-			}
-		}
-
-		else = {
-			create_character = {
-				faith = scope:victim.faith
-				culture = scope:victim.culture
-				age = 18
-				gender = male
-				random_traits = no
-				after_creation = {
-					clear_traits = yes
-					copy_traits = scope:victim
-				}
-				save_scope_as = victim_traits
-			}
-		}
-
-		scope:victim = {
-			save_scope_as = demon
-			clear_traits = yes
-			copy_traits = scope:stealer
-
-			if = {
-				limit = { is_immortal = yes }
-				set_immortal_age = 18
-			}
-
-			if = {
-				limit = { has_trait = pregnant }
-				remove_trait = pregnant
-			}
-		}
-
-		scope:stealer = {
-			clear_traits = yes
-			copy_traits = scope:victim_traits
-
-			if = {
-				limit = { is_immortal = yes }
-				set_immortal_age = 18
-			}
-
-			if = {
-				limit = { has_trait = pregnant }
-				remove_trait = pregnant
-			}
-		}
-
-		scope:victim_traits = {
-			death = { death_reason = death_vanished }
+		scope:victim = { save_scope_as = demon }
+		sbs_swap_body_identity_traits = {
+			FIRST = scope:stealer
+			SECOND = scope:victim
 		}
 	}
 
 	else = {
 		if = {
-			limit = {
-				scope:stealer = { is_female = yes }
-			}
+			limit = { scope:stealer = { is_female = yes } }
 
 			create_character = {
+				location = scope:victim.location
 				faith = scope:victim.faith
 				culture = scope:victim.culture
 				father = scope:victim.father
@@ -99,25 +50,13 @@
 				random_traits = no
 
 				after_creation = {
-					change_first_name = {
-						template_character = scope:victim
-					}
+					change_first_name = { template_character = scope:victim }
 
 					set_house = scope:victim.house
 					copy_inheritable_appearance_from = scope:victim
 
 					clear_traits = yes
-					copy_traits = scope:stealer
-
-					if = {
-						limit = { is_immortal = yes }
-						set_immortal_age = 18
-					}
-
-					if = {
-						limit = { has_trait = pregnant }
-						remove_trait = pregnant
-					}
+					copy_traits = scope:victim
 				}
 
 				save_scope_as = demon
@@ -126,6 +65,7 @@
 
 		else = {
 			create_character = {
+				location = scope:victim.location
 				faith = scope:victim.faith
 				culture = scope:victim.culture
 				father = scope:victim.father
@@ -135,29 +75,22 @@
 				random_traits = no
 
 				after_creation = {
-					change_first_name = {
-						template_character = scope:victim
-					}
+					change_first_name = { template_character = scope:victim }
 
 					set_house = scope:victim.house
 					copy_inheritable_appearance_from = scope:victim
 
 					clear_traits = yes
-					copy_traits = scope:stealer
-
-					if = {
-						limit = { is_immortal = yes }
-						set_immortal_age = 18
-					}
-
-					if = {
-						limit = { has_trait = pregnant }
-						remove_trait = pregnant
-					}
+					copy_traits = scope:victim
 				}
 
 				save_scope_as = demon
 			}
+		}
+
+		sbs_swap_body_identity_traits = {
+			FIRST = scope:stealer
+			SECOND = scope:demon
 		}
 
 		scope:victim = {
@@ -206,28 +139,145 @@
 
 		resolve_title_and_vassal_change = scope:vassal_change
 
-		scope:stealer = {
-			clear_traits = yes
-			copy_traits = scope:victim
-
-			if = {
-				limit = { is_immortal = yes }
-				set_immortal_age = 18
-			}
-
-			if = {
-				limit = { has_trait = pregnant }
-				remove_trait = pregnant
-			}
-		}
-
 		scope:victim = {
 			death = { death_reason = death_vanished }
 		}
 	}
 
+	if = {
+		limit = {
+			scope:stealer = {
+				is_ruler = yes
+				has_variable = sbs_steal_body_target_was_heir
+			}
+		}
+
+		create_title_and_vassal_change = {
+			type = stepped_down
+			save_scope_as = sbs_heir_transfer
+			add_claim_on_loss = no
+		}
+
+		scope:stealer = {
+			every_held_title = {
+				change_title_holder_include_vassals = {
+					holder = scope:demon
+					change = scope:sbs_heir_transfer
+					take_baronies = no
+				}
+			}
+			pay_short_term_gold = { target = scope:demon gold = scope:stealer.gold }
+			every_character_artifact = {
+				set_owner = { target = scope:demon }
+			}
+		}
+		resolve_title_and_vassal_change = scope:sbs_heir_transfer
+	}
+	if = {
+		limit = { scope:stealer = { has_variable = sbs_steal_body_target_will_become_house_head } }
+		scope:stealer.house = {
+			set_house_head = scope:demon
+		}
+	}
+
 	scope:stealer = {
+		remove_variable = sbs_steal_body_target_was_heir
+		remove_variable = sbs_steal_body_target_will_become_house_head
 		set_player_character = scope:demon
+	}
+}
+
+sbs_swap_body_identity_traits = {
+	$FIRST$ = { save_scope_as = sbs_identity_first }
+	$SECOND$ = { save_scope_as = sbs_identity_second }
+
+	scope:sbs_identity_first = {
+		every_character_trait = {
+			if = {
+				limit = {
+					OR = {
+						has_trait_category = personality
+						this = trait:sbs_lesser_succubus
+						this = trait:sbs_lesser_demon
+						this = trait:sbs_succubus
+						this = trait:sbs_demon
+						this = trait:sbs_true_demon
+					}
+				}
+				add_to_list = sbs_first_identity_traits
+			}
+		}
+	}
+
+	scope:sbs_identity_second = {
+		every_character_trait = {
+			if = {
+				limit = {
+					OR = {
+						has_trait_category = personality
+						this = trait:sbs_lesser_succubus
+						this = trait:sbs_lesser_demon
+						this = trait:sbs_succubus
+						this = trait:sbs_demon
+						this = trait:sbs_true_demon
+					}
+				}
+				add_to_list = sbs_second_identity_traits
+			}
+		}
+	}
+
+	every_in_list = {
+		list = sbs_first_identity_traits
+		save_temporary_scope_as = sbs_identity_trait
+		scope:sbs_identity_first = { remove_trait = scope:sbs_identity_trait }
+	}
+	every_in_list = {
+		list = sbs_second_identity_traits
+		save_temporary_scope_as = sbs_identity_trait
+		scope:sbs_identity_second = { remove_trait = scope:sbs_identity_trait }
+	}
+
+	every_in_list = {
+		list = sbs_first_identity_traits
+		save_temporary_scope_as = sbs_identity_trait
+		scope:sbs_identity_second = { add_trait = scope:sbs_identity_trait }
+	}
+	every_in_list = {
+		list = sbs_second_identity_traits
+		save_temporary_scope_as = sbs_identity_trait
+		scope:sbs_identity_first = { add_trait = scope:sbs_identity_trait }
+	}
+
+	scope:sbs_identity_first = {
+		if = {
+			limit = { is_pregnant = yes }
+			end_pregnancy = yes
+			pregnancy_cleanup_effect = yes
+		}
+		else_if = {
+			limit = { has_trait = pregnant }
+			remove_trait = pregnant
+		}
+		if = {
+			limit = { is_immortal = yes }
+			set_immortal_age = 18
+		}
+	}
+	scope:sbs_identity_second = {
+		if = {
+			limit = { is_pregnant = yes }
+			end_pregnancy = yes
+			pregnancy_cleanup_effect = yes
+		}
+		else_if = {
+			limit = { has_trait = pregnant }
+			remove_trait = pregnant
+		}
+		if = {
+			limit = { is_immortal = yes }
+			set_immortal_age = 18
+		}
 	}
 }
 
@@ -568,7 +618,7 @@ deal_with_the_devil_healing = {
 			limit = { $INBRED$ = yes }
 			remove_trait = inbred
 		}
-	
+
 		if = {
 			limit = {
 				OR = {
@@ -972,7 +1022,7 @@ sbs_receive_blessing_effect = {
 	}
 
 	if = {
-		limit = { scope:sbs_blesser = != scope:sbs_blessed_character }
+		limit = { NOT = { scope:sbs_blesser = scope:sbs_blessed_character } }
 		add_opinion = {
 			target = scope:sbs_blesser
 			modifier = showed_me_the_light_opinion
@@ -1359,7 +1409,7 @@ sbs_gift_effect = {
 				}
 				10 = {
 					modifier = {
-						is_valid_construction_alchemy_trigger = yes
+						scope:owner = { sbs_has_alchemy_1_trigger = yes }
 						add = 20
 					}
 					add_character_modifier = { modifier = sbs_buff years = 100 }
@@ -1462,4 +1512,255 @@ sbs_gift_effect = {
 			change_trait_rank = { trait = education_stewardship rank = 1 }
 		}
 	}
+}
+
+# Puppet / Master relationship and Soul Grip resource.
+# MASTER and PUPPET parameters are character scopes.
+
+sbs_add_soul_grip_effect = {
+	$PUPPET$ = {
+		if = {
+			limit = { any_relation = { type = master this != $MASTER$ } }
+			every_relation = {
+				type = master
+				limit = { this != $MASTER$ }
+				remove_relation_puppet = $PUPPET$
+				$PUPPET$ = { remove_relation_master = prev }
+			}
+		}
+		if = { limit = { NOT = { has_trait = sbs_puppet } } add_trait = sbs_puppet }
+		set_relation_master = $MASTER$
+		if = {
+			limit = { has_trait_xp = { trait = sbs_puppet track = soul_grip value >= 80 } }
+			remove_trait = sbs_puppet
+			add_trait = sbs_puppet
+			add_trait_xp = { trait = sbs_puppet track = soul_grip value = 100 }
+		}
+		else = { add_trait_xp = { trait = sbs_puppet track = soul_grip value = $AMOUNT$ } }
+	}
+	$MASTER$ = { set_relation_puppet = $PUPPET$ }
+}
+
+# Call in Puppet scope.
+sbs_spend_soul_grip_effect = {
+	save_scope_as = sbs_grip_puppet
+	if = { limit = { any_relation = { type = master } } random_relation = { type = master save_scope_as = sbs_current_master } }
+	add_trait_xp = { trait = sbs_puppet track = soul_grip value = $AMOUNT$ }
+	if = {
+		limit = { has_trait = sbs_puppet NOT = { has_trait_xp = { trait = sbs_puppet track = soul_grip value >= 1 } } }
+		if = {
+			limit = { exists = scope:sbs_current_master }
+			scope:sbs_current_master = { remove_relation_puppet = scope:sbs_grip_puppet }
+			remove_relation_master = scope:sbs_current_master
+			add_opinion = { target = scope:sbs_current_master modifier = sbs_puppet_broken_opinion }
+		}
+		remove_trait = sbs_puppet
+	}
+}
+
+# Reagent artifacts. Durability is stored quantity. First find starts at sbs_cost_tier_1; later finds add the same amount.
+# can_repair = no on sbs_reagent_template blocks gold repairs.
+
+sbs_refill_herbal_vessel_effect = {
+	if = {
+		limit = { any_character_artifact = { has_variable = sbs_herbal_vessel } }
+		random_character_artifact = { limit = { has_variable = sbs_herbal_vessel } add_durability = sbs_cost_tier_1 }
+	}
+	else = {
+		hidden_effect_new_object = {
+			create_artifact = {
+				name = sbs_herbal_vessel_name
+				description = sbs_herbal_vessel_desc
+				template = sbs_reagent_template
+				type = miscellaneous
+				visuals = flask
+				modifier = artifact_health_gain_1_modifier
+				wealth = 25
+				quality = 25
+				max_durability = 100
+				generate_history = no
+				decaying = no
+				save_scope_as = sbs_new_herbal_vessel
+			}
+			scope:sbs_new_herbal_vessel ?= {
+				set_variable = { name = sbs_herbal_vessel value = yes }
+				add_durability = { value = sbs_cost_tier_1 subtract = 100 }
+			}
+		}
+	}
+}
+
+sbs_refill_essence_vessel_effect = {
+	if = {
+		limit = { any_character_artifact = { has_variable = sbs_essence_vessel } }
+		random_character_artifact = { limit = { has_variable = sbs_essence_vessel } add_durability = sbs_cost_tier_1 }
+	}
+	else = {
+		hidden_effect_new_object = {
+			create_artifact = {
+				name = sbs_essence_vessel_name
+				description = sbs_essence_vessel_desc
+				template = sbs_reagent_template
+				type = miscellaneous
+				visuals = flask
+				modifier = artifact_fertility_gain_1_modifier
+				wealth = 40
+				quality = 40
+				max_durability = 100
+				generate_history = no
+				decaying = no
+				save_scope_as = sbs_new_essence_vessel
+			}
+			scope:sbs_new_essence_vessel ?= {
+				set_variable = { name = sbs_essence_vessel value = yes }
+				add_durability = { value = sbs_cost_tier_1 subtract = 100 }
+			}
+		}
+	}
+}
+
+sbs_refill_ritual_skull_effect = {
+	if = {
+		limit = { any_character_artifact = { has_variable = sbs_ritual_skull } }
+		random_character_artifact = { limit = { has_variable = sbs_ritual_skull } add_durability = sbs_cost_tier_1 }
+	}
+	else = {
+		hidden_effect_new_object = {
+			create_artifact = {
+				name = sbs_ritual_skull_name
+				description = sbs_ritual_skull_desc
+				template = sbs_reagent_template
+				type = miscellaneous
+				visuals = skull_goblet
+				modifier = artifact_dread_gain_mult_1_modifier
+				wealth = 60
+				quality = 60
+				max_durability = 100
+				generate_history = no
+				decaying = no
+				save_scope_as = sbs_new_ritual_skull
+			}
+			scope:sbs_new_ritual_skull ?= {
+				set_variable = { name = sbs_ritual_skull value = yes }
+				add_durability = { value = sbs_cost_tier_1 subtract = 100 }
+			}
+		}
+	}
+}
+
+# Pay AMOUNT from a reagent artifact, cheaper vessels first. Call in character scope.
+sbs_subtract_reagent_durability_effect = {
+	if = {
+		limit = { any_character_artifact = { has_variable = sbs_herbal_vessel artifact_durability >= $AMOUNT$ } }
+		random_character_artifact = { limit = { has_variable = sbs_herbal_vessel artifact_durability >= $AMOUNT$ } add_durability = { value = 0 subtract = $AMOUNT$ } }
+	}
+	else_if = {
+		limit = { any_character_artifact = { has_variable = sbs_essence_vessel artifact_durability >= $AMOUNT$ } }
+		random_character_artifact = { limit = { has_variable = sbs_essence_vessel artifact_durability >= $AMOUNT$ } add_durability = { value = 0 subtract = $AMOUNT$ } }
+	}
+	else = {
+		random_character_artifact = { limit = { has_variable = sbs_ritual_skull artifact_durability >= $AMOUNT$ } add_durability = { value = 0 subtract = $AMOUNT$ } }
+	}
+}
+
+# TRACK is the lesser succubus track (daring / loyalty / corruption / power).
+sbs_spend_magic_xp_effect = {
+	if = {
+		limit = { has_trait = sbs_lesser_succubus }
+		add_trait_xp = { trait = sbs_lesser_succubus track = $TRACK$ value = { value = 0 subtract = $AMOUNT$ } }
+	}
+	else_if = {
+		limit = { has_trait = sbs_lesser_demon }
+		add_trait_xp = { trait = sbs_lesser_demon value = { value = 0 subtract = $AMOUNT$ } }
+	}
+}
+
+# Full demons pay nothing; lesser demons use artifacts first, then trait XP.
+sbs_pay_magic_cost_effect = {
+	if = { limit = { OR = { has_trait = sbs_true_demon has_trait = sbs_demon has_trait = sbs_succubus } } }
+	else_if = {
+		limit = {
+			OR = {
+				any_character_artifact = { has_variable = sbs_herbal_vessel artifact_durability >= $AMOUNT$ }
+				any_character_artifact = { has_variable = sbs_essence_vessel artifact_durability >= $AMOUNT$ }
+				any_character_artifact = { has_variable = sbs_ritual_skull artifact_durability >= $AMOUNT$ }
+			}
+		}
+		sbs_subtract_reagent_durability_effect = { AMOUNT = $AMOUNT$ }
+	}
+	else_if = { limit = { has_trait = witch NOT = { has_trait_with_flag = sbs_demon_trait } } }
+	else = { sbs_spend_magic_xp_effect = { AMOUNT = $AMOUNT$ TRACK = $TRACK$ } }
+}
+
+sbs_pay_tier_1_magic_cost_effect = { sbs_pay_magic_cost_effect = { AMOUNT = sbs_cost_tier_1 TRACK = $TRACK$ } }
+sbs_pay_tier_2_magic_cost_effect = {
+	if = { limit = { OR = { has_trait = sbs_true_demon has_trait = sbs_demon has_trait = sbs_succubus } } }
+	else_if = {
+		limit = {
+			OR = {
+				any_character_artifact = { has_variable = sbs_essence_vessel artifact_durability >= sbs_cost_tier_2 }
+				any_character_artifact = { has_variable = sbs_ritual_skull artifact_durability >= sbs_cost_tier_2 }
+			}
+		}
+		if = {
+			limit = { any_character_artifact = { has_variable = sbs_essence_vessel artifact_durability >= sbs_cost_tier_2 } }
+			random_character_artifact = { limit = { has_variable = sbs_essence_vessel artifact_durability >= sbs_cost_tier_2 } add_durability = { value = 0 subtract = sbs_cost_tier_2 } }
+		}
+		else = { random_character_artifact = { limit = { has_variable = sbs_ritual_skull artifact_durability >= sbs_cost_tier_2 } add_durability = { value = 0 subtract = sbs_cost_tier_2 } } }
+	}
+	else_if = { limit = { has_trait = witch NOT = { has_trait_with_flag = sbs_demon_trait } } }
+	else = { sbs_spend_magic_xp_effect = { AMOUNT = sbs_cost_tier_2 TRACK = $TRACK$ } }
+}
+sbs_pay_tier_3_magic_cost_effect = {
+	if = { limit = { OR = { has_trait = sbs_true_demon has_trait = sbs_demon has_trait = sbs_succubus } } }
+	else_if = {
+		limit = { any_character_artifact = { has_variable = sbs_ritual_skull artifact_durability >= sbs_cost_tier_3 } }
+		random_character_artifact = { limit = { has_variable = sbs_ritual_skull artifact_durability >= sbs_cost_tier_3 } add_durability = { value = 0 subtract = sbs_cost_tier_3 } }
+	}
+	else_if = { limit = { has_trait = witch NOT = { has_trait_with_flag = sbs_demon_trait } } }
+	else = { sbs_spend_magic_xp_effect = { AMOUNT = sbs_cost_tier_3 TRACK = $TRACK$ } }
+}
+
+sbs_pay_scheme_magic_cost_effect = {
+	if = { limit = { scope:new_scheme = { has_variable = sbs_ritual_hard } } sbs_pay_tier_3_magic_cost_effect = { TRACK = $TRACK$ } }
+	else_if = { limit = { scope:new_scheme = { has_variable = sbs_ritual_medium } } sbs_pay_tier_2_magic_cost_effect = { TRACK = $TRACK$ } }
+	else = { sbs_pay_tier_1_magic_cost_effect = { TRACK = $TRACK$ } }
+}
+
+sbs_pay_selected_deal_magic_cost_effect = {
+	if = {
+		limit = {
+			OR = {
+				scope:maimed = yes scope:one_eyed = yes scope:one_legged = yes scope:disfigured = yes
+				scope:eunuch_1 = yes scope:beardless_eunuch = yes scope:blind = yes
+			}
+		}
+		sbs_pay_tier_3_magic_cost_effect = { TRACK = $TRACK$ }
+	}
+	else_if = {
+		limit = {
+			OR = {
+				scope:albino = yes scope:beauty_bad_1 = yes scope:beauty_bad_2 = yes scope:beauty_bad_3 = yes
+				scope:bleeder = yes scope:clubfooted = yes scope:depressed_genetic = yes scope:dwarf = yes scope:giant = yes
+				scope:hunchbacked = yes scope:inbred = yes scope:infertile = yes
+				scope:intellect_bad_1 = yes scope:intellect_bad_2 = yes scope:intellect_bad_3 = yes
+				scope:lisping = yes scope:lunatic_genetic = yes
+				scope:physique_bad_1 = yes scope:physique_bad_2 = yes scope:physique_bad_3 = yes
+				scope:possessed_genetic = yes scope:scaly = yes scope:spindly = yes scope:stuttering = yes scope:wheezing = yes
+			}
+		}
+		sbs_pay_tier_2_magic_cost_effect = { TRACK = $TRACK$ }
+	}
+	else = { sbs_pay_tier_1_magic_cost_effect = { TRACK = $TRACK$ } }
+}
+
+
+sbs_clear_herbal_expedition_state_effect = {
+	remove_character_flag = sbs_herbal_active
+	if = { limit = { has_variable = sbs_herbal_round } remove_variable = sbs_herbal_round }
+	remove_character_flag = sbs_herbal_seen_thorns
+	remove_character_flag = sbs_herbal_seen_rat_king
+	remove_character_flag = sbs_herbal_seen_blood
+	remove_character_flag = sbs_herbal_seen_plant
+	remove_character_flag = sbs_herbal_seen_crow
 }

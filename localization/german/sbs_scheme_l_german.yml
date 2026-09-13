@@ -1,14 +1,14 @@
 ﻿l_german:
  sbs_devils_curse: "Fluch des Teufels"
  sbs_devils_curse_action: "Verfluchen"
- sbs_devils_curse_general_desc: "Ein dämonisches Ritual vollziehen, um den gewählten Fluch auf das Ziel zu legen. Eure Intrige bestimmt die Erfolgschance."
+ sbs_devils_curse_desc_general: "Ein dämonisches Ritual vollziehen, um den gewählten Fluch auf das Ziel zu legen. Eure Intrige bestimmt die Erfolgschance."
  sbs_devils_curse_success_desc: "Bei Erfolg wird der gewählte Fluch auf das Ziel gelegt."
  sbs_devils_curse_success_toast: "Der Fluch des Teufels gelingt"
  sbs_devils_curse_failure_toast: "Der Fluch des Teufels misslingt"
 
  sbs_devils_gift: "Gabe des Teufels"
  sbs_devils_gift_action: "Eine Gabe des Teufels gewähren an"
- sbs_devils_gift_general_desc: "Ein dämonisches Ritual vollziehen, um die gewählte Gabe zu verleihen. Eure Bildung bestimmt die Erfolgschance."
+ sbs_devils_gift_desc_general: "Ein dämonisches Ritual vollziehen, um die gewählte Gabe zu verleihen. Eure Bildung bestimmt die Erfolgschance."
  sbs_devils_gift_success_desc: "Bei Erfolg wird die gewählte Gabe dem Ziel verliehen."
  sbs_devils_gift_success_toast: "Die Gabe des Teufels gelingt"
  sbs_devils_gift_failure_toast: "Die Gabe des Teufels misslingt"

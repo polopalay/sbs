@@ -26,6 +26,7 @@ carn_slave_prostitution.0001 = {
 				has_trait = slave
 				this != scope:slave
 				is_female = no
+				is_adult = yes
 				NOT = { is_close_or_extended_family_of = scope:slave }
 			}
 			weight = {

@@ -1,14 +1,14 @@
 ﻿l_spanish:
  sbs_devils_curse: "Maldición del Diablo"
  sbs_devils_curse_action: "Maldecir"
- sbs_devils_curse_general_desc: "Realizar un ritual demoníaco para imponer la maldición elegida al objetivo. Tu Intriga determina la probabilidad de éxito."
+ sbs_devils_curse_desc_general: "Realizar un ritual demoníaco para imponer la maldición elegida al objetivo. Tu Intriga determina la probabilidad de éxito."
  sbs_devils_curse_success_desc: "Si tiene éxito, la maldición elegida se aplica al objetivo."
  sbs_devils_curse_success_toast: "La maldición del Diablo tiene éxito"
  sbs_devils_curse_failure_toast: "La maldición del Diablo falla"
 
  sbs_devils_gift: "Don del Diablo"
  sbs_devils_gift_action: "Conceder un Don del Diablo a"
- sbs_devils_gift_general_desc: "Realizar un ritual demoníaco para conceder el don elegido al objetivo. Tu Erudición determina la probabilidad de éxito."
+ sbs_devils_gift_desc_general: "Realizar un ritual demoníaco para conceder el don elegido al objetivo. Tu Erudición determina la probabilidad de éxito."
  sbs_devils_gift_success_desc: "Si tiene éxito, el don elegido se concede al objetivo."
  sbs_devils_gift_success_toast: "El Don del Diablo tiene éxito"
  sbs_devils_gift_failure_toast: "El Don del Diablo falla"

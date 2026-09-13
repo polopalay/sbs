@@ -1,12 +1,3 @@
-on_game_start = {
-	effect = {
-		set_global_variable = {
-			name = sbs_active
-			value = yes
-		}
-	}
-}
-
 random_yearly_everyone_pulse = {
 	on_actions = {
 		sbs_on_action

@@ -1,0 +1,11 @@
+﻿l_french:
+ game_concept_puppet: "Marionnette"
+ game_concept_puppets: "Marionnettes"
+ game_concept_puppet_possessive: "de la marionnette"
+ game_concept_puppets_possessive: "des marionnettes"
+ game_concept_puppet_desc: "Une [puppet|E] est un personnage dont la volonté est liée à un [master|E]. La force de ce lien est le #bold Soul Grip#!. Les ordres le consomment ; à zéro, le lien se brise."
+ game_concept_master: "Maître"
+ game_concept_masters: "Maîtres"
+ game_concept_master_possessive: "du maître"
+ game_concept_masters_possessive: "des maîtres"
+ game_concept_master_desc: "Un [master|E] détient une emprise occulte sur une ou plusieurs [puppets|E], et peut donner des ordres de plus en plus contraignants à mesure que le Soul Grip croît."

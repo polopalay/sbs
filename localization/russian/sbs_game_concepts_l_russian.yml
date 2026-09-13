@@ -1,0 +1,11 @@
+﻿l_russian:
+ game_concept_puppet: "Марионетка"
+ game_concept_puppets: "Марионетки"
+ game_concept_puppet_possessive: "марионетки"
+ game_concept_puppets_possessive: "марионеток"
+ game_concept_puppet_desc: "[puppet|E] — персонаж, чья воля связана с [master|E]. Сила этой связи — #bold Soul Grip#!. Приказы тратят её; на нуле связь рвётся."
+ game_concept_master: "Господин"
+ game_concept_masters: "Господа"
+ game_concept_master_possessive: "господина"
+ game_concept_masters_possessive: "господ"
+ game_concept_master_desc: "[master|E] держит оккультную власть над одной или несколькими [puppets|E] и может отдавать всё более жёсткие приказы по мере роста Soul Grip."

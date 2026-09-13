@@ -1,4 +1,4 @@
-sbs_buff = {
+﻿sbs_buff = {
 	icon = souls_positive
 	life_expectancy = 10
 	years_of_fertility = 10
@@ -77,4 +77,15 @@ sbs_ritual_medium_modifier = {
 sbs_ritual_hard_modifier = {
 	scheme_success_chance = 20
 	scheme_phase_duration = 60
+}
+
+sbs_essence_seal = {
+	icon = health_negative
+	fertility = -0.1
+	stress_gain_mult = 0.1
+}
+
+sbs_herbal_route_safety = {
+	icon = travel_safety_positive
+	travel_safety = 10
 }

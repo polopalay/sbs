@@ -1,0 +1,11 @@
+﻿l_spanish:
+ game_concept_puppet: "Títere"
+ game_concept_puppets: "Títeres"
+ game_concept_puppet_possessive: "del títere"
+ game_concept_puppets_possessive: "de los títeres"
+ game_concept_puppet_desc: "Un [puppet|E] es un personaje cuya voluntad está atada a un [master|E]. La fuerza de ese vínculo es el #bold Soul Grip#!. Las órdenes lo consumen; si llega a cero, el vínculo se rompe."
+ game_concept_master: "Amo"
+ game_concept_masters: "Amos"
+ game_concept_master_possessive: "del amo"
+ game_concept_masters_possessive: "de los amos"
+ game_concept_master_desc: "Un [master|E] tiene una pretensión oculta sobre uno o más [puppets|E] y puede dar órdenes cada vez más forzadas a medida que crece el Soul Grip."

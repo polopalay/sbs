@@ -1,0 +1,7 @@
+﻿l_spanish:
+ puppet: "[puppet|El]"
+ relation_puppet: "títere"
+ relation_puppet_possessive: "del títere"
+ master: "[master|El]"
+ relation_master: "amo"
+ relation_master_possessive: "del amo"

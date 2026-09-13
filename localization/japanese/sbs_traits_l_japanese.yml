@@ -25,7 +25,7 @@
  trait_lesser_succubus_female: "下級サキュバス"
  trait_lesser_succubus_male: "下級インキュバス"
  lesser_sbs_succubus_desc: "内面がどうであろうと、誰も[ROOT.GetCharacter.GetName]に何か奇妙な点があるとは思わない。"
- lesser_sbs_succubus_character_desc: "ほとんどの人がそれを見、誰もがそれを聞いたことがある。[ROOT.GetCharacter.GetName所有格]の行動は道徳的に堕落している。彼女は、ありふれた街娼婦について語るのと同じような軽蔑の眼差しで語られる。"
+ lesser_sbs_succubus_character_desc: "ほとんどの人がそれを見、誰もがそれを聞いたことがある。[ROOT.GetCharacter.GetNamePossessive]の行動は道徳的に堕落している。彼女は、ありふれた街娼婦について語るのと同じような軽蔑の眼差しで語られる。"
  trait_track_sbs_lesser_succubus: "力"
  trait_track_sbs_lesser_succubus_desc: "彼女は安っぽい娼婦として、男たちの精液を得るために仕えている。"
 
@@ -34,3 +34,9 @@
  sbs_lesser_demon_character_desc: "世界に破壊と混沌をもたらす、暴力のしもべたち。"
  trait_track_sbs_lesser_demon: "腐敗"
  trait_track_sbs_lesser_demon_desc: "破壊の種が発芽するには時間が必要だ。"
+
+ trait_sbs_puppet: "傀儡"
+ trait_sbs_puppet_desc: "この人物の意志は他者に縛られている。"
+ trait_sbs_puppet_character_desc: "[ROOT.GetCharacter.GetFirstNamePossessiveNoTooltip]の意志は[master|E]に縛られているが、その拘束の強さは使い果たせる。"
+ trait_track_soul_grip: "Soul Grip"
+ trait_track_soul_grip_desc: "[master|E]がこの[puppet|E]をどれほど完全に支配しているかを示す。"

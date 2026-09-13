@@ -1,4 +1,4 @@
-sbs_devils_gift_interaction = {
+﻿sbs_devils_gift_interaction = {
 	desc = sbs_devils_gift_interaction.desc
 	category = interaction_category_hostile
 	scheme = sbs_devils_gift
@@ -9,15 +9,17 @@ sbs_devils_gift_interaction = {
 	common_interaction = yes
 
 	is_shown = {
-		scope:actor = { has_trait_with_flag = sbs_demon_trait }
+		scope:actor = { sbs_is_magic_user_trigger = yes }
 	}
 
 	is_valid = {
 		scope:actor = {
+			OR = { NOT = { has_trait = witch } has_trait_with_flag = sbs_demon_trait sbs_has_tier_1_reagent_trigger = yes }
 			OR = {
 				has_trait = sbs_true_demon
 				has_trait = sbs_demon
 				has_trait = sbs_succubus
+				has_trait = witch
 				has_trait_xp = { trait = sbs_lesser_succubus track = corruption value >= 10 }
 				has_trait_xp = { trait = sbs_lesser_demon value >= 50 }
 			}
@@ -43,6 +45,7 @@ sbs_devils_gift_interaction = {
 				is_ruler = no
 			}
 		}
+		is_valid = { scope:actor = { sbs_is_demon_or_has_tier_1_reagent_trigger = yes } }
 		flag = game_concept_ruler
 		localization = game_concept_ruler
 	}
@@ -57,6 +60,7 @@ sbs_devils_gift_interaction = {
 				}
 			}
 		}
+		is_valid = { scope:actor = { sbs_is_demon_or_has_tier_1_reagent_trigger = yes } }
 		flag = deviant
 		localization = trait_deviant
 	}
@@ -71,12 +75,14 @@ sbs_devils_gift_interaction = {
 				}
 			}
 		}
+		is_valid = { scope:actor = { sbs_is_demon_or_has_tier_1_reagent_trigger = yes } }
 		flag = witch
 		localization = trait_witch
 	}
 
 	send_option = {
 		is_shown = { scope:recipient = { has_character_modifier = sbs_seal } }
+		is_valid = { scope:actor = { sbs_is_demon_or_has_tier_1_reagent_trigger = yes } }
 		flag = sbs_seal
 		localization = sbs_seal
 	}
@@ -84,6 +90,7 @@ sbs_devils_gift_interaction = {
 	send_option = {
 		flag = sbs_buff
 		localization = sbs_buff
+		is_valid = { scope:actor = { sbs_is_demon_or_has_tier_1_reagent_trigger = yes } }
 	}
 
 	send_option = {
@@ -92,6 +99,7 @@ sbs_devils_gift_interaction = {
 				NOT = { has_character_modifier = possessed_by_lust_demon_modifier }
 			}
 		}
+		is_valid = { scope:actor = { sbs_is_demon_or_has_tier_1_reagent_trigger = yes } }
 		flag = possessed_by_lust_demon_modifier
 		localization = possessed_by_lust_demon_modifier
 	}
@@ -102,6 +110,7 @@ sbs_devils_gift_interaction = {
 				NOT = { has_character_modifier = legend_bloodthirsty_warrior }
 			}
 		}
+		is_valid = { scope:actor = { sbs_is_demon_or_has_tier_1_reagent_trigger = yes } }
 		flag = legend_bloodthirsty_warrior
 		localization = legend_bloodthirsty_warrior
 	}
@@ -211,7 +220,7 @@ sbs_devils_gift_interaction = {
 
 	send_option = {
 		is_shown = {
-			scope:actor = { is_valid_construction_alchemy_trigger = yes }
+			scope:actor = { sbs_has_alchemy_1_trigger = yes }
 		}
 		flag = reset_perks
 		localization = REFUND_PERKS
@@ -339,16 +348,7 @@ sbs_devils_gift_interaction = {
 
 			scope:new_scheme ?= {
 				sbs_store_gift_effect = yes
-				scheme_owner = {
-					if = {
-						limit = { has_trait = sbs_lesser_succubus }
-						add_trait_xp = { trait = sbs_lesser_succubus track = corruption value = -10 }
-					}
-					else_if = {
-						limit = { has_trait = sbs_lesser_demon }
-						add_trait_xp = { trait = sbs_lesser_demon value = -50 }
-					}
-				}
+				scheme_owner = { sbs_pay_scheme_magic_cost_effect = { TRACK = corruption } }
 			}
 		}
 	}

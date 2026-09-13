@@ -1101,7 +1101,7 @@ sbs_orgy.1400 = {
 		had_sex_with_effect = { CHARACTER = scope:sbs_orgy_guest PREGNANCY_CHANCE = 1 }
 		stress_impact = { base = minor_stress_impact_loss }
 		scope:sbs_orgy_guest = {
-			add_opinion = { target = root modifier = pleased_opinion }
+			add_opinion = { target = root modifier = pleased_opinion opinion = 15 }
 		}
 		ai_chance = {
 			base = 30
@@ -1204,8 +1204,6 @@ sbs_orgy.2100 = {
 		trigger = {
 			sbs_orgy_sex_positive_trigger = yes
 			scope:sbs_orgy_guest = { sbs_orgy_sex_positive_trigger = yes }
-			# Vanilla already checks both characters are adults, mutually attracted,
-			# are not the same character, and are not already Lovers.
 			can_set_relation_lover_trigger = { CHARACTER = scope:sbs_orgy_guest }
 		}
 		had_sex_with_effect = { CHARACTER = scope:sbs_orgy_guest PREGNANCY_CHANCE = 1 }
@@ -2771,15 +2769,20 @@ sbs_orgy.3600 = {
 			50 = {
 				compare_modifier = { target = scope:sbs_orgy_contest_rival value = prowess }
 				desc = sbs_orgy.3600.a.failure
-				involved_activity = {
-					every_attending_character = {
-						limit = { this != root this != scope:sbs_orgy_contest_rival is_adult = yes is_male = yes }
-						had_sex_with_effect = { CHARACTER = root PREGNANCY_CHANCE = pregnancy_chance }
-						had_sex_with_effect = { CHARACTER = scope:sbs_orgy_contest_rival PREGNANCY_CHANCE = pregnancy_chance }
-					}
-				}
 				stress_impact = { base = medium_stress_impact_gain }
+				set_variable = sbs_orgy_3600_duel_failed
 			}
+		}
+		if = {
+			limit = { has_variable = sbs_orgy_3600_duel_failed }
+			involved_activity = {
+				every_attending_character = {
+					limit = { this != root this != scope:sbs_orgy_contest_rival is_adult = yes is_male = yes }
+					had_sex_with_effect = { CHARACTER = root PREGNANCY_CHANCE = pregnancy_chance }
+					had_sex_with_effect = { CHARACTER = scope:sbs_orgy_contest_rival PREGNANCY_CHANCE = pregnancy_chance }
+				}
+			}
+			remove_variable = sbs_orgy_3600_duel_failed
 		}
 		ai_chance = {
 			base = 55
@@ -3559,7 +3562,8 @@ sbs_orgy.6400 = {
 		involved_activity = {
 			every_attending_character = {
 				limit = { this != root is_adult = yes is_male = yes }
-				root = { had_sex_with_effect = { CHARACTER = prev PREGNANCY_CHANCE = 1 } }
+				had_sex_with_effect = { CHARACTER = root PREGNANCY_CHANCE = 1 }
+				#prostitute_effect = { PROSTITUTE = root PREGNANCY_CHANCE = 1 }
 			}
 		}
 		ai_chance = {
@@ -3569,4 +3573,3 @@ sbs_orgy.6400 = {
 		}
 	}
 }
-

@@ -1,4 +1,4 @@
-######################################################
+﻿######################################################
 ################# CHARACTER WINDOW ###################
 ######################################################
 
@@ -2440,7 +2440,7 @@ window = {
 
 				vbox = {
 					name = "relations_main_view"
-					visible = "[And( And( And( Not(CharacterWindow.AreRelationsExpanded( 'friends', 'rivals', 'lovers') ), Not(CharacterWindow.IsRelationExpanded('grudges')) ), Not(CharacterWindow.IsRelationExpanded('disciples')) ), Not(CharacterWindow.IsRelationExpanded('slaves')) ) ]"
+					visible = "[And( And( And( And( Not(CharacterWindow.AreRelationsExpanded( 'friends', 'rivals', 'lovers') ), Not(CharacterWindow.IsRelationExpanded('grudges')) ), Not(CharacterWindow.IsRelationExpanded('disciples')) ), Not(CharacterWindow.IsRelationExpanded('slaves')) ), Not(CharacterWindow.IsRelationExpanded('puppets')) ) ]"
 
 					widget = {
 						name = "first_row"
@@ -2596,6 +2596,22 @@ window = {
 									max_width = 100
 								}
 
+								blockoverride "expand_button" {}
+							}
+
+
+							### MASTER
+							vbox_character_row_item = {
+								name = "master"
+								visible = "[GreaterThan_int32( GetDataModelSize( CharacterWindow.GetRelationsOfType( GetRelation( 'master' ) ) ), '(int32)0' )]"
+								layoutpolicy_vertical = expanding
+
+								blockoverride "minimum_width" { min_width = 110 }
+								blockoverride "portrait_datamodel" { datamodel = "[CharacterWindow.GetRelationsOfType( GetRelation( 'master' ) )]" }
+								blockoverride "header_text" {
+									text = "[master|E]"
+									max_width = 100
+								}
 								blockoverride "expand_button" {}
 							}
 
@@ -3091,6 +3107,49 @@ window = {
 						}
 					}
 
+					### PUPPETS
+					widget = {
+						name = "sbs_puppets_row"
+						visible = "[GreaterThan_int32( GetDataModelSize( CharacterWindow.GetRelationsOfType( GetRelation( 'puppet' ) ) ), '(int32)0' )]"
+						layoutpolicy_horizontal = expanding
+						layoutpolicy_vertical = expanding
+						minimumsize = { -1 110 }
+						maximumsize = { -1 110 }
+						scissor = yes
+
+						hbox = {
+							layoutpolicy_horizontal = expanding
+
+							vbox_character_row_item = {
+								name = "puppets"
+								layoutpolicy_vertical = expanding
+								layoutpolicy_horizontal = expanding
+
+								blockoverride "portrait_datamodel" {
+									datamodel = "[CharacterWindow.GetRelationsOfType( GetRelation( 'puppet' ) )]"
+								}
+
+								blockoverride "header_text"
+								{
+									text = "game_concept_puppets"
+								}
+
+								blockoverride "remaining_items"
+								{
+									visible = "[GreaterThan_int32( GetDataModelSize( CharacterWindow.GetRelationsOfType( GetRelation( 'puppet' ) ) ), '(int32)7' )]"
+									text = "[GetNumberAbove_int32( GetDataModelSize( CharacterWindow.GetRelationsOfType( GetRelation( 'puppet' ) ) ), '(int32)7' )|=]"
+								}
+
+								blockoverride "expand_button_inside" {
+									visible = "[GreaterThan_int32( GetDataModelSize( CharacterWindow.GetRelationsOfType( GetRelation( 'puppet' ) ) ), '(int32)7' )]"
+									onclick = "[CharacterWindow.ToggleExpandedRelation( 'puppets' )]"
+								}
+							}
+
+							expand = {}
+						}
+					}
+
 					expand = {}
 				}
 				### SLAVES EXPANDED
@@ -3117,6 +3176,37 @@ window = {
 							blockoverride "expand_button_inside" {
 								onclick = "[CharacterWindow.ToggleExpandedRelation( 'slaves' )]"
 								down = "[CharacterWindow.IsRelationExpanded( 'slaves' )]"
+							}
+
+							blockoverride "gridbox_slots" {}
+						}
+					}
+				}
+
+				### PUPPETS EXPANDED
+				scrollbox = {
+					name = "puppets_expanded"
+					visible = "[CharacterWindow.IsRelationExpanded( 'puppets' )]"
+					size = { 100% 100% }
+
+					blockoverride "scrollbox_replace_vbox" {
+						vbox_character_row_item = {
+							name = "puppets"
+							margin_top = 10
+							spacing = 5
+
+							blockoverride "portrait_datamodel" {
+								datamodel = "[CharacterWindow.GetRelationsOfType( GetRelation( 'puppet' ) )]"
+							}
+
+							blockoverride "header_text"
+							{
+								text = "game_concept_puppets"
+							}
+
+							blockoverride "expand_button_inside" {
+								onclick = "[CharacterWindow.ToggleExpandedRelation( 'puppets' )]"
+								down = "[CharacterWindow.IsRelationExpanded( 'puppets' )]"
 							}
 
 							blockoverride "gridbox_slots" {}

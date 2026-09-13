@@ -9,3 +9,9 @@
  sbs_seal_desc: "Ta osoba została zapieczętowana przez diabła."
  sbs_generals: "Generałowie Diabła"
  sbs_generals_desc: "Ci generałowie służą bezpośrednio pod rozkazami diabła."
+
+ sbs_essence_seal: "Esencja wyssana"
+ sbs_essence_seal_desc: "Niedawny rytuał wyczerpał witalność tej postaci. Jej esencji nie da się bezpiecznie zebrać, dopóki znamię nie zblednie."
+ sbs_herbal_route_safety: "Ostrożna trasa zbioru"
+ sbs_herbal_route_safety_desc: "Wyprawa idzie wolno i bacznie, wybierając bezpieczniejsze ścieżki przez niepewny kraj."
+ sbs_puppet_broken_opinion: "Złamał moją wolę"

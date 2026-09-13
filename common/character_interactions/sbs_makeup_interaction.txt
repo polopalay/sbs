@@ -1,17 +1,16 @@
-sbs_makeup_interaction = {
+﻿sbs_makeup_interaction = {
 	desc = sbs_makeup_interaction.desc
 	category = interaction_category_friendly
 	use_diplomatic_range = yes
 	common_interaction = yes
 
 	is_shown = {
-		scope:actor = {
-			has_trait_with_flag = sbs_demon_trait
-		}
+		scope:actor = { has_trait_with_flag = sbs_demon_trait }
 	}
 
 	is_valid_showing_failures_only = {
 		scope:actor = {
+			OR = { NOT = { has_trait = witch } has_trait_with_flag = sbs_demon_trait sbs_has_tier_1_reagent_trigger = yes }
 			OR = {
 				has_trait = sbs_true_demon
 				has_trait = sbs_demon
@@ -91,7 +90,7 @@ sbs_makeup_interaction = {
 						value >= 100
 					}
 				}
-				is_valid_construction_alchemy_trigger = yes
+				sbs_has_alchemy_1_trigger = yes
 			}
 		}
 		flag = physique_good
@@ -115,7 +114,7 @@ sbs_makeup_interaction = {
 						value >= 100
 					}
 				}
-				is_valid_construction_alchemy_trigger = yes
+				sbs_has_alchemy_1_trigger = yes
 			}
 		}
 		flag = beauty_good
@@ -794,16 +793,7 @@ sbs_makeup_interaction = {
 			}
 		}
 
-		scope:actor = {
-			if = {
-				limit = { has_trait = sbs_lesser_succubus }
-				add_trait_xp = { trait = sbs_lesser_succubus track = daring value = -10 }
-			}
-			else_if = {
-				limit = { has_trait = sbs_lesser_demon }
-				add_trait_xp = { trait = sbs_lesser_demon value = -10 }
-			}
-		}
+		scope:actor = { sbs_pay_tier_1_magic_cost_effect = { TRACK = daring } }
 	}
 
 	auto_accept = {
