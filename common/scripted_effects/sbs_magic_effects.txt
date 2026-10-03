@@ -1514,47 +1514,27 @@ sbs_gift_effect = {
 	}
 }
 
-# Puppet / Master relationship and Soul Grip resource.
-# MASTER and PUPPET parameters are character scopes.
+# MASTER is the devil. PUPPET is the character paying the small price.
+# With By God Alone, PUPPET becomes the devil's vanilla puppet. Otherwise vanilla deviant trait or secret.
 
-sbs_add_soul_grip_effect = {
-	$PUPPET$ = {
-		if = {
-			limit = { any_relation = { type = master this != $MASTER$ } }
-			every_relation = {
-				type = master
-				limit = { this != $MASTER$ }
-				remove_relation_puppet = $PUPPET$
-				$PUPPET$ = { remove_relation_master = prev }
+sbs_make_devil_puppet_effect = {
+	if = {
+		limit = { has_pam_dlc_trigger = yes }
+		$PUPPET$ = {
+			if = {
+				limit = { exists = puppeteer }
+				clear_puppet_status = yes
 			}
 		}
-		if = { limit = { NOT = { has_trait = sbs_puppet } } add_trait = sbs_puppet }
-		set_relation_master = $MASTER$
-		if = {
-			limit = { has_trait_xp = { trait = sbs_puppet track = soul_grip value >= 80 } }
-			remove_trait = sbs_puppet
-			add_trait = sbs_puppet
-			add_trait_xp = { trait = sbs_puppet track = soul_grip value = 100 }
+		$MASTER$ = {
+			set_puppet = {
+				target = $PUPPET$
+				type = sbs_deal_puppet
+			}
 		}
-		else = { add_trait_xp = { trait = sbs_puppet track = soul_grip value = $AMOUNT$ } }
 	}
-	$MASTER$ = { set_relation_puppet = $PUPPET$ }
-}
-
-# Call in Puppet scope.
-sbs_spend_soul_grip_effect = {
-	save_scope_as = sbs_grip_puppet
-	if = { limit = { any_relation = { type = master } } random_relation = { type = master save_scope_as = sbs_current_master } }
-	add_trait_xp = { trait = sbs_puppet track = soul_grip value = $AMOUNT$ }
-	if = {
-		limit = { has_trait = sbs_puppet NOT = { has_trait_xp = { trait = sbs_puppet track = soul_grip value >= 1 } } }
-		if = {
-			limit = { exists = scope:sbs_current_master }
-			scope:sbs_current_master = { remove_relation_puppet = scope:sbs_grip_puppet }
-			remove_relation_master = scope:sbs_current_master
-			add_opinion = { target = scope:sbs_current_master modifier = sbs_puppet_broken_opinion }
-		}
-		remove_trait = sbs_puppet
+	else = {
+		$PUPPET$ = { give_deviant_secret_or_trait_effect = yes }
 	}
 }
 
@@ -1622,7 +1602,7 @@ sbs_refill_essence_vessel_effect = {
 sbs_refill_ritual_skull_effect = {
 	if = {
 		limit = { any_character_artifact = { has_variable = sbs_ritual_skull } }
-		random_character_artifact = { limit = { has_variable = sbs_ritual_skull } add_durability = sbs_cost_tier_1 }
+		random_character_artifact = { limit = { has_variable = sbs_ritual_skull } add_durability = $AMOUNT$ }
 	}
 	else = {
 		hidden_effect_new_object = {
@@ -1631,7 +1611,7 @@ sbs_refill_ritual_skull_effect = {
 				description = sbs_ritual_skull_desc
 				template = sbs_reagent_template
 				type = miscellaneous
-				visuals = skull_goblet
+				visuals = human_skull
 				modifier = artifact_dread_gain_mult_1_modifier
 				wealth = 60
 				quality = 60
@@ -1722,9 +1702,20 @@ sbs_pay_tier_3_magic_cost_effect = {
 }
 
 sbs_pay_scheme_magic_cost_effect = {
-	if = { limit = { scope:new_scheme = { has_variable = sbs_ritual_hard } } sbs_pay_tier_3_magic_cost_effect = { TRACK = $TRACK$ } }
-	else_if = { limit = { scope:new_scheme = { has_variable = sbs_ritual_medium } } sbs_pay_tier_2_magic_cost_effect = { TRACK = $TRACK$ } }
-	else = { sbs_pay_tier_1_magic_cost_effect = { TRACK = $TRACK$ } }
+	if = {
+		limit = { scope:new_scheme = { has_variable = sbs_ritual_hard } }
+		custom_tooltip = sbs_magic_scheme_cost_tier_3_tt
+		sbs_pay_tier_3_magic_cost_effect = { TRACK = $TRACK$ }
+	}
+	else_if = {
+		limit = { scope:new_scheme = { has_variable = sbs_ritual_medium } }
+		custom_tooltip = sbs_magic_scheme_cost_tier_2_tt
+		sbs_pay_tier_2_magic_cost_effect = { TRACK = $TRACK$ }
+	}
+	else = {
+		custom_tooltip = sbs_magic_scheme_cost_tier_1_tt
+		sbs_pay_tier_1_magic_cost_effect = { TRACK = $TRACK$ }
+	}
 }
 
 sbs_pay_selected_deal_magic_cost_effect = {
@@ -1763,4 +1754,6 @@ sbs_clear_herbal_expedition_state_effect = {
 	remove_character_flag = sbs_herbal_seen_blood
 	remove_character_flag = sbs_herbal_seen_plant
 	remove_character_flag = sbs_herbal_seen_crow
+	remove_character_flag = sbs_herbal_seen_corpse
+	remove_character_flag = sbs_herbal_seen_cave
 }

@@ -1439,7 +1439,7 @@
 	on_accept = {
 		if = {
 			limit = { scope:small_price = yes }
-			sbs_add_soul_grip_effect = { MASTER = scope:recipient PUPPET = scope:actor AMOUNT = 20 }
+			sbs_make_devil_puppet_effect = { MASTER = scope:recipient PUPPET = scope:actor }
 		}
 		scope:recipient = { sbs_pay_selected_deal_magic_cost_effect = { TRACK = power } }
 		deal_with_the_devil_healing = {
@@ -1543,10 +1543,6 @@
 				use_hook = scope:recipient
 			}
 			if = {
-				limit = { scope:demand_conversion = yes }
-				set_character_faith = scope:recipient.faith
-			}
-			if = {
 				limit = { scope:demand_admin = yes }
 				change_to_administrative_effect = yes
 			}
@@ -1563,6 +1559,10 @@
 				limit = { scope:favor = yes }
 				add_hook = { target = scope:actor type = favor_hook }
 			}
+		}
+		if = {
+			limit = { scope:demand_conversion = yes }
+			scope:actor = { set_character_faith = scope:recipient.faith }
 		}
 	}
 
@@ -3314,7 +3314,7 @@ sbs_devil_dead_interaction = {
 	on_accept = {
 		if = {
 			limit = { scope:small_price = yes }
-			sbs_add_soul_grip_effect = { MASTER = scope:actor PUPPET = scope:recipient AMOUNT = 20 }
+			sbs_make_devil_puppet_effect = { MASTER = scope:actor PUPPET = scope:recipient }
 		}
 		scope:actor = { sbs_pay_selected_deal_magic_cost_effect = { TRACK = power } }
 		deal_with_the_devil_healing = {

@@ -70,7 +70,7 @@
 
  sbs_puppet_set_relation_interaction: "Скроить связь"
  recipient_secondary_sbs_puppet_set_relation_interaction: "Выберите цель связи"
- sbs_puppet_set_relation_interaction_desc: "Использовать Soul Grip, чтобы диктовать отношения между вашей марионеткой и выбранным персонажем."
+ sbs_puppet_set_relation_interaction_desc: "Использовать марионетку, чтобы определить её отношения с выбранным персонажем."
  sbs_puppet_relation_friend: "Установить дружбу"
  sbs_puppet_relation_best_friend: "Установить лучшую дружбу"
  sbs_puppet_relation_rival: "Установить соперничество"
@@ -90,5 +90,3 @@
  sbs_puppet_call_to_war_interaction_desc: "Велеть марионетке вступить в одну из ваших войн."
  sbs_puppet_compel_marriage_interaction: "Навязать брак"
  sbs_puppet_compel_marriage_interaction_desc: "Выбрать партию с марионеткой и принудить к союзу."
- sbs_ritual_sacrifice_interaction: "Ритуальная жертва"
- sbs_ritual_sacrifice_interaction_desc: "Принести в жертву пленника или раба и приготовить останки для великих трудов."

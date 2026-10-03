@@ -14,8 +14,8 @@
  sbs_devils_gift_failure_toast: "Die Gabe des Teufels misslingt"
 
  sbs_ritual_easy_modifier: "Einfaches Ritual"
- sbs_ritual_easy_modifier_desc: "Ein einfaches Ritual: etwa 1 Monat und +60 feste Erfolgschance."
+ sbs_ritual_easy_modifier_desc: "Einfaches Ritual: etwa 1 Monat, +60 feste Erfolgschance und Grundkosten von 5 Magie."
  sbs_ritual_medium_modifier: "Fortgeschrittenes Ritual"
- sbs_ritual_medium_modifier_desc: "Ein fortgeschrittenes Ritual: etwa 2 Monate und +40 feste Erfolgschance."
+ sbs_ritual_medium_modifier_desc: "Fortgeschrittenes Ritual: etwa 2 Monate, +40 feste Erfolgschance und Grundkosten von 10 Magie."
  sbs_ritual_hard_modifier: "Schwieriges Ritual"
- sbs_ritual_hard_modifier_desc: "Ein schwieriges Ritual: etwa 3 Monate und +20 feste Erfolgschance."
+ sbs_ritual_hard_modifier_desc: "Schwieriges Ritual: etwa 3 Monate, +20 feste Erfolgschance und Grundkosten von 15 Magie."

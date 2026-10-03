@@ -34,9 +34,3 @@
  sbs_lesser_demon_character_desc: "Słudzy przemocy, którzy przynoszą światu zniszczenie i chaos."
  trait_track_sbs_lesser_demon: "Zepsucie"
  trait_track_sbs_lesser_demon_desc: "Nasiona zniszczenia potrzebują czasu, aby wykiełkować."
-
- trait_sbs_puppet: "Marionetka"
- trait_sbs_puppet_desc: "Wola tej postaci została związana przez kogoś innego."
- trait_sbs_puppet_character_desc: "Wola [ROOT.GetCharacter.GetFirstNamePossessiveNoTooltip] jest związana z [master|E], lecz siłę tego chwytu można wyczerpać."
- trait_track_soul_grip: "Soul Grip"
- trait_track_soul_grip_desc: "Mierzy, jak całkowicie [master|E] kontroluje tę [puppet|E]."

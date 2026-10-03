@@ -70,7 +70,7 @@
 
  sbs_puppet_set_relation_interaction: "Façonner le lien"
  recipient_secondary_sbs_puppet_set_relation_interaction: "Choisir la cible de la relation"
- sbs_puppet_set_relation_interaction_desc: "User du Soul Grip pour dicter la relation entre votre marionnette et le personnage sélectionné."
+ sbs_puppet_set_relation_interaction_desc: "Utiliser votre marionnette pour définir sa relation avec le personnage sélectionné."
  sbs_puppet_relation_friend: "Définir l’amitié"
  sbs_puppet_relation_best_friend: "Définir la meilleure amitié"
  sbs_puppet_relation_rival: "Définir la rivalité"
@@ -90,5 +90,3 @@
  sbs_puppet_call_to_war_interaction_desc: "Ordonner à votre marionnette de rejoindre l une de vos guerres."
  sbs_puppet_compel_marriage_interaction: "Imposer un mariage"
  sbs_puppet_compel_marriage_interaction_desc: "Choisir un parti impliquant votre marionnette, puis forcer l union."
- sbs_ritual_sacrifice_interaction: "Sacrifice rituel"
- sbs_ritual_sacrifice_interaction_desc: "Sacrifier un prisonnier ou un esclave et préparer les restes pour de plus grandes œuvres."

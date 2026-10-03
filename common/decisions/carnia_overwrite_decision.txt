@@ -1,4 +1,4 @@
-stress_loss_rakish_decision = {
+stress_loss_rakish_decision = { #by Linnéa Thimrén
 	picture = {
 		reference = "gfx/interface/illustrations/decisions/decision_recruitment.dds"
 	}
@@ -18,7 +18,14 @@ stress_loss_rakish_decision = {
 	}
 	selection_tooltip = stress_loss_rakish_decision_tooltip
 
-	ai_check_interval = 36
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 36
+		duchy = 36
+		kingdom = 36
+		empire = 36
+		hegemony = 36
+	}
 
 	cooldown = { days = 1095 }
 
@@ -62,12 +69,15 @@ stress_loss_rakish_decision = {
 			prostitute_effect = { PROSTITUTE = scope:prostitute PREGNANCY_CHANCE = pregnancy_chance }
 		}
 		else = {
+
 			show_as_tooltip = {
 				remove_short_term_gold = minor_gold_value
 			}
 			custom_tooltip = stress_loss_drunkard_decision_effect_tooltip
 			custom_tooltip = stress_threshold.1011.rakish.tt
 
+
+			#So that stress_trait_coping_decisions.2002 can trigger in yearly events too
 			save_scope_value_as = {
 				name = from_stress_loss_decision
 				value = yes
@@ -76,6 +86,44 @@ stress_loss_rakish_decision = {
 			trigger_event = {
 				on_action = stress_loss_rakish
 			}
+
+			# Only men have a chance of bastards this way, as real_father cannot be anonymous
+			if = {
+				limit = { is_male = yes }
+				hidden_effect = {
+					save_scope_value_as = {
+						name = brothel_bastard_chance
+						value = {
+							# 1% chance with a fertility of 0.1
+							value = fertility
+							multiply = 10
+							# Men dont 'need' to be fertile (there is always a chance they are not the father)
+							add = 5
+							if = { # Recklessness
+								limit = { ai_boldness != 0 }
+								add = {
+									value = ai_boldness
+									divide = 100
+								}
+							}
+							if = { # Shrewdness
+								limit = { ai_rationality != 0 }
+								add = {
+									value = ai_rationality
+									divide = 100
+									multiply = -1
+								}
+							}
+						}
+					}
+					random = {
+						# 1% chance with a fertility of 0.1
+						chance = scope:brothel_bastard_chance
+						trigger_event = stress_trait_coping_decisions.2003
+					}
+				}
+			}
+	
 		}
 	}
 	
@@ -85,10 +133,10 @@ stress_loss_rakish_decision = {
 
 	ai_will_do = {
 		base = 0
+
 		modifier = {
 			add = 100
 			stress >= 50
 		}
 	}
 }
-

@@ -14,8 +14,8 @@
  sbs_devils_gift_failure_toast: "悪魔の賜物は失敗した"
 
  sbs_ritual_easy_modifier: "簡易儀式"
- sbs_ritual_easy_modifier_desc: "簡易儀式：約1か月、成功率が固定で+60。"
+ sbs_ritual_easy_modifier_desc: "簡易儀式：約1か月、固定成功率+60、基本魔力コスト5。"
  sbs_ritual_medium_modifier: "高度な儀式"
- sbs_ritual_medium_modifier_desc: "高度な儀式：約2か月、成功率が固定で+40。"
+ sbs_ritual_medium_modifier_desc: "上級儀式：約2か月、固定成功率+40、基本魔力コスト10。"
  sbs_ritual_hard_modifier: "難儀な儀式"
- sbs_ritual_hard_modifier_desc: "難儀な儀式：約3か月、成功率が固定で+20。"
+ sbs_ritual_hard_modifier_desc: "困難な儀式：約3か月、固定成功率+20、基本魔力コスト15。"

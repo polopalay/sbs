@@ -1,0 +1,70 @@
+nature = {
+	faith_details = {
+		religion = demonic_religion
+		color = { 0.196 1 0.196 }
+		icon = clover
+		religious_head = k_nature
+	}
+	holy_sites = { amparita ar_kol biri_larosa sukadana angkor }
+	tenets = { tenet_natural_primitivism tenet_sanctity_of_nature tenet_megaliths }
+	doctrines = {
+		doctrine_witchcraft_virtuous doctrine_funeral_sky_burial
+	}
+}
+
+pleasure = {
+	faith_details = {
+		religion = demonic_religion
+		color = { 0.933 0.451 0.867 }
+		icon = murder_rose
+		religious_head = k_pleasure
+	}
+	holy_sites = { daura kumasi jerusalem carthage aksum }
+	tenets = { tenet_carnal_exaltation tenet_hedonistic tenet_polyamory }
+	doctrines = {
+		doctrine_deviancy_virtuous carn_doctrine_prostitution_virtuous special_doctrine_naked_priests
+	}
+}
+
+violence = {
+	faith_details = {
+		religion = demonic_religion
+		color = { 0.545 0 0 }
+		icon = bloodthirsty
+		religious_head = k_violence
+	}
+	holy_sites = { athens rome lyon kent santiago }
+	tenets = { tenet_warmonger tenet_ritual_cannibalism }
+	doctrines = {
+		carn_doctrine_same_slavery_accepted doctrine_funeral_cremation doctrine_pluralism_fundamentalist
+	}
+	# The original faith chose cranial trophies with the DLC and human sacrifice otherwise.
+	tenet_selection_pair = { requires_dlc_flag = all_under_heaven tenet = tenet_cranial_trophies fallback_tenet = tenet_human_sacrifice }
+}
+
+greedy = {
+	faith_details = {
+		religion = demonic_religion
+		color = { 1 0.843 0 }
+		icon = munificent
+		religious_head = k_greedy
+	}
+	holy_sites = { chang_an luoyang purang balkh nguu_hong }
+	tenets = { tenet_esotericism tenet_pursuit_of_power tenet_tax_nonbelievers }
+	doctrines = {
+		carn_doctrine_same_slavery_accepted doctrine_funeral_cremation
+	}
+}
+
+demonic = {
+	faith_details = {
+		religion = demonic_religion
+		color = { 0.35 0.05 0.45 }
+		icon = demonic
+	}
+	holy_sites = { amparita daura athens chang_an jerusalem }
+	tenets = { tenet_carnal_exaltation tenet_warmonger tenet_pursuit_of_power }
+	doctrines = {
+		doctrine_no_head special_doctrine_naked_priests
+	}
+}

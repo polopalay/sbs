@@ -68,8 +68,8 @@
 			multiplier = 0.25
 		}
 		modifier = { add = 50 scope:recipient = { has_trait = chaste } }
-		modifier = { add = 50 scope:recipient.faith = { has_doctrine_parameter = carn_prostitution_shunned } }
-		modifier = { add = 50 scope:recipient.faith = { has_doctrine_parameter = carn_prostitution_illegal } }
+		modifier = { add = 50 scope:recipient.rite = { rite_has_parameter = carn_prostitution_shunned } }
+		modifier = { add = 50 scope:recipient.rite = { rite_has_parameter = carn_prostitution_illegal } }
 		modifier = { add = -10 scope:recipient = { has_trait = lustful } }
 		modifier = { add = -20 scope:recipient = { OR = { has_trait = deviant any_secret = { type = secret_deviant } } } }
 		modifier = { add = -20 scope:recipient = { faith = { has_doctrine = carn_doctrine_prostitution_virtuous } } }

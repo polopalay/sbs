@@ -115,7 +115,7 @@
 		modifier = { add = -10 scope:recipient = { has_trait = disfigured } }
 		modifier = { add = 1 scope:recipient = { should_be_naked_trigger = yes } }
 		modifier = { add = 5 scope:actor = {  NOR = { has_trait = deviant any_secret = { type = secret_deviant } } } scope:use_contraception = yes }
-		modifier = { add = -10 scope:actor = { is_close_family_of = scope:recipient faith = { NOT = { has_doctrine = tenet_divine_marriage } } } }
+		modifier = { add = -10 scope:actor = { is_close_family_of = scope:recipient rite = { NOT = { rite_has_tenet = tenet_divine_marriage } } } }
 		modifier = { add = -5 scope:recipient = { might_cheat_on_every_partner_trigger = yes } }
 	}
 }

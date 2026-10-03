@@ -1,4 +1,4 @@
-﻿l_english:
+﻿l_simp_chinese:
  carn_enslave_interaction: "奴役"
  carn_enslave_interaction.desc: "把[recipient.GetShortUINameNoTooltip]变为你的奴隶"
  carn_wants_to_be_your_slave: "想要你作为他们的主人：$VALUE|=+0$"

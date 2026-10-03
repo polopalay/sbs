@@ -5,7 +5,19 @@
   demonic_religion_adherent_plural: "사탄교도들"
   demonic_religion_desc: "사탄교는 악마를 숭배하는 종교입니다. 종종 사탄 숭배와 관련이 있지만, 모든 악마 숭배자가 사탄을 숭배하는 것은 아닙니다."
   satan: "사탄교"
+
+ demonic: "$sbs_demonic$"
+ demonic_adj: "$sbs_demonic$"
+ demonic_adherent: "$sbs_demonic$"
+ demonic_adherent_plural: "$sbs_demonic$"
+ demonic_desc: "$demonic_religion_desc$"
   
+
+ satanic: "$demonic_religion$"
+ satanic_adj: "$demonic_religion_adj$"
+ satanic_adherent: "$demonic_religion_adherent$"
+ satanic_adherent_plural: "$demonic_religion_adherent_plural$"
+ satanic_desc: "$demonic_religion_desc$"
   nature: "자연주의"
   nature_adj: "자연주의적"
   nature_adherent: "자연주의자"

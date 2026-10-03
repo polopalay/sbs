@@ -1,11 +1,23 @@
-﻿l_english:
+﻿l_russian:
   demonic_religion: "Сатанизм"
   demonic_religion_adj: "Сатанинский"
   demonic_religion_adherent: "Сатанист"
   demonic_religion_adherent_plural: "Сатанисты"
   demonic_religion_desc: "Сатанизм — это религия, поклоняющаяся демонам. Она часто ассоциируется с поклонением Сатане, но не все демонопоклонники поклоняются Сатане."
   satan: "Сатанизм"
+
+ demonic: "$sbs_demonic$"
+ demonic_adj: "$sbs_demonic$"
+ demonic_adherent: "$sbs_demonic$"
+ demonic_adherent_plural: "$sbs_demonic$"
+ demonic_desc: "$demonic_religion_desc$"
   nature: "Натуризм"
+
+ satanic: "$demonic_religion$"
+ satanic_adj: "$demonic_religion_adj$"
+ satanic_adherent: "$demonic_religion_adherent$"
+ satanic_adherent_plural: "$demonic_religion_adherent_plural$"
+ satanic_desc: "$demonic_religion_desc$"
   nature_adj: "Натуристический"
   nature_adherent: "Натурист"
   nature_adherent_plural: "Натуристы"

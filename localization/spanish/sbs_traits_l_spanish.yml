@@ -34,9 +34,3 @@
  sbs_lesser_demon_character_desc: "Los sirvientes de Abaddon, que traen la destrucción y el caos al mundo."
  trait_track_sbs_lesser_demon: "Corrupción"
  trait_track_sbs_lesser_demon_desc: "Las semillas de la destrucción necesitan tiempo para germinar."
-
- trait_sbs_puppet: "Títere"
- trait_sbs_puppet_desc: "La voluntad de este personaje ha sido atada por otro."
- trait_sbs_puppet_character_desc: "La voluntad de [ROOT.GetCharacter.GetFirstNamePossessiveNoTooltip] está atada a un [master|E], aunque la fuerza de esa sujeción puede gastarse."
- trait_track_soul_grip: "Soul Grip"
- trait_track_soul_grip_desc: "Mide cuán por completo un [master|E] controla a este [puppet|E]."

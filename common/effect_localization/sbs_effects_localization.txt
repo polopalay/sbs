@@ -7,8 +7,7 @@ sbs_curse_effect = { global = sbs_curse_effect first = sbs_curse_effect third = 
 sbs_gift_effect = { global = sbs_gift_effect first = sbs_gift_effect third = sbs_gift_effect }
 sbs_receive_blessing_effect = { global = sbs_receive_blessing_effect first = sbs_receive_blessing_effect third = sbs_receive_blessing_effect }
 sbs_mind_break_effect = { global = sbs_mind_break_effect first = sbs_mind_break_effect third = sbs_mind_break_effect }
-sbs_add_soul_grip_effect = { global = sbs_add_soul_grip_effect first = sbs_add_soul_grip_effect third = sbs_add_soul_grip_effect }
-sbs_spend_soul_grip_effect = { global = sbs_spend_soul_grip_effect first = sbs_spend_soul_grip_effect third = sbs_spend_soul_grip_effect }
+sbs_make_devil_puppet_effect = { global = sbs_make_devil_puppet_effect first = sbs_make_devil_puppet_effect third = sbs_make_devil_puppet_effect }
 sbs_refill_herbal_vessel_effect = { global = sbs_refill_herbal_vessel_effect first = sbs_refill_herbal_vessel_effect third = sbs_refill_herbal_vessel_effect }
 sbs_refill_essence_vessel_effect = { global = sbs_refill_essence_vessel_effect first = sbs_refill_essence_vessel_effect third = sbs_refill_essence_vessel_effect }
 sbs_refill_ritual_skull_effect = { global = sbs_refill_ritual_skull_effect first = sbs_refill_ritual_skull_effect third = sbs_refill_ritual_skull_effect }

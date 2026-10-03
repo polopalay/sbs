@@ -6,7 +6,7 @@
 	common_interaction = yes
 
 	is_shown = {
-		scope:actor.faith = { NOT = { has_doctrine_parameter = carn_prostitution_illegal } }
+		scope:actor.rite = { NOT = { rite_has_parameter = carn_prostitution_illegal } }
 		scope:actor = {
 			is_ruler = yes
 			is_adult = yes
@@ -121,7 +121,7 @@
 		modifier = { add = -40 scope:recipient = { primary_title.tier = tier_empire is_landless_ruler = no } }
 		modifier = { add = -50 scope:recipient = { primary_title.tier = tier_hegemony is_landless_ruler = no } }
 		modifier = { add = -20 scope:actor = { has_trait = chaste } }
-		modifier = { add = -25 scope:actor.faith = { has_doctrine_parameter = carn_prostitution_shunned } }
+		modifier = { add = -25 scope:actor.rite = { rite_has_parameter = carn_prostitution_shunned } }
 		modifier = { add = -10 scope:recipient = { has_trait = beauty_bad_1 } }
 		modifier = { add = -20 scope:recipient = { has_trait = beauty_bad_2 } }
 		modifier = { add = -40 scope:recipient = { has_trait = beauty_bad_3 } }

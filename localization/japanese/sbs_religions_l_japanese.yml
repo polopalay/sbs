@@ -1,11 +1,23 @@
-﻿l_english:
+﻿l_japanese:
  demonic_religion: "サタン主義"
  demonic_religion_adj: "悪魔的な"
  demonic_religion_adherent: "サタニスト"
  demonic_religion_adherent_plural: "サタニスト"
  demonic_religion_desc: "サタン主義とは、悪魔を崇拝する宗教です。サタン崇拝と関連付けられることが多いですが、すべての悪魔崇拝者がサタンを崇拝しているわけではありません。"
  satan: "サタニズム"
+
+ demonic: "$sbs_demonic$"
+ demonic_adj: "$sbs_demonic$"
+ demonic_adherent: "$sbs_demonic$"
+ demonic_adherent_plural: "$sbs_demonic$"
+ demonic_desc: "$demonic_religion_desc$"
  nature: "ナチュリズム"
+
+ satanic: "$demonic_religion$"
+ satanic_adj: "$demonic_religion_adj$"
+ satanic_adherent: "$demonic_religion_adherent$"
+ satanic_adherent_plural: "$demonic_religion_adherent_plural$"
+ satanic_desc: "$demonic_religion_desc$"
  nature_adj: "ナチュリスティック"
  nature_adherent: "ナチュリスト"
  nature_adherent_plural: "ナチュリスト"

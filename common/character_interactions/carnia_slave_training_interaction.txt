@@ -186,7 +186,10 @@
 		}
 		else_if = {
 			limit = { scope:conversion = yes }
-			scope:recipient = { set_character_faith_with_conversion = scope:actor.faith }
+			scope:actor.rite = { save_scope_as = conversion_rite }
+			scope:recipient = {
+				convert_to_rite_with_consequences_effect = { RITE = scope:conversion_rite }
+			}
 			scope:actor = {
 				add_tyranny = 3
 				stress_impact = {

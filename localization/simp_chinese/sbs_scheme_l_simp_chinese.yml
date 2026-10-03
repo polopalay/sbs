@@ -14,8 +14,8 @@
  sbs_devils_gift_failure_toast: "恶魔馈赠失败"
 
  sbs_ritual_easy_modifier: "简易仪式"
- sbs_ritual_easy_modifier_desc: "简易仪式：约1个月，固定成功率+60。"
+ sbs_ritual_easy_modifier_desc: "简单仪式：约1个月，固定成功率+60，基础魔法消耗5。"
  sbs_ritual_medium_modifier: "进阶仪式"
- sbs_ritual_medium_modifier_desc: "进阶仪式：约2个月，固定成功率+40。"
+ sbs_ritual_medium_modifier_desc: "进阶仪式：约2个月，固定成功率+40，基础魔法消耗10。"
  sbs_ritual_hard_modifier: "艰难仪式"
- sbs_ritual_hard_modifier_desc: "艰难仪式：约3个月，固定成功率+20。"
+ sbs_ritual_hard_modifier_desc: "困难仪式：约3个月，固定成功率+20，基础魔法消耗15。"

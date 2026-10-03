@@ -6,6 +6,18 @@
  demonic_religion_desc: "Satanism is a religion that worships demons. It is often associated with the worship of Satan, but not all demonists worship Satan."
  satan: "Satanism"
 
+ demonic: "$sbs_demonic$"
+ demonic_adj: "$sbs_demonic$"
+ demonic_adherent: "$sbs_demonic$"
+ demonic_adherent_plural: "$sbs_demonic$"
+ demonic_desc: "$demonic_religion_desc$"
+
+ satanic: "$demonic_religion$"
+ satanic_adj: "$demonic_religion_adj$"
+ satanic_adherent: "$demonic_religion_adherent$"
+ satanic_adherent_plural: "$demonic_religion_adherent_plural$"
+ satanic_desc: "$demonic_religion_desc$"
+
  nature: "Naturism"
  nature_adj: "Naturistic"
  nature_adherent: "Naturist"

@@ -1,5 +1,8 @@
 demonic_religion = {
-	family = rf_pagan
+	religion_details = {
+		family = rf_pagan
+	}
+
 	pagan_roots = no
 
 	doctrine = pagan_hostility_doctrine
@@ -33,6 +36,8 @@ demonic_religion = {
 	doctrine = doctrine_clerical_gender_either
 	doctrine = doctrine_clerical_marriage_allowed
 	doctrine = doctrine_clerical_succession_temporal_appointment
+	doctrine = doctrine_monasticism_absent
+	doctrine = doctrine_sacraments_absent
 
 	#Allow pilgrimages
 	doctrine = doctrine_pilgrimage_encouraged
@@ -42,6 +47,9 @@ demonic_religion = {
 	
 	#Coronation tradition
 	doctrine = doctrine_no_anointment
+
+	#Preservation
+	doctrine = doctrine_oral_storytelling
 
 	traits = {
 		virtues = { lustful deceitful sadistic }
@@ -159,6 +167,7 @@ demonic_religion = {
 		ReligiousText2 = succubus_religious_text_2
 		ReligiousText3 = succubus_religious_text_3
 		ReligiousHeadName = succubus_religious_head_title
+		ReligiousHeadNameFemale = succubus_religious_head_title
 		ReligiousHeadTitleName = succubus_religious_head_title_name
 		DevoteeMale = succubus_devotee_male
 		DevoteeMalePlural = succubus_devotee_male_plural
@@ -203,86 +212,5 @@ demonic_religion = {
 
 		GHWName = ghw_crusade
 		GHWNamePlural = ghw_crusades
-	}
-
-	faiths = {
-		nature = {
-			religious_head = k_nature
-			color = { 50 255 50 }
-			icon = clover
-
-			holy_site = amparita
-			holy_site = ar_kol
-			holy_site = biri_larosa
-			holy_site = sukadana
-			holy_site = angkor
-
-			doctrine = tenet_natural_primitivism
-			doctrine = tenet_sanctity_of_nature
-			doctrine = tenet_megaliths
-
-			doctrine = doctrine_witchcraft_virtuous
-			doctrine = doctrine_funeral_sky_burial
-		}
-		pleasure = {
-			religious_head = k_pleasure
-			color = { 238 115 221 }
-			icon = murder_rose
-
-			holy_site = daura
-			holy_site = kumasi
-			holy_site = jerusalem
-			holy_site = carthage
-			holy_site = aksum
-
-			doctrine = tenet_carnal_exaltation
-			doctrine = tenet_hedonistic
-			doctrine = tenet_polyamory
-
-			doctrine = doctrine_deviancy_virtuous
-			doctrine = carn_doctrine_prostitution_virtuous
-			doctrine = special_doctrine_naked_priests
-		}
-		violence = {
-			religious_head = k_violence
-			color = { 139 0 0 }
-			icon = bloodthirsty
-
-			holy_site = athens
-			holy_site = rome
-			holy_site = lyon
-			holy_site = kent
-			holy_site = santiago
-
-			doctrine = tenet_warmonger
-			doctrine = tenet_ritual_cannibalism
-			doctrine_selection_pair = {
-				requires_dlc_flag = all_under_heaven
-				doctrine = tenet_cranial_trophies
-				fallback_doctrine = tenet_human_sacrifice
-			}
-
-			doctrine = carn_doctrine_same_slavery_accepted
-			doctrine = doctrine_funeral_cremation
-			doctrine = doctrine_pluralism_fundamentalist
-		}
-		greedy = {
-			religious_head = k_greedy
-			color = { 255 215 0 }
-			icon = munificent
-
-			holy_site = chang_an
-			holy_site = luoyang
-			holy_site = purang
-			holy_site = balkh
-			holy_site = nguu_hong
-
-			doctrine = tenet_esotericism
-			doctrine = tenet_pursuit_of_power
-			doctrine = tenet_tax_nonbelievers
-
-			doctrine = carn_doctrine_same_slavery_accepted
-			doctrine = doctrine_funeral_cremation
-		}
 	}
 }

@@ -71,7 +71,7 @@
 
  sbs_puppet_set_relation_interaction: "Ukście więzi"
  recipient_secondary_sbs_puppet_set_relation_interaction: "Wybierz cel relacji"
- sbs_puppet_set_relation_interaction_desc: "Użyj Soul Grip, by narzucić relację między twoją marionetką a wybraną postacią."
+ sbs_puppet_set_relation_interaction_desc: "Użyj swojej marionetki, by określić jej relację z wybraną postacią."
  sbs_puppet_relation_friend: "Ustaw przyjaźń"
  sbs_puppet_relation_best_friend: "Ustaw najlepszą przyjaźń"
  sbs_puppet_relation_rival: "Ustaw rywalizację"
@@ -91,5 +91,3 @@
  sbs_puppet_call_to_war_interaction_desc: "Rozkaż marionetce dołączyć do jednej z twoich wojen."
  sbs_puppet_compel_marriage_interaction: "Wymuś małżeństwo"
  sbs_puppet_compel_marriage_interaction_desc: "Wybierz partię z marionetką i wymuś związek."
- sbs_ritual_sacrifice_interaction: "Ofiara rytualna"
- sbs_ritual_sacrifice_interaction_desc: "Złóż więźnia lub niewolnika i przygotuj szczątki do większych dzieł."

@@ -540,7 +540,7 @@ sbs_orgy.1100 = {
 			modifier = { scope:sbs_orgy_guest = { has_trait = lustful } add = 5 }
 			modifier = { scope:sbs_orgy_guest = { OR = { has_trait = deviant any_secret = { type = secret_deviant } } } add = 8 }
 			modifier = { scope:sbs_orgy_guest = { has_trait = rakish } add = 5 }
-			modifier = { scope:sbs_orgy_guest = { faith = { has_doctrine = tenet_polyamory } } add = 3 }
+			modifier = { scope:sbs_orgy_guest = { rite = { rite_has_tenet = tenet_polyamory } } add = 3 }
 			modifier = { scope:sbs_orgy_guest = { has_trait = chaste } add = -8 }
 		}
 	}
@@ -560,8 +560,8 @@ sbs_orgy.1100 = {
 			5 = {
 				# A chosen Woo target gets a much stronger chance to become a Lover here.
 				modifier = { has_activity_intent = woo_attendee_intent intent_target ?= scope:sbs_orgy_guest add = 300 }
-				modifier = { faith = { has_doctrine = tenet_polyamory } add = 20 }
-				modifier = { scope:sbs_orgy_guest = { faith = { has_doctrine = tenet_polyamory } } add = 20 }
+				modifier = { rite = { rite_has_tenet = tenet_polyamory } add = 20 }
+				modifier = { scope:sbs_orgy_guest = { rite = { rite_has_tenet = tenet_polyamory } } add = 20 }
 				modifier = { has_trait = lustful add = 3 }
 				modifier = { OR = { has_trait = deviant any_secret = { type = secret_deviant } } add = 3 }
 				modifier = { scope:sbs_orgy_guest = { has_trait = lustful } add = 3 }
@@ -579,11 +579,11 @@ sbs_orgy.1100 = {
 			modifier = { has_trait = lustful add = 20 }
 			modifier = { has_trait = rakish add = 20 }
 			modifier = { OR = { has_trait = deviant any_secret = { type = secret_deviant } } add = 20 }
-			modifier = { faith = { has_doctrine = tenet_polyamory } add = 20 }
+			modifier = { rite = { rite_has_tenet = tenet_polyamory } add = 20 }
 			modifier = { scope:sbs_orgy_guest = { has_trait = lustful } add = 5 }
 			modifier = { scope:sbs_orgy_guest = { OR = { has_trait = deviant any_secret = { type = secret_deviant } } } add = 8 }
 			modifier = { scope:sbs_orgy_guest = { has_trait = rakish } add = 5 }
-			modifier = { scope:sbs_orgy_guest = { faith = { has_doctrine = tenet_polyamory } } add = 3 }
+			modifier = { scope:sbs_orgy_guest = { rite = { rite_has_tenet = tenet_polyamory } } add = 3 }
 			modifier = { scope:sbs_orgy_guest = { has_trait = chaste } add = -8 }
 		}
 	}
@@ -920,7 +920,7 @@ sbs_orgy.1200 = {
 			modifier = { has_trait = lustful add = 20 }
 			modifier = { has_trait = rakish add = 20 }
 			modifier = { OR = { has_trait = deviant any_secret = { type = secret_deviant } } add = 20 }
-			modifier = { faith = { has_doctrine = tenet_polyamory } add = 20 }
+			modifier = { rite = { rite_has_tenet = tenet_polyamory } add = 20 }
 		}
 	}
 
@@ -973,7 +973,7 @@ sbs_orgy.1200 = {
 		}
 		ai_chance = {
 			base = 45
-			modifier = { faith = { has_doctrine = tenet_polyamory } add = 15 }
+			modifier = { rite = { rite_has_tenet = tenet_polyamory } add = 15 }
 		}
 	}
 }
@@ -1210,8 +1210,8 @@ sbs_orgy.2100 = {
 		random_list = {
 			95 = { }
 			5 = {
-				modifier = { faith = { has_doctrine = tenet_polyamory } add = 20 }
-				modifier = { scope:sbs_orgy_guest = { faith = { has_doctrine = tenet_polyamory } } add = 20 }
+				modifier = { rite = { rite_has_tenet = tenet_polyamory } add = 20 }
+				modifier = { scope:sbs_orgy_guest = { rite = { rite_has_tenet = tenet_polyamory } } add = 20 }
 				modifier = { has_trait = lustful add = 3 }
 				modifier = { OR = { has_trait = deviant any_secret = { type = secret_deviant } } add = 3 }
 				modifier = { scope:sbs_orgy_guest = { has_trait = lustful } add = 3 }
@@ -1222,7 +1222,7 @@ sbs_orgy.2100 = {
 		ai_chance = {
 			base = 0
 			modifier = { OR = { has_trait = deviant any_secret = { type = secret_deviant } } add = 100 }
-			modifier = { faith = { has_doctrine = tenet_polyamory } add = 10 }
+			modifier = { rite = { rite_has_tenet = tenet_polyamory } add = 10 }
 		}
 	}
 	option = {
@@ -1468,7 +1468,7 @@ sbs_orgy.2300 = {
 			base = 15
 			modifier = { has_trait = lustful add = 20 }
 			modifier = { has_trait = rakish add = 20 }
-			modifier = { faith = { has_doctrine = tenet_polyamory } add = 20 }
+			modifier = { rite = { rite_has_tenet = tenet_polyamory } add = 20 }
 		}
 	}
 
@@ -2004,8 +2004,8 @@ sbs_orgy.2800 = {
 		random_list = {
 			95 = { }
 			5 = {
-				modifier = { faith = { has_doctrine = tenet_polyamory } add = 20 }
-				modifier = { scope:sbs_orgy_guest = { faith = { has_doctrine = tenet_polyamory } } add = 20 }
+				modifier = { rite = { rite_has_tenet = tenet_polyamory } add = 20 }
+				modifier = { scope:sbs_orgy_guest = { rite = { rite_has_tenet = tenet_polyamory } } add = 20 }
 				modifier = { has_trait = lustful add = 3 }
 				modifier = { OR = { has_trait = deviant any_secret = { type = secret_deviant } } add = 3 }
 				modifier = { scope:sbs_orgy_guest = { has_trait = lustful } add = 3 }
@@ -2018,7 +2018,7 @@ sbs_orgy.2800 = {
 			modifier = { has_trait = lustful add = 20 }
 			modifier = { has_trait = rakish add = 20 }
 			modifier = { OR = { has_trait = deviant any_secret = { type = secret_deviant } } add = 20 }
-			modifier = { faith = { has_doctrine = tenet_polyamory } add = 15 }
+			modifier = { rite = { rite_has_tenet = tenet_polyamory } add = 15 }
 		}
 	}
 	option = {
@@ -2041,7 +2041,7 @@ sbs_orgy.2800 = {
 			modifier = { has_trait = lustful add = 20 }
 			modifier = { has_trait = rakish add = 20 }
 			modifier = { OR = { has_trait = deviant any_secret = { type = secret_deviant } } add = 20 }
-			modifier = { faith = { has_doctrine = tenet_polyamory } add = 20 }
+			modifier = { rite = { rite_has_tenet = tenet_polyamory } add = 20 }
 		}
 	}
 	option = {

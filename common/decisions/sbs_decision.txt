@@ -1,4 +1,4 @@
-become_demon = {
+﻿become_demon = {
 	picture = { reference = "gfx/interface/illustrations/decisions/decision_major_religion.dds" }
 	desc = become_demon.desc
 	confirm_text = become_demon.c
@@ -73,9 +73,9 @@ seal_the_gates_of_hell = {
 		faith:violence.religious_head = { death = { death_reason = death_execution killer = root } }
 		faith:greedy.religious_head = { death = { death_reason = death_execution killer = root } }
 
+		destroy_title = title:k_violence
 		destroy_title = title:k_nature
 		destroy_title = title:k_pleasure
-		destroy_title = title:k_violence
 		destroy_title = title:k_greedy
 
 		custom_description = {

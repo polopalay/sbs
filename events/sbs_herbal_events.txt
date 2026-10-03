@@ -22,6 +22,8 @@ sbs_herbal.0001 = {
 			10 = { trigger = { NOT = { has_character_flag = sbs_herbal_seen_blood } } add_character_flag = sbs_herbal_seen_blood trigger_event = sbs_herbal.0300 }
 			10 = { trigger = { NOT = { has_character_flag = sbs_herbal_seen_plant } } add_character_flag = sbs_herbal_seen_plant trigger_event = sbs_herbal.0400 }
 			10 = { trigger = { NOT = { has_character_flag = sbs_herbal_seen_crow } } add_character_flag = sbs_herbal_seen_crow trigger_event = sbs_herbal.0500 }
+			10 = { trigger = { NOT = { has_character_flag = sbs_herbal_seen_corpse } } add_character_flag = sbs_herbal_seen_corpse trigger_event = sbs_herbal.0600 }
+			3 = { trigger = { NOT = { has_character_flag = sbs_herbal_seen_cave } } add_character_flag = sbs_herbal_seen_cave trigger_event = sbs_herbal.0700 }
 		}
 	}
 }
@@ -31,6 +33,7 @@ sbs_herbal.0100 = {
 	title = sbs_herbal.0100.t
 	desc = sbs_herbal.0100.desc
 	theme = travel
+	override_background = { reference = wilderness_activity }
 	left_portrait = root
 	option = {
 		name = sbs_herbal.0100.a
@@ -45,6 +48,7 @@ sbs_herbal.0200 = {
 	title = sbs_herbal.0200.t
 	desc = sbs_herbal.0200.desc
 	theme = travel
+	override_background = { reference = wilderness_activity }
 	left_portrait = root
 	option = {
 		name = sbs_herbal.0200.a
@@ -65,6 +69,7 @@ sbs_herbal.0300 = {
 	title = sbs_herbal.0300.t
 	desc = sbs_herbal.0300.desc
 	theme = diplomacy
+	override_background = { reference = wilderness_activity }
 	left_portrait = root
 	option = {
 		name = sbs_herbal.0300.a
@@ -90,6 +95,7 @@ sbs_herbal.0400 = {
 	title = sbs_herbal.0400.t
 	desc = sbs_herbal.0400.desc
 	theme = learning
+	override_background = { reference = wilderness_activity }
 	left_portrait = root
 	immediate = {
 		random_courtier_or_guest = {
@@ -126,10 +132,83 @@ sbs_herbal.0500 = {
 	title = sbs_herbal.0500.t
 	desc = sbs_herbal.0500.desc
 	theme = travel
+	override_background = { reference = wilderness_activity }
 	left_portrait = root
 	option = {
 		name = sbs_herbal.0500.a
 		sbs_refill_herbal_vessel_effect = yes
 	}
 	option = { name = sbs_herbal.safe }
+}
+
+sbs_herbal.0600 = {
+	type = activity_event
+	title = sbs_herbal.0600.t
+	desc = sbs_herbal.0600.desc
+	theme = travel
+	override_background = { reference = wilderness_activity }
+	left_portrait = root
+	option = {
+		name = sbs_herbal.0600.a
+		sbs_refill_ritual_skull_effect = { AMOUNT = sbs_cost_tier_1 }
+		scope:activity.activity_location = { change_county_control = -10 }
+	}
+	option = { name = sbs_herbal.0600.b }
+}
+
+sbs_herbal.0700 = {
+	type = activity_event
+	title = sbs_herbal.0700.t
+	desc = sbs_herbal.0700.desc
+	theme = travel
+	override_background = { reference = ep2_hunt_forest_cave }
+	left_portrait = root
+	immediate = {
+		random_courtier_or_guest = {
+			limit = { is_adult = yes is_alive = yes is_imprisoned = no this != root }
+			save_scope_as = sbs_herbal_skull_helper
+		}
+	}
+	right_portrait = {
+		trigger = { exists = scope:sbs_herbal_skull_helper }
+		character = scope:sbs_herbal_skull_helper
+	}
+	option = {
+		name = sbs_herbal.0700.a
+		duel = {
+			skill = prowess
+			value = medium_skill_rating
+			60 = {
+				compare_modifier = { value = scope:duel_value multiplier = 3 min = -40 max = 40 }
+				desc = sbs_herbal.0700.a.success
+				sbs_refill_ritual_skull_effect = { AMOUNT = 20 }
+			}
+			40 = {
+				compare_modifier = { value = scope:duel_value multiplier = -3 min = -40 max = 40 }
+				desc = sbs_herbal.0700.a.failure
+				death = { death_reason = death_crushed }
+			}
+		}
+	}
+	option = {
+		name = sbs_herbal.0700.b
+		trigger = { exists = scope:sbs_herbal_skull_helper }
+		scope:sbs_herbal_skull_helper = {
+			duel = {
+				skill = prowess
+				value = medium_skill_rating
+				60 = {
+					compare_modifier = { value = scope:duel_value multiplier = 3 min = -40 max = 40 }
+					desc = sbs_herbal.0700.b.success
+					root = { sbs_refill_ritual_skull_effect = { AMOUNT = 20 } }
+				}
+				40 = {
+					compare_modifier = { value = scope:duel_value multiplier = -3 min = -40 max = 40 }
+					desc = sbs_herbal.0700.b.failure
+					death = { death_reason = death_crushed }
+				}
+			}
+		}
+	}
+	option = { name = sbs_herbal.0700.c }
 }

@@ -66,7 +66,7 @@
 		if = {
 			limit = { exists = scope:sbs_ritual_successful }
 			scheme_owner = {
-				sbs_add_soul_grip_effect = { MASTER = scope:owner PUPPET = scope:target AMOUNT = 20 }
+				sbs_make_devil_puppet_effect = { MASTER = scope:owner PUPPET = scope:target }
 				send_interface_toast = {
 					type = event_toast_effect_good
 					title = sbs_devils_curse_success_toast

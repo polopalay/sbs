@@ -202,16 +202,16 @@ sbs_orgy_sex_positive_trigger = {
 		has_trait = rakish
 		any_secret = { type = secret_deviant }
 		accepts_adultery_without_penalty_trigger = yes
-		faith = { has_doctrine_parameter = carn_prostitution_accepted }
-		AND = { is_female = yes faith = { has_doctrine_parameter = adultery_female_accepted } }
-		AND = { is_female = no faith = { has_doctrine_parameter = adultery_male_accepted } }
+		rite = { rite_has_parameter = carn_prostitution_accepted }
+		AND = { is_female = yes rite = { rite_has_parameter = adultery_female_accepted } }
+		AND = { is_female = no rite = { rite_has_parameter = adultery_male_accepted } }
 	}
 }
 
 sbs_orgy_nudity_context_trigger = {
 	OR = {
-		faith = { has_doctrine_parameter = naked_priests_active }
-		faith = { has_doctrine = tenet_natural_primitivism }
+		rite = { rite_has_parameter = naked_priests_active }
+		rite = { rite_has_tenet = tenet_natural_primitivism }
 		has_character_modifier = diplomacy_majesty_4090_no_raiment_modifier
 	}
 }
@@ -707,15 +707,3 @@ sbs_has_custom_model_trigger = {
 	}
 }
 
-sbs_has_soul_grip_trigger = {
-	has_trait = sbs_puppet
-	has_trait_xp = { trait = sbs_puppet track = soul_grip value >= 1 }
-}
-sbs_has_medium_soul_grip_trigger = {
-	has_trait = sbs_puppet
-	has_trait_xp = { trait = sbs_puppet track = soul_grip value >= 50 }
-}
-sbs_has_max_soul_grip_trigger = {
-	has_trait = sbs_puppet
-	has_trait_xp = { trait = sbs_puppet track = soul_grip value >= 100 }
-}

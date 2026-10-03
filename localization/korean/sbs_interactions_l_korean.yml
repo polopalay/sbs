@@ -70,7 +70,7 @@
 
  sbs_puppet_set_relation_interaction: "관계를 빚다"
  recipient_secondary_sbs_puppet_set_relation_interaction: "관계 대상 선택"
- sbs_puppet_set_relation_interaction_desc: "Soul Grip으로 당신의 꼭두각시와 선택한 캐릭터 사이의 관계를 규정한다."
+ sbs_puppet_set_relation_interaction_desc: "꼭두각시를 이용해 선택한 인물과의 관계를 정한다."
  sbs_puppet_relation_friend: "우정 설정"
  sbs_puppet_relation_best_friend: "절친 설정"
  sbs_puppet_relation_rival: "경쟁 설정"
@@ -90,5 +90,3 @@
  sbs_puppet_call_to_war_interaction_desc: "꼭두각시에게 당신의 전쟁 하나에 가담하라 명한다."
  sbs_puppet_compel_marriage_interaction: "혼인을 강요"
  sbs_puppet_compel_marriage_interaction_desc: "꼭두각시가 관련된 혼처를 고른 뒤 결합을 강제한다."
- sbs_ritual_sacrifice_interaction: "의식 희생"
- sbs_ritual_sacrifice_interaction_desc: "포로나 노예를 바치고, 유해를 더 큰 술법의 재료로 준비한다."

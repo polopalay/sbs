@@ -34,9 +34,3 @@
  sbs_lesser_demon_character_desc: "Слуги Абаддона, которые приносят разрушение и хаос в мир."
  trait_track_sbs_lesser_demon: "Коррупция"
  trait_track_sbs_lesser_demon_desc: "Семена разрушения нуждаются во времени для прорастания."
-
- trait_sbs_puppet: "Марионетка"
- trait_sbs_puppet_desc: "Воля этого персонажа связана другим."
- trait_sbs_puppet_character_desc: "Воля [ROOT.GetCharacter.GetFirstNamePossessiveNoTooltip] связана с [master|E], но силу этой хватки можно израсходовать."
- trait_track_soul_grip: "Soul Grip"
- trait_track_soul_grip_desc: "Показывает, насколько полно [master|E] владеет этой [puppet|E]."

@@ -34,9 +34,3 @@
  sbs_lesser_demon_character_desc: "Die Diener Abaddons, die Zerstörung und Chaos in die Welt bringen."
  trait_track_sbs_lesser_demon: "Korruption"
  trait_track_sbs_lesser_demon_desc: "Die Samen der Zerstörung brauchen Zeit, um zu keimen."
-
- trait_sbs_puppet: "Puppe"
- trait_sbs_puppet_desc: "Der Wille dieses Charakters wurde von einem anderen gebunden."
- trait_sbs_puppet_character_desc: "[ROOT.GetCharacter.GetFirstNamePossessiveNoTooltip] Wille ist an einen [master|E] gebunden, doch die Stärke dieses Griffs kann verbraucht werden."
- trait_track_soul_grip: "Soul Grip"
- trait_track_soul_grip_desc: "Misst, wie vollständig ein [master|E] diese [puppet|E] beherrscht."

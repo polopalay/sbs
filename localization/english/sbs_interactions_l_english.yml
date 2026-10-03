@@ -70,7 +70,7 @@
 
  sbs_puppet_set_relation_interaction: "Shape Relationship"
  recipient_secondary_sbs_puppet_set_relation_interaction: "Choose relation target"
- sbs_puppet_set_relation_interaction_desc: "Use Soul Grip to dictate the relationship between your Puppet and the selected character."
+ sbs_puppet_set_relation_interaction_desc: "Use your Puppet to dictate the relationship between them and the selected character."
  sbs_puppet_relation_friend: "Set Friendship"
  sbs_puppet_relation_best_friend: "Set Best Friendship"
  sbs_puppet_relation_rival: "Set Rivalry"
@@ -90,5 +90,3 @@
  sbs_puppet_call_to_war_interaction_desc: "Order your Puppet to join one of your wars."
  sbs_puppet_compel_marriage_interaction: "Compel Marriage"
  sbs_puppet_compel_marriage_interaction_desc: "Use the marriage interface to choose a match involving your Puppet, then force the union."
- sbs_ritual_sacrifice_interaction: "Ritual Sacrifice"
- sbs_ritual_sacrifice_interaction_desc: "Sacrifice a prisoner or slave and prepare the remains as material for greater workings."

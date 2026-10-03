@@ -14,8 +14,8 @@
  sbs_devils_gift_failure_toast: "Dar Diabła zawiódł"
 
  sbs_ritual_easy_modifier: "Prosty rytuał"
- sbs_ritual_easy_modifier_desc: "Prosty rytuał: około 1 miesiąca i +60 stałej szansy sukcesu."
+ sbs_ritual_easy_modifier_desc: "Prosty rytuał: około 1 miesiąca, +60 stałej szansy powodzenia i podstawowy koszt 5 magii."
  sbs_ritual_medium_modifier: "Zaawansowany rytuał"
- sbs_ritual_medium_modifier_desc: "Zaawansowany rytuał: około 2 miesięcy i +40 stałej szansy sukcesu."
+ sbs_ritual_medium_modifier_desc: "Zaawansowany rytuał: około 2 miesięcy, +40 stałej szansy powodzenia i podstawowy koszt 10 magii."
  sbs_ritual_hard_modifier: "Trudny rytuał"
- sbs_ritual_hard_modifier_desc: "Trudny rytuał: około 3 miesięcy i +20 stałej szansy sukcesu."
+ sbs_ritual_hard_modifier_desc: "Trudny rytuał: około 3 miesięcy, +20 stałej szansy powodzenia i podstawowy koszt 15 magii."

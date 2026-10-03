@@ -382,10 +382,6 @@
 				}
 			}
 			if = {
-				limit = { scope:demand_conversion = yes }
-				set_character_faith = scope:recipient.faith
-			}
-			if = {
 				limit = { scope:demand_admin = yes }
 				change_to_administrative_effect = yes
 			}
@@ -456,6 +452,10 @@
 					years = 1
 				}
 			}
+		}
+		if = {
+			limit = { scope:demand_conversion = yes }
+			scope:actor = { set_character_faith = scope:recipient.faith }
 		}
 	}
 	auto_accept = {

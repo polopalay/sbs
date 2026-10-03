@@ -70,7 +70,7 @@
 
  sbs_puppet_set_relation_interaction: "関係を形作る"
  recipient_secondary_sbs_puppet_set_relation_interaction: "関係の対象を選ぶ"
- sbs_puppet_set_relation_interaction_desc: "Soul Gripで、あなたの傀儡と選択したキャラクターの関係を定める。"
+ sbs_puppet_set_relation_interaction_desc: "傀儡を使い、選択したキャラクターとの関係を定める。"
  sbs_puppet_relation_friend: "友情を設定する"
  sbs_puppet_relation_best_friend: "最良の友情を設定する"
  sbs_puppet_relation_rival: "敵対を設定する"
@@ -90,5 +90,3 @@
  sbs_puppet_call_to_war_interaction_desc: "傀儡にあなたの戦争の一つへ加わらせる。"
  sbs_puppet_compel_marriage_interaction: "婚姻を強いる"
  sbs_puppet_compel_marriage_interaction_desc: "傀儡を含む縁組を選び、結合を強いる。"
- sbs_ritual_sacrifice_interaction: "儀式の犠牲"
- sbs_ritual_sacrifice_interaction_desc: "捕虜か奴隷を捧げ、残骸をより大きな術の材料に整える。"

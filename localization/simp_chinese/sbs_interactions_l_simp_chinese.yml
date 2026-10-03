@@ -1,4 +1,4 @@
-﻿l_english:
+﻿l_simp_chinese:
  sbs_devil_dead_interaction: "治疗术"
  sbs_devil_dead_interaction.desc: "消除各种疾病、伤痛以及不光彩的传言。"
  stress_flag: "压力"
@@ -57,7 +57,7 @@
  sbs_change_character_interaction.desc: "扮演[recipient.GetShortUIName]"
  sbs_puppet_set_relation_interaction: "塑造关系"
  recipient_secondary_sbs_puppet_set_relation_interaction: "选择关系目标"
- sbs_puppet_set_relation_interaction_desc: "使用 Soul Grip 规定你的傀儡与选定角色之间的关系。"
+ sbs_puppet_set_relation_interaction_desc: "命令你的傀儡与选定角色建立指定关系。"
  sbs_puppet_relation_friend: "设定友谊"
  sbs_puppet_relation_best_friend: "设定挚友"
  sbs_puppet_relation_rival: "设定仇敌"
@@ -77,5 +77,3 @@
  sbs_puppet_call_to_war_interaction_desc: "命令傀儡加入你的一场战争。"
  sbs_puppet_compel_marriage_interaction: "强迫联姻"
  sbs_puppet_compel_marriage_interaction_desc: "用联姻界面选定涉及傀儡的婚约，然后强制成婚。"
- sbs_ritual_sacrifice_interaction: "仪式献祭"
- sbs_ritual_sacrifice_interaction_desc: "献祭囚犯或奴隶，将其遗骸备作更大法术的材料。"

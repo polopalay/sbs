@@ -5,7 +5,19 @@
   demonic_religion_adherent_plural: "Satanistas"
   demonic_religion_desc: "El satanismo es una religión que adora a los demonios. A menudo se asocia con la adoración de Satanás, pero no todos los demonistas adoran a Satanás."
   satan: "Satanismo"
+
+ demonic: "$sbs_demonic$"
+ demonic_adj: "$sbs_demonic$"
+ demonic_adherent: "$sbs_demonic$"
+ demonic_adherent_plural: "$sbs_demonic$"
+ demonic_desc: "$demonic_religion_desc$"
   
+
+ satanic: "$demonic_religion$"
+ satanic_adj: "$demonic_religion_adj$"
+ satanic_adherent: "$demonic_religion_adherent$"
+ satanic_adherent_plural: "$demonic_religion_adherent_plural$"
+ satanic_desc: "$demonic_religion_desc$"
   nature: "Naturismo"
   nature_adj: "Naturístico"
   nature_adherent: "Naturista"

@@ -1,11 +1,23 @@
-﻿l_english:
+﻿l_simp_chinese:
  demonic_religion: "撒旦教派"
  demonic_religion_adj: "撒旦的"
  demonic_religion_adherent: "撒旦信徒"
  demonic_religion_adherent_plural: "撒旦信徒"
  demonic_religion_desc: "撒旦教是一种崇恶魔的宗教。它通常与撒旦崇拜联系在一起，但并非所有恶魔崇拜者都崇拜撒旦。"
  satan: "撒旦教派"
+
+ demonic: "$sbs_demonic$"
+ demonic_adj: "$sbs_demonic$"
+ demonic_adherent: "$sbs_demonic$"
+ demonic_adherent_plural: "$sbs_demonic$"
+ demonic_desc: "$demonic_religion_desc$"
  nature: "自然教派"
+
+ satanic: "$demonic_religion$"
+ satanic_adj: "$demonic_religion_adj$"
+ satanic_adherent: "$demonic_religion_adherent$"
+ satanic_adherent_plural: "$demonic_religion_adherent_plural$"
+ satanic_desc: "$demonic_religion_desc$"
  nature_adj: "自然教派"
  nature_adherent: "自然信徒"
  nature_adherent_plural: "自然信徒"

@@ -158,7 +158,8 @@
 			}
 			if = {
 				limit = { scope:demand_conversion = yes }
-				set_character_faith_with_conversion = scope:actor.faith
+				scope:actor.rite = { save_scope_as = conversion_rite }
+				convert_to_rite_with_consequences_effect = { RITE = scope:conversion_rite }
 				add_opinion = { modifier = demanded_my_conversion_opinion target = scope:actor }
 			}
 			if = {

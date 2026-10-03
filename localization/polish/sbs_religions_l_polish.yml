@@ -1,11 +1,23 @@
-﻿l_english:
+﻿l_polish:
  demonic_religion: "Satanizm"
  demonic_religion_adj: "Satanistyczna"
  demonic_religion_adherent: "Satanista"
  demonic_religion_adherent_plural: "Sataniści"
  demonic_religion_desc: "Satanizm to religia, która czci demony. Często jest kojarzona z kultem Szatana, ale nie wszyscy demoniści czczą Szatana."
  satan: "Satanizm"
+
+ demonic: "$sbs_demonic$"
+ demonic_adj: "$sbs_demonic$"
+ demonic_adherent: "$sbs_demonic$"
+ demonic_adherent_plural: "$sbs_demonic$"
+ demonic_desc: "$demonic_religion_desc$"
  nature: "Naturyzm"
+
+ satanic: "$demonic_religion$"
+ satanic_adj: "$demonic_religion_adj$"
+ satanic_adherent: "$demonic_religion_adherent$"
+ satanic_adherent_plural: "$demonic_religion_adherent_plural$"
+ satanic_desc: "$demonic_religion_desc$"
  nature_adj: "Naturystyczny"
  nature_adherent: "Naturzysta"
  nature_adherent_plural: "Naturzyści"

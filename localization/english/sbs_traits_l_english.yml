@@ -34,9 +34,3 @@
  sbs_lesser_demon_character_desc: "The servants of violence, who bring destruction and chaos to the world."
  trait_track_sbs_lesser_demon: "Corruption"
  trait_track_sbs_lesser_demon_desc: "The seeds of destruction need time to germinate."
-
- trait_sbs_puppet: "Puppet"
- trait_sbs_puppet_desc: "This character's will has been bound by another."
- trait_sbs_puppet_character_desc: "[ROOT.GetCharacter.GetFirstNamePossessiveNoTooltip] will is bound to a [master|E], though the strength of that hold can be spent away."
- trait_track_soul_grip: "Soul Grip"
- trait_track_soul_grip_desc: "Measures how completely a [master|E] controls this [puppet|E]."

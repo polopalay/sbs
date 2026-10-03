@@ -14,8 +14,8 @@
  sbs_devils_gift_failure_toast: "악마의 선물이 실패했다"
 
  sbs_ritual_easy_modifier: "단순한 의식"
- sbs_ritual_easy_modifier_desc: "단순한 의식: 약 1개월, 고정 성공 확률 +60."
+ sbs_ritual_easy_modifier_desc: "간단한 의식: 약 1개월, 고정 성공률 +60, 기본 마법 비용 5."
  sbs_ritual_medium_modifier: "고급 의식"
- sbs_ritual_medium_modifier_desc: "고급 의식: 약 2개월, 고정 성공 확률 +40."
+ sbs_ritual_medium_modifier_desc: "고급 의식: 약 2개월, 고정 성공률 +40, 기본 마법 비용 10."
  sbs_ritual_hard_modifier: "어려운 의식"
- sbs_ritual_hard_modifier_desc: "어려운 의식: 약 3개월, 고정 성공 확률 +20."
+ sbs_ritual_hard_modifier_desc: "어려운 의식: 약 3개월, 고정 성공률 +20, 기본 마법 비용 15."

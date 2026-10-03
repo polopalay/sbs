@@ -14,8 +14,8 @@
  sbs_devils_gift_failure_toast: "El Don del Diablo falla"
 
  sbs_ritual_easy_modifier: "Ritual simple"
- sbs_ritual_easy_modifier_desc: "Un ritual simple: unos 1 mes y +60 de probabilidad fija de éxito."
+ sbs_ritual_easy_modifier_desc: "Ritual sencillo: alrededor de 1 mes, +60 de probabilidad fija de éxito y coste mágico base de 5."
  sbs_ritual_medium_modifier: "Ritual avanzado"
- sbs_ritual_medium_modifier_desc: "Un ritual avanzado: unos 2 meses y +40 de probabilidad fija de éxito."
+ sbs_ritual_medium_modifier_desc: "Ritual avanzado: alrededor de 2 meses, +40 de probabilidad fija de éxito y coste mágico base de 10."
  sbs_ritual_hard_modifier: "Ritual difícil"
- sbs_ritual_hard_modifier_desc: "Un ritual difícil: unos 3 meses y +20 de probabilidad fija de éxito."
+ sbs_ritual_hard_modifier_desc: "Ritual difícil: alrededor de 3 meses, +20 de probabilidad fija de éxito y coste mágico base de 15."

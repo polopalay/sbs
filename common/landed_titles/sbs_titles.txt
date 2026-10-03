@@ -1,19 +1,4 @@
-﻿k_pleasure = {
-	color = { 225 105 180 }
-	definite_form = yes
-	ruler_uses_title_name = no
-	landless = yes
-
-	capital = c_daura
-
-	landless = yes
-	destroy_if_invalid_heir = yes
-	no_automatic_claims = yes
-	always_follows_primary_heir = yes
-	de_jure_drift_disabled = yes
-}
-
-k_violence = {
+﻿k_violence = {
 	color = { 139 0 64 }
 	definite_form = yes
 	ruler_uses_title_name = no
@@ -21,7 +6,34 @@ k_violence = {
 
 	capital = c_roma
 
+	destroy_if_invalid_heir = yes
+	no_automatic_claims = yes
+	always_follows_primary_heir = yes
+	de_jure_drift_disabled = yes
+}
+
+# k_satan = {
+# 	color = { 139 0 0 }
+# 	definite_form = yes
+# 	ruler_uses_title_name = no
+# 	landless = yes
+#
+# 	capital = c_roma
+#
+# 	destroy_if_invalid_heir = yes
+# 	no_automatic_claims = yes
+# 	always_follows_primary_heir = yes
+# 	de_jure_drift_disabled = yes
+# }
+
+k_pleasure = {
+	color = { 225 105 180 }
+	definite_form = yes
+	ruler_uses_title_name = no
 	landless = yes
+
+	capital = c_daura
+
 	destroy_if_invalid_heir = yes
 	no_automatic_claims = yes
 	always_follows_primary_heir = yes
@@ -36,7 +48,6 @@ k_nature = {
 
 	capital = c_SuMa_ajatappareng
 
-	landless = yes
 	destroy_if_invalid_heir = yes
 	no_automatic_claims = yes
 	always_follows_primary_heir = yes
@@ -51,9 +62,72 @@ k_greedy = {
 
 	capital = c_jingzhao
 
-	landless = yes
 	destroy_if_invalid_heir = yes
 	no_automatic_claims = yes
 	always_follows_primary_heir = yes
 	de_jure_drift_disabled = yes
+}
+
+d_laamp_sbs_jeanne = {
+	color = { 180 180 180 }
+	definite_form = yes
+	ruler_uses_title_name = no
+	landless = yes
+	require_landless = yes
+
+	capital = c_reims
+
+	destroy_if_invalid_heir = yes
+	no_automatic_claims = yes
+
+	dlc_feature = roads_to_power
+	ai_primary_priority = { add = -1000 }
+}
+
+d_laamp_sbs_catarina = {
+	color = { 180 180 180 }
+	definite_form = yes
+	ruler_uses_title_name = no
+	landless = yes
+	require_landless = yes
+
+	capital = c_pisa
+
+	destroy_if_invalid_heir = yes
+	no_automatic_claims = yes
+
+	dlc_feature = roads_to_power
+	ai_primary_priority = { add = -1000 }
+}
+
+d_laamp_sbs_suanggi = {
+	color = { 50 120 50 }
+	definite_form = yes
+	ruler_uses_title_name = no
+	landless = yes
+	require_landless = yes
+
+	capital = c_SuMa_ajatappareng
+
+	destroy_if_invalid_heir = yes
+	no_automatic_claims = yes
+
+	dlc_feature = roads_to_power
+	ai_primary_priority = { add = -1000 }
+}
+
+d_laamp_sbs_lilim = {
+	color = { 140 40 80 }
+	definite_form = yes
+	ruler_uses_title_name = no
+	landless = yes
+	require_landless = yes
+
+	capital = c_daura
+
+	destroy_if_invalid_heir = yes
+	no_automatic_claims = yes
+
+	dlc_feature = roads_to_power
+	ai_primary_priority = { add = -1000 }
 }

@@ -229,10 +229,6 @@ sbs_ask_for_become_lesser_demon_interaction = {
 				use_hook = scope:recipient
 			}
 			if = {
-				limit = { scope:demand_conversion = yes }
-				set_character_faith = scope:recipient.faith
-			}
-			if = {
 				limit = { is_female = yes }
 				add_trait = sbs_lesser_succubus
 				sbs_mind_break_effect = yes
@@ -261,6 +257,10 @@ sbs_ask_for_become_lesser_demon_interaction = {
 				limit = { scope:favor = yes }
 				add_hook = { target = scope:actor type = favor_hook }
 			}
+		}
+		if = {
+			limit = { scope:demand_conversion = yes }
+			scope:actor = { set_character_faith = scope:recipient.faith }
 		}
 	}
 	ai_accept = {

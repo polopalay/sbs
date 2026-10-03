@@ -14,8 +14,8 @@
  sbs_devils_gift_failure_toast: "The Devil's Gift Fails"
 
  sbs_ritual_easy_modifier: "Simple Ritual"
- sbs_ritual_easy_modifier_desc: "A simple ritual: about 1 month and +60 fixed success chance."
+ sbs_ritual_easy_modifier_desc: "A simple ritual: about 1 month, +60 fixed success chance, and a base cost of 5 magic."
  sbs_ritual_medium_modifier: "Advanced Ritual"
- sbs_ritual_medium_modifier_desc: "An advanced ritual: about 2 months and +40 fixed success chance."
+ sbs_ritual_medium_modifier_desc: "An advanced ritual: about 2 months, +40 fixed success chance, and a base cost of 10 magic."
  sbs_ritual_hard_modifier: "Difficult Ritual"
- sbs_ritual_hard_modifier_desc: "A difficult ritual: about 3 months and +20 fixed success chance."
+ sbs_ritual_hard_modifier_desc: "A difficult ritual: about 3 months, +20 fixed success chance, and a base cost of 15 magic."

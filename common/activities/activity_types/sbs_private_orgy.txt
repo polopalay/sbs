@@ -2,10 +2,10 @@ sbs_private_orgy = {
 	is_shown = {
 		is_ruler = yes
 		is_available_adult = yes
-		faith = {
-			has_doctrine_parameter = adultery_female_accepted
-			has_doctrine_parameter = adultery_male_accepted
-			has_doctrine_parameter = carn_prostitution_accepted
+		rite = {
+			rite_has_parameter = adultery_female_accepted
+			rite_has_parameter = adultery_male_accepted
+			rite_has_parameter = carn_prostitution_accepted
 		}
 		has_std_trigger = no
 	}
@@ -13,10 +13,10 @@ sbs_private_orgy = {
 	can_start_showing_failures_only = {
 		is_ruler = yes
 		is_available_adult = yes
-		faith = {
-			has_doctrine_parameter = adultery_female_accepted
-			has_doctrine_parameter = adultery_male_accepted
-			has_doctrine_parameter = carn_prostitution_accepted
+		rite = {
+			rite_has_parameter = adultery_female_accepted
+			rite_has_parameter = adultery_male_accepted
+			rite_has_parameter = carn_prostitution_accepted
 		}
 		NOT = { is_activity_type_on_cooldown = sbs_private_orgy }
 	}
@@ -26,10 +26,10 @@ sbs_private_orgy = {
 			is_alive = yes
 			is_ruler = yes
 			is_adult = yes
-			faith = {
-				has_doctrine_parameter = adultery_female_accepted
-				has_doctrine_parameter = adultery_male_accepted
-				has_doctrine_parameter = carn_prostitution_accepted
+			rite = {
+				rite_has_parameter = adultery_female_accepted
+				rite_has_parameter = adultery_male_accepted
+				rite_has_parameter = carn_prostitution_accepted
 			}
 		}
 		# Any unlanded ruler can only host the outdoor version.

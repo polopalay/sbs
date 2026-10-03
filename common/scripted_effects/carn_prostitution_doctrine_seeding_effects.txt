@@ -12,11 +12,21 @@ carn_seed_prostitution_doctrines_effect = {
 			}
 		}
 		if = {
-			limit = { OR = { has_doctrine_parameter = adultery_female_crime has_doctrine_parameter = adultery_male_crime } }
+			limit = {
+				OR = {
+					main_rite = { rite_has_parameter = adultery_female_crime }
+					main_rite = { rite_has_parameter = adultery_male_crime }
+				}
+			}
 			add_doctrine = carn_doctrine_prostitution_crime
 		}
 		else_if = {
-			limit = { OR = { has_doctrine_parameter = adultery_male_shunned has_doctrine_parameter = adultery_female_shunned } }
+			limit = {
+				OR = {
+					main_rite = { rite_has_parameter = adultery_male_shunned }
+					main_rite = { rite_has_parameter = adultery_female_shunned }
+				}
+			}
 			add_doctrine = carn_doctrine_prostitution_shunned
 		}
 		else = {

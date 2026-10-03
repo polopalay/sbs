@@ -1,6 +1,6 @@
-﻿puppet = {
+﻿sbs_puppet = {
 	texture = "gfx/interface/icons/traits/possessed_1.dds"
-	alias = { puppets puppet_possessive puppets_possessive }
+	alias = { sbs_puppets sbs_puppet_possessive sbs_puppets_possessive }
 	parent = relation
 }
 

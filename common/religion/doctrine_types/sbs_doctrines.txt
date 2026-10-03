@@ -1,4 +1,7 @@
-carn_doctrine_same_slavery_crime = {
+﻿carn_doctrine_same_slavery_crime = {
+	doctrine_group_type = carn_doctrine_same_slavery
+	index = 0
+	divergence = 0
 	piety_cost = {
 		value = faith_doctrine_cost_mid
 		if = {
@@ -16,6 +19,9 @@ carn_doctrine_same_slavery_crime = {
 }
 
 carn_doctrine_same_slavery_shunned = {
+	doctrine_group_type = carn_doctrine_same_slavery
+	index = 1
+	divergence = 5
 	piety_cost = {
 		value = faith_doctrine_cost_mid
 		if = {
@@ -29,6 +35,9 @@ carn_doctrine_same_slavery_shunned = {
 }
 
 carn_doctrine_same_slavery_accepted = {
+	doctrine_group_type = carn_doctrine_same_slavery
+	index = 2
+	divergence = 15
 	piety_cost = {
 		value = faith_doctrine_cost_mid
 		if = {
@@ -46,6 +55,9 @@ carn_doctrine_same_slavery_accepted = {
 }
 
 carn_doctrine_other_slavery_crime = {
+	doctrine_group_type = carn_doctrine_other_slavery
+	index = 0
+	divergence = 0
 	piety_cost = {
 		value = faith_doctrine_cost_mid
 		if = {
@@ -63,6 +75,9 @@ carn_doctrine_other_slavery_crime = {
 }
 
 carn_doctrine_other_slavery_shunned = {
+	doctrine_group_type = carn_doctrine_other_slavery
+	index = 1
+	divergence = 5
 	piety_cost = {
 		value = faith_doctrine_cost_mid
 		if = {
@@ -76,6 +91,9 @@ carn_doctrine_other_slavery_shunned = {
 }
 
 carn_doctrine_other_slavery_accepted = {
+	doctrine_group_type = carn_doctrine_other_slavery
+	index = 2
+	divergence = 15
 	piety_cost = {
 		value = faith_doctrine_cost_mid
 		if = {
@@ -93,6 +111,9 @@ carn_doctrine_other_slavery_accepted = {
 }
 
 carn_doctrine_prostitution_crime = {
+	doctrine_group_type = carn_doctrine_prostitution
+	index = 0
+	divergence = 0
 	piety_cost = {
 		value = faith_doctrine_cost_mid
 		if = {
@@ -114,6 +135,9 @@ carn_doctrine_prostitution_crime = {
 }
 
 carn_doctrine_prostitution_shunned = {
+	doctrine_group_type = carn_doctrine_prostitution
+	index = 1
+	divergence = 5
 	piety_cost = {
 		value = faith_doctrine_cost_mid
 		if = {
@@ -131,6 +155,9 @@ carn_doctrine_prostitution_shunned = {
 }
 
 carn_doctrine_prostitution_accepted = {
+	doctrine_group_type = carn_doctrine_prostitution
+	index = 2
+	divergence = 15
 	can_pick = {
 		custom_description = {
 			text = incompatible_with_crimes_trigger
@@ -158,6 +185,9 @@ carn_doctrine_prostitution_accepted = {
 }
 
 carn_doctrine_prostitution_virtuous = {
+	doctrine_group_type = carn_doctrine_prostitution
+	index = 3
+	divergence = 20
 	can_pick = {
 		custom_description = {
 			text = incompatible_with_crimes_trigger
@@ -166,7 +196,7 @@ carn_doctrine_prostitution_virtuous = {
 				doctrine:doctrine_homosexuality_crime = { is_in_list = selected_doctrines }
 				doctrine:doctrine_adultery_men_crime = { is_in_list = selected_doctrines }
 			}
-			doctrine_deviancy_virtuous = { is_in_list = selected_doctrines }
+			doctrine:doctrine_deviancy_virtuous = { is_in_list = selected_doctrines }
 		}
 	}
 	piety_cost = {
