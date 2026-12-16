@@ -1,7 +1,0 @@
-﻿l_german:
- puppet: "[sbs_puppet|El]"
- relation_puppet: "Puppe"
- relation_puppet_possessive: "der Puppe"
- master: "[master|El]"
- relation_master: "Meister"
- relation_master_possessive: "des Meisters"

@@ -1947,7 +1947,7 @@ types PortraitTypes
 		name = "tutorial_highlight_bottom_left_portrait_button"
 		visible = "[Not(GetVariableSystem.Exists( 'lifestyle_open' ))]"
 		# Custom: full-body HUD portrait; taller viewport shows down to the thighs.
-		size = { 292 520 }
+		size = { 350 520 }
 
 		gfxtype = portraitbuttongfx
 		shaderfile = "gfx/FX/jomini/gui_portrait.shader"
@@ -2000,7 +2000,7 @@ types PortraitTypes
 		clicksound = "event:/SFX/UI/Character/sfx_ui_character_portrait_select"
 		oversound = "event:/SFX/UI/Character/sfx_ui_character_portrait_pointer_over"
 
-		portrait_texture = "[Character.GetAnimatedPortrait('environment_hud', 'camera_body', 'idle', PdxGetWidgetScreenSize(PdxGuiWidget.Self))]"
+		portrait_texture = "[Character.GetAnimatedPortrait('environment_hud', 'camera_hud_thigh', 'idle', PdxGetWidgetScreenSize(PdxGuiWidget.Self))]"
 		background_texture = "gfx/portraits/portrait_transparent.dds"
 		texture = "gfx/portraits/portrait_transparent.dds"
 		mask = "gfx/portraits/portrait_mask_blank.dds"
@@ -2237,6 +2237,7 @@ types PortraitTypes
 			spriteborder = { 20 20 }
 			margin = { 3 1 }
 			texture_density = 2
+			block "opinion_bg_alpha" {}
 		}
 
 		block "schism_stance" {}
@@ -2267,7 +2268,9 @@ types PortraitTypes
 			max_width = 45
 			align = nobaseline
 			margin = { 3 0 }
-			tooltipwidget = character_opinion_tooltip
+			block "opinion_tooltip" {
+				tooltipwidget = character_opinion_tooltip
+			}
 			using = tooltip_es
 			default_format = "#true_white"
 
@@ -2601,6 +2604,54 @@ types PortraitTypes
 					}
 				}
 
+				flowcontainer = {
+					visible = "[And( HasDlcFeature( 'silk_and_silver' ), GetSituation( 'guelph_ghibelline' ).IsParticipant( Character.Self ) )]"
+					ignoreinvisible = yes
+					direction = vertical
+					datacontext = "[Character]"
+					datacontext = "[GetSituation('guelph_ghibelline')]"
+
+					icon = {
+						name = "guelph_leader"
+						visible = "[ObjectsEqual( Situation.GetParticipantGroupByCharacter( Character.Self ), Situation.GetTopParticipantGroupByKey( 'guelph_leader' ).Self )]"
+						size = { 14 14 }
+
+						texture = "gfx/interface/icons/portraits/guelph_leader_small.dds"
+
+						tooltip = "FRAME_GUELPH_LEADER"
+					}
+
+					icon = {
+						name = "guelph_member"
+						visible = "[ObjectsEqual( Situation.GetParticipantGroupByCharacter( Character.Self ), Situation.GetTopParticipantGroupByKey( 'guelph_member' ).Self )]"
+						size = { 14 14 }
+
+						texture = "gfx/interface/icons/portraits/guelph_member_small.dds"
+
+						tooltip = "FRAME_GUELPH_MEMBER"
+					}
+
+					icon = {
+						name = "ghibelline_leader"
+						visible = "[ObjectsEqual( Situation.GetParticipantGroupByCharacter( Character.Self ), Situation.GetTopParticipantGroupByKey( 'ghibelline_leader' ).Self )]"
+						size = { 14 14 }
+
+						texture = "gfx/interface/icons/portraits/ghibelline_leader_small.dds"
+
+						tooltip = "FRAME_GHIBELLINE_LEADER"
+					}
+
+					icon = {
+						name = "ghibelline_member"
+						visible = "[ObjectsEqual( Situation.GetParticipantGroupByCharacter( Character.Self ), Situation.GetTopParticipantGroupByKey( 'ghibelline_member' ).Self )]"
+						size = { 14 14 }
+
+						texture = "gfx/interface/icons/portraits/ghibelline_member_small.dds"
+
+						tooltip = "FRAME_GHIBELLINE_MEMBER"
+					}
+				}
+
 				icon = {
 					name = "unpredictable_small"
 					visible = "[Character.IsOtherPlayer]"
@@ -2669,6 +2720,7 @@ types PortraitTypes
 	type portrait_status_icons = flowcontainer {
 		ignoreinvisible = yes
 		visible = "[Character.IsValid]"
+		visible_at_creation = no
 
 		block "direction"
 		{
@@ -2838,6 +2890,8 @@ types PortraitTypes
 			}
 
 			container_dynastic_cycle_group_icons = {}
+
+			container_guelph_ghibelline_group_icons = {}
 
 			icon = {
 				name = "unpredictable"
@@ -3434,6 +3488,54 @@ types portrait_icons
 				tooltip = "FRAME_UNDECIDED_MOVEMENT"
 			}
 		}
+	}
+
+	type container_guelph_ghibelline_group_icons = container {
+		name = "container_guelph_ghibelline_group_icons"
+		visible = "[And( HasDlcFeature( 'silk_and_silver' ), GetSituation( 'guelph_ghibelline' ).IsParticipant( Character.Self ) )]"
+		datacontext = "[Character]"
+		datacontext = "[GetSituation('guelph_ghibelline')]"
+		ignoreinvisible = yes
+
+		icon = {
+			name = "guelph_leader"
+			visible = "[ObjectsEqual( Situation.GetParticipantGroupByCharacter( Character.Self ), Situation.GetTopParticipantGroupByKey( 'guelph_leader' ).Self )]"
+			size = { 20 20 }
+
+			texture = "gfx/interface/icons/portraits/guelph_leader.dds"
+
+			tooltip = "FRAME_GUELPH_LEADER"
+		}
+
+		icon = {
+			name = "guelph_member"
+			visible = "[ObjectsEqual( Situation.GetParticipantGroupByCharacter( Character.Self ), Situation.GetTopParticipantGroupByKey( 'guelph_member' ).Self )]"
+			size = { 20 20 }
+
+			texture = "gfx/interface/icons/portraits/guelph_member.dds"
+
+			tooltip = "FRAME_GUELPH_MEMBER"
+		}
+
+		icon = {
+			name = "ghibelline_leader"
+			visible = "[ObjectsEqual( Situation.GetParticipantGroupByCharacter( Character.Self ), Situation.GetTopParticipantGroupByKey( 'ghibelline_leader' ).Self )]"
+			size = { 20 20 }
+
+			texture = "gfx/interface/icons/portraits/ghibelline_leader.dds"
+
+			tooltip = "FRAME_GHIBELLINE_LEADER"
+		}
+
+		icon = {
+			name = "ghibelline_member"
+			visible = "[ObjectsEqual( Situation.GetParticipantGroupByCharacter( Character.Self ), Situation.GetTopParticipantGroupByKey( 'ghibelline_member' ).Self )]"
+			size = { 20 20 }
+
+			texture = "gfx/interface/icons/portraits/ghibelline_member.dds"
+
+			tooltip = "FRAME_GHIBELLINE_MEMBER"
+		}	
 	}
 }
 

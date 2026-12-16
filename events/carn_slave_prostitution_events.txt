@@ -1,4 +1,4 @@
-namespace = carn_slave_prostitution
+﻿namespace = carn_slave_prostitution
 
 carn_slave_prostitution.0001 = {
 	hidden = yes
@@ -28,6 +28,7 @@ carn_slave_prostitution.0001 = {
 				is_female = no
 				is_adult = yes
 				NOT = { is_close_or_extended_family_of = scope:slave }
+				has_std_trigger = no
 			}
 			weight = {
 				base = 1

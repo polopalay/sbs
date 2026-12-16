@@ -1,4 +1,4 @@
-carnx_enslaved_memory = {
+﻿carnx_enslaved_memory = {
 	categories = { negative prison }
 	icon = "prison.dds"
 	description = {

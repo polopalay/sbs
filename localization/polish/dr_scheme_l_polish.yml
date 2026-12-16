@@ -1,0 +1,21 @@
+﻿l_polish:
+ dr_devils_curse: "Klątwa Diabła"
+ dr_devils_curse_action: "Przeklnij"
+ dr_devils_curse_desc_general: "Odpraw demoniczny rytuał, by nałożyć wybraną klątwę na cel. Intryga określa szansę sukcesu."
+ dr_devils_curse_success_desc: "W razie sukcesu wybrana klątwa spada na cel."
+ dr_devils_curse_success_toast: "Klątwa Diabła się powiodła"
+ dr_devils_curse_failure_toast: "Klątwa Diabła zawiodła"
+
+ dr_devils_gift: "Dar Diabła"
+ dr_devils_gift_action: "Obdarz Darem Diabła"
+ dr_devils_gift_desc_general: "Odpraw demoniczny rytuał, by obdarzyć cel wybranym darem. Wykształcenie określa szansę sukcesu."
+ dr_devils_gift_success_desc: "W razie sukcesu wybrany dar zostaje udzielony celowi."
+ dr_devils_gift_success_toast: "Dar Diabła się powiódł"
+ dr_devils_gift_failure_toast: "Dar Diabła zawiódł"
+
+ dr_ritual_easy_modifier: "Prosty rytuał"
+ dr_ritual_easy_modifier_desc: "Prosty rytuał: około 1 miesiąca, +60 stałej szansy powodzenia i podstawowy koszt 5 magii."
+ dr_ritual_medium_modifier: "Zaawansowany rytuał"
+ dr_ritual_medium_modifier_desc: "Zaawansowany rytuał: około 2 miesięcy, +40 stałej szansy powodzenia i podstawowy koszt 10 magii."
+ dr_ritual_hard_modifier: "Trudny rytuał"
+ dr_ritual_hard_modifier_desc: "Trudny rytuał: około 3 miesięcy, +20 stałej szansy powodzenia i podstawowy koszt 15 magii."

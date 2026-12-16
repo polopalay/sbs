@@ -1,4 +1,4 @@
-stress_loss_rakish_decision = { #by Linnéa Thimrén
+﻿stress_loss_rakish_decision = { #by Linnéa Thimrén
 	picture = {
 		reference = "gfx/interface/illustrations/decisions/decision_recruitment.dds"
 	}
@@ -42,14 +42,11 @@ stress_loss_rakish_decision = { #by Linnéa Thimrén
 
 	effect = {
 		random_living_character = {
-			weight = {
-				base = 1
-				modifier = { in_diplomatic_range = root add = 1000 }
-			}
 			limit = { root = { is_attracted_to_gender_of = prev } NOT = { this = root } carn_is_working_as_prostitute_trigger = yes }
 			save_scope_as = prostitute
 			weight = {
 				base = 1
+				modifier = { in_diplomatic_range = root add = 1000 }
 				modifier = {
 					is_spouse_of = root
 					add = -20

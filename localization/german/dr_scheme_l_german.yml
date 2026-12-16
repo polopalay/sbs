@@ -1,0 +1,21 @@
+﻿l_german:
+ dr_devils_curse: "Fluch des Teufels"
+ dr_devils_curse_action: "Verfluchen"
+ dr_devils_curse_desc_general: "Ein dämonisches Ritual vollziehen, um den gewählten Fluch auf das Ziel zu legen. Eure Intrige bestimmt die Erfolgschance."
+ dr_devils_curse_success_desc: "Bei Erfolg wird der gewählte Fluch auf das Ziel gelegt."
+ dr_devils_curse_success_toast: "Der Fluch des Teufels gelingt"
+ dr_devils_curse_failure_toast: "Der Fluch des Teufels misslingt"
+
+ dr_devils_gift: "Gabe des Teufels"
+ dr_devils_gift_action: "Eine Gabe des Teufels gewähren an"
+ dr_devils_gift_desc_general: "Ein dämonisches Ritual vollziehen, um die gewählte Gabe zu verleihen. Eure Bildung bestimmt die Erfolgschance."
+ dr_devils_gift_success_desc: "Bei Erfolg wird die gewählte Gabe dem Ziel verliehen."
+ dr_devils_gift_success_toast: "Die Gabe des Teufels gelingt"
+ dr_devils_gift_failure_toast: "Die Gabe des Teufels misslingt"
+
+ dr_ritual_easy_modifier: "Einfaches Ritual"
+ dr_ritual_easy_modifier_desc: "Einfaches Ritual: etwa 1 Monat, +60 feste Erfolgschance und Grundkosten von 5 Magie."
+ dr_ritual_medium_modifier: "Fortgeschrittenes Ritual"
+ dr_ritual_medium_modifier_desc: "Fortgeschrittenes Ritual: etwa 2 Monate, +40 feste Erfolgschance und Grundkosten von 10 Magie."
+ dr_ritual_hard_modifier: "Schwieriges Ritual"
+ dr_ritual_hard_modifier_desc: "Schwieriges Ritual: etwa 3 Monate, +20 feste Erfolgschance und Grundkosten von 15 Magie."

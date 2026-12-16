@@ -1,4 +1,4 @@
-namespace = carn_slave
+﻿namespace = carn_slave
 
 # 0001. You have been enslaved
 carn_slave.0001 = {
@@ -61,7 +61,10 @@ carn_slave.0003 = {
 			scope:owner = {
 				set_relation_slave = scope:child
 				scope:child = {
-					set_relation_slave_owner = prev
+					if = {
+						limit = { NOT = { has_relation_slave_owner = prev } }
+						set_relation_slave_owner = prev
+					}
 				}
 				add_courtier = scope:child
 			}
@@ -79,8 +82,11 @@ carn_slave.0004 = {
 	trigger = {
 		is_ruler = no
 		has_trait = slave
+		exists = scope:old_employer
 		has_relation_slave_owner = scope:old_employer
 		is_alive = yes
+		NOT = { is_courtier_of = scope:old_employer }
+		scope:old_employer = { is_ruler = yes }
 	}
 
 	immediate = {
@@ -135,6 +141,7 @@ carn_slave.0006 = {
 				is_female = no
 				is_adult = yes
 				NOT = { is_close_or_extended_family_of = scope:slave }
+				has_std_trigger = no
 			}
 			weight = {
 				base = 1

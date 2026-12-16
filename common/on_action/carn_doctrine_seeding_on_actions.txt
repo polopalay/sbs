@@ -1,4 +1,4 @@
-on_game_start_after_lobby = {
+﻿on_game_start_after_lobby = {
   events = {
     carn_slavery_doctrine_seeding.0001
 	carn_prostitution_doctrine_seeding.0001

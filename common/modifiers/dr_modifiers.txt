@@ -1,0 +1,97 @@
+﻿dr_buff = {
+	icon = souls_positive
+	life_expectancy = 10
+	years_of_fertility = 10
+	stacking = yes
+}
+
+dr_debuff = {
+	icon = souls_negative
+	life_expectancy = -10
+	years_of_fertility = -10
+	stacking = yes
+}
+
+dr_true_form = {
+	icon = souls_positive
+	tyranny_gain_mult = 1.3
+	tyranny_loss_mult = -1.3
+	dread_gain_mult = 1.3
+	dread_decay_mult = -1.3
+	stress_loss_mult = -0.13
+	stress_gain_mult = 0.13
+	dread_baseline_add = 666
+	life_expectancy = 100
+	years_of_fertility = 100
+}
+
+dr_seal = {
+	icon = souls_negative
+	health = 3
+	negate_health_penalty_add = 3
+	life_expectancy = 666
+	years_of_fertility = 666
+	diplomacy = -100
+	martial = -100
+	stewardship = -100
+	intrigue = -100
+	learning = -100
+	prowess = -100
+	hostile_scheme_phase_duration_add = -666
+	enemy_hostile_scheme_phase_duration_add = 666
+	enemy_personal_scheme_success_chance_add = -666
+	monthly_prestige_gain_mult = -1
+	monthly_piety_gain_mult = -1
+	legitimacy_gain_mult = -1
+	monthly_income_mult = -1
+}
+
+dr_generals = {
+	icon = souls_positive
+	health = 3
+	negate_health_penalty_add = 3
+	life_expectancy = 44
+	years_of_fertility = 44
+	martial = 1
+	prowess = 44
+	movement_speed = 1.3
+	retreat_losses = -1.3
+	embarkation_cost_mult = -1.3
+	naval_movement_speed_mult = 1.3
+	siege_phase_time = -1.3
+	siege_morale_loss = 1.3
+	hard_casualty_modifier = -1.3
+	supply_duration = 1.3
+	supply_limit_mult = 1.3
+}
+
+dr_ritual_easy_modifier = {
+	scheme_success_chance = 60
+}
+
+dr_ritual_medium_modifier = {
+	scheme_success_chance = 40
+	scheme_phase_duration = 30
+}
+
+dr_ritual_hard_modifier = {
+	scheme_success_chance = 20
+	scheme_phase_duration = 60
+}
+
+dr_essence_seal = {
+	icon = health_negative
+	fertility = -0.1
+	stress_gain_mult = 0.1
+}
+
+dr_herbal_route_safety = {
+	icon = travel_safety_positive
+	travel_safety = 10
+}
+
+
+rejected_from_marriage_bed_modifier = {
+	icon = health_negative
+	fertility = -1
+}

@@ -1,4 +1,4 @@
-had_sex_with_effect = {
+﻿had_sex_with_effect = {
 	save_scope_as = had_sex_root_character
 	$CHARACTER$ = { save_scope_as = had_sex_with_effect_partner }
 
@@ -382,17 +382,6 @@ had_sex_with_effect = {
 	# Achievements
 	fp2_had_friend_with_benefits = yes # FP2 History's Best Friend
 	ce3_papal_bull_check_effect = yes # CE3 Papal Bull
-
-	# Succubus System: during a Private Orgy, a Witch/Demon can harvest vitality.
-	# Keep this centralized so every orgy option that uses had_sex_with_effect participates.
-	if = {
-		limit = {
-			scope:had_sex_root_character = { has_character_flag = sbs_orgy_active sbs_is_magic_user_trigger = yes }
-			scope:had_sex_with_effect_partner = { NOT = { has_character_modifier = sbs_essence_seal } }
-		}
-		scope:had_sex_root_character = { sbs_refill_essence_vessel_effect = yes }
-		scope:had_sex_with_effect_partner = { add_character_modifier = { modifier = sbs_essence_seal years = 1 } }
-	}
 
 	save_scope_as = carn_sex_player
 	$CHARACTER$ = { save_scope_as = carn_sex_partner }

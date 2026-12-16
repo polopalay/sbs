@@ -201,7 +201,7 @@ prostitute_effect = {
 				modifier = { any_secret = { is_known_by = scope:had_sex_root_character type = secret_prostitute } add = -100 }
 				modifier = { any_secret = { type = secret_prostitute count = 0 } add = -100 }
 				random_secret = {
-					limit = { type = secret_prostitute }
+					limit = { secret_type = secret_prostitute }
 					reveal_to = scope:had_sex_root_character
 				}
 			}

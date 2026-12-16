@@ -1,4 +1,4 @@
-namespace = carn_prostitution_doctrine_seeding
+﻿namespace = carn_prostitution_doctrine_seeding
 
 # Event chain for seeding default religions with prostitution doctrines
 # 0001. Activate the game rule effect for default prostitution religious doctrines
@@ -27,10 +27,11 @@ carn_prostitution_doctrine_seeding.0001 = {
 #
 
 carn_prostitution_doctrine_seeding.0002 = {
+	scope = faith
 	hidden = yes
 
 	immediate = {
-		root.faith = {
+		root = {
 			carn_seed_prostitution_doctrines_effect = yes
 		}
 	}

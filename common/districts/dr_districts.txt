@@ -1,0 +1,51 @@
+﻿dr_brothel_district = {
+	primary_building = brothel1
+
+	background = {
+		reference = "gfx/interface/illustrations/event_scenes/councilchamber.dds"
+	}
+
+	type = duchy_capital
+	can_be_replaced = yes
+
+	is_enabled = {
+		can_have_duchy_capital_building_trigger = yes
+	}
+
+	can_construct_potential = {
+		scope:holder = {
+			OR = {
+				has_trait_with_flag = dr_demon_trait
+				has_trait = lustful
+				has_trait = rakish
+				has_trait = deviant
+			}
+		}
+	}
+}
+
+dr_alchemy_district = {
+	primary_building = alchemy1
+
+	background = {
+		reference = "gfx/interface/illustrations/event_scenes/councilchamber.dds"
+	}
+
+	type = duchy_capital
+	can_be_replaced = yes
+
+	is_enabled = {
+		can_have_duchy_capital_building_trigger = yes
+	}
+
+	can_construct_potential = {
+		scope:holder = {
+			OR = {
+				has_trait_with_flag = dr_demon_trait
+				has_trait = witch
+				any_secret = { type = secret_witch }
+			}
+		}
+	}
+}
+

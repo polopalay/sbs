@@ -1,0 +1,29 @@
+﻿666666 = {
+	name = "trait_dr_succubus_neutral"
+	culture = "dr_demonic"
+}
+
+777777 = {
+	name = "k_violence"
+	culture = "dr_demonic"
+}
+
+888888 = {
+	name = "k_nature"
+	culture = "dr_demonic"
+}
+
+999999 = {
+	name = "k_greedy"
+	culture = "dr_demonic"
+}
+
+12121212 = {
+	name = "d_darc"
+	culture = "french"
+}
+
+42424242 = {
+	name = "benincasa"
+	culture = "italian"
+}

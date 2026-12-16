@@ -1,0 +1,21 @@
+﻿l_japanese:
+ dr_devils_curse: "悪魔の呪い"
+ dr_devils_curse_action: "呪う"
+ dr_devils_curse_desc_general: "選んだ呪いを対象にかける悪魔の儀式を行う。成功の可否は陰謀スキルに左右される。"
+ dr_devils_curse_success_desc: "成功すれば、選んだ呪いが対象に付与される。"
+ dr_devils_curse_success_toast: "悪魔の呪いが成功した"
+ dr_devils_curse_failure_toast: "悪魔の呪いは失敗した"
+
+ dr_devils_gift: "悪魔の賜物"
+ dr_devils_gift_action: "に悪魔の賜物を授ける"
+ dr_devils_gift_desc_general: "選んだ賜物を対象に授ける悪魔の儀式を行う。成功の可否は学識スキルに左右される。"
+ dr_devils_gift_success_desc: "成功すれば、選んだ賜物が対象に与えられる。"
+ dr_devils_gift_success_toast: "悪魔の賜物が成功した"
+ dr_devils_gift_failure_toast: "悪魔の賜物は失敗した"
+
+ dr_ritual_easy_modifier: "簡易儀式"
+ dr_ritual_easy_modifier_desc: "簡易儀式：約1か月、固定成功率+60、基本魔力コスト5。"
+ dr_ritual_medium_modifier: "高度な儀式"
+ dr_ritual_medium_modifier_desc: "上級儀式：約2か月、固定成功率+40、基本魔力コスト10。"
+ dr_ritual_hard_modifier: "難儀な儀式"
+ dr_ritual_hard_modifier_desc: "困難な儀式：約3か月、固定成功率+20、基本魔力コスト15。"

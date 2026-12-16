@@ -1,0 +1,416 @@
+﻿dr_outfit = {
+	usage = game
+	dr_1 = {
+		traits = { dr_lesser_succubus }
+		trigger = {
+			has_trait_xp = {
+				trait = dr_lesser_succubus
+				track = corruption
+				value < 50
+			}
+			has_trait_xp = {
+				trait = dr_lesser_succubus
+				track = loyalty
+				value < 33
+			}
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = add
+					gene = dr_womb
+					value = 1
+					template = womb_9
+				}
+			}
+		}
+	}
+	dr_2 = {
+		traits = { dr_lesser_succubus }
+		trigger = {
+			has_trait_xp = {
+				trait = dr_lesser_succubus
+				track = corruption
+				value >= 50
+			}
+			has_trait_xp = {
+				trait = dr_lesser_succubus
+				track = corruption
+				value < 100
+			}
+			has_trait_xp = {
+				trait = dr_lesser_succubus
+				track = loyalty
+				value < 33
+			}
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = add
+					gene = dr_womb
+					value = 1
+					template = womb_8
+				}
+			}
+		}
+	}
+	dr_3 = {
+		traits = { dr_lesser_succubus }
+		trigger = {
+			has_trait_xp = {
+				trait = dr_lesser_succubus
+				track = corruption
+				value = 100
+			}
+			has_trait_xp = {
+				trait = dr_lesser_succubus
+				track = loyalty
+				value < 33
+			}
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = add
+					gene = dr_womb
+					value = 1
+					template = womb_5
+				}
+			}
+		}
+	}
+	dr_4 = {
+		traits = { dr_lesser_succubus }
+		trigger = {
+			has_trait_xp = {
+				trait = dr_lesser_succubus
+				track = corruption
+				value < 50
+			}
+			has_trait_xp = {
+				trait = dr_lesser_succubus
+				track = loyalty
+				value >= 33
+			}
+			has_trait_xp = {
+				trait = dr_lesser_succubus
+				track = loyalty
+				value < 66
+			}
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = add
+					gene = dr_womb
+					value = 1
+					template = womb_2
+				}
+			}
+		}
+	}
+	dr_5 = {
+		traits = { dr_lesser_succubus }
+		trigger = {
+			has_trait_xp = {
+				trait = dr_lesser_succubus
+				track = corruption
+				value < 100
+			}
+			has_trait_xp = {
+				trait = dr_lesser_succubus
+				track = loyalty
+				value >= 66
+			}
+			has_trait_xp = {
+				trait = dr_lesser_succubus
+				track = loyalty
+				value < 100
+			}
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = add
+					gene = dr_womb
+					value = 1
+					template = womb_5
+				}
+			}
+		}
+	}
+	dr_6 = {
+		traits = { dr_lesser_succubus }
+		trigger = {
+			has_trait_xp = {
+				trait = dr_lesser_succubus
+				track = corruption
+				value < 100
+			}
+			has_trait_xp = {
+				trait = dr_lesser_succubus
+				track = loyalty
+				value = 100
+			}
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = add
+					gene = dr_womb
+					value = 1
+					template = womb_12
+				}
+			}
+		}
+	}
+	dr_7 = {
+		traits = { dr_lesser_succubus }
+		trigger = {
+			has_trait_xp = {
+				trait = dr_lesser_succubus
+				track = corruption
+				value >=50
+			}
+			has_trait_xp = {
+				trait = dr_lesser_succubus
+				track = loyalty
+				value >= 33
+			}
+			has_trait_xp = {
+				trait = dr_lesser_succubus
+				track = loyalty
+				value < 66
+			}
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = add
+					gene = dr_womb
+					value = 1
+					template = womb_10
+				}
+			}
+		}
+	}
+	dr_8 = {
+		traits = { dr_lesser_succubus }
+		trigger = {
+			has_trait_xp = {
+				trait = dr_lesser_succubus
+				track = corruption
+				value >=50
+			}
+			has_trait_xp = {
+				trait = dr_lesser_succubus
+				track = loyalty
+				value >= 66
+			}
+			has_trait_xp = {
+				trait = dr_lesser_succubus
+				track = loyalty
+				value < 100
+			}
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = add
+					gene = dr_womb
+					value = 1
+					template = womb_11
+				}
+			}
+		}
+	}
+	dr_9 = {
+		traits = { dr_lesser_succubus }
+		trigger = {
+			has_trait_xp = {
+				trait = dr_lesser_succubus
+				track = corruption
+				value = 100
+			}
+			has_trait_xp = {
+				trait = dr_lesser_succubus
+				track = loyalty
+				value >= 33
+			}
+			has_trait_xp = {
+				trait = dr_lesser_succubus
+				track = loyalty
+				value < 66
+			}
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = add
+					gene = dr_womb
+					value = 1
+					template = womb_15
+				}
+			}
+		}
+	}
+	dr_10 = {
+		traits = { dr_lesser_succubus }
+		trigger = {
+			has_trait_xp = {
+				trait = dr_lesser_succubus
+				track = corruption
+				value = 100
+			}
+			has_trait_xp = {
+				trait = dr_lesser_succubus
+				track = loyalty
+				value >= 66
+			}
+			has_trait_xp = {
+				trait = dr_lesser_succubus
+				track = loyalty
+				value < 100
+			}
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = add
+					gene = dr_womb
+					value = 1
+					template = womb_16
+				}
+			}
+		}
+	}
+	dr_11 = {
+		traits = { dr_lesser_succubus }
+		trigger = {
+			AND = {
+				has_trait_xp = { trait = dr_lesser_succubus track = corruption value = 100 }
+				has_trait_xp = { trait = dr_lesser_succubus track = loyalty value = 100 }
+			}
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = add
+					gene = dr_womb
+					value = 1
+					template = womb_6
+				}
+			}
+		}
+	}
+	dr_demon = {
+		traits = { dr_succubus }
+		trigger = {
+			is_female = yes
+			has_character_modifier = dr_true_form
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = add
+					gene = dr_womb
+					value = 1
+					template = womb_14
+				}
+			}
+		}
+	}
+	dr_true_demon = {
+		traits = { dr_true_demon }
+		trigger = {
+			is_female = yes
+			has_character_modifier = dr_true_form
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = add
+					gene = dr_womb
+					value = 1
+					template = womb_3
+				}
+			}
+		}
+	}
+}
+
+physical_traits_portrait_modifier = {
+	physical_1 = {
+		traits = { 
+			physique_good_1
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = modify
+					gene = gene_height
+					value = 0.025
+				}
+				morph = {
+					mode = modify
+					gene = gene_head_width
+					value = 0.025
+				}
+				morph = {
+					mode = modify
+					gene = gene_head_height
+					value = 0.025
+				}
+			}
+		}
+	}
+	physical_2 = {
+		traits = { 
+			physique_good_2
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = modify
+					gene = gene_height
+					value = 0.05
+				}
+				morph = {
+					mode = modify
+					gene = gene_head_width
+					value = 0.05
+				}
+				morph = {
+					mode = modify
+					gene = gene_head_height
+					value = 0.05
+				}
+			}
+		}
+	}
+	physical_3 = {
+		traits = { 
+			physique_good_3
+		}
+		dna_modifiers = {
+			human = {
+				morph = {
+					mode = modify
+					gene = gene_height
+					value = 0.1
+				}
+				morph = {
+					mode = modify
+					gene = gene_head_width
+					value = 0.1
+				}
+				morph = {
+					mode = modify
+					gene = gene_head_height
+					value = 0.1
+				}
+			}
+		}
+	}
+}

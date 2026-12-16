@@ -1,4 +1,4 @@
-action_can_offer_prostitute = {
+﻿action_can_offer_prostitute = {
 	priority = 1000
 	combine_into_one = yes
 

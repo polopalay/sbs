@@ -27,6 +27,7 @@
 	}
 	send_option = {
 		is_shown = {
+			exists = scope:secondary_recipient
 			scope:actor = { dynasty ?= { has_dynasty_perk = fp1_pillage_legacy_3 } }
 			scope:recipient ?= {
 				gold >= {
@@ -40,6 +41,7 @@
 	}
 	send_option = {
 		is_shown = {
+			exists = scope:secondary_recipient
 			scope:actor = {
 				OR = {
 					is_lowborn = yes

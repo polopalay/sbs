@@ -1,0 +1,214 @@
+﻿namespace = dr_herbal
+
+# Hidden dispatcher: three different encounters, one per week.
+dr_herbal.0001 = {
+	hidden = yes
+	type = activity_event
+	trigger = {
+		is_alive = yes
+		has_character_flag = dr_herbal_active
+		has_variable = dr_herbal_round
+		var:dr_herbal_round < 3
+	}
+	immediate = {
+		change_variable = { name = dr_herbal_round add = 1 }
+		if = {
+			limit = { var:dr_herbal_round < 3 }
+			trigger_event = { id = dr_herbal.0001 days = 7 }
+		}
+		random_list = {
+			10 = { trigger = { NOT = { has_character_flag = dr_herbal_seen_thorns } } add_character_flag = dr_herbal_seen_thorns trigger_event = dr_herbal.0100 }
+			10 = { trigger = { NOT = { has_character_flag = dr_herbal_seen_rat_king } } add_character_flag = dr_herbal_seen_rat_king trigger_event = dr_herbal.0200 }
+			10 = { trigger = { NOT = { has_character_flag = dr_herbal_seen_blood } } add_character_flag = dr_herbal_seen_blood trigger_event = dr_herbal.0300 }
+			10 = { trigger = { NOT = { has_character_flag = dr_herbal_seen_plant } } add_character_flag = dr_herbal_seen_plant trigger_event = dr_herbal.0400 }
+			10 = { trigger = { NOT = { has_character_flag = dr_herbal_seen_crow } } add_character_flag = dr_herbal_seen_crow trigger_event = dr_herbal.0500 }
+			10 = { trigger = { NOT = { has_character_flag = dr_herbal_seen_corpse } } add_character_flag = dr_herbal_seen_corpse trigger_event = dr_herbal.0600 }
+			3 = { trigger = { NOT = { has_character_flag = dr_herbal_seen_cave } } add_character_flag = dr_herbal_seen_cave trigger_event = dr_herbal.0700 }
+		}
+	}
+}
+
+dr_herbal.0100 = {
+	type = activity_event
+	title = dr_herbal.0100.t
+	desc = dr_herbal.0100.desc
+	theme = travel
+	override_background = { reference = wilderness_activity }
+	left_portrait = root
+	option = {
+		name = dr_herbal.0100.a
+		dr_refill_herbal_vessel_effect = yes
+		random = { chance = 25 add_trait = wounded_1 }
+	}
+	option = { name = dr_herbal.safe }
+}
+
+dr_herbal.0200 = {
+	type = activity_event
+	title = dr_herbal.0200.t
+	desc = dr_herbal.0200.desc
+	theme = travel
+	override_background = { reference = wilderness_activity }
+	left_portrait = root
+	option = {
+		name = dr_herbal.0200.a
+		dr_refill_herbal_vessel_effect = yes
+		if = {
+			limit = { NOT = { has_game_rule = epidemic_frequency_disabled } }
+			random = {
+				chance = 15
+				location = { create_epidemic_outbreak = { type = typhus intensity = minor } }
+			}
+		}
+	}
+	option = { name = dr_herbal.safe }
+}
+
+dr_herbal.0300 = {
+	type = activity_event
+	title = dr_herbal.0300.t
+	desc = dr_herbal.0300.desc
+	theme = diplomacy
+	override_background = { reference = wilderness_activity }
+	left_portrait = root
+	option = {
+		name = dr_herbal.0300.a
+		duel = {
+			skill = diplomacy
+			value = medium_skill_rating
+			60 = {
+				compare_modifier = { value = scope:duel_value multiplier = 3 min = -40 max = 40 }
+				desc = dr_herbal.0300.a.success
+				dr_refill_herbal_vessel_effect = yes
+			}
+			40 = {
+				compare_modifier = { value = scope:duel_value multiplier = -3 min = -40 max = 40 }
+				desc = dr_herbal.0300.a.failure
+			}
+		}
+	}
+	option = { name = dr_herbal.safe }
+}
+
+dr_herbal.0400 = {
+	type = activity_event
+	title = dr_herbal.0400.t
+	desc = dr_herbal.0400.desc
+	theme = learning
+	override_background = { reference = wilderness_activity }
+	left_portrait = root
+	immediate = {
+		random_courtier_or_guest = {
+			limit = { is_adult = yes is_alive = yes is_imprisoned = no this != root }
+			save_scope_as = dr_herbal_companion
+		}
+	}
+	option = {
+		name = dr_herbal.0400.a
+		random = { chance = 25 add_trait = ill }
+		duel = {
+			skill = learning
+			value = medium_skill_rating
+			60 = { compare_modifier = { value = scope:duel_value multiplier = 3 min = -40 max = 40 } desc = dr_herbal.0400.success dr_refill_herbal_vessel_effect = yes }
+			40 = { compare_modifier = { value = scope:duel_value multiplier = -3 min = -40 max = 40 } desc = dr_herbal.0400.failure }
+		}
+	}
+	option = {
+		name = dr_herbal.0400.b
+		trigger = { exists = scope:dr_herbal_companion }
+		scope:dr_herbal_companion = { random = { chance = 25 add_trait = ill } }
+		duel = {
+			skill = learning
+			value = medium_skill_rating
+			60 = { compare_modifier = { value = scope:duel_value multiplier = 3 min = -40 max = 40 } desc = dr_herbal.0400.success dr_refill_herbal_vessel_effect = yes }
+			40 = { compare_modifier = { value = scope:duel_value multiplier = -3 min = -40 max = 40 } desc = dr_herbal.0400.failure }
+		}
+	}
+	option = { name = dr_herbal.safe }
+}
+
+dr_herbal.0500 = {
+	type = activity_event
+	title = dr_herbal.0500.t
+	desc = dr_herbal.0500.desc
+	theme = travel
+	override_background = { reference = wilderness_activity }
+	left_portrait = root
+	option = {
+		name = dr_herbal.0500.a
+		dr_refill_herbal_vessel_effect = yes
+	}
+	option = { name = dr_herbal.safe }
+}
+
+dr_herbal.0600 = {
+	type = activity_event
+	title = dr_herbal.0600.t
+	desc = dr_herbal.0600.desc
+	theme = travel
+	override_background = { reference = wilderness_activity }
+	left_portrait = root
+	option = {
+		name = dr_herbal.0600.a
+		dr_refill_ritual_skull_effect = { AMOUNT = dr_cost_tier_1 }
+		scope:activity.activity_location.county = { change_county_control = -10 }
+	}
+	option = { name = dr_herbal.0600.b }
+}
+
+dr_herbal.0700 = {
+	type = activity_event
+	title = dr_herbal.0700.t
+	desc = dr_herbal.0700.desc
+	theme = travel
+	override_background = { reference = ep2_hunt_forest_cave }
+	left_portrait = root
+	immediate = {
+		random_courtier_or_guest = {
+			limit = { is_adult = yes is_alive = yes is_imprisoned = no this != root }
+			save_scope_as = dr_herbal_skull_helper
+		}
+	}
+	right_portrait = {
+		trigger = { exists = scope:dr_herbal_skull_helper }
+		character = scope:dr_herbal_skull_helper
+	}
+	option = {
+		name = dr_herbal.0700.a
+		duel = {
+			skill = prowess
+			value = medium_skill_rating
+			60 = {
+				compare_modifier = { value = scope:duel_value multiplier = 3 min = -40 max = 40 }
+				desc = dr_herbal.0700.a.success
+				dr_refill_ritual_skull_effect = { AMOUNT = 20 }
+			}
+			40 = {
+				compare_modifier = { value = scope:duel_value multiplier = -3 min = -40 max = 40 }
+				desc = dr_herbal.0700.a.failure
+				death = { death_reason = death_crushed }
+			}
+		}
+	}
+	option = {
+		name = dr_herbal.0700.b
+		trigger = { exists = scope:dr_herbal_skull_helper }
+		scope:dr_herbal_skull_helper = {
+			duel = {
+				skill = prowess
+				value = medium_skill_rating
+				60 = {
+					compare_modifier = { value = scope:duel_value multiplier = 3 min = -40 max = 40 }
+					desc = dr_herbal.0700.b.success
+					root = { dr_refill_ritual_skull_effect = { AMOUNT = 20 } }
+				}
+				40 = {
+					compare_modifier = { value = scope:duel_value multiplier = -3 min = -40 max = 40 }
+					desc = dr_herbal.0700.b.failure
+					death = { death_reason = death_crushed }
+				}
+			}
+		}
+	}
+	option = { name = dr_herbal.0700.c }
+}

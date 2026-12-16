@@ -1,182 +1,26 @@
-# Succubus System
+# Demonic Religion
 
-A dark fantasy demon progression system featuring traits, buildings, armies, interactions, and dynamic events centered around demonic evolution.
+Demonic Religion is a dark fantasy mod for Crusader Kings III, bringing infernal faiths, ancient demon rulers, demonic transformation, and ritual magic into medieval life.
 
-## Overview
+Follow the path of a Lesser Demon or Lesser Succubus, develop supernatural powers, and ascend to an immortal Demon or Succubus. The ancient True Demons—Lilith, Abaddon, Beelzebub, and Mammon—rule their own infernal faiths and can bring mortals into the demonic world.
 
-The **Succubus System** introduces a unique demon-based gameplay mechanic where characters can evolve through multiple demonic forms, unlock powerful abilities, and eventually achieve true immortality.
+## Infernal Faiths
 
-The system is built around:
+The demonic religion includes five faiths: Nature, Pleasure, Violence, Greedy, and Demonic. The first four have their own religious heads; Demonic has no religious head.
 
-* Demon evolution traits
-* Character interactions
-* Absorption mechanics
-* Trait progression tracks
-* Special events and decisions
-* Demonic armies and infrastructure
+## Features
 
----
+* **Demonic transformation and progression:** Become a Lesser Demon or Lesser Succubus through dealings with True Demons, develop trait experience, and unlock ascension and supernatural abilities.
+* **Ritual magic:** Use Devil's Gift and Devil's Curse schemes, with three ritual tiers, preparation, skill checks, and magical costs. Collect Herbal Vessels, Essence Vessels, and Ritual Skulls to support your magic.
+* **Herbal Expeditions:** Search the countryside for reagents through discoveries and dangerous encounters, including hidden remains and a rare golden skull deep inside a cave.
+* **Private Orgies:** Host gatherings with different sizes, venues, and guest lists, with relationship events and opportunities for magic users to harvest Essence.
+* **Devil's Puppets:** Bind characters through demonic deals and direct them using the game's puppet actions, when the required DLC is available.
+* **Saints and blessings:** Holy characters can heal, cleanse harmful traits, grant blessings, and oppose demonic influence.
+* **Slavery and prostitution:** Expanded slave interactions, prostitution mechanics, and a slave market with randomized offerings.
+* **Infernal infrastructure:** Brothels, alchemical buildings, demonic armies, Absorption, and appearance-changing powers support demonic play.
 
-# Demon Forms
+## Magic and Immortality
 
-There are four primary demon forms in the system:
+Witches can gain access to magic through reagents and alchemical infrastructure. Demonic characters also use trait progression to support their powers, while True Demons can cast without the normal magical infrastructure or costs.
 
-| Form            | Gender | Tier | Description                   |
-| --------------- | ------ | ---- | ----------------------------- |
-| Lesser Succubus | Female | Low  | Entry-level female demon form |
-| Succubus        | Female | Mid  | Advanced female demon form    |
-| Lesser Demon    | Male   | Low  | Entry-level male demon form   |
-| Demon           | Both   | High | Final ascended demon form     |
-
-## Final Form: Demon
-
-The **Demon** form is the ultimate evolution state.
-
-Requirements:
-
-* Can only evolve from:
-
-  * `Succubus`
-  * `Lesser Demon`
-* Must complete the full trait progression track
-* Additional hidden conditions may apply
-
-Benefits:
-
-* True immortality
-* Superior demonic abilities
-* Enhanced interactions and influence
-
----
-
-# Becoming a Demon
-
-There are two primary ways to acquire demon traits.
-
-## 1. Direct Interaction
-
-Characters may gain demon traits by interacting with existing demons.
-
-Possible requirements include:
-
-* Sharing the same religion
-* Sharing the same culture
-* Being related to the demon
-* Having a strong positive relationship
-* Holding a powerful title:
-
-  * King
-  * Emperor
-  * Other high-ranking rulers
-
-## 2. Female Event Path
-
-Female characters may become demons through special events if they:
-
-* Already possess the demon trait
-* Know the demon secret
-* Gain the trait through scripted events
-
----
-
-# Trait Progression System
-
-Each demon form contains a progression track powered by experience points.
-
-As the track advances:
-
-* Lifespan increases
-* Demonic abilities improve
-* New interactions become available
-* Evolution becomes possible
-
----
-
-# Absorption Mechanic
-
-All demons possess a unique interaction called:
-
-## Absorption
-
-Absorption allows demons to drain vitality from other characters to gain progression experience.
-
-### Lesser Demon Absorption
-
-Male demons (`Lesser Demon`) can absorb any character directly.
-
-Effects on victims:
-
-* Reduced lifespan
-* Reduced health
-
-### Female Demon Absorption
-
-Female demon forms require special conditions for absorption.
-
-Requirements:
-
-* Targets must possess compatible `"cum"` modifications
-* Usually obtained through prostitution-related mechanics
-
----
-
-# Lifespan & Immortality
-
-Demons are **not naturally immortal**.
-
-Base demon forms:
-
-* Can still die from old age
-* Gain additional lifespan through trait progression
-
-Only the final evolution:
-
-## Demon
-
-grants:
-
-* True immortality
-* Freedom from aging death
-
----
-
-# Features
-
-* Dynamic demon evolution
-* Trait-based progression
-* Character corruption systems
-* Demonic interactions
-* Unique event chains
-* Risk vs reward absorption mechanics
-* Immortality progression
-* Gender-specific evolution paths
-
----
-
-# Planned Content
-
-* Demonic buildings
-* Infernal armies
-* Religious corruption mechanics
-* Expanded events
-* Succession mechanics
-* Hybrid demon bloodlines
-* Custom decisions and schemes
-
----
-
-# Notes
-
-This system is designed for dark fantasy gameplay and focuses heavily on:
-
-* Character progression
-* Political manipulation
-* Corruption systems
-* Long-term immortal playstyles
-
-Balance is centered around:
-
-* High risk interactions
-* Gradual progression
-* Social requirements
-* Trait management
+Lesser forms develop through trait experience. Ascended Demons, Succubi, and True Demons have immortal traits.

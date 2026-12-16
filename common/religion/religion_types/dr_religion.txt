@@ -1,0 +1,216 @@
+﻿demonic_religion = {
+	religion_details = {
+		family = rf_pagan
+	}
+
+	pagan_roots = no
+
+	doctrine = pagan_hostility_doctrine
+
+	#Main Group
+	doctrine = doctrine_monotheist
+	doctrine = doctrine_spiritual_head
+	doctrine = doctrine_gender_equal
+	doctrine = doctrine_pluralism_righteous
+	doctrine = doctrine_theocracy_temporal
+
+	#Marriage
+	doctrine = doctrine_polygamy
+	doctrine = doctrine_divorce_approval
+	doctrine = doctrine_bastardry_none
+	doctrine = doctrine_consanguinity_unrestricted
+
+	#Crimes
+	doctrine = doctrine_homosexuality_accepted
+	doctrine = doctrine_adultery_men_accepted
+	doctrine = doctrine_adultery_women_accepted
+	doctrine = doctrine_kinslaying_accepted
+	doctrine = doctrine_deviancy_accepted
+	doctrine = doctrine_witchcraft_accepted
+	doctrine = carn_doctrine_same_slavery_shunned
+	doctrine = carn_doctrine_other_slavery_accepted
+	doctrine = carn_doctrine_prostitution_accepted
+
+	#Clerical Functions
+	doctrine = doctrine_clerical_function_recruitment
+	doctrine = doctrine_clerical_gender_either
+	doctrine = doctrine_clerical_marriage_allowed
+	doctrine = doctrine_clerical_succession_temporal_appointment
+	doctrine = doctrine_monasticism_absent
+	doctrine = doctrine_sacraments_absent
+
+	#Allow pilgrimages
+	doctrine = doctrine_pilgrimage_encouraged
+
+	#Funeral tradition
+	doctrine = doctrine_funeral_mummification
+	
+	#Coronation tradition
+	doctrine = doctrine_no_anointment
+
+	#Preservation
+	doctrine = doctrine_oral_storytelling
+
+	traits = {
+		virtues = { lustful deceitful sadistic }
+		sins = { chaste compassionate temperate }
+	}
+	custom_faith_icons = {
+		 custom_faith_1 custom_faith_2 custom_faith_3 custom_faith_4 custom_faith_5 custom_faith_6 custom_faith_7 custom_faith_8 custom_faith_9 custom_faith_10 dualism_custom_1 zoroastrian_custom_1 zoroastrian_custom_2 buddhism_custom_1 buddhism_custom_2 buddhism_custom_3 buddhism_custom_4 taoism_custom_1 yazidi_custom_1 sunni_custom_2 sunni_custom_3 sunni_custom_4 muhakkima_1 muhakkima_2 muhakkima_4 muhakkima_5 muhakkima_6 judaism_custom_1 custom_faith_fp1_fenrir custom_faith_fp1_irminsul custom_faith_fp1_jormungandr custom_faith_fp1_odins_ravens custom_faith_fp1_runestone_moon custom_faith_fp1_thors_hammer custom_faith_fp1_valknut custom_faith_fp1_yggdrasil custom_faith_boromian_circles custom_faith_lotus custom_faith_aum_tibetan custom_faith_pentagram custom_faith_pentagram_inverted custom_faith_burning_bush custom_faith_allah custom_faith_gankyil custom_faith_eye_of_providence custom_faith_dove custom_faith_ichthys custom_faith_lamb custom_faith_black_sheep custom_faith_ankh custom_faith_chi_rho custom_faith_hamsa custom_faith_cool_s custom_faith_magatama custom_faith_soto custom_faith_benzhuism
+	}
+
+	holy_order_maa = { dr_dark_amry }
+	localization = {
+		HighGodName = dr_high_god_name
+		HighGodName2 = dr_high_god_name_2
+		HighGodNamePossessive = dr_high_god_name_possessive
+		HighGodNameSheHe = CHARACTER_SHEHE_HE
+		HighGodHerselfHimself = CHARACTER_HIMSELF
+		HighGodHerHis = CHARACTER_HERHIS_HIS
+		HighGodNameAlternate = dr_high_god_name_alternate
+		HighGodNameAlternatePossessive = dr_high_god_name_alternate_possessive
+
+		CreatorName = dr_creator_god_name
+		CreatorNamePossessive = dr_creator_god_name_possessive
+		CreatorSheHe = CHARACTER_SHEHE_HE
+		CreatorHerHis = CHARACTER_HERHIS_HIS
+		CreatorHerHim = CHARACTER_HERHIM_HIM
+
+		HealthGodName = dr_health_god_name
+		HealthGodNamePossessive = dr_health_god_name_possessive
+		HealthGodSheHe = CHARACTER_SHEHE_HE
+		HealthGodHerHis = CHARACTER_HERHIS_HIS
+		HealthGodHerHim = CHARACTER_HERHIM_HIM
+
+		FertilityGodName = dr_fertility_god_name
+		FertilityGodNamePossessive = dr_fertility_god_name_possessive
+		FertilityGodSheHe = CHARACTER_SHEHE_HE
+		FertilityGodHerHis = CHARACTER_HERHIS_HIS
+		FertilityGodHerHim = CHARACTER_HERHIM_HIM
+
+		WealthGodName = dr_wealth_god_name
+		WealthGodNamePossessive = dr_wealth_god_name_possessive
+		WealthGodSheHe = CHARACTER_SHEHE_HE
+		WealthGodHerHis = CHARACTER_HERHIS_HIS
+		WealthGodHerHim = CHARACTER_HERHIM_HIM
+
+		HouseholdGodName = dr_household_god_name
+		HouseholdGodNamePossessive = dr_household_god_name_possessive
+		HouseholdGodSheHe = CHARACTER_SHEHE_HE
+		HouseholdGodHerHis = CHARACTER_HERHIS_HIS
+		HouseholdGodHerHim = CHARACTER_HERHIM_HIM
+
+		FateGodName = dr_fate_god_name
+		FateGodNamePossessive = dr_fate_god_name_possessive
+		FateGodSheHe = CHARACTER_SHEHE_HE
+		FateGodHerHis = CHARACTER_HERHIS_HIS
+		FateGodHerHim = CHARACTER_HERHIM_HIM
+
+		KnowledgeGodName = dr_knowledge_god_name
+		KnowledgeGodNamePossessive = dr_knowledge_god_name_possessive
+		KnowledgeGodSheHe = CHARACTER_SHEHE_HE
+		KnowledgeGodHerHis = CHARACTER_HERHIS_HIS
+		KnowledgeGodHerHim = CHARACTER_HERHIM_HIM
+
+		WarGodName = dr_war_god_name
+		WarGodNamePossessive = dr_war_god_name_possessive
+		WarGodSheHe = CHARACTER_SHEHE_HE
+		WarGodHerHis = CHARACTER_HERHIS_HIS
+		WarGodHerHim = CHARACTER_HERHIM_HIM
+
+		TricksterGodName = dr_trickster_god_name
+		TricksterGodNamePossessive = dr_trickster_god_name_possessive
+		TricksterGodSheHe = CHARACTER_SHEHE_HE
+		TricksterGodHerHis = CHARACTER_HERHIS_HIS
+		TricksterGodHerHim = CHARACTER_HERHIM_HIM
+
+		NightGodName = dr_night_god_name
+		NightGodNamePossessive = dr_night_god_name_possessive
+		NightGodSheHe = CHARACTER_SHEHE_HE
+		NightGodHerHis = CHARACTER_HERHIS_HIS
+		NightGodHerHim = CHARACTER_HERHIM_HIM
+
+		WaterGodName = dr_water_god_name
+		WaterGodNamePossessive = dr_water_god_name_possessive
+		WaterGodSheHe = CHARACTER_SHEHE_HE
+		WaterGodHerHis = CHARACTER_HERHIS_HIS
+		WaterGodHerHim = CHARACTER_HERHIM_HIM
+
+		PantheonTerm = dr_high_god_name
+		PantheonTerm2 = dr_high_god_name_2
+		PantheonTerm3 = dr_high_god_name_3
+		PantheonTermHasHave = pantheon_term_has
+		GoodGodNames = {
+			dr_high_god_name
+			dr_high_god_name_alternate
+			dr_good_god_1
+			dr_good_god_2
+		}
+		DevilName = dr_devil_name
+		DevilNamePossessive = dr_devil_name_possessive
+		DevilSheHe = CHARACTER_SHEHE_HE
+		DevilHerHis = CHARACTER_HERHIS_HIS
+		DevilHerHis = CHARACTER_HERHIS_HIS
+		DevilHerselfHimself = CHARACTER_HIMSELF
+		EvilGodNames = {
+			dr_devil_name
+			dr_evil_god_1
+		}
+		HouseOfWorship = dr_house_of_worship
+		HouseOfWorship2 = dr_house_of_worship_2
+		HouseOfWorship3 = dr_house_of_worship_3
+		HouseOfWorshipPlural = dr_house_of_worship_plural
+		ReligiousSymbol = dr_religious_symbol
+		ReligiousSymbol2 = dr_religious_symbol_2
+		ReligiousSymbol3 = dr_religious_symbol_3
+		ReligiousText = dr_religious_text
+		ReligiousText2 = dr_religious_text_2
+		ReligiousText3 = dr_religious_text_3
+		ReligiousHeadName = dr_religious_head_title
+		ReligiousHeadNameFemale = dr_religious_head_title
+		ReligiousHeadTitleName = dr_religious_head_title_name
+		DevoteeMale = dr_devotee_male
+		DevoteeMalePlural = dr_devotee_male_plural
+		DevoteeFemale = dr_devotee_female
+		DevoteeFemalePlural = dr_devotee_female_plural
+		DevoteeNeuter = dr_devotee_neuter
+		DevoteeNeuterPlural = dr_devotee_neuter_plural
+		PriestMale = dr_priest_male
+		PriestMalePlural = dr_priest_male_plural
+		PriestFemale = dr_priest_male
+		PriestFemalePlural = dr_priest_male_plural
+		PriestNeuter = dr_priest_male
+		PriestNeuterPlural = dr_priest_male_plural
+		AltPriestTermPlural = dr_priest_alternate_plural
+		BishopMale = dr_bishop
+		BishopMalePlural = dr_bishop_plural
+		BishopFemale = dr_bishop
+		BishopFemalePlural = dr_bishop_plural
+		BishopNeuter = dr_bishop
+		BishopNeuterPlural = dr_bishop_plural
+		DivineRealm = dr_positive_afterlife
+		DivineRealm2 = dr_positive_afterlife_2
+		DivineRealm3 = dr_positive_afterlife_3
+		PositiveAfterLife = dr_positive_afterlife
+		PositiveAfterLife2 = dr_positive_afterlife_2
+		PositiveAfterLife3 = dr_positive_afterlife_3
+		NegativeAfterLife = dr_negative_afterlife
+		NegativeAfterLife2 = dr_negative_afterlife_2
+		NegativeAfterLife3 = dr_negative_afterlife_3
+		DeathDeityName = dr_death_deity_name
+		DeathDeityNamePossessive = dr_death_deity_name_possessive
+		DeathDeitySheHe = CHARACTER_SHEHE_HE
+		DeathDeityHerHis = CHARACTER_HERHIS_HIS
+		DeathDeityHerHim = CHARACTER_HERHIM_HIM
+		WitchGodName = dr_witchgodname_the_horned_god
+		WitchGodNamePossessive = dr_witchgodname_the_horned_god_possessive
+		WitchGodHerHis = CHARACTER_HERHIS_HIS
+		WitchGodSheHe = CHARACTER_SHEHE_HE
+		WitchGodHerHim = CHARACTER_HERHIM_HIM
+		WitchGodMistressMaster = master
+		WitchGodMotherFather = father
+
+		GHWName = ghw_crusade
+		GHWNamePlural = ghw_crusades
+	}
+}

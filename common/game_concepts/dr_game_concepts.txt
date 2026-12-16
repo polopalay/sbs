@@ -1,0 +1,11 @@
+﻿dr_puppet = {
+	texture = "gfx/interface/icons/traits/possessed_1.dds"
+	alias = { dr_puppets dr_puppet_possessive dr_puppets_possessive }
+	parent = relation
+}
+
+master = {
+	texture = "gfx/interface/icons/traits/witch.dds"
+	alias = { masters master_possessive masters_possessive }
+	parent = relation
+}

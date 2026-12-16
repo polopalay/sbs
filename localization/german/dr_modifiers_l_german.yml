@@ -1,0 +1,16 @@
+﻿l_german:
+  dr_buff: "Segen des Teufels"
+  dr_buff_desc: "Diese Person wurde von der Succubus gesegnet."
+  dr_debuff: "Fluch des Teufels"
+  dr_debuff_desc: "Diese Person wurde von der Succubus verflucht."
+  dr_true_form: "Wahre Gestalt"
+  dr_true_form_desc: "Diese Person hat ihre wahre teuflische Gestalt enthüllt."
+  dr_seal: "Siegel des Teufels"
+  dr_seal_desc: "Diese Person wurde vom Teufel versiegelt."
+  dr_generals: "Teufelsgeneral"
+  dr_generals_desc: "Die Krieger des Teufels werden gerufen, um der Herrin des Teufels zu dienen."
+
+ dr_essence_seal: "Essenz entzogen"
+ dr_essence_seal_desc: "Ein jüngstes Ritual hat die Lebenskraft dieses Charakters erschöpft. Ihre Essenz kann erst wieder sicher geerntet werden, wenn das Mal vergeht."
+ dr_herbal_route_safety: "Vorsichtige Sammelroute"
+ dr_herbal_route_safety_desc: "Die Expedition bewegt sich langsam und aufmerksam und nimmt sichererere Wege durch unsicheres Land."

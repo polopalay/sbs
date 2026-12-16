@@ -1,4 +1,4 @@
-special_genes = {
+﻿special_genes = {
 	morph_genes = {
 		pussy_cum = {
 			no_pussy_cum = {
@@ -62,6 +62,24 @@ special_genes = {
 							diffuse = overlay
 							normal = overlay
 							properties = overlay
+						}
+						priority = 10
+					}
+				}
+				female = male
+				boy = male
+				girl = male
+			}
+			pussy_cum_4 = {
+				index = 4
+				male = {
+					decal = {
+						body_part = torso
+						textures = {
+							diffuse = "gfx/models/portraits/decals/cum/cum_miss_4d.dds"
+						}
+						blend_modes = {
+							diffuse = overlay
 						}
 						priority = 10
 					}
@@ -134,6 +152,24 @@ special_genes = {
 							diffuse = overlay
 							normal = overlay
 							properties = overlay
+						}
+						priority = 10
+					}
+				}
+				female = male
+				boy = male
+				girl = male
+			}
+			ass_cum_4 = {
+				index = 4
+				male = {
+					decal = {
+						body_part = torso
+						textures = {
+							diffuse = "gfx/models/portraits/decals/cum/cum_doggy_4d.dds"
+						}
+						blend_modes = {
+							diffuse = overlay
 						}
 						priority = 10
 					}
@@ -236,6 +272,42 @@ special_genes = {
 				boy = male
 				girl = male
 			}
+			body_cum_5 = {
+				index = 5
+				male = {
+					decal = {
+						body_part = torso
+						textures = {
+							diffuse = "gfx/models/portraits/decals/cum/cum_oral_5_body.dds"
+						}
+						blend_modes = {
+							diffuse = overlay
+						}
+						priority = 10
+					}
+				}
+				female = male
+				boy = male
+				girl = male
+			}
+			body_cum_6 = {
+				index = 6
+				male = {
+					decal = {
+						body_part = torso
+						textures = {
+							diffuse = "gfx/models/portraits/decals/cum/cum_oral_6_body.dds"
+						}
+						blend_modes = {
+							diffuse = overlay
+						}
+						priority = 10
+					}
+				}
+				female = male
+				boy = male
+				girl = male
+			}
 		}
 
 		face_cum = {
@@ -322,6 +394,24 @@ special_genes = {
 							diffuse = overlay
 							normal = overlay
 							properties = overlay
+						}
+						priority = 10
+					}
+				}
+				female = male
+				boy = male
+				girl = male
+			}
+			face_cum_5 = {
+				index = 5
+				male = {
+					decal = {
+						body_part = head
+						textures = {
+							diffuse = "gfx/models/portraits/decals/cum/cum_oral_5_face.dds"
+						}
+						blend_modes = {
+							diffuse = overlay
 						}
 						priority = 10
 					}

@@ -1,0 +1,21 @@
+﻿l_russian:
+ dr_devils_curse: "Проклятие Дьявола"
+ dr_devils_curse_action: "Проклясть"
+ dr_devils_curse_desc_general: "Совершить демонический ритуал, чтобы наложить выбранное проклятие на цель. Интрига определяет шанс успеха."
+ dr_devils_curse_success_desc: "При успехе выбранное проклятие накладывается на цель."
+ dr_devils_curse_success_toast: "Проклятие Дьявола удалось"
+ dr_devils_curse_failure_toast: "Проклятие Дьявола не удалось"
+
+ dr_devils_gift: "Дар Дьявола"
+ dr_devils_gift_action: "Даровать Дар Дьявола"
+ dr_devils_gift_desc_general: "Совершить демонический ритуал, чтобы даровать выбранный дар цели. Образованность определяет шанс успеха."
+ dr_devils_gift_success_desc: "При успехе выбранный дар даруется цели."
+ dr_devils_gift_success_toast: "Дар Дьявола удался"
+ dr_devils_gift_failure_toast: "Дар Дьявола не удался"
+
+ dr_ritual_easy_modifier: "Простой ритуал"
+ dr_ritual_easy_modifier_desc: "Простой ритуал: около 1 месяца, +60 к фиксированному шансу успеха, базовая стоимость — 5 магии."
+ dr_ritual_medium_modifier: "Продвинутый ритуал"
+ dr_ritual_medium_modifier_desc: "Продвинутый ритуал: около 2 месяцев, +40 к фиксированному шансу успеха, базовая стоимость — 10 магии."
+ dr_ritual_hard_modifier: "Трудный ритуал"
+ dr_ritual_hard_modifier_desc: "Сложный ритуал: около 3 месяцев, +20 к фиксированному шансу успеха, базовая стоимость — 15 магии."

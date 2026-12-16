@@ -1,4 +1,4 @@
-carnia_buy_from_slave_market = {
+﻿carnia_buy_from_slave_market = {
 	picture = { reference = "gfx/interface/illustrations/decisions/decision_recruitment.dds" }
 	desc = carnia_buy_from_slave_market_desc
 	selection_tooltip = carnia_buy_from_slave_market_tooltip

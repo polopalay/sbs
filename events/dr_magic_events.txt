@@ -1,0 +1,12 @@
+﻿namespace = dr_magic
+
+# Devil's Gift: become a landless adventurer. Fired on the scheme target so root is a character.
+dr_magic.0001 = {
+	hidden = yes
+	immediate = {
+		create_landless_adventurer_title_effect = {
+			REASON = flag:voluntary
+			FLAVOR_CHAR = root
+		}
+	}
+}

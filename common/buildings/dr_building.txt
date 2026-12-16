@@ -1,0 +1,269 @@
+﻿brothel1 = {
+	type_icon = "icon_brothel.dds"
+	construction_time = slow_construction_time
+	cost = { gold = expensive_building_tier_3_cost prestige = expensive_building_tier_1_cost piety = expensive_building_tier_1_cost }
+	flag = duchy_building
+
+	next_building = brothel2
+
+	can_construct_potential = {
+		scope:holder = {
+			OR = {
+				has_trait_with_flag = dr_demon_trait
+				has_trait = lustful
+				has_trait = rakish
+				has_trait = deviant
+			}
+		}
+	}
+	show_disabled = yes
+
+	character_modifier = {
+		years_of_fertility = 25
+		monthly_income = 0.1
+	}
+	county_modifier = {
+		all_tax_mult = 0.01
+	}
+
+	ai_value = {
+		base = 1
+		modifier = {
+			add = 100
+			scope:holder = {
+				NOT = { any_sub_realm_county = { any_county_province = { has_building_or_higher = brothel1 } } }
+				has_trait_with_flag = dr_demon_trait
+			}
+		}
+		modifier = {
+			add = 1000
+			scope:holder = {
+				NOT = { any_sub_realm_county = { any_county_province = { has_building_or_higher = brothel1 } } }
+				has_trait = dr_lesser_succubus
+			}
+		}
+	}
+}
+
+brothel2 = {
+	type_icon = "icon_brothel.dds"
+	construction_time = slow_construction_time
+	cost = { gold = expensive_building_tier_4_cost prestige = expensive_building_tier_2_cost piety = expensive_building_tier_2_cost }
+	flag = duchy_building
+
+	next_building = brothel3
+
+	can_construct_potential = {
+		scope:holder = {
+			OR = {
+				has_trait_with_flag = dr_demon_trait
+				has_trait = lustful
+				has_trait = rakish
+				has_trait = deviant
+			}
+		}
+	}
+
+	character_modifier = {
+		years_of_fertility = 50
+		monthly_income = 0.2
+	}
+	county_modifier = {
+		all_tax_mult = 0.02
+	}
+
+	ai_value = {
+		base = 1
+		modifier = {
+			add = 100
+			scope:holder = {
+				NOT = { any_sub_realm_county = { any_county_province = { has_building_or_higher = brothel2 } } }
+				has_trait_with_flag = dr_demon_trait
+			}
+		}
+		modifier = {
+			add = 1000
+			scope:holder = {
+				NOT = { any_sub_realm_county = { any_county_province = { has_building_or_higher = brothel2 } } }
+				has_trait = dr_lesser_succubus
+			}
+		}
+	}
+}
+
+brothel3 = {
+	type_icon = "icon_brothel.dds"
+	construction_time = slow_construction_time
+	cost = { gold = expensive_building_tier_5_cost prestige = expensive_building_tier_3_cost piety = expensive_building_tier_3_cost }
+	flag = duchy_building
+
+	can_construct_potential = {
+		scope:holder = {
+			OR = {
+				has_trait_with_flag = dr_demon_trait
+				has_trait = lustful
+				has_trait = rakish
+				has_trait = deviant
+			}
+		}
+	}
+
+	character_modifier = {
+		years_of_fertility = 100
+		monthly_income = 0.25
+	}
+	county_modifier = {
+		all_tax_mult = 0.025
+	}
+
+	ai_value = {
+		base = 1
+		modifier = {
+			add = 100
+			scope:holder = {
+				NOT = { any_sub_realm_county = { any_county_province = { has_building_or_higher = brothel3 } } }
+				has_trait_with_flag = dr_demon_trait
+			}
+		}
+		modifier = {
+			add = 1000
+			scope:holder = {
+				NOT = { any_sub_realm_county = { any_county_province = { has_building_or_higher = brothel3 } } }
+				has_trait = dr_lesser_succubus
+			}
+		}
+	}
+}
+
+alchemy1 = {
+	type_icon = "icon_alchemy.dds"
+	construction_time = slow_construction_time
+	cost = { gold = expensive_building_tier_3_cost prestige = expensive_building_tier_1_cost piety = expensive_building_tier_1_cost }
+	flag = duchy_building
+
+	next_building = alchemy2
+
+	can_construct_potential = {
+		scope:holder = {
+			OR = {
+				has_trait_with_flag = dr_demon_trait
+				has_trait = witch
+				any_secret = { type = secret_witch }
+			}
+		}
+	}
+
+	character_modifier = {
+		life_expectancy = 25
+	}
+	levy = 100
+	duchy_capital_county_modifier = {
+		levy_size = 0.1
+	}
+
+	ai_value = {
+		base = 1
+		modifier = {
+			add = 100
+			scope:holder = {
+				NOT = { any_sub_realm_county = { any_county_province = { has_building_or_higher = alchemy1 } } }
+				has_trait_with_flag = dr_demon_trait
+			}
+		}
+		modifier = {
+			add = 1000
+			scope:holder = {
+				NOT = { any_sub_realm_county = { any_county_province = { has_building_or_higher = alchemy1 } } }
+				has_trait = dr_lesser_demon
+			}
+		}
+	}
+}
+
+alchemy2 = {
+	type_icon = "icon_alchemy.dds"
+	construction_time = slow_construction_time
+	cost = { gold = expensive_building_tier_4_cost prestige = expensive_building_tier_2_cost piety = expensive_building_tier_2_cost }
+	flag = duchy_building
+
+	next_building = alchemy3
+
+	can_construct_potential = {
+		scope:holder = {
+			OR = {
+				has_trait_with_flag = dr_demon_trait
+				has_trait = witch
+				any_secret = { type = secret_witch }
+			}
+		}
+	}
+
+	character_modifier = {
+		life_expectancy = 50
+	}
+	levy = 250
+	duchy_capital_county_modifier = {
+		levy_size = 0.2
+	}
+
+	ai_value = {
+		base = 1
+		modifier = {
+			add = 100
+			scope:holder = {
+				NOT = { any_sub_realm_county = { any_county_province = { has_building_or_higher = alchemy2 } } }
+				has_trait_with_flag = dr_demon_trait
+			}
+		}
+		modifier = {
+			add = 1000
+			scope:holder = {
+				NOT = { any_sub_realm_county = { any_county_province = { has_building_or_higher = alchemy2 } } }
+				has_trait = dr_lesser_demon
+			}
+		}
+	}
+}
+
+alchemy3 = {
+	type_icon = "icon_alchemy.dds"
+	construction_time = slow_construction_time
+	cost = { gold = expensive_building_tier_5_cost prestige = expensive_building_tier_3_cost piety = expensive_building_tier_3_cost }
+	flag = duchy_building
+
+	can_construct_potential = {
+		scope:holder = {
+			OR = {
+				has_trait_with_flag = dr_demon_trait
+				has_trait = witch
+				any_secret = { type = secret_witch }
+			}
+		}
+	}
+
+	character_modifier = {
+		life_expectancy = 100
+	}
+	levy = 500
+	duchy_capital_county_modifier = {
+		levy_size = 0.25
+	}
+
+	ai_value = {
+		base = 1
+		modifier = {
+			add = 100
+			scope:holder = {
+				NOT = { any_sub_realm_county = { any_county_province = { has_building_or_higher = alchemy3 } } }
+				has_trait_with_flag = dr_demon_trait
+			}
+		}
+		modifier = {
+			add = 1000
+			scope:holder = {
+				NOT = { any_sub_realm_county = { any_county_province = { has_building_or_higher = alchemy3 } } }
+				has_trait = dr_lesser_demon
+			}
+		}
+	}
+}

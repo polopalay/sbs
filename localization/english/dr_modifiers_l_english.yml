@@ -1,0 +1,16 @@
+﻿l_english:
+ dr_buff: "Devil's Blessing"
+ dr_buff_desc: "This person has been blessed by the Devil."
+ dr_debuff: "Devil's Curse"
+ dr_debuff_desc: "This person has been cursed by the Devil."
+ dr_true_form: "True Form"
+ dr_true_form_desc: "This person has revealed their true devilish form."
+ dr_seal: "Devil's Seal"
+ dr_seal_desc: "This person has been sealed by the Devil."
+ dr_generals: "Devil General"
+ dr_generals_desc: "The devil's warriors are summoned to serve the devil's mistress."
+
+ dr_essence_seal: "Essence Drained"
+ dr_essence_seal_desc: "A recent ritual has left this character vitality depleted. Their essence cannot be safely harvested again until the mark fades."
+ dr_herbal_route_safety: "Careful Foraging Route"
+ dr_herbal_route_safety_desc: "The expedition moves slowly and attentively, taking safer paths through uncertain country."

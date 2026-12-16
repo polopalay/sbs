@@ -1,0 +1,295 @@
+﻿prostitute_clothes = {
+	usage = game
+	priority = 10
+
+	prostitute0 = {
+		dna_modifiers = {
+			morph = {
+				mode = add
+				gene = dr_womb
+				value = 1
+				template = womb_1
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				is_female = yes
+				OR = {
+					has_character_modifier = carn_working_as_prostitute_1_modifier
+					has_character_modifier = carn_working_as_prostitute_2_modifier
+					has_character_modifier = carn_working_as_prostitute_3_modifier
+				}
+				has_trait = slave
+			}
+		}
+	}
+	prostitute1 = {
+		dna_modifiers = {
+			morph = {
+				mode = add
+				gene = dr_womb
+				value = 1
+				template = womb_13
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				is_female = yes
+				has_character_modifier = dr_seal
+			}
+		}
+	}
+}
+
+horn_clothes = {
+	usage = game
+	priority = 10
+
+	horn0 = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = horns
+				template = horn_0
+				value = 1
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				has_trait = dr_true_demon
+				has_character_modifier = dr_true_form
+			}
+		}
+	}
+	horn1 = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = horns
+				template = horn_1
+				value = 1
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				has_trait = dr_demon
+				has_character_modifier = dr_true_form
+			}
+		}
+	}
+	horn2 = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = horns
+				template = horn_2
+				value = 1
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				has_trait = dr_lesser_demon
+				has_character_modifier = dr_true_form
+			}
+		}
+	}
+	horn3 = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = horns
+				template = horn_3
+				value = 1
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				has_trait = dr_succubus
+				has_character_modifier = dr_true_form
+			}
+		}
+	}
+	horn4 = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = horns
+				template = horn_4
+				value = 1
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				has_trait = dr_lesser_succubus
+				has_character_modifier = dr_true_form
+			}
+		}
+	}
+}
+
+marking_clothes = {
+	usage = game
+	priority = 10
+
+	marking1 = {
+		dna_modifiers = {
+			morph = {
+				mode = add
+				gene = dr_marking
+				value = 1
+				template = marking_1
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				has_trait = dr_lesser_succubus
+				has_character_modifier = dr_true_form
+			}
+		}
+	}
+	marking2 = {
+		dna_modifiers = {
+			morph = {
+				mode = add
+				gene = dr_marking
+				value = 1
+				template = marking_2
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				has_trait = dr_lesser_demon
+				has_character_modifier = dr_true_form
+			}
+		}
+	}
+	marking3 = {
+		dna_modifiers = {
+			morph = {
+				mode = add
+				gene = dr_marking
+				value = 1
+				template = marking_3
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				has_trait = dr_demon
+				has_character_modifier = dr_true_form
+			}
+		}
+	}
+	marking4 = {
+		dna_modifiers = {
+			morph = {
+				mode = add
+				gene = dr_marking
+				value = 1
+				template = marking_4
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				has_trait = dr_succubus
+				has_character_modifier = dr_true_form
+			}
+		}
+	}
+	marking5 = {
+		dna_modifiers = {
+			morph = {
+				mode = add
+				gene = dr_marking
+				value = 1
+				template = marking_5
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				has_character_modifier = dr_debuff
+			}
+		}
+	}
+	marking6 = {
+		dna_modifiers = {
+			morph = {
+				mode = add
+				gene = dr_marking
+				value = 1
+				template = marking_6
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				has_character_modifier = dr_seal
+			}
+		}
+	}
+}
+
+eyes_color_clothes = {
+	usage = game
+	priority = 10
+	white_eyes = {
+		dna_modifiers = {
+			color = {
+				gene = eye_color
+				mode = modify
+				x = -1.0
+				y = -1.0
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				is_female = yes
+				has_character_modifier = dr_true_form
+			}
+		}
+	}
+	red_eyes = {
+		dna_modifiers = {
+			color = {
+				gene = eye_color
+				mode = modify
+				x = 1.0
+				y = -1.0
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				is_female = no
+				has_character_modifier = dr_true_form
+			}
+		}
+	}
+}

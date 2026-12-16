@@ -7,6 +7,6 @@ tags={
 	"Religion"
 	"Gameplay"
 }
-name="Succubus System"
-supported_version="1.20.*"
+name="Demonic Religion"
+supported_version="1.21.*"
 remote_file_id="3428014125"

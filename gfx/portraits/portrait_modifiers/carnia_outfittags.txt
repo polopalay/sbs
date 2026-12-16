@@ -1,4 +1,4 @@
-fucked_pussy_outfittags = {
+﻿fucked_pussy_outfittags = {
 	usage = game
 	priority = 10
 
@@ -60,6 +60,23 @@ fucked_pussy_outfittags = {
 				gene = pussy_cum
 				range = { 0 1 }
 				template = pussy_cum_3
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				has_character_modifier = pussy_cum
+			}
+		}
+	}
+	fucked_pussy_outfit_4 = {
+		dna_modifiers = {
+			morph = {
+				mode = add
+				gene = pussy_cum
+				range = { 0 1 }
+				template = pussy_cum_4
 			}
 		}
 		weight = {
@@ -134,6 +151,23 @@ fucked_ass_outfittags = {
 				gene = ass_cum
 				range = { 0 1 }
 				template = ass_cum_3
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				has_character_modifier = ass_cum
+			}
+		}
+	}
+	fucked_ass_outfit_4 = {
+		dna_modifiers = {
+			morph = {
+				mode = add
+				gene = ass_cum
+				range = { 0 1 }
+				template = ass_cum_4
 			}
 		}
 		weight = {
@@ -234,6 +268,40 @@ fucked_body_outfittags = {
 			}
 		}
 	}
+	fucked_body_outfit_5 = {
+		dna_modifiers = {
+			morph = {
+				mode = add
+				gene = body_cum
+				range = { 0 1 }
+				template = body_cum_5
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				has_character_modifier = body_cum
+			}
+		}
+	}
+	fucked_body_outfit_6 = {
+		dna_modifiers = {
+			morph = {
+				mode = add
+				gene = body_cum
+				range = { 0 1 }
+				template = body_cum_6
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				has_character_modifier = body_cum
+			}
+		}
+	}
 }
 
 fucked_face_outfittags = {
@@ -314,6 +382,23 @@ fucked_face_outfittags = {
 				gene = face_cum
 				range = { 0 1 }
 				template = face_cum_4
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				has_character_modifier = face_cum
+			}
+		}
+	}
+	fucked_face_outfit_5 = {
+		dna_modifiers = {
+			morph = {
+				mode = add
+				gene = face_cum
+				range = { 0 1 }
+				template = face_cum_5
 			}
 		}
 		weight = {

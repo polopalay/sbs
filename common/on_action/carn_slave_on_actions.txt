@@ -1,14 +1,26 @@
-on_death_relation_slave = { # fired for the slaveowner when they die
+﻿on_death_relation_slave = { # fired for the slaveowner when they die
 	effect = {
 		# inheritance of slaves
 		if = {
 			limit = { exists = primary_heir }
 			primary_heir = {
-				set_relation_slave = scope:target
-				scope:target = {
-					set_relation_slave_owner = prev
+				if = {
+					limit = { NOT = { has_relation_slave = scope:target } }
+					set_relation_slave = scope:target
 				}
-				add_courtier = scope:target
+				scope:target = {
+					if = {
+						limit = { NOT = { has_relation_slave_owner = prev } }
+						set_relation_slave_owner = prev
+					}
+				}
+				if = {
+					limit = {
+						is_ruler = yes
+						NOT = { scope:target = { is_courtier_of = prev } }
+					}
+					add_courtier = scope:target
+				}
 			}
 		}
 	}
@@ -57,6 +69,7 @@ carn_slave_events = {
 		is_female = yes
 		is_adult = yes
 		fertility > 0
+		has_std_trigger = no
 	}
 	random_events = {
 		chance_to_happen = 100

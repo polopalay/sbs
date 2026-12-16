@@ -1,7 +1,0 @@
-﻿l_russian:
- puppet: "[sbs_puppet|El]"
- relation_puppet: "марионетка"
- relation_puppet_possessive: "марионетки"
- master: "[master|El]"
- relation_master: "господин"
- relation_master_possessive: "господина"

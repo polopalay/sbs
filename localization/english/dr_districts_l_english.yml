@@ -1,0 +1,11 @@
+﻿l_english:
+ dr_brothel_district: "Brothel District"
+ dr_brothel_district_desc: "A district built around a brothel."
+ brothel1: "$building_brothel1$"
+ brothel2: "$building_brothel2$"
+ brothel3: "$building_brothel3$"
+ dr_alchemy_district: "Alchemy District"
+ dr_alchemy_district_desc: "A district built around an alchemy workshop."
+ alchemy1: "$building_alchemy1$"
+ alchemy2: "$building_alchemy2$"
+ alchemy3: "$building_alchemy3$"

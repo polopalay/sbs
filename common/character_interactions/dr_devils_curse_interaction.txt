@@ -1,0 +1,421 @@
+﻿dr_devils_curse_interaction = {
+	desc = dr_devils_curse_interaction.desc
+	category = interaction_category_hostile
+	scheme = dr_devils_curse
+	send_name = START_SCHEME
+	use_diplomatic_range = yes
+	cooldown = { years = 1 }
+	common_interaction = yes
+
+	is_shown = {
+		scope:recipient != scope:actor
+		scope:actor = {
+			is_adult = yes
+			dr_is_magic_user_trigger = yes
+		}
+		scope:recipient = {
+			is_adult = yes
+			NOT = {
+				has_trait = saint
+				has_trait_with_flag = dr_demon_trait
+			}
+		}
+	}
+
+	is_valid = {
+		scope:actor = {
+			OR = {
+				has_trait = dr_true_demon
+				has_trait = dr_demon
+				has_trait = dr_succubus
+				has_trait = witch
+				has_trait_xp = {
+					trait = dr_lesser_succubus
+					track = loyalty
+					value >= 10
+				}
+				has_trait_xp = {
+					trait = dr_lesser_demon
+					value >= 25
+				}
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:actor = {
+			can_start_scheme = {
+				type = dr_devils_curse
+				target_character = scope:recipient
+			}
+		}
+	}
+
+	send_option = {
+		is_shown = {
+			scope:recipient = {
+				NOT = { has_character_modifier = dr_seal }
+				has_trait = slave
+				is_ruler = no
+			}
+		}
+		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_trigger = yes } }
+		flag = dr_seal
+		localization = dr_seal
+	}
+
+	send_option = {
+		is_shown = {
+			scope:actor = {
+				is_ai = no
+				OR = {
+					has_trait = dr_true_demon
+					has_trait = dr_demon
+					has_trait = dr_succubus
+				}
+			}
+			scope:recipient = {
+				is_ai = yes
+			}
+		}
+		is_valid = {
+			scope:actor = {
+				is_valid_construction_brothel_trigger = yes
+			}
+		}
+		flag = player
+		localization = MAPMODE_PLAYERS_LABEL
+	}
+
+	send_option = {
+		is_shown = {
+			scope:recipient = { NOT = { has_character_modifier = dr_debuff } }
+		}
+		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_trigger = yes } }
+		flag = dr_debuff
+		localization = dr_debuff
+	}
+
+	send_option = {
+		is_shown = {
+			scope:recipient = { NOT = { has_character_modifier = stanky_modifier } }
+		}
+		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_trigger = yes } }
+		flag = stanky_modifier
+		localization = stanky_modifier
+	}
+
+	send_option = {
+		is_shown = {
+			scope:recipient = { NOT = { has_character_modifier = confused_modifier } }
+		}
+		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_trigger = yes } }
+		flag = confused_modifier
+		localization = confused_modifier
+	}
+
+	send_option = {
+		is_shown = {
+			scope:recipient = { NOT = { has_character_modifier = stress_smelling_of_sweat } }
+		}
+		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_trigger = yes } }
+		flag = stress_smelling_of_sweat
+		localization = stress_smelling_of_sweat
+	}
+
+	send_option = {
+		is_shown = {
+			scope:recipient = { NOT = { has_character_modifier = party_baron_murdered_the_joy_of_life_modifier } }
+		}
+		is_valid = {
+			scope:actor = {
+				dr_has_alchemy_2_trigger = yes
+			}
+		}
+		flag = party_baron_murdered_the_joy_of_life_modifier
+		localization = party_baron_murdered_the_joy_of_life_modifier
+	}
+
+	send_option = {
+		is_shown = {
+			scope:recipient = { NOT = { has_character_modifier = totally_lost_modifier } }
+		}
+		is_valid = {
+			scope:actor = {
+				dr_has_alchemy_2_trigger = yes
+			}
+		}
+		flag = totally_lost_modifier
+		localization = totally_lost_modifier
+	}
+
+	send_option = {
+		is_shown = {
+			scope:recipient = { NOT = { has_character_modifier = bad_omen_modifier } }
+		}
+		is_valid = {
+			scope:actor = {
+				dr_has_alchemy_2_trigger = yes
+			}
+		}
+		flag = bad_omen_modifier
+		localization = bad_omen_modifier
+	}
+
+	send_option = {
+		is_shown = {
+			scope:recipient = { NOT = { has_character_modifier = lost_in_lust_modifier } }
+		}
+		is_valid = {
+			scope:actor = {
+				dr_has_alchemy_2_trigger = yes
+			}
+		}
+		flag = lost_in_lust_modifier
+		localization = lost_in_lust_modifier
+	}
+
+	send_option = {
+		is_shown = {
+			scope:recipient = { NOT = { has_character_modifier = intrigue_starved_and_deprived_modifier } }
+		}
+		is_valid = {
+			scope:actor = {
+				dr_has_alchemy_3_trigger = yes
+			}
+		}
+		flag = intrigue_starved_and_deprived_modifier
+		localization = intrigue_starved_and_deprived_modifier
+	}
+
+	send_option = {
+		is_shown = {
+			scope:recipient = {
+				any_directly_owned_province = {
+					NOT = { has_province_modifier = plagued_by_nightmares_modifier }
+				}
+			}
+		}
+		is_valid = {
+			scope:actor = {
+				dr_has_alchemy_3_trigger = yes
+			}
+		}
+		flag = plagued_by_nightmares_modifier
+		localization = plagued_by_nightmares_modifier
+	}
+
+	send_option = {
+		is_shown = {
+			scope:recipient = {
+				any_held_county = {
+					NOT = { has_county_modifier = county_corruption_bandits_rampant_modifier }
+					NOR = {
+						title_province = { has_holding_type = nomad_holding }
+						title_province = { has_holding_type = herder_holding }
+					}
+				}
+			}
+		}
+		is_valid = {
+			scope:actor = {
+				dr_has_alchemy_3_trigger = yes
+			}
+		}
+		flag = county_corruption_bandits_rampant_modifier
+		localization = county_corruption_bandits_rampant_modifier
+	}
+
+	send_option = {
+		is_shown = {
+			scope:recipient = {
+				any_held_county = {
+					NOT = { has_county_modifier = county_corruption_thieves_guild_modifier }
+					NOR = {
+						title_province = { has_holding_type = nomad_holding }
+						title_province = { has_holding_type = herder_holding }
+					}
+				}
+			}
+		}
+		is_valid = {
+			scope:actor = {
+				dr_has_alchemy_3_trigger = yes
+			}
+		}
+		flag = county_corruption_thieves_guild_modifier
+		localization = county_corruption_thieves_guild_modifier
+	}
+
+	send_option = {
+		is_shown = {
+			scope:recipient = {
+				any_held_county = {
+					NOT = { has_county_modifier = county_corruption_roaming_bandits_modifier }
+					OR = {
+						title_province = { has_holding_type = nomad_holding }
+						title_province = { has_holding_type = herder_holding }
+					}
+				}
+			}
+		}
+		is_valid = {
+			scope:actor = {
+				dr_has_alchemy_3_trigger = yes
+			}
+		}
+		flag = county_corruption_roaming_bandits_modifier
+		localization = county_corruption_roaming_bandits_modifier
+	}
+
+	send_option = {
+		is_shown = {
+			scope:recipient = {
+				exists = capital_province
+				capital_province = { any_province_epidemic = { count <= 0 } }
+			}
+		}
+		is_valid = {
+			scope:actor = {
+				dr_has_alchemy_3_trigger = yes
+			}
+		}
+		flag = smallpox
+		localization = trait_smallpox
+	}
+
+	send_option = {
+		is_shown = {
+			scope:recipient = {
+				exists = capital_province
+				capital_province = { any_province_epidemic = { count <= 0 } }
+			}
+		}
+		is_valid = {
+			scope:actor = {
+				dr_has_alchemy_3_trigger = yes
+			}
+		}
+		flag = typhus
+		localization = trait_typhus
+	}
+
+	send_option = {
+		is_shown = {
+			scope:recipient = {
+				exists = capital_province
+				capital_province = { any_province_epidemic = { count <= 0 } }
+			}
+		}
+		is_valid = {
+			scope:actor = {
+				dr_has_alchemy_3_trigger = yes
+			}
+		}
+		flag = consumption
+		localization = trait_consumption
+	}
+
+	send_option = {
+		is_shown = {
+			scope:recipient = {
+				exists = capital_province
+				capital_province = { any_province_epidemic = { count <= 0 } }
+			}
+		}
+		is_valid = {
+			scope:actor = {
+				dr_has_alchemy_3_trigger = yes
+			}
+		}
+		flag = bubonic_plague
+		localization = trait_bubonic_plague
+	}
+
+	send_option = {
+		is_shown = {
+			scope:recipient = {
+				exists = capital_province
+				capital_province = { any_province_epidemic = { count <= 0 } }
+			}
+		}
+		is_valid = {
+			scope:actor = {
+				dr_has_alchemy_3_trigger = yes
+			}
+		}
+		flag = measles
+		localization = trait_measles
+	}
+
+	send_option = {
+		is_shown = {
+			scope:recipient = {
+				exists = capital_province
+				capital_province = { any_province_epidemic = { count <= 0 } }
+			}
+		}
+		is_valid = {
+			scope:actor = {
+				dr_has_alchemy_3_trigger = yes
+			}
+		}
+		flag = dysentery
+		localization = trait_dysentery
+	}
+
+	send_option = {
+		is_shown = {
+			scope:recipient = {
+				exists = capital_province
+				capital_province = { any_province_epidemic = { count <= 0 } }
+			}
+		}
+		is_valid = {
+			scope:actor = {
+				dr_has_alchemy_3_trigger = yes
+			}
+		}
+		flag = ergotism
+		localization = trait_ergotism
+	}
+
+	send_options_exclusive = yes
+
+	on_accept = {
+		scope:actor = {
+			begin_scheme_basic_effect = {
+				SCHEME_TYPE = dr_devils_curse
+				TARGET_TYPE = target_character
+				TARGET_SCOPE = scope:recipient
+			}
+
+			scope:new_scheme ?= {
+				dr_store_curse_effect = yes
+				scheme_owner = { dr_pay_scheme_magic_cost_effect = { TRACK = loyalty } }
+			}
+		}
+	}
+
+	auto_accept = yes
+
+	ai_frequency = 24
+
+	ai_targets = {
+		ai_recipients = courtiers
+	}
+
+	ai_potential = {
+		always = yes
+	}
+
+	ai_will_do = {
+		base = 0
+		modifier = {
+			add = 100
+			scope:actor = {
+				has_relation_slave = scope:recipient
+			}
+		}
+	}
+}

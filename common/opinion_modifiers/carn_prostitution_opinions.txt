@@ -1,4 +1,4 @@
-carn_prostitution_crime_opinion = {
+﻿carn_prostitution_crime_opinion = {
 	opinion = -15
 	imprisonment_reason = yes
 	revoke_title_reason = yes

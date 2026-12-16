@@ -1,4 +1,4 @@
-female_horns_0 = {
+﻿female_horns_0 = {
 	set_tags = "horns"
 	set_tags = "no_headgear"
 	entity = { required_tags = "" shared_pose_entity = head	entity = "female_horns_0_entity" }

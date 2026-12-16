@@ -111,8 +111,6 @@ dick_small_bad_1 = {
 
 	opposites = {
 		dick_big_good
-		dick_big_bad
-		dick_small_good
 	}
 	valid_sex = male
 
@@ -122,7 +120,6 @@ dick_small_bad_1 = {
 	genetic = yes
 	physical = yes
 	fertility = -0.05
-	bad = yes
 
 	birth = 1
 	random_creation = 1
@@ -147,8 +144,6 @@ dick_small_bad_2 = {
 
 	opposites = {
 		dick_big_good
-		dick_big_bad
-		dick_small_good
 	}
 	valid_sex = male
 
@@ -158,7 +153,6 @@ dick_small_bad_2 = {
 	genetic = yes
 	physical = yes
 	fertility = -0.1
-	bad = yes
 
 	birth = 0.5
 	random_creation = 0.5
@@ -183,8 +177,6 @@ dick_small_bad_3 = {
 
 	opposites = {
 		dick_big_good
-		dick_big_bad
-		dick_small_good
 	}
 	valid_sex = male
 
@@ -194,7 +186,6 @@ dick_small_bad_3 = {
 	genetic = yes
 	physical = yes
 	fertility = -0.15
-	bad = yes
 
 	birth = 0.1
 	random_creation = 0.1
@@ -218,8 +209,6 @@ dick_big_good_1 = {
 	name = trait_dick_big_1
 
 	opposites = {
-		dick_big_bad
-		dick_small_good
 		dick_small_bad
 	}
 	valid_sex = male
@@ -254,8 +243,6 @@ dick_big_good_2 = {
 	name = trait_dick_big_2
 
 	opposites = {
-		dick_big_bad
-		dick_small_good
 		dick_small_bad
 	}
 	valid_sex = male
@@ -290,8 +277,6 @@ dick_big_good_3 = {
 	name = trait_dick_big_3
 
 	opposites = {
-		dick_big_bad
-		dick_small_good
 		dick_small_bad
 	}
 
@@ -328,8 +313,6 @@ tits_small_bad_1 = {
 
 	opposites = {
 		tits_big_good
-		tits_big_bad
-		tits_small_good
 	}
 
 	valid_sex = female
@@ -340,7 +323,6 @@ tits_small_bad_1 = {
 	genetic = yes
 	physical = yes
 	attraction_opinion = -5
-	bad = yes
 
 	birth = 1
 	random_creation = 1
@@ -365,8 +347,6 @@ tits_small_bad_2 = {
 
 	opposites = {
 		tits_big_good
-		tits_big_bad
-		tits_small_good
 	}
 
 	valid_sex = female
@@ -377,7 +357,6 @@ tits_small_bad_2 = {
 	genetic = yes
 	physical = yes
 	attraction_opinion = -10
-	bad = yes
 
 	birth = 0.5
 	random_creation = 05
@@ -402,8 +381,6 @@ tits_small_bad_3 = {
 
 	opposites = {
 		tits_big_good
-		tits_big_bad
-		tits_small_good
 	}
 
 	valid_sex = female
@@ -414,7 +391,6 @@ tits_small_bad_3 = {
 	genetic = yes
 	physical = yes
 	attraction_opinion = -15
-	bad = yes
 
 	birth = 0.1
 	random_creation = 0.1
@@ -438,8 +414,6 @@ tits_big_good_1 = {
 	name = trait_tits_big_1
 
 	opposites = {
-		tits_big_bad
-		tits_small_good
 		tits_small_bad
 	}
 
@@ -475,8 +449,6 @@ tits_big_good_2 = {
 	name = trait_tits_big_2
 
 	opposites = {
-		tits_big_bad
-		tits_small_good
 		tits_small_bad
 	}
 
@@ -512,8 +484,6 @@ tits_big_good_3 = {
 	name = trait_tits_big_3
 
 	opposites = {
-		tits_big_bad
-		tits_small_good
 		tits_small_bad
 	}
 

@@ -1,0 +1,17 @@
+﻿camera_hud_thigh = {
+	camera = {
+		position = cylindrical{ 410 -36 0 }
+		position_node = {
+			default = camera_torso_look_at
+		}
+
+		look_at = {	0 -36 0 }
+		look_at_node = {
+			default = camera_torso_look_at
+		}
+		fov = 20
+		camera_near_far = { 10 900 }
+	}
+
+	unknown = "gfx/portraits/unknown_portraits/unknown_unclickable_small.dds"
+}

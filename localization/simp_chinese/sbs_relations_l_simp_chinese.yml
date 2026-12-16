@@ -1,7 +1,0 @@
-﻿l_simp_chinese:
- puppet: "[sbs_puppet|El]"
- relation_puppet: "傀儡"
- relation_puppet_possessive: "傀儡的"
- master: "[master|El]"
- relation_master: "主宰"
- relation_master_possessive: "主宰的"

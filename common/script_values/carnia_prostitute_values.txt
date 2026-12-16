@@ -1,4 +1,4 @@
-carn_protitution_age_cutoff = 45
+﻿carn_protitution_age_cutoff = 45
 maximum_prostitute = {
 	value = 2
 	if = {
@@ -90,7 +90,7 @@ prostitute_price_value = {
 		add = 3
 	}
 	if = {
-		limit = { has_trait = scholar }
+		limit = { has_trait = erudite }
 		add = 1
 	}
 	if = {
@@ -369,7 +369,7 @@ prostitute_tips_value = {
 		add = 1
 	}
 	if = {
-		limit = { has_trait = scholar }
+		limit = { has_trait = erudite }
 		add = 1
 	}
 	if = {

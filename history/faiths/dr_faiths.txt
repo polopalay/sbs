@@ -1,0 +1,78 @@
+﻿nature = {
+	1.1.1 = {
+		known = {
+			tenet_sacred_childbirth
+			tenet_be_fruitful_and_multiply
+			tenet_carnal_exaltation
+			tenet_polyamory
+			tenet_communal_identity
+			tenet_ancestor_worship
+		}
+		created = yes
+		religious_head = k_nature
+	}
+}
+
+pleasure = {
+	1.1.1 = {
+		known = {
+			tenet_natural_primitivism
+			tenet_divine_marriage
+			tenet_sacred_childbirth
+			tenet_be_fruitful_and_multiply
+			tenet_exaltation_of_pain
+			tenet_ritual_celebrations
+		}
+		created = yes
+		religious_head = k_pleasure
+	}
+}
+
+violence = {
+	1.1.1 = {
+		known = {
+			tenet_human_sacrifice
+			tenet_cranial_trophies
+			tenet_exaltation_of_pain
+			tenet_pursuit_of_power
+			tenet_sacred_destruction
+			tenet_sacred_shadows
+		}
+		created = yes
+		religious_head = k_violence
+	}
+}
+
+greedy = {
+	1.1.1 = {
+		known = {
+			tenet_simony
+			tenet_communion
+			tenet_legalism
+			tenet_hedonistic
+			tenet_sacred_shadows
+		}
+		created = yes
+		religious_head = k_greedy
+	}
+}
+
+demonic = {
+	1.1.1 = {
+		known = {
+			tenet_natural_primitivism
+			tenet_sanctity_of_nature
+			tenet_sacred_childbirth
+			tenet_be_fruitful_and_multiply
+			tenet_hedonistic
+			tenet_polyamory
+			tenet_divine_marriage
+			tenet_esotericism
+			tenet_tax_nonbelievers
+			tenet_exaltation_of_pain
+			tenet_human_sacrifice
+			tenet_sacred_shadows
+		}
+		created = yes
+	}
+}

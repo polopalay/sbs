@@ -1,7 +1,0 @@
-﻿l_english:
- puppet: "[sbs_puppet|El]"
- relation_puppet: "puppet"
- relation_puppet_possessive: "puppet's"
- master: "[master|El]"
- relation_master: "master"
- relation_master_possessive: "master's"

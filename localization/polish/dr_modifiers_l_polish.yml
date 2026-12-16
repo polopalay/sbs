@@ -1,0 +1,16 @@
+﻿l_polish:
+ dr_buff: "Diabelskie Błogosławieństwo"
+ dr_buff_desc: "Ta osoba została pobłogosławiona przez diabła."
+ dr_debuff: "Klątwa diabła"
+ dr_debuff_desc: "Ta osoba została przeklęta przez diabła."
+ dr_true_form: "Prawdziwa Forma"
+ dr_true_form_desc: "Ta osoba ujawniła swoją prawdziwą diabelską formę."
+ dr_seal: "Pieczęć diabła"
+ dr_seal_desc: "Ta osoba została zapieczętowana przez diabła."
+ dr_generals: "Generałowie Diabła"
+ dr_generals_desc: "Ci generałowie służą bezpośrednio pod rozkazami diabła."
+
+ dr_essence_seal: "Esencja wyssana"
+ dr_essence_seal_desc: "Niedawny rytuał wyczerpał witalność tej postaci. Jej esencji nie da się bezpiecznie zebrać, dopóki znamię nie zblednie."
+ dr_herbal_route_safety: "Ostrożna trasa zbioru"
+ dr_herbal_route_safety_desc: "Wyprawa idzie wolno i bacznie, wybierając bezpieczniejsze ścieżki przez niepewny kraj."

@@ -1,0 +1,16 @@
+﻿l_korean:
+  dr_buff: "악마의 축복"
+  dr_buff_desc: "이 사람은 서큐버스의 축복을 받았습니다."
+  dr_debuff: "악마의 저주"
+  dr_debuff_desc: "이 사람은 서큐버스의 저주를 받았습니다."
+  dr_true_form: "진정한 모습"
+  dr_true_form_desc: "이 사람은 자신의 진정한 악마의 모습을 드러냈습니다."
+  dr_seal: "악마의 봉인"
+  dr_seal_desc: "이 사람은 악마에 의해 봉인되었습니다."
+  dr_generals: "악마 장군"
+  dr_generals_desc: "악마의 전사들은 악마의 여주인을 섬기기 위해 소환됩니다."
+
+ dr_essence_seal: "정수 고갈"
+ dr_essence_seal_desc: "최근 의식이 이 인물의 활력을 소진했다. 표식이 사라질 때까지 그 정수를 다시 안전하게 거둘 수 없다."
+ dr_herbal_route_safety: "신중한 채집 경로"
+ dr_herbal_route_safety_desc: "원정은 천천히 주의를 기울이며, 불확실한 땅에서 더 안전한 길을 택한다."

@@ -1,4 +1,4 @@
-namespace = carnia_slave_market
+﻿namespace = carnia_slave_market
 
 carnia_slave_market.0001 = {
 	hidden = yes
@@ -164,6 +164,8 @@ carnia_slave_market.0002 = {
 			modifier = { has_trait = just add = 10 }
 		}
 	}
+
+}
 
 # Fallen noble from the living pool. Not generated.
 carnia_slave_market.0003 = {

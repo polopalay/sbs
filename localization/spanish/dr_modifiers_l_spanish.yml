@@ -1,0 +1,16 @@
+﻿l_spanish:
+ dr_buff: "Bendición del Diablo"
+ dr_buff_desc: "Esta persona ha sido bendecida por el Súcubo."
+ dr_debuff: "Maldición del Diablo"
+ dr_debuff_desc: "Esta persona ha sido maldecida por el Súcubo."
+ dr_true_form: "Verdadera Forma"
+ dr_true_form_desc: "Esta persona ha revelado su verdadera forma demoníaca."
+ dr_seal: "Sello del Diablo"
+ dr_seal_desc: "Esta persona ha sido sellada por el Diablo."
+ dr_generals: "General Demonio"
+ dr_generals_desc: "Los guerreros demoníacos son convocados para servir a la amante del diablo."
+
+ dr_essence_seal: "Esencia drenada"
+ dr_essence_seal_desc: "Un rito reciente ha agotado la vitalidad de este personaje. Su esencia no puede cosecharse de nuevo con seguridad hasta que la marca se desvanezca."
+ dr_herbal_route_safety: "Ruta de recolección cuidadosa"
+ dr_herbal_route_safety_desc: "La expedición avanza despacio y atenta, tomando caminos más seguros por un país incierto."
