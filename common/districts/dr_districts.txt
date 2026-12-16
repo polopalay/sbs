@@ -1,4 +1,4 @@
-﻿dr_brothel_district = {
+dr_brothel_district = {
 	primary_building = brothel1
 
 	background = {
@@ -21,6 +21,11 @@
 				has_trait = deviant
 			}
 		}
+	}
+	buildings = {
+		dr_sextemple_1
+		dr_slavedungeon_1
+		dr_bathhouse_1
 	}
 }
 
@@ -46,6 +51,11 @@ dr_alchemy_district = {
 				any_secret = { type = secret_witch }
 			}
 		}
+	}
+	buildings = {
+		dr_regula_halls_1
+		dr_regula_shrine_1
+		dr_servant_quarters_1
 	}
 }
 

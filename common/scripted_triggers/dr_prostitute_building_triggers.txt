@@ -1,0 +1,7 @@
+﻿# Recipient (prostitute) scope. Buildings live in the duchy capital county of the prostitute's location.
+# ponytail: assumes title_capital_county / location.county.duchy links; check in game log.
+dr_location_has_building_trigger = {
+	location.county.duchy ?= {
+		title_capital_county ?= { any_county_province = { has_building_or_higher = $B$ } }
+	}
+}

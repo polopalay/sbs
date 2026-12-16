@@ -397,7 +397,7 @@
 				}
 			}
 		}
-		is_valid = { scope:recipient = { dr_is_demon_or_has_tier_1_reagent_trigger = yes } }
+		is_valid = { scope:recipient = { dr_is_demon_or_has_tier_1_reagent_deal_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -563,7 +563,7 @@
 				has_character_modifier = rejected_from_marriage_bed_modifier
 			}
 		}
-		is_valid = { scope:recipient = { dr_is_demon_or_has_tier_1_reagent_trigger = yes } }
+		is_valid = { scope:recipient = { dr_is_demon_or_has_tier_1_reagent_deal_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -571,7 +571,7 @@
 		flag = dr_seal
 		localization = dr_seal
 		is_shown = { scope:actor = { has_character_modifier = dr_seal } }
-		is_valid = { scope:recipient = { dr_is_demon_or_has_tier_1_reagent_trigger = yes } }
+		is_valid = { scope:recipient = { dr_is_demon_or_has_tier_1_reagent_deal_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -579,7 +579,7 @@
 		flag = dr_debuff
 		localization = dr_debuff
 		is_shown = { scope:actor = { has_character_modifier = dr_debuff } }
-		is_valid = { scope:recipient = { dr_is_demon_or_has_tier_1_reagent_trigger = yes } }
+		is_valid = { scope:recipient = { dr_is_demon_or_has_tier_1_reagent_deal_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -587,7 +587,7 @@
 		flag = stanky_modifier
 		localization = stanky_modifier
 		is_shown = { scope:actor = { has_character_modifier = stanky_modifier } }
-		is_valid = { scope:recipient = { dr_is_demon_or_has_tier_1_reagent_trigger = yes } }
+		is_valid = { scope:recipient = { dr_is_demon_or_has_tier_1_reagent_deal_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -595,7 +595,7 @@
 		flag = confused_modifier
 		localization = confused_modifier
 		is_shown = { scope:actor = { has_character_modifier = confused_modifier } }
-		is_valid = { scope:recipient = { dr_is_demon_or_has_tier_1_reagent_trigger = yes } }
+		is_valid = { scope:recipient = { dr_is_demon_or_has_tier_1_reagent_deal_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -603,7 +603,7 @@
 		flag = stress_smelling_of_sweat
 		localization = stress_smelling_of_sweat
 		is_shown = { scope:actor = { has_character_modifier = stress_smelling_of_sweat } }
-		is_valid = { scope:recipient = { dr_is_demon_or_has_tier_1_reagent_trigger = yes } }
+		is_valid = { scope:recipient = { dr_is_demon_or_has_tier_1_reagent_deal_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -611,7 +611,7 @@
 		flag = party_baron_murdered_the_joy_of_life_modifier
 		localization = party_baron_murdered_the_joy_of_life_modifier
 		is_shown = { scope:actor = { has_character_modifier = party_baron_murdered_the_joy_of_life_modifier } }
-		is_valid = { scope:recipient = { dr_is_demon_or_has_tier_1_reagent_trigger = yes } }
+		is_valid = { scope:recipient = { dr_is_demon_or_has_tier_1_reagent_deal_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -619,7 +619,7 @@
 		flag = totally_lost_modifier
 		localization = totally_lost_modifier
 		is_shown = { scope:actor = { has_character_modifier = totally_lost_modifier } }
-		is_valid = { scope:recipient = { dr_is_demon_or_has_tier_1_reagent_trigger = yes } }
+		is_valid = { scope:recipient = { dr_is_demon_or_has_tier_1_reagent_deal_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -627,7 +627,7 @@
 		flag = bad_omen_modifier
 		localization = bad_omen_modifier
 		is_shown = { scope:actor = { has_character_modifier = bad_omen_modifier } }
-		is_valid = { scope:recipient = { dr_is_demon_or_has_tier_1_reagent_trigger = yes } }
+		is_valid = { scope:recipient = { dr_is_demon_or_has_tier_1_reagent_deal_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -635,7 +635,7 @@
 		flag = lost_in_lust_modifier
 		localization = lost_in_lust_modifier
 		is_shown = { scope:actor = { has_character_modifier = lost_in_lust_modifier } }
-		is_valid = { scope:recipient = { dr_is_demon_or_has_tier_1_reagent_trigger = yes } }
+		is_valid = { scope:recipient = { dr_is_demon_or_has_tier_1_reagent_deal_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -643,7 +643,7 @@
 		flag = intrigue_starved_and_deprived_modifier
 		localization = intrigue_starved_and_deprived_modifier
 		is_shown = { scope:actor = { has_character_modifier = intrigue_starved_and_deprived_modifier } }
-		is_valid = { scope:recipient = { dr_is_demon_or_has_tier_1_reagent_trigger = yes } }
+		is_valid = { scope:recipient = { dr_is_demon_or_has_tier_1_reagent_deal_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -656,7 +656,7 @@
 				has_trait = depressed_1
 			}
 		}
-		is_valid = { scope:recipient = { dr_is_demon_or_has_tier_1_reagent_trigger = yes } }
+		is_valid = { scope:recipient = { dr_is_demon_or_has_tier_1_reagent_deal_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -664,7 +664,7 @@
 		flag = depressed_genetic
 		localization = trait_depressed_genetic
 		is_valid = {
-			scope:recipient = { dr_has_alchemy_2_trigger = yes }
+			scope:recipient = { dr_has_alchemy_2_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:actor = {
@@ -682,7 +682,7 @@
 				has_trait = lunatic_1
 			}
 		}
-		is_valid = { scope:recipient = { dr_is_demon_or_has_tier_1_reagent_trigger = yes } }
+		is_valid = { scope:recipient = { dr_is_demon_or_has_tier_1_reagent_deal_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -690,7 +690,7 @@
 		flag = lunatic_genetic
 		localization = trait_lunatic_genetic
 		is_valid = {
-			scope:recipient = { dr_has_alchemy_2_trigger = yes }
+			scope:recipient = { dr_has_alchemy_2_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:actor = {
@@ -708,7 +708,7 @@
 				has_trait = possessed_1
 			}
 		}
-		is_valid = { scope:recipient = { dr_is_demon_or_has_tier_1_reagent_trigger = yes } }
+		is_valid = { scope:recipient = { dr_is_demon_or_has_tier_1_reagent_deal_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -716,7 +716,7 @@
 		flag = possessed_genetic
 		localization = trait_possessed_genetic
 		is_valid = {
-			scope:recipient = { dr_has_alchemy_2_trigger = yes }
+			scope:recipient = { dr_has_alchemy_2_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:actor = {
@@ -734,7 +734,7 @@
 				has_trait = scarred
 			}
 		}
-		is_valid = { scope:recipient = { dr_is_demon_or_has_tier_1_reagent_trigger = yes } }
+		is_valid = { scope:recipient = { dr_is_demon_or_has_tier_1_reagent_deal_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -742,7 +742,7 @@
 		flag = one_eyed
 		localization = trait_one_eyed
 		is_valid = {
-			scope:recipient = { dr_has_alchemy_3_trigger = yes }
+			scope:recipient = { dr_has_alchemy_3_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:actor = {
@@ -756,7 +756,7 @@
 		flag = clouded_eyes
 		localization = trait_clouded_eyes
 		is_valid = {
-			scope:recipient = { dr_has_alchemy_3_trigger = yes }
+			scope:recipient = { dr_has_alchemy_3_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:actor = {
@@ -770,7 +770,7 @@
 		flag = faltering_heart
 		localization = trait_faltering_heart
 		is_valid = {
-			scope:recipient = { dr_has_alchemy_3_trigger = yes }
+			scope:recipient = { dr_has_alchemy_3_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:actor = {
@@ -784,7 +784,7 @@
 		flag = fragile_bones
 		localization = trait_fragile_bones
 		is_valid = {
-			scope:recipient = { dr_has_alchemy_3_trigger = yes }
+			scope:recipient = { dr_has_alchemy_3_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:actor = {
@@ -798,7 +798,7 @@
 		flag = withering_mind
 		localization = trait_withering_mind
 		is_valid = {
-			scope:recipient = { dr_has_alchemy_3_trigger = yes }
+			scope:recipient = { dr_has_alchemy_3_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:actor = {
@@ -812,7 +812,7 @@
 		flag = maimed
 		localization = trait_maimed
 		is_valid = {
-			scope:recipient = { dr_has_alchemy_3_trigger = yes }
+			scope:recipient = { dr_has_alchemy_3_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:actor = {
@@ -826,7 +826,7 @@
 		flag = one_legged
 		localization = trait_one_legged
 		is_valid = {
-			scope:recipient = { dr_has_alchemy_3_trigger = yes }
+			scope:recipient = { dr_has_alchemy_3_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:actor = {
@@ -840,7 +840,7 @@
 		flag = disfigured
 		localization = trait_disfigured
 		is_valid = {
-			scope:recipient = { dr_has_alchemy_3_trigger = yes }
+			scope:recipient = { dr_has_alchemy_3_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:actor = {
@@ -854,7 +854,7 @@
 		flag = eunuch_1
 		localization = trait_eunuch_1
 		is_valid = {
-			scope:recipient = { dr_has_alchemy_3_trigger = yes }
+			scope:recipient = { dr_has_alchemy_3_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:actor = {
@@ -868,7 +868,7 @@
 		flag = beardless_eunuch
 		localization = trait_beardless_eunuch
 		is_valid = {
-			scope:recipient = { dr_has_alchemy_3_trigger = yes }
+			scope:recipient = { dr_has_alchemy_3_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:actor = {
@@ -882,7 +882,7 @@
 		flag = blind
 		localization = trait_blind
 		is_valid = {
-			scope:recipient = { dr_has_alchemy_3_trigger = yes }
+			scope:recipient = { dr_has_alchemy_3_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:actor = {
@@ -911,7 +911,7 @@
 				has_trait = infirm
 			}
 		}
-		is_valid = { scope:recipient = { dr_has_alchemy_1_trigger = yes } }
+		is_valid = { scope:recipient = { dr_has_alchemy_1_deal_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -923,7 +923,7 @@
 				has_trait = incapable
 			}
 		}
-		is_valid = { scope:recipient = { dr_has_alchemy_1_trigger = yes } }
+		is_valid = { scope:recipient = { dr_has_alchemy_1_deal_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -931,7 +931,7 @@
 		flag = leper
 		localization = trait_leper
 		is_valid = {
-			scope:recipient = { dr_has_alchemy_1_trigger = yes }
+			scope:recipient = { dr_has_alchemy_1_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:actor = {
@@ -982,7 +982,7 @@
 				has_trait = early_great_pox
 			}
 		}
-		is_valid = { scope:recipient = { dr_is_demon_or_has_tier_1_reagent_trigger = yes } }
+		is_valid = { scope:recipient = { dr_is_demon_or_has_tier_1_reagent_deal_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -1001,7 +1001,7 @@
 		flag = pneumonic
 		localization = trait_pneumonic
 		is_valid = {
-			scope:recipient = { dr_has_alchemy_1_trigger = yes }
+			scope:recipient = { dr_has_alchemy_1_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:actor = {
@@ -1015,7 +1015,7 @@
 		flag = gout_ridden
 		localization = trait_gout_ridden
 		is_valid = {
-			scope:recipient = { dr_has_alchemy_1_trigger = yes }
+			scope:recipient = { dr_has_alchemy_1_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:actor = {
@@ -1029,7 +1029,7 @@
 		flag = typhus
 		localization = trait_typhus
 		is_valid = {
-			scope:recipient = { dr_has_alchemy_1_trigger = yes }
+			scope:recipient = { dr_has_alchemy_1_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:actor = {
@@ -1043,7 +1043,7 @@
 		flag = consumption
 		localization = trait_consumption
 		is_valid = {
-			scope:recipient = { dr_has_alchemy_1_trigger = yes }
+			scope:recipient = { dr_has_alchemy_1_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:actor = {
@@ -1057,7 +1057,7 @@
 		flag = measles
 		localization = trait_measles
 		is_valid = {
-			scope:recipient = { dr_has_alchemy_1_trigger = yes }
+			scope:recipient = { dr_has_alchemy_1_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:actor = {
@@ -1071,7 +1071,7 @@
 		flag = cancer
 		localization = trait_cancer
 		is_valid = {
-			scope:recipient = { dr_has_alchemy_1_trigger = yes }
+			scope:recipient = { dr_has_alchemy_1_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:actor = {
@@ -1089,7 +1089,7 @@
 				has_trait = great_pox
 			}
 		}
-		is_valid = { scope:recipient = { dr_is_demon_or_has_tier_1_reagent_trigger = yes } }
+		is_valid = { scope:recipient = { dr_is_demon_or_has_tier_1_reagent_deal_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -1097,7 +1097,7 @@
 		flag = smallpox
 		localization = trait_smallpox
 		is_valid = {
-			scope:recipient = { dr_has_alchemy_1_trigger = yes }
+			scope:recipient = { dr_has_alchemy_1_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:actor = {
@@ -1111,7 +1111,7 @@
 		flag = bubonic_plague
 		localization = trait_bubonic_plague
 		is_valid = {
-			scope:recipient = { dr_has_alchemy_1_trigger = yes }
+			scope:recipient = { dr_has_alchemy_1_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:actor = {
@@ -1129,7 +1129,7 @@
 				has_trait = lovers_pox
 			}
 		}
-		is_valid = { scope:recipient = { dr_is_demon_or_has_tier_1_reagent_trigger = yes } }
+		is_valid = { scope:recipient = { dr_is_demon_or_has_tier_1_reagent_deal_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -1137,7 +1137,7 @@
 		flag = dysentery
 		localization = trait_dysentery
 		is_valid = {
-			scope:recipient = { dr_has_alchemy_1_trigger = yes }
+			scope:recipient = { dr_has_alchemy_1_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:actor = {
@@ -1151,7 +1151,7 @@
 		flag = ergotism
 		localization = trait_ergotism
 		is_valid = {
-			scope:recipient = { dr_has_alchemy_1_trigger = yes }
+			scope:recipient = { dr_has_alchemy_1_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:actor = {
@@ -1165,7 +1165,7 @@
 		flag = albino
 		localization = trait_albino
 		is_valid = {
-			scope:recipient = { dr_has_alchemy_2_trigger = yes }
+			scope:recipient = { dr_has_alchemy_2_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:actor = {
@@ -1179,7 +1179,7 @@
 		flag = lisping
 		localization = trait_lisping
 		is_valid = {
-			scope:recipient = { dr_has_alchemy_2_trigger = yes }
+			scope:recipient = { dr_has_alchemy_2_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:actor = {
@@ -1193,7 +1193,7 @@
 		flag = stuttering
 		localization = trait_stuttering
 		is_valid = {
-			scope:recipient = { dr_has_alchemy_2_trigger = yes }
+			scope:recipient = { dr_has_alchemy_2_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:actor = {
@@ -1207,7 +1207,7 @@
 		flag = giant
 		localization = trait_giant
 		is_valid = {
-			scope:recipient = { dr_has_alchemy_2_trigger = yes }
+			scope:recipient = { dr_has_alchemy_2_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:actor = {
@@ -1221,7 +1221,7 @@
 		flag = scaly
 		localization = trait_scaly
 		is_valid = {
-			scope:recipient = { dr_has_alchemy_2_trigger = yes }
+			scope:recipient = { dr_has_alchemy_2_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:actor = {
@@ -1235,7 +1235,7 @@
 		flag = clubfooted
 		localization = trait_clubfooted
 		is_valid = {
-			scope:recipient = { dr_has_alchemy_2_trigger = yes }
+			scope:recipient = { dr_has_alchemy_2_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:actor = {
@@ -1249,7 +1249,7 @@
 		flag = dwarf
 		localization = trait_dwarf
 		is_valid = {
-			scope:recipient = { dr_has_alchemy_2_trigger = yes }
+			scope:recipient = { dr_has_alchemy_2_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:actor = {
@@ -1263,7 +1263,7 @@
 		flag = hunchbacked
 		localization = trait_hunchbacked
 		is_valid = {
-			scope:recipient = { dr_has_alchemy_2_trigger = yes }
+			scope:recipient = { dr_has_alchemy_2_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:actor = {
@@ -1277,7 +1277,7 @@
 		flag = infertile
 		localization = trait_infertile
 		is_valid = {
-			scope:recipient = { dr_has_alchemy_2_trigger = yes }
+			scope:recipient = { dr_has_alchemy_2_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:actor = {
@@ -1291,7 +1291,7 @@
 		flag = impotent
 		localization = trait_impotent
 		is_valid = {
-			scope:recipient = { dr_has_alchemy_2_trigger = yes }
+			scope:recipient = { dr_has_alchemy_2_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:actor = {
@@ -1305,7 +1305,7 @@
 		flag = wheezing
 		localization = trait_wheezing
 		is_valid = {
-			scope:recipient = { dr_has_alchemy_2_trigger = yes }
+			scope:recipient = { dr_has_alchemy_2_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:actor = {
@@ -1319,7 +1319,7 @@
 		flag = spindly
 		localization = trait_spindly
 		is_valid = {
-			scope:recipient = { dr_has_alchemy_2_trigger = yes }
+			scope:recipient = { dr_has_alchemy_2_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:actor = {
@@ -1333,7 +1333,7 @@
 		flag = bleeder
 		localization = trait_bleeder
 		is_valid = {
-			scope:recipient = { dr_has_alchemy_2_trigger = yes }
+			scope:recipient = { dr_has_alchemy_2_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:actor = {
@@ -1351,7 +1351,7 @@
 				has_trait = weak
 			}
 		}
-		is_valid = { scope:recipient = { dr_is_demon_or_has_tier_1_reagent_trigger = yes } }
+		is_valid = { scope:recipient = { dr_is_demon_or_has_tier_1_reagent_deal_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -1363,7 +1363,7 @@
 				has_trait = dull
 			}
 		}
-		is_valid = { scope:recipient = { dr_is_demon_or_has_tier_1_reagent_trigger = yes } }
+		is_valid = { scope:recipient = { dr_is_demon_or_has_tier_1_reagent_deal_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -1371,7 +1371,7 @@
 		flag = beauty_bad_1
 		localization = trait_beauty_bad_1
 		is_valid = {
-			scope:recipient = { dr_has_alchemy_2_trigger = yes }
+			scope:recipient = { dr_has_alchemy_2_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:actor = {
@@ -1385,7 +1385,7 @@
 		flag = beauty_bad_2
 		localization = trait_beauty_bad_2
 		is_valid = {
-			scope:recipient = { dr_has_alchemy_2_trigger = yes }
+			scope:recipient = { dr_has_alchemy_2_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:actor = {
@@ -1399,7 +1399,7 @@
 		flag = beauty_bad_3
 		localization = trait_beauty_bad_3
 		is_valid = {
-			scope:recipient = { dr_has_alchemy_2_trigger = yes }
+			scope:recipient = { dr_has_alchemy_2_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:actor = {
@@ -1413,7 +1413,7 @@
 		flag = intellect_bad_1
 		localization = trait_intellect_bad_1
 		is_valid = {
-			scope:recipient = { dr_has_alchemy_2_trigger = yes }
+			scope:recipient = { dr_has_alchemy_2_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:actor = {
@@ -1427,7 +1427,7 @@
 		flag = intellect_bad_2
 		localization = trait_intellect_bad_2
 		is_valid = {
-			scope:recipient = { dr_has_alchemy_2_trigger = yes }
+			scope:recipient = { dr_has_alchemy_2_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:actor = {
@@ -1441,7 +1441,7 @@
 		flag = intellect_bad_3
 		localization = trait_intellect_bad_3
 		is_valid = {
-			scope:recipient = { dr_has_alchemy_2_trigger = yes }
+			scope:recipient = { dr_has_alchemy_2_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:actor = {
@@ -1455,7 +1455,7 @@
 		flag = physique_bad_1
 		localization = trait_physique_bad_1
 		is_valid = {
-			scope:recipient = { dr_has_alchemy_2_trigger = yes }
+			scope:recipient = { dr_has_alchemy_2_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:actor = {
@@ -1469,7 +1469,7 @@
 		flag = physique_bad_2
 		localization = trait_physique_bad_2
 		is_valid = {
-			scope:recipient = { dr_has_alchemy_2_trigger = yes }
+			scope:recipient = { dr_has_alchemy_2_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:actor = {
@@ -1483,7 +1483,7 @@
 		flag = physique_bad_3
 		localization = trait_physique_bad_3
 		is_valid = {
-			scope:recipient = { dr_has_alchemy_2_trigger = yes }
+			scope:recipient = { dr_has_alchemy_2_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:actor = {
@@ -1497,7 +1497,7 @@
 		flag = inbred
 		localization = trait_inbred
 		is_valid = {
-			scope:recipient = { dr_has_alchemy_2_trigger = yes }
+			scope:recipient = { dr_has_alchemy_2_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:actor = {
@@ -2360,7 +2360,7 @@ dr_devil_dead_interaction = {
 				}
 			}
 		}
-		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_trigger = yes } }
+		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_deal_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -2526,7 +2526,7 @@ dr_devil_dead_interaction = {
 				has_character_modifier = rejected_from_marriage_bed_modifier
 			}
 		}
-		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_trigger = yes } }
+		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_deal_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -2534,7 +2534,7 @@ dr_devil_dead_interaction = {
 		flag = dr_seal
 		localization = dr_seal
 		is_shown = { scope:recipient = { has_character_modifier = dr_seal } }
-		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_trigger = yes } }
+		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_deal_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -2542,7 +2542,7 @@ dr_devil_dead_interaction = {
 		flag = dr_debuff
 		localization = dr_debuff
 		is_shown = { scope:recipient = { has_character_modifier = dr_debuff } }
-		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_trigger = yes } }
+		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_deal_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -2550,7 +2550,7 @@ dr_devil_dead_interaction = {
 		flag = stanky_modifier
 		localization = stanky_modifier
 		is_shown = { scope:recipient = { has_character_modifier = stanky_modifier } }
-		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_trigger = yes } }
+		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_deal_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -2558,7 +2558,7 @@ dr_devil_dead_interaction = {
 		flag = confused_modifier
 		localization = confused_modifier
 		is_shown = { scope:recipient = { has_character_modifier = confused_modifier } }
-		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_trigger = yes } }
+		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_deal_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -2566,7 +2566,7 @@ dr_devil_dead_interaction = {
 		flag = stress_smelling_of_sweat
 		localization = stress_smelling_of_sweat
 		is_shown = { scope:recipient = { has_character_modifier = stress_smelling_of_sweat } }
-		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_trigger = yes } }
+		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_deal_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -2574,7 +2574,7 @@ dr_devil_dead_interaction = {
 		flag = party_baron_murdered_the_joy_of_life_modifier
 		localization = party_baron_murdered_the_joy_of_life_modifier
 		is_shown = { scope:recipient = { has_character_modifier = party_baron_murdered_the_joy_of_life_modifier } }
-		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_trigger = yes } }
+		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_deal_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -2582,7 +2582,7 @@ dr_devil_dead_interaction = {
 		flag = totally_lost_modifier
 		localization = totally_lost_modifier
 		is_shown = { scope:recipient = { has_character_modifier = totally_lost_modifier } }
-		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_trigger = yes } }
+		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_deal_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -2590,7 +2590,7 @@ dr_devil_dead_interaction = {
 		flag = bad_omen_modifier
 		localization = bad_omen_modifier
 		is_shown = { scope:recipient = { has_character_modifier = bad_omen_modifier } }
-		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_trigger = yes } }
+		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_deal_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -2598,7 +2598,7 @@ dr_devil_dead_interaction = {
 		flag = lost_in_lust_modifier
 		localization = lost_in_lust_modifier
 		is_shown = { scope:recipient = { has_character_modifier = lost_in_lust_modifier } }
-		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_trigger = yes } }
+		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_deal_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -2606,7 +2606,7 @@ dr_devil_dead_interaction = {
 		flag = intrigue_starved_and_deprived_modifier
 		localization = intrigue_starved_and_deprived_modifier
 		is_shown = { scope:recipient = { has_character_modifier = intrigue_starved_and_deprived_modifier } }
-		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_trigger = yes } }
+		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_deal_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -2619,7 +2619,7 @@ dr_devil_dead_interaction = {
 				has_trait = depressed_1
 			}
 		}
-		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_trigger = yes } }
+		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_deal_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -2627,7 +2627,7 @@ dr_devil_dead_interaction = {
 		flag = depressed_genetic
 		localization = trait_depressed_genetic
 		is_valid = {
-			scope:actor = { dr_has_alchemy_2_trigger = yes }
+			scope:actor = { dr_has_alchemy_2_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:recipient = {
@@ -2645,7 +2645,7 @@ dr_devil_dead_interaction = {
 				has_trait = lunatic_1
 			}
 		}
-		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_trigger = yes } }
+		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_deal_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -2653,7 +2653,7 @@ dr_devil_dead_interaction = {
 		flag = lunatic_genetic
 		localization = trait_lunatic_genetic
 		is_valid = {
-			scope:actor = { dr_has_alchemy_2_trigger = yes }
+			scope:actor = { dr_has_alchemy_2_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:recipient = {
@@ -2671,7 +2671,7 @@ dr_devil_dead_interaction = {
 				has_trait = possessed_1
 			}
 		}
-		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_trigger = yes } }
+		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_deal_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -2679,7 +2679,7 @@ dr_devil_dead_interaction = {
 		flag = possessed_genetic
 		localization = trait_possessed_genetic
 		is_valid = {
-			scope:actor = { dr_has_alchemy_2_trigger = yes }
+			scope:actor = { dr_has_alchemy_2_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:recipient = {
@@ -2697,7 +2697,7 @@ dr_devil_dead_interaction = {
 				has_trait = scarred
 			}
 		}
-		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_trigger = yes } }
+		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_deal_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -2705,7 +2705,7 @@ dr_devil_dead_interaction = {
 		flag = one_eyed
 		localization = trait_one_eyed
 		is_valid = {
-			scope:actor = { dr_has_alchemy_3_trigger = yes }
+			scope:actor = { dr_has_alchemy_3_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:recipient = {
@@ -2719,7 +2719,7 @@ dr_devil_dead_interaction = {
 		flag = clouded_eyes
 		localization = trait_clouded_eyes
 		is_valid = {
-			scope:actor = { dr_has_alchemy_3_trigger = yes }
+			scope:actor = { dr_has_alchemy_3_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:recipient = {
@@ -2733,7 +2733,7 @@ dr_devil_dead_interaction = {
 		flag = faltering_heart
 		localization = trait_faltering_heart
 		is_valid = {
-			scope:actor = { dr_has_alchemy_3_trigger = yes }
+			scope:actor = { dr_has_alchemy_3_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:recipient = {
@@ -2747,7 +2747,7 @@ dr_devil_dead_interaction = {
 		flag = fragile_bones
 		localization = trait_fragile_bones
 		is_valid = {
-			scope:actor = { dr_has_alchemy_3_trigger = yes }
+			scope:actor = { dr_has_alchemy_3_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:recipient = {
@@ -2761,7 +2761,7 @@ dr_devil_dead_interaction = {
 		flag = withering_mind
 		localization = trait_withering_mind
 		is_valid = {
-			scope:actor = { dr_has_alchemy_3_trigger = yes }
+			scope:actor = { dr_has_alchemy_3_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:recipient = {
@@ -2775,7 +2775,7 @@ dr_devil_dead_interaction = {
 		flag = maimed
 		localization = trait_maimed
 		is_valid = {
-			scope:actor = { dr_has_alchemy_3_trigger = yes }
+			scope:actor = { dr_has_alchemy_3_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:recipient = {
@@ -2789,7 +2789,7 @@ dr_devil_dead_interaction = {
 		flag = one_legged
 		localization = trait_one_legged
 		is_valid = {
-			scope:actor = { dr_has_alchemy_3_trigger = yes }
+			scope:actor = { dr_has_alchemy_3_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:recipient = {
@@ -2803,7 +2803,7 @@ dr_devil_dead_interaction = {
 		flag = disfigured
 		localization = trait_disfigured
 		is_valid = {
-			scope:actor = { dr_has_alchemy_3_trigger = yes }
+			scope:actor = { dr_has_alchemy_3_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:recipient = {
@@ -2817,7 +2817,7 @@ dr_devil_dead_interaction = {
 		flag = eunuch_1
 		localization = trait_eunuch_1
 		is_valid = {
-			scope:actor = { dr_has_alchemy_3_trigger = yes }
+			scope:actor = { dr_has_alchemy_3_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:recipient = {
@@ -2831,7 +2831,7 @@ dr_devil_dead_interaction = {
 		flag = beardless_eunuch
 		localization = trait_beardless_eunuch
 		is_valid = {
-			scope:actor = { dr_has_alchemy_3_trigger = yes }
+			scope:actor = { dr_has_alchemy_3_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:recipient = {
@@ -2845,7 +2845,7 @@ dr_devil_dead_interaction = {
 		flag = blind
 		localization = trait_blind
 		is_valid = {
-			scope:actor = { dr_has_alchemy_3_trigger = yes }
+			scope:actor = { dr_has_alchemy_3_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:recipient = {
@@ -2874,7 +2874,7 @@ dr_devil_dead_interaction = {
 				has_trait = infirm
 			}
 		}
-		is_valid = { scope:actor = { dr_has_alchemy_1_trigger = yes } }
+		is_valid = { scope:actor = { dr_has_alchemy_1_deal_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -2886,7 +2886,7 @@ dr_devil_dead_interaction = {
 				has_trait = incapable
 			}
 		}
-		is_valid = { scope:actor = { dr_has_alchemy_1_trigger = yes } }
+		is_valid = { scope:actor = { dr_has_alchemy_1_deal_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -2894,7 +2894,7 @@ dr_devil_dead_interaction = {
 		flag = leper
 		localization = trait_leper
 		is_valid = {
-			scope:actor = { dr_has_alchemy_1_trigger = yes }
+			scope:actor = { dr_has_alchemy_1_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:recipient = {
@@ -2945,7 +2945,7 @@ dr_devil_dead_interaction = {
 				has_trait = early_great_pox
 			}
 		}
-		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_trigger = yes } }
+		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_deal_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -2964,7 +2964,7 @@ dr_devil_dead_interaction = {
 		flag = pneumonic
 		localization = trait_pneumonic
 		is_valid = {
-			scope:actor = { dr_has_alchemy_1_trigger = yes }
+			scope:actor = { dr_has_alchemy_1_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:recipient = {
@@ -2978,7 +2978,7 @@ dr_devil_dead_interaction = {
 		flag = gout_ridden
 		localization = trait_gout_ridden
 		is_valid = {
-			scope:actor = { dr_has_alchemy_1_trigger = yes }
+			scope:actor = { dr_has_alchemy_1_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:recipient = {
@@ -2992,7 +2992,7 @@ dr_devil_dead_interaction = {
 		flag = typhus
 		localization = trait_typhus
 		is_valid = {
-			scope:actor = { dr_has_alchemy_1_trigger = yes }
+			scope:actor = { dr_has_alchemy_1_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:recipient = {
@@ -3006,7 +3006,7 @@ dr_devil_dead_interaction = {
 		flag = consumption
 		localization = trait_consumption
 		is_valid = {
-			scope:actor = { dr_has_alchemy_1_trigger = yes }
+			scope:actor = { dr_has_alchemy_1_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:recipient = {
@@ -3020,7 +3020,7 @@ dr_devil_dead_interaction = {
 		flag = measles
 		localization = trait_measles
 		is_valid = {
-			scope:actor = { dr_has_alchemy_1_trigger = yes }
+			scope:actor = { dr_has_alchemy_1_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:recipient = {
@@ -3034,7 +3034,7 @@ dr_devil_dead_interaction = {
 		flag = cancer
 		localization = trait_cancer
 		is_valid = {
-			scope:actor = { dr_has_alchemy_1_trigger = yes }
+			scope:actor = { dr_has_alchemy_1_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:recipient = {
@@ -3052,7 +3052,7 @@ dr_devil_dead_interaction = {
 				has_trait = great_pox
 			}
 		}
-		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_trigger = yes } }
+		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_deal_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -3060,7 +3060,7 @@ dr_devil_dead_interaction = {
 		flag = smallpox
 		localization = trait_smallpox
 		is_valid = {
-			scope:actor = { dr_has_alchemy_1_trigger = yes }
+			scope:actor = { dr_has_alchemy_1_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:recipient = {
@@ -3074,7 +3074,7 @@ dr_devil_dead_interaction = {
 		flag = bubonic_plague
 		localization = trait_bubonic_plague
 		is_valid = {
-			scope:actor = { dr_has_alchemy_1_trigger = yes }
+			scope:actor = { dr_has_alchemy_1_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:recipient = {
@@ -3092,7 +3092,7 @@ dr_devil_dead_interaction = {
 				has_trait = lovers_pox
 			}
 		}
-		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_trigger = yes } }
+		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_deal_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -3100,7 +3100,7 @@ dr_devil_dead_interaction = {
 		flag = dysentery
 		localization = trait_dysentery
 		is_valid = {
-			scope:actor = { dr_has_alchemy_1_trigger = yes }
+			scope:actor = { dr_has_alchemy_1_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:recipient = {
@@ -3114,7 +3114,7 @@ dr_devil_dead_interaction = {
 		flag = ergotism
 		localization = trait_ergotism
 		is_valid = {
-			scope:actor = { dr_has_alchemy_1_trigger = yes }
+			scope:actor = { dr_has_alchemy_1_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:recipient = {
@@ -3128,7 +3128,7 @@ dr_devil_dead_interaction = {
 		flag = albino
 		localization = trait_albino
 		is_valid = {
-			scope:actor = { dr_has_alchemy_2_trigger = yes }
+			scope:actor = { dr_has_alchemy_2_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:recipient = {
@@ -3142,7 +3142,7 @@ dr_devil_dead_interaction = {
 		flag = lisping
 		localization = trait_lisping
 		is_valid = {
-			scope:actor = { dr_has_alchemy_2_trigger = yes }
+			scope:actor = { dr_has_alchemy_2_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:recipient = {
@@ -3156,7 +3156,7 @@ dr_devil_dead_interaction = {
 		flag = stuttering
 		localization = trait_stuttering
 		is_valid = {
-			scope:actor = { dr_has_alchemy_2_trigger = yes }
+			scope:actor = { dr_has_alchemy_2_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:recipient = {
@@ -3170,7 +3170,7 @@ dr_devil_dead_interaction = {
 		flag = giant
 		localization = trait_giant
 		is_valid = {
-			scope:actor = { dr_has_alchemy_2_trigger = yes }
+			scope:actor = { dr_has_alchemy_2_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:recipient = {
@@ -3184,7 +3184,7 @@ dr_devil_dead_interaction = {
 		flag = scaly
 		localization = trait_scaly
 		is_valid = {
-			scope:actor = { dr_has_alchemy_2_trigger = yes }
+			scope:actor = { dr_has_alchemy_2_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:recipient = {
@@ -3198,7 +3198,7 @@ dr_devil_dead_interaction = {
 		flag = clubfooted
 		localization = trait_clubfooted
 		is_valid = {
-			scope:actor = { dr_has_alchemy_2_trigger = yes }
+			scope:actor = { dr_has_alchemy_2_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:recipient = {
@@ -3212,7 +3212,7 @@ dr_devil_dead_interaction = {
 		flag = dwarf
 		localization = trait_dwarf
 		is_valid = {
-			scope:actor = { dr_has_alchemy_2_trigger = yes }
+			scope:actor = { dr_has_alchemy_2_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:recipient = {
@@ -3226,7 +3226,7 @@ dr_devil_dead_interaction = {
 		flag = hunchbacked
 		localization = trait_hunchbacked
 		is_valid = {
-			scope:actor = { dr_has_alchemy_2_trigger = yes }
+			scope:actor = { dr_has_alchemy_2_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:recipient = {
@@ -3240,7 +3240,7 @@ dr_devil_dead_interaction = {
 		flag = infertile
 		localization = trait_infertile
 		is_valid = {
-			scope:actor = { dr_has_alchemy_2_trigger = yes }
+			scope:actor = { dr_has_alchemy_2_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:recipient = {
@@ -3254,7 +3254,7 @@ dr_devil_dead_interaction = {
 		flag = impotent
 		localization = trait_impotent
 		is_valid = {
-			scope:actor = { dr_has_alchemy_2_trigger = yes }
+			scope:actor = { dr_has_alchemy_2_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:recipient = {
@@ -3268,7 +3268,7 @@ dr_devil_dead_interaction = {
 		flag = wheezing
 		localization = trait_wheezing
 		is_valid = {
-			scope:actor = { dr_has_alchemy_2_trigger = yes }
+			scope:actor = { dr_has_alchemy_2_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:recipient = {
@@ -3282,7 +3282,7 @@ dr_devil_dead_interaction = {
 		flag = spindly
 		localization = trait_spindly
 		is_valid = {
-			scope:actor = { dr_has_alchemy_2_trigger = yes }
+			scope:actor = { dr_has_alchemy_2_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:recipient = {
@@ -3296,7 +3296,7 @@ dr_devil_dead_interaction = {
 		flag = bleeder
 		localization = trait_bleeder
 		is_valid = {
-			scope:actor = { dr_has_alchemy_2_trigger = yes }
+			scope:actor = { dr_has_alchemy_2_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:recipient = {
@@ -3314,7 +3314,7 @@ dr_devil_dead_interaction = {
 				has_trait = weak
 			}
 		}
-		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_trigger = yes } }
+		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_deal_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -3326,7 +3326,7 @@ dr_devil_dead_interaction = {
 				has_trait = dull
 			}
 		}
-		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_trigger = yes } }
+		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_deal_trigger = yes } }
 		starts_enabled = { scope:actor = { is_ai = yes } }
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
@@ -3334,7 +3334,7 @@ dr_devil_dead_interaction = {
 		flag = beauty_bad_1
 		localization = trait_beauty_bad_1
 		is_valid = {
-			scope:actor = { dr_has_alchemy_2_trigger = yes }
+			scope:actor = { dr_has_alchemy_2_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:recipient = {
@@ -3348,7 +3348,7 @@ dr_devil_dead_interaction = {
 		flag = beauty_bad_2
 		localization = trait_beauty_bad_2
 		is_valid = {
-			scope:actor = { dr_has_alchemy_2_trigger = yes }
+			scope:actor = { dr_has_alchemy_2_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:recipient = {
@@ -3362,7 +3362,7 @@ dr_devil_dead_interaction = {
 		flag = beauty_bad_3
 		localization = trait_beauty_bad_3
 		is_valid = {
-			scope:actor = { dr_has_alchemy_2_trigger = yes }
+			scope:actor = { dr_has_alchemy_2_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:recipient = {
@@ -3376,7 +3376,7 @@ dr_devil_dead_interaction = {
 		flag = intellect_bad_1
 		localization = trait_intellect_bad_1
 		is_valid = {
-			scope:actor = { dr_has_alchemy_2_trigger = yes }
+			scope:actor = { dr_has_alchemy_2_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:recipient = {
@@ -3390,7 +3390,7 @@ dr_devil_dead_interaction = {
 		flag = intellect_bad_2
 		localization = trait_intellect_bad_2
 		is_valid = {
-			scope:actor = { dr_has_alchemy_2_trigger = yes }
+			scope:actor = { dr_has_alchemy_2_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:recipient = {
@@ -3404,7 +3404,7 @@ dr_devil_dead_interaction = {
 		flag = intellect_bad_3
 		localization = trait_intellect_bad_3
 		is_valid = {
-			scope:actor = { dr_has_alchemy_2_trigger = yes }
+			scope:actor = { dr_has_alchemy_2_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:recipient = {
@@ -3418,7 +3418,7 @@ dr_devil_dead_interaction = {
 		flag = physique_bad_1
 		localization = trait_physique_bad_1
 		is_valid = {
-			scope:actor = { dr_has_alchemy_2_trigger = yes }
+			scope:actor = { dr_has_alchemy_2_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:recipient = {
@@ -3432,7 +3432,7 @@ dr_devil_dead_interaction = {
 		flag = physique_bad_2
 		localization = trait_physique_bad_2
 		is_valid = {
-			scope:actor = { dr_has_alchemy_2_trigger = yes }
+			scope:actor = { dr_has_alchemy_2_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:recipient = {
@@ -3446,7 +3446,7 @@ dr_devil_dead_interaction = {
 		flag = physique_bad_3
 		localization = trait_physique_bad_3
 		is_valid = {
-			scope:actor = { dr_has_alchemy_2_trigger = yes }
+			scope:actor = { dr_has_alchemy_2_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:recipient = {
@@ -3460,7 +3460,7 @@ dr_devil_dead_interaction = {
 		flag = inbred
 		localization = trait_inbred
 		is_valid = {
-			scope:actor = { dr_has_alchemy_2_trigger = yes }
+			scope:actor = { dr_has_alchemy_2_deal_trigger = yes }
 		}
 		is_shown = {
 			scope:recipient = {

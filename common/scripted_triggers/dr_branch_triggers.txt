@@ -1,0 +1,316 @@
+﻿# Witch (non-demon) needs reagent AND the matching sub-building tier. Demons are unchanged.
+dr_has_sub_deal_1_trigger = {
+	OR = {
+		has_trait_with_flag = dr_demon_trait
+		any_sub_realm_county = { any_county_province = { has_building_or_higher = dr_regula_halls_1 } }
+	}
+}
+dr_has_alchemy_1_deal_trigger = {
+	OR = {
+		AND = {
+			has_trait_with_flag = dr_demon_trait
+			OR = {
+				has_trait = dr_true_demon
+				any_sub_realm_county = { any_county_province = { has_building_or_higher = alchemy1 } }
+			}
+		}
+		AND = {
+			dr_has_sub_deal_1_trigger = yes
+			OR = {
+				any_character_artifact = { has_variable = dr_herbal_vessel artifact_durability >= dr_cost_tier_1 }
+				any_character_artifact = { has_variable = dr_essence_vessel artifact_durability >= dr_cost_tier_1 }
+				any_character_artifact = { has_variable = dr_ritual_skull artifact_durability >= dr_cost_tier_1 }
+			}
+		}
+	}
+}
+dr_has_sub_deal_2_trigger = {
+	OR = {
+		has_trait_with_flag = dr_demon_trait
+		any_sub_realm_county = { any_county_province = { has_building_or_higher = dr_regula_halls_2 } }
+	}
+}
+dr_has_alchemy_2_deal_trigger = {
+	OR = {
+		AND = {
+			has_trait_with_flag = dr_demon_trait
+			OR = {
+				has_trait = dr_true_demon
+				any_sub_realm_county = { any_county_province = { has_building_or_higher = alchemy2 } }
+			}
+		}
+		AND = {
+			dr_has_sub_deal_2_trigger = yes
+			OR = {
+				any_character_artifact = { has_variable = dr_essence_vessel artifact_durability >= dr_cost_tier_2 }
+				any_character_artifact = { has_variable = dr_ritual_skull artifact_durability >= dr_cost_tier_2 }
+			}
+		}
+	}
+}
+dr_has_sub_deal_3_trigger = {
+	OR = {
+		has_trait_with_flag = dr_demon_trait
+		any_sub_realm_county = { any_county_province = { has_building_or_higher = dr_regula_halls_3 } }
+	}
+}
+dr_has_alchemy_3_deal_trigger = {
+	OR = {
+		AND = {
+			has_trait_with_flag = dr_demon_trait
+			OR = {
+				has_trait = dr_true_demon
+				any_sub_realm_county = { any_county_province = { has_building_or_higher = alchemy3 } }
+			}
+		}
+		AND = {
+			dr_has_sub_deal_3_trigger = yes
+			OR = {
+				any_character_artifact = { has_variable = dr_ritual_skull artifact_durability >= dr_cost_tier_3 }
+			}
+		}
+	}
+}
+dr_is_demon_or_has_tier_1_reagent_deal_trigger = {
+	OR = {
+		has_trait_with_flag = dr_demon_trait
+		AND = { dr_has_tier_1_reagent_trigger = yes dr_has_sub_deal_1_trigger = yes }
+	}
+}
+dr_has_sub_gift_1_trigger = {
+	OR = {
+		has_trait_with_flag = dr_demon_trait
+		any_sub_realm_county = { any_county_province = { has_building_or_higher = dr_regula_shrine_1 } }
+	}
+}
+dr_has_alchemy_1_gift_trigger = {
+	OR = {
+		AND = {
+			has_trait_with_flag = dr_demon_trait
+			OR = {
+				has_trait = dr_true_demon
+				any_sub_realm_county = { any_county_province = { has_building_or_higher = alchemy1 } }
+			}
+		}
+		AND = {
+			dr_has_sub_gift_1_trigger = yes
+			OR = {
+				any_character_artifact = { has_variable = dr_herbal_vessel artifact_durability >= dr_cost_tier_1 }
+				any_character_artifact = { has_variable = dr_essence_vessel artifact_durability >= dr_cost_tier_1 }
+				any_character_artifact = { has_variable = dr_ritual_skull artifact_durability >= dr_cost_tier_1 }
+			}
+		}
+	}
+}
+dr_has_sub_gift_2_trigger = {
+	OR = {
+		has_trait_with_flag = dr_demon_trait
+		any_sub_realm_county = { any_county_province = { has_building_or_higher = dr_regula_shrine_2 } }
+	}
+}
+dr_has_alchemy_2_gift_trigger = {
+	OR = {
+		AND = {
+			has_trait_with_flag = dr_demon_trait
+			OR = {
+				has_trait = dr_true_demon
+				any_sub_realm_county = { any_county_province = { has_building_or_higher = alchemy2 } }
+			}
+		}
+		AND = {
+			dr_has_sub_gift_2_trigger = yes
+			OR = {
+				any_character_artifact = { has_variable = dr_essence_vessel artifact_durability >= dr_cost_tier_2 }
+				any_character_artifact = { has_variable = dr_ritual_skull artifact_durability >= dr_cost_tier_2 }
+			}
+		}
+	}
+}
+dr_has_sub_gift_3_trigger = {
+	OR = {
+		has_trait_with_flag = dr_demon_trait
+		any_sub_realm_county = { any_county_province = { has_building_or_higher = dr_regula_shrine_3 } }
+	}
+}
+dr_has_alchemy_3_gift_trigger = {
+	OR = {
+		AND = {
+			has_trait_with_flag = dr_demon_trait
+			OR = {
+				has_trait = dr_true_demon
+				any_sub_realm_county = { any_county_province = { has_building_or_higher = alchemy3 } }
+			}
+		}
+		AND = {
+			dr_has_sub_gift_3_trigger = yes
+			OR = {
+				any_character_artifact = { has_variable = dr_ritual_skull artifact_durability >= dr_cost_tier_3 }
+			}
+		}
+	}
+}
+dr_is_demon_or_has_tier_1_reagent_gift_trigger = {
+	OR = {
+		has_trait_with_flag = dr_demon_trait
+		AND = { dr_has_tier_1_reagent_trigger = yes dr_has_sub_gift_1_trigger = yes }
+	}
+}
+dr_has_sub_curse_1_trigger = {
+	OR = {
+		has_trait_with_flag = dr_demon_trait
+		any_sub_realm_county = { any_county_province = { has_building_or_higher = dr_servant_quarters_1 } }
+	}
+}
+dr_has_alchemy_1_curse_trigger = {
+	OR = {
+		AND = {
+			has_trait_with_flag = dr_demon_trait
+			OR = {
+				has_trait = dr_true_demon
+				any_sub_realm_county = { any_county_province = { has_building_or_higher = alchemy1 } }
+			}
+		}
+		AND = {
+			dr_has_sub_curse_1_trigger = yes
+			OR = {
+				any_character_artifact = { has_variable = dr_herbal_vessel artifact_durability >= dr_cost_tier_1 }
+				any_character_artifact = { has_variable = dr_essence_vessel artifact_durability >= dr_cost_tier_1 }
+				any_character_artifact = { has_variable = dr_ritual_skull artifact_durability >= dr_cost_tier_1 }
+			}
+		}
+	}
+}
+dr_has_sub_curse_2_trigger = {
+	OR = {
+		has_trait_with_flag = dr_demon_trait
+		any_sub_realm_county = { any_county_province = { has_building_or_higher = dr_servant_quarters_2 } }
+	}
+}
+dr_has_alchemy_2_curse_trigger = {
+	OR = {
+		AND = {
+			has_trait_with_flag = dr_demon_trait
+			OR = {
+				has_trait = dr_true_demon
+				any_sub_realm_county = { any_county_province = { has_building_or_higher = alchemy2 } }
+			}
+		}
+		AND = {
+			dr_has_sub_curse_2_trigger = yes
+			OR = {
+				any_character_artifact = { has_variable = dr_essence_vessel artifact_durability >= dr_cost_tier_2 }
+				any_character_artifact = { has_variable = dr_ritual_skull artifact_durability >= dr_cost_tier_2 }
+			}
+		}
+	}
+}
+dr_has_sub_curse_3_trigger = {
+	OR = {
+		has_trait_with_flag = dr_demon_trait
+		any_sub_realm_county = { any_county_province = { has_building_or_higher = dr_servant_quarters_3 } }
+	}
+}
+dr_has_alchemy_3_curse_trigger = {
+	OR = {
+		AND = {
+			has_trait_with_flag = dr_demon_trait
+			OR = {
+				has_trait = dr_true_demon
+				any_sub_realm_county = { any_county_province = { has_building_or_higher = alchemy3 } }
+			}
+		}
+		AND = {
+			dr_has_sub_curse_3_trigger = yes
+			OR = {
+				any_character_artifact = { has_variable = dr_ritual_skull artifact_durability >= dr_cost_tier_3 }
+			}
+		}
+	}
+}
+dr_is_demon_or_has_tier_1_reagent_curse_trigger = {
+	OR = {
+		has_trait_with_flag = dr_demon_trait
+		AND = { dr_has_tier_1_reagent_trigger = yes dr_has_sub_curse_1_trigger = yes }
+	}
+}
+dr_has_sub_makeup_1_trigger = {
+	OR = {
+		has_trait_with_flag = dr_demon_trait
+		any_sub_realm_county = { any_county_province = { has_building_or_higher = dr_sextemple_1 } }
+	}
+}
+dr_has_alchemy_1_makeup_trigger = {
+	OR = {
+		AND = {
+			has_trait_with_flag = dr_demon_trait
+			OR = {
+				has_trait = dr_true_demon
+				any_sub_realm_county = { any_county_province = { has_building_or_higher = alchemy1 } }
+			}
+		}
+		AND = {
+			dr_has_sub_makeup_1_trigger = yes
+			OR = {
+				any_character_artifact = { has_variable = dr_herbal_vessel artifact_durability >= dr_cost_tier_1 }
+				any_character_artifact = { has_variable = dr_essence_vessel artifact_durability >= dr_cost_tier_1 }
+				any_character_artifact = { has_variable = dr_ritual_skull artifact_durability >= dr_cost_tier_1 }
+			}
+		}
+	}
+}
+dr_has_sub_makeup_2_trigger = {
+	OR = {
+		has_trait_with_flag = dr_demon_trait
+		any_sub_realm_county = { any_county_province = { has_building_or_higher = dr_sextemple_2 } }
+	}
+}
+dr_has_alchemy_2_makeup_trigger = {
+	OR = {
+		AND = {
+			has_trait_with_flag = dr_demon_trait
+			OR = {
+				has_trait = dr_true_demon
+				any_sub_realm_county = { any_county_province = { has_building_or_higher = alchemy2 } }
+			}
+		}
+		AND = {
+			dr_has_sub_makeup_2_trigger = yes
+			OR = {
+				any_character_artifact = { has_variable = dr_essence_vessel artifact_durability >= dr_cost_tier_2 }
+				any_character_artifact = { has_variable = dr_ritual_skull artifact_durability >= dr_cost_tier_2 }
+			}
+		}
+	}
+}
+dr_has_sub_makeup_3_trigger = {
+	OR = {
+		has_trait_with_flag = dr_demon_trait
+		any_sub_realm_county = { any_county_province = { has_building_or_higher = dr_sextemple_3 } }
+	}
+}
+dr_has_alchemy_3_makeup_trigger = {
+	OR = {
+		AND = {
+			has_trait_with_flag = dr_demon_trait
+			OR = {
+				has_trait = dr_true_demon
+				any_sub_realm_county = { any_county_province = { has_building_or_higher = alchemy3 } }
+			}
+		}
+		AND = {
+			dr_has_sub_makeup_3_trigger = yes
+			OR = {
+				any_character_artifact = { has_variable = dr_ritual_skull artifact_durability >= dr_cost_tier_3 }
+			}
+		}
+	}
+}
+dr_is_demon_or_has_tier_1_reagent_makeup_trigger = {
+	OR = {
+		has_trait_with_flag = dr_demon_trait
+		AND = { dr_has_tier_1_reagent_trigger = yes dr_has_sub_makeup_1_trigger = yes }
+	}
+}
+dr_makeup_construction_1_trigger = { OR = { is_valid_construction_brothel_trigger = yes AND = { has_trait = witch dr_has_tier_1_reagent_trigger = yes dr_has_sub_makeup_1_trigger = yes } } }
+dr_makeup_construction_2_trigger = { OR = { is_valid_construction_brothel_trigger = yes AND = { has_trait = witch dr_has_tier_1_reagent_trigger = yes dr_has_sub_makeup_2_trigger = yes } } }
+dr_makeup_construction_3_trigger = { OR = { is_valid_construction_brothel_trigger = yes AND = { has_trait = witch dr_has_tier_1_reagent_trigger = yes dr_has_sub_makeup_3_trigger = yes } } }

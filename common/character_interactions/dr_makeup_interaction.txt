@@ -5,7 +5,7 @@
 	common_interaction = yes
 
 	is_shown = {
-		scope:actor = { has_trait_with_flag = dr_demon_trait }
+		scope:actor = { dr_is_demon_or_has_tier_1_reagent_makeup_trigger = yes dr_is_magic_user_trigger = yes }
 	}
 
 	is_valid_showing_failures_only = {
@@ -14,6 +14,7 @@
 				has_trait = dr_true_demon
 				has_trait = dr_demon
 				has_trait = dr_succubus
+				has_trait = witch
 				has_trait_xp = {
 					trait = dr_lesser_succubus
 					track = daring
@@ -79,6 +80,7 @@
 					has_trait = dr_true_demon
 					has_trait = dr_demon
 					has_trait = dr_succubus
+					has_trait = witch
 					has_trait_xp = {
 						trait = dr_lesser_succubus
 						track = daring
@@ -89,7 +91,7 @@
 						value >= 100
 					}
 				}
-				dr_has_alchemy_1_trigger = yes
+				dr_has_alchemy_1_makeup_trigger = yes
 			}
 		}
 		flag = physique_good
@@ -103,6 +105,7 @@
 					has_trait = dr_true_demon
 					has_trait = dr_demon
 					has_trait = dr_succubus
+					has_trait = witch
 					has_trait_xp = {
 						trait = dr_lesser_succubus
 						track = daring
@@ -113,7 +116,7 @@
 						value >= 100
 					}
 				}
-				dr_has_alchemy_1_trigger = yes
+				dr_has_alchemy_1_makeup_trigger = yes
 			}
 		}
 		flag = beauty_good
@@ -171,7 +174,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				is_valid_construction_brothel_trigger = yes
+				dr_makeup_construction_1_trigger = yes
 			}
 		}
 		flag = andalusian_0003
@@ -188,7 +191,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				is_valid_construction_brothel_trigger = yes
+				dr_makeup_construction_1_trigger = yes
 			}
 		}
 		flag = japanese_taira_kanmu_134
@@ -205,7 +208,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				is_valid_construction_brothel_trigger = yes
+				dr_makeup_construction_1_trigger = yes
 			}
 		}
 		flag = 131
@@ -221,7 +224,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				is_valid_construction_brothel_trigger = yes
+				dr_makeup_construction_1_trigger = yes
 			}
 		}
 		flag = 367
@@ -238,7 +241,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				is_valid_construction_brothel_trigger = yes
+				dr_makeup_construction_1_trigger = yes
 			}
 		}
 		flag = 1183
@@ -255,7 +258,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				is_valid_construction_brothel_trigger = yes
+				dr_makeup_construction_1_trigger = yes
 			}
 		}
 		flag = 41552
@@ -272,7 +275,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				is_valid_construction_brothel_trigger = yes
+				dr_makeup_construction_1_trigger = yes
 			}
 		}
 		flag = 7757
@@ -289,7 +292,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				is_valid_construction_brothel_trigger = yes
+				dr_makeup_construction_2_trigger = yes
 			}
 		}
 		flag = 1128
@@ -306,7 +309,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				is_valid_construction_brothel_trigger = yes
+				dr_makeup_construction_2_trigger = yes
 			}
 		}
 		flag = 466517
@@ -323,7 +326,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				is_valid_construction_brothel_trigger = yes
+				dr_makeup_construction_2_trigger = yes
 			}
 		}
 		flag = 223541
@@ -340,7 +343,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				is_valid_construction_brothel_trigger = yes
+				dr_makeup_construction_2_trigger = yes
 			}
 		}
 		flag = 168314
@@ -357,7 +360,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				is_valid_construction_brothel_trigger = yes
+				dr_makeup_construction_2_trigger = yes
 			}
 		}
 		flag = 212501
@@ -374,7 +377,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				is_valid_construction_brothel_trigger = yes
+				dr_makeup_construction_2_trigger = yes
 			}
 		}
 		flag = 140
@@ -391,7 +394,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				is_valid_construction_brothel_trigger = yes
+				dr_makeup_construction_3_trigger = yes
 			}
 		}
 		flag = 102531
@@ -408,7 +411,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				is_valid_construction_brothel_trigger = yes
+				dr_makeup_construction_3_trigger = yes
 			}
 		}
 		flag = 226000
@@ -425,7 +428,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				is_valid_construction_brothel_trigger = yes
+				dr_makeup_construction_3_trigger = yes
 			}
 		}
 		flag = 215530
@@ -442,7 +445,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				is_valid_construction_brothel_trigger = yes
+				dr_makeup_construction_3_trigger = yes
 			}
 		}
 		flag = 7627
@@ -459,7 +462,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				is_valid_construction_brothel_trigger = yes
+				dr_makeup_construction_3_trigger = yes
 			}
 		}
 		flag = 107590
@@ -476,7 +479,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				is_valid_construction_brothel_trigger = yes
+				dr_makeup_construction_3_trigger = yes
 			}
 		}
 		flag = 125501

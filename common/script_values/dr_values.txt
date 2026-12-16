@@ -354,6 +354,6 @@ deal_price_value = {
 }
 
 # Durability / trait XP paid per magic tier. First find starts the vessel at tier 1.
-dr_cost_tier_1 = 5
-dr_cost_tier_2 = 10
-dr_cost_tier_3 = 15
+dr_cost_tier_1 = 25
+dr_cost_tier_2 = 50
+dr_cost_tier_3 = 100

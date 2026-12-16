@@ -1,0 +1,712 @@
+# DEMO: brothel = gold/jewelry/luxury ; alchemy = magic/knowledge
+
+dr_sextemple_1 = {
+	type_icon = "icon_sextemple.dds"
+	construction_time = slow_construction_time
+	cost = { gold = expensive_building_tier_3_cost }
+	flag = duchy_building
+	district_level_requirement = 1
+
+	next_building = dr_sextemple_2
+
+	can_construct_potential = {
+		scope:holder = {
+			OR = {
+				has_trait_with_flag = dr_demon_trait
+				has_trait = lustful
+				has_trait = rakish
+				has_trait = deviant
+			}
+		}
+	}
+	show_disabled = yes
+
+	province_modifier = {
+		monthly_civic_tax = normal_building_tax_tier_1
+	}
+	market_modifier = {
+		trade_good_silk_sell_price_mult = price_basic_building_1
+		trade_good_wine_sell_price_mult = price_basic_building_1
+		trade_good_incense_sell_price_mult = price_basic_building_1
+	}
+	character_modifier = {
+		monthly_income = 0.15
+		monthly_prestige = 0.05
+	}
+
+	ai_value = {
+		base = 10
+		ai_capital_preference_modifier = yes
+		ai_duchy_district_building_modifier = { LEVEL = 1 }
+	}
+}
+
+dr_sextemple_2 = {
+	type_icon = "icon_sextemple.dds"
+	construction_time = slow_construction_time
+	cost = { gold = expensive_building_tier_4_cost }
+	flag = duchy_building
+	district_level_requirement = 2
+
+	next_building = dr_sextemple_3
+
+	can_construct_potential = {
+		scope:holder = {
+			OR = {
+				has_trait_with_flag = dr_demon_trait
+				has_trait = lustful
+				has_trait = rakish
+				has_trait = deviant
+			}
+		}
+	}
+	show_disabled = yes
+
+	province_modifier = {
+		monthly_civic_tax = normal_building_tax_tier_2
+	}
+	market_modifier = {
+		trade_good_silk_sell_price_mult = price_basic_building_2
+		trade_good_wine_sell_price_mult = price_basic_building_2
+		trade_good_incense_sell_price_mult = price_basic_building_2
+	}
+	character_modifier = {
+		monthly_income = 0.3
+		monthly_prestige = 0.1
+	}
+
+	ai_value = {
+		base = 10
+		ai_capital_preference_modifier = yes
+		ai_duchy_district_building_modifier = { LEVEL = 2 }
+	}
+}
+
+dr_sextemple_3 = {
+	type_icon = "icon_sextemple.dds"
+	construction_time = slow_construction_time
+	cost = { gold = expensive_building_tier_5_cost }
+	flag = duchy_building
+	district_level_requirement = 3
+
+	can_construct_potential = {
+		scope:holder = {
+			OR = {
+				has_trait_with_flag = dr_demon_trait
+				has_trait = lustful
+				has_trait = rakish
+				has_trait = deviant
+			}
+		}
+	}
+	show_disabled = yes
+
+	province_modifier = {
+		monthly_civic_tax = normal_building_tax_tier_3
+	}
+	market_modifier = {
+		trade_good_silk_sell_price_mult = price_basic_building_3
+		trade_good_wine_sell_price_mult = price_basic_building_3
+		trade_good_incense_sell_price_mult = price_basic_building_3
+	}
+	character_modifier = {
+		monthly_income = 0.45
+		monthly_prestige = 0.15
+	}
+
+	ai_value = {
+		base = 10
+		ai_capital_preference_modifier = yes
+		ai_duchy_district_building_modifier = { LEVEL = 3 }
+	}
+}
+
+dr_slavedungeon_1 = {
+	type_icon = "icon_slavedungeon.dds"
+	construction_time = slow_construction_time
+	cost = { gold = expensive_building_tier_3_cost }
+	flag = duchy_building
+	district_level_requirement = 1
+
+	next_building = dr_slavedungeon_2
+
+	can_construct_potential = {
+		scope:holder = {
+			OR = {
+				has_trait_with_flag = dr_demon_trait
+				has_trait = lustful
+				has_trait = rakish
+				has_trait = deviant
+			}
+		}
+	}
+	show_disabled = yes
+
+	province_modifier = {
+		monthly_urban_tax = poor_building_tax_tier_1
+		control_baseline_add = -3
+		popular_opinion_add = -5
+	}
+	market_modifier = {
+		trade_good_gold_sell_price_mult = price_basic_building_1
+		trade_good_silver_sell_price_mult = price_basic_building_1
+	}
+	character_modifier = {
+		monthly_income = 0.3
+	}
+
+	ai_value = {
+		base = 10
+		ai_capital_preference_modifier = yes
+		ai_duchy_district_building_modifier = { LEVEL = 1 }
+	}
+}
+
+dr_slavedungeon_2 = {
+	type_icon = "icon_slavedungeon.dds"
+	construction_time = slow_construction_time
+	cost = { gold = expensive_building_tier_4_cost }
+	flag = duchy_building
+	district_level_requirement = 2
+
+	next_building = dr_slavedungeon_3
+
+	can_construct_potential = {
+		scope:holder = {
+			OR = {
+				has_trait_with_flag = dr_demon_trait
+				has_trait = lustful
+				has_trait = rakish
+				has_trait = deviant
+			}
+		}
+	}
+	show_disabled = yes
+
+	province_modifier = {
+		monthly_urban_tax = poor_building_tax_tier_2
+		control_baseline_add = -4
+		popular_opinion_add = -7
+	}
+	market_modifier = {
+		trade_good_gold_sell_price_mult = price_basic_building_2
+		trade_good_silver_sell_price_mult = price_basic_building_2
+	}
+	character_modifier = {
+		monthly_income = 0.6
+	}
+
+	ai_value = {
+		base = 10
+		ai_capital_preference_modifier = yes
+		ai_duchy_district_building_modifier = { LEVEL = 2 }
+	}
+}
+
+dr_slavedungeon_3 = {
+	type_icon = "icon_slavedungeon.dds"
+	construction_time = slow_construction_time
+	cost = { gold = expensive_building_tier_5_cost }
+	flag = duchy_building
+	district_level_requirement = 3
+
+	can_construct_potential = {
+		scope:holder = {
+			OR = {
+				has_trait_with_flag = dr_demon_trait
+				has_trait = lustful
+				has_trait = rakish
+				has_trait = deviant
+			}
+		}
+	}
+	show_disabled = yes
+
+	province_modifier = {
+		monthly_urban_tax = poor_building_tax_tier_3
+		control_baseline_add = -5
+		popular_opinion_add = -9
+	}
+	market_modifier = {
+		trade_good_gold_sell_price_mult = price_basic_building_3
+		trade_good_silver_sell_price_mult = price_basic_building_3
+	}
+	character_modifier = {
+		monthly_income = 0.9
+	}
+
+	ai_value = {
+		base = 10
+		ai_capital_preference_modifier = yes
+		ai_duchy_district_building_modifier = { LEVEL = 3 }
+	}
+}
+
+dr_bathhouse_1 = {
+	type_icon = "icon_bathhouse.dds"
+	construction_time = slow_construction_time
+	cost = { gold = expensive_building_tier_3_cost }
+	flag = duchy_building
+	district_level_requirement = 1
+
+	next_building = dr_bathhouse_2
+
+	can_construct_potential = {
+		scope:holder = {
+			OR = {
+				has_trait_with_flag = dr_demon_trait
+				has_trait = lustful
+				has_trait = rakish
+				has_trait = deviant
+			}
+		}
+	}
+	show_disabled = yes
+
+	province_modifier = {
+		monthly_urban_tax = poor_building_tax_tier_1
+		popular_opinion_add = 5
+	}
+	market_modifier = {
+		trade_good_jewelry_sell_price_mult = price_basic_building_1
+		trade_good_gems_sell_price_mult = price_basic_building_1
+		trade_good_oil_sell_price_mult = price_basic_building_1
+	}
+	character_modifier = {
+		monthly_income = 0.15
+	}
+
+	ai_value = {
+		base = 10
+		ai_capital_preference_modifier = yes
+		ai_duchy_district_building_modifier = { LEVEL = 1 }
+	}
+}
+
+dr_bathhouse_2 = {
+	type_icon = "icon_bathhouse.dds"
+	construction_time = slow_construction_time
+	cost = { gold = expensive_building_tier_4_cost }
+	flag = duchy_building
+	district_level_requirement = 2
+
+	next_building = dr_bathhouse_3
+
+	can_construct_potential = {
+		scope:holder = {
+			OR = {
+				has_trait_with_flag = dr_demon_trait
+				has_trait = lustful
+				has_trait = rakish
+				has_trait = deviant
+			}
+		}
+	}
+	show_disabled = yes
+
+	province_modifier = {
+		monthly_urban_tax = poor_building_tax_tier_2
+		popular_opinion_add = 7
+	}
+	market_modifier = {
+		trade_good_jewelry_sell_price_mult = price_basic_building_2
+		trade_good_gems_sell_price_mult = price_basic_building_2
+		trade_good_oil_sell_price_mult = price_basic_building_2
+	}
+	character_modifier = {
+		monthly_income = 0.3
+	}
+
+	ai_value = {
+		base = 10
+		ai_capital_preference_modifier = yes
+		ai_duchy_district_building_modifier = { LEVEL = 2 }
+	}
+}
+
+dr_bathhouse_3 = {
+	type_icon = "icon_bathhouse.dds"
+	construction_time = slow_construction_time
+	cost = { gold = expensive_building_tier_5_cost }
+	flag = duchy_building
+	district_level_requirement = 3
+
+	can_construct_potential = {
+		scope:holder = {
+			OR = {
+				has_trait_with_flag = dr_demon_trait
+				has_trait = lustful
+				has_trait = rakish
+				has_trait = deviant
+			}
+		}
+	}
+	show_disabled = yes
+
+	province_modifier = {
+		monthly_urban_tax = poor_building_tax_tier_3
+		popular_opinion_add = 9
+	}
+	market_modifier = {
+		trade_good_jewelry_sell_price_mult = price_basic_building_3
+		trade_good_gems_sell_price_mult = price_basic_building_3
+		trade_good_oil_sell_price_mult = price_basic_building_3
+	}
+	character_modifier = {
+		monthly_income = 0.45
+	}
+
+	ai_value = {
+		base = 10
+		ai_capital_preference_modifier = yes
+		ai_duchy_district_building_modifier = { LEVEL = 3 }
+	}
+}
+
+dr_regula_halls_1 = {
+	type_icon = "icon_building_regula_halls.dds"
+	construction_time = slow_construction_time
+	cost = { gold = expensive_building_tier_3_cost }
+	flag = duchy_building
+	district_level_requirement = 1
+
+	next_building = dr_regula_halls_2
+
+	can_construct_potential = {
+		scope:holder = {
+			OR = {
+				has_trait_with_flag = dr_demon_trait
+				has_trait = witch
+				any_secret = { type = secret_witch }
+			}
+		}
+	}
+	show_disabled = yes
+
+	province_modifier = {
+		monthly_civic_tax = normal_building_tax_tier_1
+	}
+	market_modifier = {
+		trade_good_books_paper_sell_price_mult = price_basic_building_1
+		trade_good_medicaments_sell_price_mult = price_basic_building_1
+	}
+	character_modifier = {
+		learning = 1
+		monthly_lifestyle_xp_gain_mult = 0.05
+	}
+
+	ai_value = {
+		base = 10
+		ai_capital_preference_modifier = yes
+		ai_duchy_district_building_modifier = { LEVEL = 1 }
+	}
+}
+
+dr_regula_halls_2 = {
+	type_icon = "icon_building_regula_halls.dds"
+	construction_time = slow_construction_time
+	cost = { gold = expensive_building_tier_4_cost }
+	flag = duchy_building
+	district_level_requirement = 2
+
+	next_building = dr_regula_halls_3
+
+	can_construct_potential = {
+		scope:holder = {
+			OR = {
+				has_trait_with_flag = dr_demon_trait
+				has_trait = witch
+				any_secret = { type = secret_witch }
+			}
+		}
+	}
+	show_disabled = yes
+
+	province_modifier = {
+		monthly_civic_tax = normal_building_tax_tier_2
+	}
+	market_modifier = {
+		trade_good_books_paper_sell_price_mult = price_basic_building_2
+		trade_good_medicaments_sell_price_mult = price_basic_building_2
+	}
+	character_modifier = {
+		learning = 2
+		monthly_lifestyle_xp_gain_mult = 0.1
+	}
+
+	ai_value = {
+		base = 10
+		ai_capital_preference_modifier = yes
+		ai_duchy_district_building_modifier = { LEVEL = 2 }
+	}
+}
+
+dr_regula_halls_3 = {
+	type_icon = "icon_building_regula_halls.dds"
+	construction_time = slow_construction_time
+	cost = { gold = expensive_building_tier_5_cost }
+	flag = duchy_building
+	district_level_requirement = 3
+
+	can_construct_potential = {
+		scope:holder = {
+			OR = {
+				has_trait_with_flag = dr_demon_trait
+				has_trait = witch
+				any_secret = { type = secret_witch }
+			}
+		}
+	}
+	show_disabled = yes
+
+	province_modifier = {
+		monthly_civic_tax = normal_building_tax_tier_3
+	}
+	market_modifier = {
+		trade_good_books_paper_sell_price_mult = price_basic_building_3
+		trade_good_medicaments_sell_price_mult = price_basic_building_3
+	}
+	character_modifier = {
+		learning = 3
+		monthly_lifestyle_xp_gain_mult = 0.15
+	}
+
+	ai_value = {
+		base = 10
+		ai_capital_preference_modifier = yes
+		ai_duchy_district_building_modifier = { LEVEL = 3 }
+	}
+}
+
+dr_regula_shrine_1 = {
+	type_icon = "icon_building_regula_shrine.dds"
+	construction_time = slow_construction_time
+	cost = { gold = expensive_building_tier_3_cost }
+	flag = duchy_building
+	district_level_requirement = 1
+
+	next_building = dr_regula_shrine_2
+
+	can_construct_potential = {
+		scope:holder = {
+			OR = {
+				has_trait_with_flag = dr_demon_trait
+				has_trait = witch
+				any_secret = { type = secret_witch }
+			}
+		}
+	}
+	show_disabled = yes
+
+	province_modifier = {
+		popular_opinion_add = 3
+	}
+	market_modifier = {
+		trade_good_incense_sell_price_mult = price_basic_building_1
+		trade_good_gems_sell_price_mult = price_basic_building_1
+	}
+	character_modifier = {
+		monthly_piety = 0.05
+		monthly_prestige = 0.05
+	}
+
+	ai_value = {
+		base = 10
+		ai_capital_preference_modifier = yes
+		ai_duchy_district_building_modifier = { LEVEL = 1 }
+	}
+}
+
+dr_regula_shrine_2 = {
+	type_icon = "icon_building_regula_shrine.dds"
+	construction_time = slow_construction_time
+	cost = { gold = expensive_building_tier_4_cost }
+	flag = duchy_building
+	district_level_requirement = 2
+
+	next_building = dr_regula_shrine_3
+
+	can_construct_potential = {
+		scope:holder = {
+			OR = {
+				has_trait_with_flag = dr_demon_trait
+				has_trait = witch
+				any_secret = { type = secret_witch }
+			}
+		}
+	}
+	show_disabled = yes
+
+	province_modifier = {
+		popular_opinion_add = 4
+	}
+	market_modifier = {
+		trade_good_incense_sell_price_mult = price_basic_building_2
+		trade_good_gems_sell_price_mult = price_basic_building_2
+	}
+	character_modifier = {
+		monthly_piety = 0.1
+		monthly_prestige = 0.1
+	}
+
+	ai_value = {
+		base = 10
+		ai_capital_preference_modifier = yes
+		ai_duchy_district_building_modifier = { LEVEL = 2 }
+	}
+}
+
+dr_regula_shrine_3 = {
+	type_icon = "icon_building_regula_shrine.dds"
+	construction_time = slow_construction_time
+	cost = { gold = expensive_building_tier_5_cost }
+	flag = duchy_building
+	district_level_requirement = 3
+
+	can_construct_potential = {
+		scope:holder = {
+			OR = {
+				has_trait_with_flag = dr_demon_trait
+				has_trait = witch
+				any_secret = { type = secret_witch }
+			}
+		}
+	}
+	show_disabled = yes
+
+	province_modifier = {
+		popular_opinion_add = 5
+	}
+	market_modifier = {
+		trade_good_incense_sell_price_mult = price_basic_building_3
+		trade_good_gems_sell_price_mult = price_basic_building_3
+	}
+	character_modifier = {
+		monthly_piety = 0.15
+		monthly_prestige = 0.15
+	}
+
+	ai_value = {
+		base = 10
+		ai_capital_preference_modifier = yes
+		ai_duchy_district_building_modifier = { LEVEL = 3 }
+	}
+}
+
+dr_servant_quarters_1 = {
+	type_icon = "icon_building_servant_quarters.dds"
+	construction_time = slow_construction_time
+	cost = { gold = expensive_building_tier_3_cost }
+	flag = duchy_building
+	district_level_requirement = 1
+
+	next_building = dr_servant_quarters_2
+
+	can_construct_potential = {
+		scope:holder = {
+			OR = {
+				has_trait_with_flag = dr_demon_trait
+				has_trait = witch
+				any_secret = { type = secret_witch }
+			}
+		}
+	}
+	show_disabled = yes
+
+	province_modifier = {
+		monthly_urban_tax = poor_building_tax_tier_1
+		control_baseline_add = 1
+	}
+	market_modifier = {
+		trade_good_medicaments_sell_price_mult = price_basic_building_1
+		trade_good_books_paper_sell_price_mult = price_basic_building_1
+	}
+	character_modifier = {
+		health = 0.15
+		monthly_lifestyle_xp_gain_mult = 0.03
+	}
+
+	ai_value = {
+		base = 10
+		ai_capital_preference_modifier = yes
+		ai_duchy_district_building_modifier = { LEVEL = 1 }
+	}
+}
+
+dr_servant_quarters_2 = {
+	type_icon = "icon_building_servant_quarters.dds"
+	construction_time = slow_construction_time
+	cost = { gold = expensive_building_tier_4_cost }
+	flag = duchy_building
+	district_level_requirement = 2
+
+	next_building = dr_servant_quarters_3
+
+	can_construct_potential = {
+		scope:holder = {
+			OR = {
+				has_trait_with_flag = dr_demon_trait
+				has_trait = witch
+				any_secret = { type = secret_witch }
+			}
+		}
+	}
+	show_disabled = yes
+
+	province_modifier = {
+		monthly_urban_tax = poor_building_tax_tier_2
+		control_baseline_add = 2
+	}
+	market_modifier = {
+		trade_good_medicaments_sell_price_mult = price_basic_building_2
+		trade_good_books_paper_sell_price_mult = price_basic_building_2
+	}
+	character_modifier = {
+		health = 0.3
+		monthly_lifestyle_xp_gain_mult = 0.06
+	}
+
+	ai_value = {
+		base = 10
+		ai_capital_preference_modifier = yes
+		ai_duchy_district_building_modifier = { LEVEL = 2 }
+	}
+}
+
+dr_servant_quarters_3 = {
+	type_icon = "icon_building_servant_quarters.dds"
+	construction_time = slow_construction_time
+	cost = { gold = expensive_building_tier_5_cost }
+	flag = duchy_building
+	district_level_requirement = 3
+
+	can_construct_potential = {
+		scope:holder = {
+			OR = {
+				has_trait_with_flag = dr_demon_trait
+				has_trait = witch
+				any_secret = { type = secret_witch }
+			}
+		}
+	}
+	show_disabled = yes
+
+	province_modifier = {
+		monthly_urban_tax = poor_building_tax_tier_3
+		control_baseline_add = 3
+	}
+	market_modifier = {
+		trade_good_medicaments_sell_price_mult = price_basic_building_3
+		trade_good_books_paper_sell_price_mult = price_basic_building_3
+	}
+	character_modifier = {
+		health = 0.45
+		monthly_lifestyle_xp_gain_mult = 0.09
+	}
+
+	ai_value = {
+		base = 10
+		ai_capital_preference_modifier = yes
+		ai_duchy_district_building_modifier = { LEVEL = 3 }
+	}
+}

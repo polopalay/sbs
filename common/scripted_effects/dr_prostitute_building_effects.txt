@@ -1,0 +1,60 @@
+﻿# Actor scope, scope:recipient = prostitute. Runs only if the recipient accepted.
+# Extra charge scales with the building level: all options: actor pays recipient.
+dr_prostitute_extras_effect = {
+	if = { limit = { scope:dr_bathhouse_service = yes }
+		scope:recipient = { add_opinion = { target = scope:actor modifier = dr_bathhouse_opinion opinion = 5 } }
+	if = {
+		limit = { scope:recipient = { dr_location_has_building_trigger = { B = dr_bathhouse_3 } } }
+		pay_short_term_gold = { target = scope:recipient gold = scope:recipient.dr_fee_tier_3_value }
+		add_stress = major_stress_loss
+		add_prestige = medium_prestige_gain
+	}
+	else_if = {
+		limit = { scope:recipient = { dr_location_has_building_trigger = { B = dr_bathhouse_2 } } }
+		pay_short_term_gold = { target = scope:recipient gold = scope:recipient.dr_fee_tier_2_value }
+		add_stress = medium_stress_loss
+		add_prestige = minor_prestige_gain
+	}
+	else = {
+		pay_short_term_gold = { target = scope:recipient gold = scope:recipient.dr_fee_tier_1_value }
+		add_stress = minor_stress_loss
+	}
+	}
+	if = { limit = { scope:dr_sextemple_rite = yes }
+		scope:recipient = { add_opinion = { target = scope:actor modifier = dr_rite_opinion opinion = 5 } }
+	if = {
+		limit = { scope:recipient = { dr_location_has_building_trigger = { B = dr_sextemple_3 } } }
+		pay_short_term_gold = { target = scope:recipient gold = scope:recipient.dr_fee_tier_3_value }
+		add_piety = major_piety_gain
+	}
+	else_if = {
+		limit = { scope:recipient = { dr_location_has_building_trigger = { B = dr_sextemple_2 } } }
+		pay_short_term_gold = { target = scope:recipient gold = scope:recipient.dr_fee_tier_2_value }
+		add_piety = medium_piety_gain
+	}
+	else = {
+		pay_short_term_gold = { target = scope:recipient gold = scope:recipient.dr_fee_tier_1_value }
+		add_piety = minor_piety_gain
+	}
+	}
+	if = { limit = { scope:dr_slavedungeon_session = yes }
+		scope:recipient = {
+			add_opinion = { target = scope:actor modifier = dr_dungeon_opinion opinion = -5 }
+			add_stress = medium_stress_impact_gain
+		}
+	if = {
+		limit = { scope:recipient = { dr_location_has_building_trigger = { B = dr_slavedungeon_3 } } }
+		pay_short_term_gold = { target = scope:recipient gold = scope:recipient.dr_fee_tier_3_value }
+		add_dread = 15
+	}
+	else_if = {
+		limit = { scope:recipient = { dr_location_has_building_trigger = { B = dr_slavedungeon_2 } } }
+		pay_short_term_gold = { target = scope:recipient gold = scope:recipient.dr_fee_tier_2_value }
+		add_dread = 10
+	}
+	else = {
+		pay_short_term_gold = { target = scope:recipient gold = scope:recipient.dr_fee_tier_1_value }
+		add_dread = 5
+	}
+	}
+}

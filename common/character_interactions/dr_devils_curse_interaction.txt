@@ -59,7 +59,7 @@
 				is_ruler = no
 			}
 		}
-		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_trigger = yes } }
+		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_curse_trigger = yes } }
 		flag = dr_seal
 		localization = dr_seal
 	}
@@ -91,7 +91,7 @@
 		is_shown = {
 			scope:recipient = { NOT = { has_character_modifier = dr_debuff } }
 		}
-		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_trigger = yes } }
+		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_curse_trigger = yes } }
 		flag = dr_debuff
 		localization = dr_debuff
 	}
@@ -100,7 +100,7 @@
 		is_shown = {
 			scope:recipient = { NOT = { has_character_modifier = stanky_modifier } }
 		}
-		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_trigger = yes } }
+		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_curse_trigger = yes } }
 		flag = stanky_modifier
 		localization = stanky_modifier
 	}
@@ -109,7 +109,7 @@
 		is_shown = {
 			scope:recipient = { NOT = { has_character_modifier = confused_modifier } }
 		}
-		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_trigger = yes } }
+		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_curse_trigger = yes } }
 		flag = confused_modifier
 		localization = confused_modifier
 	}
@@ -118,7 +118,7 @@
 		is_shown = {
 			scope:recipient = { NOT = { has_character_modifier = stress_smelling_of_sweat } }
 		}
-		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_trigger = yes } }
+		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_curse_trigger = yes } }
 		flag = stress_smelling_of_sweat
 		localization = stress_smelling_of_sweat
 	}
@@ -129,7 +129,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				dr_has_alchemy_2_trigger = yes
+				dr_has_alchemy_2_curse_trigger = yes
 			}
 		}
 		flag = party_baron_murdered_the_joy_of_life_modifier
@@ -142,7 +142,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				dr_has_alchemy_2_trigger = yes
+				dr_has_alchemy_2_curse_trigger = yes
 			}
 		}
 		flag = totally_lost_modifier
@@ -155,7 +155,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				dr_has_alchemy_2_trigger = yes
+				dr_has_alchemy_2_curse_trigger = yes
 			}
 		}
 		flag = bad_omen_modifier
@@ -168,7 +168,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				dr_has_alchemy_2_trigger = yes
+				dr_has_alchemy_2_curse_trigger = yes
 			}
 		}
 		flag = lost_in_lust_modifier
@@ -181,7 +181,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				dr_has_alchemy_3_trigger = yes
+				dr_has_alchemy_3_curse_trigger = yes
 			}
 		}
 		flag = intrigue_starved_and_deprived_modifier
@@ -198,7 +198,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				dr_has_alchemy_3_trigger = yes
+				dr_has_alchemy_3_curse_trigger = yes
 			}
 		}
 		flag = plagued_by_nightmares_modifier
@@ -219,7 +219,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				dr_has_alchemy_3_trigger = yes
+				dr_has_alchemy_3_curse_trigger = yes
 			}
 		}
 		flag = county_corruption_bandits_rampant_modifier
@@ -240,7 +240,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				dr_has_alchemy_3_trigger = yes
+				dr_has_alchemy_3_curse_trigger = yes
 			}
 		}
 		flag = county_corruption_thieves_guild_modifier
@@ -261,7 +261,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				dr_has_alchemy_3_trigger = yes
+				dr_has_alchemy_3_curse_trigger = yes
 			}
 		}
 		flag = county_corruption_roaming_bandits_modifier
@@ -277,7 +277,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				dr_has_alchemy_3_trigger = yes
+				dr_has_alchemy_3_curse_trigger = yes
 			}
 		}
 		flag = smallpox
@@ -293,7 +293,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				dr_has_alchemy_3_trigger = yes
+				dr_has_alchemy_3_curse_trigger = yes
 			}
 		}
 		flag = typhus
@@ -309,7 +309,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				dr_has_alchemy_3_trigger = yes
+				dr_has_alchemy_3_curse_trigger = yes
 			}
 		}
 		flag = consumption
@@ -325,7 +325,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				dr_has_alchemy_3_trigger = yes
+				dr_has_alchemy_3_curse_trigger = yes
 			}
 		}
 		flag = bubonic_plague
@@ -341,7 +341,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				dr_has_alchemy_3_trigger = yes
+				dr_has_alchemy_3_curse_trigger = yes
 			}
 		}
 		flag = measles
@@ -357,7 +357,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				dr_has_alchemy_3_trigger = yes
+				dr_has_alchemy_3_curse_trigger = yes
 			}
 		}
 		flag = dysentery
@@ -373,7 +373,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				dr_has_alchemy_3_trigger = yes
+				dr_has_alchemy_3_curse_trigger = yes
 			}
 		}
 		flag = ergotism

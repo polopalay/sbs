@@ -1,0 +1,4 @@
+﻿# Evaluated in the prostitute's scope. Extra charge of a building option grows with the building level (0.5x / 1x / 2x of the normal price).
+dr_fee_tier_1_value = { value = prostitute_price_value multiply = 0.5 }
+dr_fee_tier_2_value = { value = prostitute_price_value multiply = 1 }
+dr_fee_tier_3_value = { value = prostitute_price_value multiply = 2 }

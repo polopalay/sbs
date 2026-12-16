@@ -44,7 +44,7 @@
 				is_ruler = no
 			}
 		}
-		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_trigger = yes } }
+		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_gift_trigger = yes } }
 		flag = game_concept_ruler
 		localization = game_concept_ruler
 	}
@@ -59,7 +59,7 @@
 				}
 			}
 		}
-		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_trigger = yes } }
+		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_gift_trigger = yes } }
 		flag = deviant
 		localization = trait_deviant
 	}
@@ -74,14 +74,14 @@
 				}
 			}
 		}
-		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_trigger = yes } }
+		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_gift_trigger = yes } }
 		flag = witch
 		localization = trait_witch
 	}
 
 	send_option = {
 		is_shown = { scope:recipient = { has_character_modifier = dr_seal } }
-		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_trigger = yes } }
+		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_gift_trigger = yes } }
 		flag = dr_seal
 		localization = dr_seal
 	}
@@ -89,7 +89,7 @@
 	send_option = {
 		flag = dr_buff
 		localization = dr_buff
-		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_trigger = yes } }
+		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_gift_trigger = yes } }
 	}
 
 	send_option = {
@@ -98,7 +98,7 @@
 				NOT = { has_character_modifier = possessed_by_lust_demon_modifier }
 			}
 		}
-		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_trigger = yes } }
+		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_gift_trigger = yes } }
 		flag = possessed_by_lust_demon_modifier
 		localization = possessed_by_lust_demon_modifier
 	}
@@ -109,7 +109,7 @@
 				NOT = { has_character_modifier = legend_bloodthirsty_warrior }
 			}
 		}
-		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_trigger = yes } }
+		is_valid = { scope:actor = { dr_is_demon_or_has_tier_1_reagent_gift_trigger = yes } }
 		flag = legend_bloodthirsty_warrior
 		localization = legend_bloodthirsty_warrior
 	}
@@ -122,7 +122,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				dr_has_alchemy_1_trigger = yes
+				dr_has_alchemy_1_gift_trigger = yes
 			}
 		}
 		flag = learned_in_demonology
@@ -137,7 +137,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				dr_has_alchemy_1_trigger = yes
+				dr_has_alchemy_1_gift_trigger = yes
 			}
 		}
 		flag = possessed_prophetic_visions
@@ -146,7 +146,7 @@
 
 	send_option = {
 		is_valid = {
-			scope:actor = { dr_has_alchemy_3_trigger = yes }
+			scope:actor = { dr_has_alchemy_3_gift_trigger = yes }
 		}
 		flag = intellect_good
 		localization = trait_intellect_good
@@ -158,7 +158,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				dr_has_alchemy_2_trigger = yes
+				dr_has_alchemy_2_gift_trigger = yes
 			}
 		}
 		flag = convert_diplomacy_perk
@@ -171,7 +171,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				dr_has_alchemy_2_trigger = yes
+				dr_has_alchemy_2_gift_trigger = yes
 			}
 		}
 		flag = convert_martial_perk
@@ -184,7 +184,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				dr_has_alchemy_2_trigger = yes
+				dr_has_alchemy_2_gift_trigger = yes
 			}
 		}
 		flag = convert_stewardship_perk
@@ -197,7 +197,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				dr_has_alchemy_2_trigger = yes
+				dr_has_alchemy_2_gift_trigger = yes
 			}
 		}
 		flag = convert_intrigue_perk
@@ -210,7 +210,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				dr_has_alchemy_2_trigger = yes
+				dr_has_alchemy_2_gift_trigger = yes
 			}
 		}
 		flag = convert_learning_perk
@@ -219,7 +219,7 @@
 
 	send_option = {
 		is_shown = {
-			scope:actor = { dr_has_alchemy_1_trigger = yes }
+			scope:actor = { dr_has_alchemy_1_gift_trigger = yes }
 		}
 		flag = reset_perks
 		localization = REFUND_PERKS
@@ -240,7 +240,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				dr_has_alchemy_3_trigger = yes
+				dr_has_alchemy_3_gift_trigger = yes
 			}
 		}
 		flag = education_learning
@@ -262,7 +262,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				dr_has_alchemy_3_trigger = yes
+				dr_has_alchemy_3_gift_trigger = yes
 			}
 		}
 		flag = education_martial
@@ -284,7 +284,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				dr_has_alchemy_3_trigger = yes
+				dr_has_alchemy_3_gift_trigger = yes
 			}
 		}
 		flag = education_intrigue
@@ -306,7 +306,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				dr_has_alchemy_3_trigger = yes
+				dr_has_alchemy_3_gift_trigger = yes
 			}
 		}
 		flag = education_diplomacy
@@ -328,7 +328,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				dr_has_alchemy_3_trigger = yes
+				dr_has_alchemy_3_gift_trigger = yes
 			}
 		}
 		flag = education_stewardship
