@@ -1,6 +1,5 @@
 ﻿dr_is_magic_user_trigger = {
 	OR = {
-		has_trait = dr_true_demon
 		has_trait_with_flag = dr_demon_trait
 		is_witch_trigger = yes
 	}
@@ -609,150 +608,35 @@ dr_has_custom_model_trigger = {
 dr_is_lesser_demon_trigger = {
 	OR = { has_trait = dr_lesser_succubus has_trait = dr_lesser_demon }
 }
-dr_free_cast_health_1_trigger = {
-	OR = {
-		has_trait = dr_true_demon
-		has_trait = dr_demon
-		has_trait = dr_succubus
-		dr_is_lesser_demon_trigger = yes
-	}
+# Tier 1 spells of every school: any demon trait, lesser ones included.
+dr_free_cast_tier_1_trigger = {
+	has_trait_with_flag = dr_demon_trait
 }
-dr_free_cast_health_2_trigger = {
+# Tier 2/3 spells of every school: full demons only.
+dr_free_cast_tier_2_trigger = {
 	OR = {
 		has_trait = dr_true_demon
 		has_trait = dr_demon
 		has_trait = dr_succubus
 	}
 }
-dr_xp_cast_health_2_trigger = {
+# Lesser demon XP milestone. TRACK is the dr_lesser_succubus track; dr_lesser_demon has one track.
+dr_xp_cast_trigger = {
 	custom_tooltip = {
-		text = dr_xp_health_2_tt
+		text = $TT$
 		OR = {
-			has_trait_xp = { trait = dr_lesser_succubus track = power value >= 66 }
-			has_trait_xp = { trait = dr_lesser_demon value >= 66 }
+			has_trait_xp = { trait = dr_lesser_succubus track = $TRACK$ value >= $XP$ }
+			has_trait_xp = { trait = dr_lesser_demon value >= $XP$ }
 		}
 	}
 }
-dr_free_cast_health_3_trigger = {
-	OR = {
-		has_trait = dr_true_demon
-		has_trait = dr_demon
-		has_trait = dr_succubus
-	}
-}
-dr_xp_cast_health_3_trigger = {
-	custom_tooltip = {
-		text = dr_xp_health_3_tt
-		OR = {
-			has_trait_xp = { trait = dr_lesser_succubus track = power value >= 100 }
-			has_trait_xp = { trait = dr_lesser_demon value >= 100 }
-		}
-	}
-}
-dr_free_cast_gift_1_trigger = {
-	OR = {
-		has_trait = dr_true_demon
-		has_trait = dr_demon
-		has_trait = dr_succubus
-		dr_is_lesser_demon_trigger = yes
-	}
-}
-dr_free_cast_gift_2_trigger = {
-	OR = {
-		has_trait = dr_true_demon
-		has_trait = dr_demon
-		has_trait = dr_succubus
-	}
-}
-dr_xp_cast_gift_2_trigger = {
-	custom_tooltip = {
-		text = dr_xp_gift_2_tt
-		OR = {
-			has_trait_xp = { trait = dr_lesser_succubus track = corruption value >= 50 }
-			has_trait_xp = { trait = dr_lesser_demon value >= 50 }
-		}
-	}
-}
-dr_free_cast_gift_3_trigger = {
-	OR = {
-		has_trait = dr_true_demon
-		has_trait = dr_demon
-		has_trait = dr_succubus
-	}
-}
-dr_xp_cast_gift_3_trigger = {
-	custom_tooltip = {
-		text = dr_xp_gift_3_tt
-		OR = {
-			has_trait_xp = { trait = dr_lesser_succubus track = corruption value >= 100 }
-			has_trait_xp = { trait = dr_lesser_demon value >= 100 }
-		}
-	}
-}
-dr_free_cast_curse_1_trigger = {
-	OR = {
-		has_trait = dr_true_demon
-		has_trait = dr_demon
-		has_trait = dr_succubus
-		dr_is_lesser_demon_trigger = yes
-	}
-}
-dr_free_cast_curse_2_trigger = {
-	OR = {
-		has_trait = dr_true_demon
-		has_trait = dr_demon
-		has_trait = dr_succubus
-	}
-}
-dr_xp_cast_curse_2_trigger = {
-	custom_tooltip = {
-		text = dr_xp_curse_2_tt
-		OR = {
-			has_trait_xp = { trait = dr_lesser_succubus track = loyalty value >= 66 }
-			has_trait_xp = { trait = dr_lesser_demon value >= 66 }
-		}
-	}
-}
-dr_free_cast_curse_3_trigger = {
-	OR = {
-		has_trait = dr_true_demon
-		has_trait = dr_demon
-		has_trait = dr_succubus
-	}
-}
-dr_xp_cast_curse_3_trigger = {
-	custom_tooltip = {
-		text = dr_xp_curse_3_tt
-		OR = {
-			has_trait_xp = { trait = dr_lesser_succubus track = loyalty value >= 100 }
-			has_trait_xp = { trait = dr_lesser_demon value >= 100 }
-		}
-	}
-}
-dr_free_cast_makeup_1_trigger = {
-	OR = {
-		has_trait = dr_true_demon
-		has_trait = dr_demon
-		has_trait = dr_succubus
-		dr_is_lesser_demon_trigger = yes
-	}
-}
-dr_free_cast_makeup_2_trigger = {
-	OR = {
-		has_trait = dr_true_demon
-		has_trait = dr_demon
-		has_trait = dr_succubus
-	}
-}
-dr_xp_cast_makeup_2_trigger = {
-	custom_tooltip = {
-		text = dr_xp_makeup_2_tt
-		OR = {
-			has_trait_xp = { trait = dr_lesser_succubus track = daring value >= 50 }
-			has_trait_xp = { trait = dr_lesser_demon value >= 50 }
-		}
-	}
-}
+dr_xp_cast_health_2_trigger = { dr_xp_cast_trigger = { TT = dr_xp_health_2_tt TRACK = power XP = 66 } }
+dr_xp_cast_health_3_trigger = { dr_xp_cast_trigger = { TT = dr_xp_health_3_tt TRACK = power XP = 100 } }
+dr_xp_cast_gift_2_trigger = { dr_xp_cast_trigger = { TT = dr_xp_gift_2_tt TRACK = corruption XP = 50 } }
+dr_xp_cast_gift_3_trigger = { dr_xp_cast_trigger = { TT = dr_xp_gift_3_tt TRACK = corruption XP = 100 } }
+dr_xp_cast_curse_2_trigger = { dr_xp_cast_trigger = { TT = dr_xp_curse_2_tt TRACK = loyalty XP = 66 } }
+dr_xp_cast_curse_3_trigger = { dr_xp_cast_trigger = { TT = dr_xp_curse_3_tt TRACK = loyalty XP = 100 } }
+dr_xp_cast_makeup_2_trigger = { dr_xp_cast_trigger = { TT = dr_xp_makeup_2_tt TRACK = daring XP = 50 } }
 dr_alchemy_ticked_trigger = {
 	custom_tooltip = {
 		text = dr_alchemy_ticked_tt

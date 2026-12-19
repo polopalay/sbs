@@ -3,361 +3,361 @@
 
 dr_cast_buff_0_hemp_trigger = {
 	OR = {
-		dr_free_cast_gift_1_trigger = yes
+		dr_free_cast_tier_1_trigger = yes
 		AND = { dr_witch_ing_hemp_trigger = yes dr_witch_can_pay_1_trigger = yes }
 	}
 }
 dr_cast_buff_0_spices_trigger = {
 	OR = {
-		dr_free_cast_gift_1_trigger = yes
+		dr_free_cast_tier_1_trigger = yes
 		AND = { dr_witch_ing_spices_trigger = yes dr_witch_can_pay_1_trigger = yes }
 	}
 }
 dr_cast_buff_0_wine_trigger = {
 	OR = {
-		dr_free_cast_gift_1_trigger = yes
+		dr_free_cast_tier_1_trigger = yes
 		AND = { dr_witch_ing_wine_trigger = yes dr_witch_can_pay_1_trigger = yes }
 	}
 }
 dr_cast_buff_1_incense_trigger = {
 	OR = {
-		dr_free_cast_gift_2_trigger = yes
+		dr_free_cast_tier_2_trigger = yes
 		dr_xp_cast_gift_2_trigger = yes
 		AND = { dr_witch_ing_incense_trigger = yes dr_witch_can_pay_1_trigger = yes }
 	}
 }
 dr_cast_buff_3_amber_trigger = {
 	OR = {
-		dr_free_cast_gift_3_trigger = yes
+		dr_free_cast_tier_2_trigger = yes
 		dr_xp_cast_gift_3_trigger = yes
 		AND = { dr_witch_ing_amber_trigger = yes dr_witch_can_pay_3_trigger = yes }
 	}
 }
 dr_cast_curse_0_beer_trigger = {
 	OR = {
-		dr_free_cast_curse_1_trigger = yes
+		dr_free_cast_tier_1_trigger = yes
 		AND = { dr_witch_ing_beer_trigger = yes dr_witch_can_pay_1_trigger = yes }
 	}
 }
 dr_cast_curse_0_salt_trigger = {
 	OR = {
-		dr_free_cast_curse_1_trigger = yes
+		dr_free_cast_tier_1_trigger = yes
 		AND = { dr_witch_ing_salt_trigger = yes dr_witch_can_pay_1_trigger = yes }
 	}
 }
 dr_cast_curse_2_alum_trigger = {
 	OR = {
-		dr_free_cast_curse_2_trigger = yes
+		dr_free_cast_tier_2_trigger = yes
 		dr_xp_cast_curse_2_trigger = yes
 		AND = { dr_witch_ing_alum_trigger = yes dr_witch_can_pay_2_trigger = yes }
 	}
 }
 dr_cast_curse_3_alum_trigger = {
 	OR = {
-		dr_free_cast_curse_3_trigger = yes
+		dr_free_cast_tier_2_trigger = yes
 		dr_xp_cast_curse_3_trigger = yes
 		AND = { dr_witch_ing_alum_trigger = yes dr_witch_can_pay_3_trigger = yes }
 	}
 }
 dr_cast_curse_3_ceramics_trigger = {
 	OR = {
-		dr_free_cast_curse_3_trigger = yes
+		dr_free_cast_tier_2_trigger = yes
 		dr_xp_cast_curse_3_trigger = yes
 		AND = { dr_witch_ing_ceramics_trigger = yes dr_witch_can_pay_3_trigger = yes }
 	}
 }
 dr_cast_curse_3_copper_trigger = {
 	OR = {
-		dr_free_cast_curse_3_trigger = yes
+		dr_free_cast_tier_2_trigger = yes
 		dr_xp_cast_curse_3_trigger = yes
 		AND = { dr_witch_ing_copper_trigger = yes dr_witch_can_pay_3_trigger = yes }
 	}
 }
 dr_cast_curse_3_dyes_trigger = {
 	OR = {
-		dr_free_cast_curse_3_trigger = yes
+		dr_free_cast_tier_2_trigger = yes
 		dr_xp_cast_curse_3_trigger = yes
 		AND = { dr_witch_ing_dyes_trigger = yes dr_witch_can_pay_3_trigger = yes }
 	}
 }
 dr_cast_curse_3_iron_trigger = {
 	OR = {
-		dr_free_cast_curse_3_trigger = yes
+		dr_free_cast_tier_2_trigger = yes
 		dr_xp_cast_curse_3_trigger = yes
 		AND = { dr_witch_ing_iron_trigger = yes dr_witch_can_pay_3_trigger = yes }
 	}
 }
 dr_cast_curse_3_silver_trigger = {
 	OR = {
-		dr_free_cast_curse_3_trigger = yes
+		dr_free_cast_tier_2_trigger = yes
 		dr_xp_cast_curse_3_trigger = yes
 		AND = { dr_witch_ing_silver_trigger = yes dr_witch_can_pay_3_trigger = yes }
 	}
 }
 dr_cast_heal_0_beer_trigger = {
 	OR = {
-		dr_free_cast_health_1_trigger = yes
+		dr_free_cast_tier_1_trigger = yes
 		AND = { dr_witch_ing_beer_trigger = yes }
 	}
 }
 dr_cast_heal_0_cheese_trigger = {
 	OR = {
-		dr_free_cast_health_1_trigger = yes
+		dr_free_cast_tier_1_trigger = yes
 		AND = { dr_witch_ing_cheese_trigger = yes }
 	}
 }
 dr_cast_heal_0_cotton_trigger = {
 	OR = {
-		dr_free_cast_health_1_trigger = yes
+		dr_free_cast_tier_1_trigger = yes
 		AND = { dr_witch_ing_cotton_trigger = yes }
 	}
 }
 dr_cast_heal_0_fish_trigger = {
 	OR = {
-		dr_free_cast_health_1_trigger = yes
+		dr_free_cast_tier_1_trigger = yes
 		AND = { dr_witch_ing_fish_trigger = yes }
 	}
 }
 dr_cast_heal_0_flax_trigger = {
 	OR = {
-		dr_free_cast_health_1_trigger = yes
+		dr_free_cast_tier_1_trigger = yes
 		AND = { dr_witch_ing_flax_trigger = yes }
 	}
 }
 dr_cast_heal_0_fruit_trigger = {
 	OR = {
-		dr_free_cast_health_1_trigger = yes
+		dr_free_cast_tier_1_trigger = yes
 		AND = { dr_witch_ing_fruit_trigger = yes }
 	}
 }
 dr_cast_heal_0_grain_trigger = {
 	OR = {
-		dr_free_cast_health_1_trigger = yes
+		dr_free_cast_tier_1_trigger = yes
 		AND = { dr_witch_ing_grain_trigger = yes }
 	}
 }
 dr_cast_heal_0_hemp_trigger = {
 	OR = {
-		dr_free_cast_health_1_trigger = yes
+		dr_free_cast_tier_1_trigger = yes
 		AND = { dr_witch_ing_hemp_trigger = yes }
 	}
 }
 dr_cast_heal_0_honey_trigger = {
 	OR = {
-		dr_free_cast_health_1_trigger = yes
+		dr_free_cast_tier_1_trigger = yes
 		AND = { dr_witch_ing_honey_trigger = yes }
 	}
 }
 dr_cast_heal_0_leather_trigger = {
 	OR = {
-		dr_free_cast_health_1_trigger = yes
+		dr_free_cast_tier_1_trigger = yes
 		AND = { dr_witch_ing_leather_trigger = yes }
 	}
 }
 dr_cast_heal_0_meat_trigger = {
 	OR = {
-		dr_free_cast_health_1_trigger = yes
+		dr_free_cast_tier_1_trigger = yes
 		AND = { dr_witch_ing_meat_trigger = yes }
 	}
 }
 dr_cast_heal_0_medicaments_trigger = {
 	OR = {
-		dr_free_cast_health_1_trigger = yes
+		dr_free_cast_tier_1_trigger = yes
 		AND = { dr_witch_ing_medicaments_trigger = yes }
 	}
 }
 dr_cast_heal_0_millet_trigger = {
 	OR = {
-		dr_free_cast_health_1_trigger = yes
+		dr_free_cast_tier_1_trigger = yes
 		AND = { dr_witch_ing_millet_trigger = yes }
 	}
 }
 dr_cast_heal_0_oil_trigger = {
 	OR = {
-		dr_free_cast_health_1_trigger = yes
+		dr_free_cast_tier_1_trigger = yes
 		AND = { dr_witch_ing_oil_trigger = yes }
 	}
 }
 dr_cast_heal_0_salt_trigger = {
 	OR = {
-		dr_free_cast_health_1_trigger = yes
+		dr_free_cast_tier_1_trigger = yes
 		AND = { dr_witch_ing_salt_trigger = yes }
 	}
 }
 dr_cast_heal_0_sugar_trigger = {
 	OR = {
-		dr_free_cast_health_1_trigger = yes
+		dr_free_cast_tier_1_trigger = yes
 		AND = { dr_witch_ing_sugar_trigger = yes }
 	}
 }
 dr_cast_heal_0_wine_trigger = {
 	OR = {
-		dr_free_cast_health_1_trigger = yes
+		dr_free_cast_tier_1_trigger = yes
 		AND = { dr_witch_ing_wine_trigger = yes }
 	}
 }
 dr_cast_heal_0_wool_trigger = {
 	OR = {
-		dr_free_cast_health_1_trigger = yes
+		dr_free_cast_tier_1_trigger = yes
 		AND = { dr_witch_ing_wool_trigger = yes }
 	}
 }
 dr_cast_heal_1_cattle_trigger = {
 	OR = {
-		dr_free_cast_health_1_trigger = yes
+		dr_free_cast_tier_1_trigger = yes
 		AND = { dr_witch_ing_cattle_trigger = yes }
 	}
 }
 dr_cast_heal_1_fruit_trigger = {
 	OR = {
-		dr_free_cast_health_1_trigger = yes
+		dr_free_cast_tier_1_trigger = yes
 		AND = { dr_witch_ing_fruit_trigger = yes }
 	}
 }
 dr_cast_heal_1_hemp_trigger = {
 	OR = {
-		dr_free_cast_health_1_trigger = yes
+		dr_free_cast_tier_1_trigger = yes
 		AND = { dr_witch_ing_hemp_trigger = yes }
 	}
 }
 dr_cast_heal_1_honey_trigger = {
 	OR = {
-		dr_free_cast_health_1_trigger = yes
+		dr_free_cast_tier_1_trigger = yes
 		AND = { dr_witch_ing_honey_trigger = yes }
 	}
 }
 dr_cast_heal_1_medicaments_trigger = {
 	OR = {
-		dr_free_cast_health_1_trigger = yes
+		dr_free_cast_tier_1_trigger = yes
 		AND = { dr_witch_ing_medicaments_trigger = yes }
 	}
 }
 dr_cast_heal_1_rice_trigger = {
 	OR = {
-		dr_free_cast_health_1_trigger = yes
+		dr_free_cast_tier_1_trigger = yes
 		AND = { dr_witch_ing_rice_trigger = yes }
 	}
 }
 dr_cast_heal_1_tea_trigger = {
 	OR = {
-		dr_free_cast_health_1_trigger = yes
+		dr_free_cast_tier_1_trigger = yes
 		AND = { dr_witch_ing_tea_trigger = yes }
 	}
 }
 dr_cast_heal_1_wine_trigger = {
 	OR = {
-		dr_free_cast_health_1_trigger = yes
+		dr_free_cast_tier_1_trigger = yes
 		AND = { dr_witch_ing_wine_trigger = yes }
 	}
 }
 dr_cast_heal_2_cattle_trigger = {
 	OR = {
-		dr_free_cast_health_2_trigger = yes
+		dr_free_cast_tier_2_trigger = yes
 		dr_xp_cast_health_2_trigger = yes
 		AND = { dr_witch_ing_cattle_trigger = yes }
 	}
 }
 dr_cast_heal_2_hemp_trigger = {
 	OR = {
-		dr_free_cast_health_2_trigger = yes
+		dr_free_cast_tier_2_trigger = yes
 		dr_xp_cast_health_2_trigger = yes
 		AND = { dr_witch_ing_hemp_trigger = yes }
 	}
 }
 dr_cast_heal_2_honey_trigger = {
 	OR = {
-		dr_free_cast_health_2_trigger = yes
+		dr_free_cast_tier_2_trigger = yes
 		dr_xp_cast_health_2_trigger = yes
 		AND = { dr_witch_ing_honey_trigger = yes }
 	}
 }
 dr_cast_heal_2_leather_trigger = {
 	OR = {
-		dr_free_cast_health_2_trigger = yes
+		dr_free_cast_tier_2_trigger = yes
 		dr_xp_cast_health_2_trigger = yes
 		AND = { dr_witch_ing_leather_trigger = yes }
 	}
 }
 dr_cast_heal_2_meat_trigger = {
 	OR = {
-		dr_free_cast_health_2_trigger = yes
+		dr_free_cast_tier_2_trigger = yes
 		dr_xp_cast_health_2_trigger = yes
 		AND = { dr_witch_ing_meat_trigger = yes }
 	}
 }
 dr_cast_heal_2_oil_trigger = {
 	OR = {
-		dr_free_cast_health_2_trigger = yes
+		dr_free_cast_tier_2_trigger = yes
 		dr_xp_cast_health_2_trigger = yes
 		AND = { dr_witch_ing_oil_trigger = yes }
 	}
 }
 dr_cast_heal_2_sugar_trigger = {
 	OR = {
-		dr_free_cast_health_2_trigger = yes
+		dr_free_cast_tier_2_trigger = yes
 		dr_xp_cast_health_2_trigger = yes
 		AND = { dr_witch_ing_sugar_trigger = yes }
 	}
 }
 dr_cast_heal_2_tea_trigger = {
 	OR = {
-		dr_free_cast_health_2_trigger = yes
+		dr_free_cast_tier_2_trigger = yes
 		dr_xp_cast_health_2_trigger = yes
 		AND = { dr_witch_ing_tea_trigger = yes }
 	}
 }
 dr_cast_heal_2_textiles_trigger = {
 	OR = {
-		dr_free_cast_health_2_trigger = yes
+		dr_free_cast_tier_2_trigger = yes
 		dr_xp_cast_health_2_trigger = yes
 		AND = { dr_witch_ing_textiles_trigger = yes }
 	}
 }
 dr_cast_heal_2_wood_trigger = {
 	OR = {
-		dr_free_cast_health_2_trigger = yes
+		dr_free_cast_tier_2_trigger = yes
 		dr_xp_cast_health_2_trigger = yes
 		AND = { dr_witch_ing_wood_trigger = yes }
 	}
 }
 dr_cast_heal_3_glass_trigger = {
 	OR = {
-		dr_free_cast_health_3_trigger = yes
+		dr_free_cast_tier_2_trigger = yes
 		dr_xp_cast_health_3_trigger = yes
 		AND = { dr_witch_ing_glass_trigger = yes }
 	}
 }
 dr_cast_heal_3_gold_trigger = {
 	OR = {
-		dr_free_cast_health_3_trigger = yes
+		dr_free_cast_tier_2_trigger = yes
 		dr_xp_cast_health_3_trigger = yes
 		AND = { dr_witch_ing_gold_trigger = yes }
 	}
 }
 dr_cast_heal_3_ivory_trigger = {
 	OR = {
-		dr_free_cast_health_3_trigger = yes
+		dr_free_cast_tier_2_trigger = yes
 		dr_xp_cast_health_3_trigger = yes
 		AND = { dr_witch_ing_ivory_trigger = yes }
 	}
 }
 dr_cast_heal_3_jade_trigger = {
 	OR = {
-		dr_free_cast_health_3_trigger = yes
+		dr_free_cast_tier_2_trigger = yes
 		dr_xp_cast_health_3_trigger = yes
 		AND = { dr_witch_ing_jade_trigger = yes }
 	}
 }
 dr_cast_makeup_2_honey_trigger = {
 	OR = {
-		dr_free_cast_makeup_2_trigger = yes
+		dr_free_cast_tier_2_trigger = yes
 		dr_xp_cast_makeup_2_trigger = yes
 		AND = { dr_witch_ing_honey_trigger = yes dr_witch_can_pay_2_trigger = yes }
 	}
 }
 dr_cast_makeup_2_oil_trigger = {
 	OR = {
-		dr_free_cast_makeup_2_trigger = yes
+		dr_free_cast_tier_2_trigger = yes
 		dr_xp_cast_makeup_2_trigger = yes
 		AND = { dr_witch_ing_oil_trigger = yes dr_witch_can_pay_2_trigger = yes }
 	}
@@ -366,14 +366,14 @@ dr_cast_makeup_2_oil_trigger = {
 dr_makeup_construction_2_trigger = {
 	OR = {
 		has_trait = dr_true_demon
-		dr_free_cast_makeup_2_trigger = yes
+		dr_free_cast_tier_2_trigger = yes
 		dr_xp_cast_makeup_2_trigger = yes
 		AND = { dr_witch_ing_dyes_trigger = yes dr_witch_ing_silk_trigger = yes dr_witch_can_pay_2_trigger = yes }
 	}
 }
 dr_cast_makeup_2_dyes_trigger = {
 	OR = {
-		dr_free_cast_makeup_2_trigger = yes
+		dr_free_cast_tier_2_trigger = yes
 		dr_xp_cast_makeup_2_trigger = yes
 		AND = { dr_witch_ing_dyes_trigger = yes dr_witch_can_pay_2_trigger = yes }
 	}
@@ -556,7 +556,7 @@ dr_witch_path_cast_makeup_2_dyes_trigger = {
 }
 dr_cast_buff_0_incense_trigger = {
 	OR = {
-		dr_free_cast_gift_3_trigger = yes
+		dr_free_cast_tier_2_trigger = yes
 		dr_xp_cast_gift_3_trigger = yes
 		AND = { dr_witch_ing_incense_trigger = yes dr_witch_can_pay_1_trigger = yes }
 	}
@@ -566,7 +566,7 @@ dr_witch_path_cast_buff_0_incense_trigger = {
 }
 dr_cast_buff_0_honey_trigger = {
 	OR = {
-		dr_free_cast_gift_1_trigger = yes
+		dr_free_cast_tier_1_trigger = yes
 		AND = { dr_witch_ing_honey_trigger = yes dr_witch_can_pay_1_trigger = yes }
 	}
 }
@@ -575,7 +575,7 @@ dr_witch_path_cast_buff_0_honey_trigger = {
 }
 dr_cast_buff_0_fruit_trigger = {
 	OR = {
-		dr_free_cast_gift_1_trigger = yes
+		dr_free_cast_tier_1_trigger = yes
 		AND = { dr_witch_ing_fruit_trigger = yes dr_witch_can_pay_1_trigger = yes }
 	}
 }
@@ -584,7 +584,7 @@ dr_witch_path_cast_buff_0_fruit_trigger = {
 }
 dr_cast_buff_1_hemp_trigger = {
 	OR = {
-		dr_free_cast_gift_2_trigger = yes
+		dr_free_cast_tier_2_trigger = yes
 		dr_xp_cast_gift_2_trigger = yes
 		AND = { dr_witch_ing_hemp_trigger = yes dr_witch_can_pay_1_trigger = yes }
 	}
@@ -594,7 +594,7 @@ dr_witch_path_cast_buff_1_hemp_trigger = {
 }
 dr_cast_buff_1_tea_trigger = {
 	OR = {
-		dr_free_cast_gift_2_trigger = yes
+		dr_free_cast_tier_2_trigger = yes
 		dr_xp_cast_gift_2_trigger = yes
 		AND = { dr_witch_ing_tea_trigger = yes dr_witch_can_pay_1_trigger = yes }
 	}
@@ -604,7 +604,7 @@ dr_witch_path_cast_buff_1_tea_trigger = {
 }
 dr_cast_buff_2_sugar_trigger = {
 	OR = {
-		dr_free_cast_gift_2_trigger = yes
+		dr_free_cast_tier_2_trigger = yes
 		dr_xp_cast_gift_2_trigger = yes
 		AND = { dr_witch_ing_sugar_trigger = yes dr_witch_can_pay_2_trigger = yes }
 	}
@@ -614,7 +614,7 @@ dr_witch_path_cast_buff_2_sugar_trigger = {
 }
 dr_cast_buff_2_spices_trigger = {
 	OR = {
-		dr_free_cast_gift_2_trigger = yes
+		dr_free_cast_tier_2_trigger = yes
 		dr_xp_cast_gift_2_trigger = yes
 		AND = { dr_witch_ing_spices_trigger = yes dr_witch_can_pay_2_trigger = yes }
 	}
@@ -624,7 +624,7 @@ dr_witch_path_cast_buff_2_spices_trigger = {
 }
 dr_cast_buff_2_tea_trigger = {
 	OR = {
-		dr_free_cast_gift_2_trigger = yes
+		dr_free_cast_tier_2_trigger = yes
 		dr_xp_cast_gift_2_trigger = yes
 		AND = { dr_witch_ing_tea_trigger = yes dr_witch_can_pay_2_trigger = yes }
 	}
@@ -634,7 +634,7 @@ dr_witch_path_cast_buff_2_tea_trigger = {
 }
 dr_cast_buff_2_incense_trigger = {
 	OR = {
-		dr_free_cast_gift_2_trigger = yes
+		dr_free_cast_tier_2_trigger = yes
 		dr_xp_cast_gift_2_trigger = yes
 		AND = { dr_witch_ing_incense_trigger = yes dr_witch_can_pay_2_trigger = yes }
 	}
@@ -644,7 +644,7 @@ dr_witch_path_cast_buff_2_incense_trigger = {
 }
 dr_cast_buff_2_honey_trigger = {
 	OR = {
-		dr_free_cast_gift_2_trigger = yes
+		dr_free_cast_tier_2_trigger = yes
 		dr_xp_cast_gift_2_trigger = yes
 		AND = { dr_witch_ing_honey_trigger = yes dr_witch_can_pay_2_trigger = yes }
 	}
@@ -654,7 +654,7 @@ dr_witch_path_cast_buff_2_honey_trigger = {
 }
 dr_cast_buff_3_incense_trigger = {
 	OR = {
-		dr_free_cast_gift_3_trigger = yes
+		dr_free_cast_tier_2_trigger = yes
 		dr_xp_cast_gift_3_trigger = yes
 		AND = { dr_witch_ing_incense_trigger = yes dr_witch_can_pay_3_trigger = yes }
 	}
@@ -664,7 +664,7 @@ dr_witch_path_cast_buff_3_incense_trigger = {
 }
 dr_cast_buff_3_spices_trigger = {
 	OR = {
-		dr_free_cast_gift_3_trigger = yes
+		dr_free_cast_tier_2_trigger = yes
 		dr_xp_cast_gift_3_trigger = yes
 		AND = { dr_witch_ing_spices_trigger = yes dr_witch_can_pay_3_trigger = yes }
 	}
@@ -674,7 +674,7 @@ dr_witch_path_cast_buff_3_spices_trigger = {
 }
 dr_cast_buff_3_sugar_trigger = {
 	OR = {
-		dr_free_cast_gift_3_trigger = yes
+		dr_free_cast_tier_2_trigger = yes
 		dr_xp_cast_gift_3_trigger = yes
 		AND = { dr_witch_ing_sugar_trigger = yes dr_witch_can_pay_3_trigger = yes }
 	}
@@ -684,7 +684,7 @@ dr_witch_path_cast_buff_3_sugar_trigger = {
 }
 dr_cast_buff_3_tea_trigger = {
 	OR = {
-		dr_free_cast_gift_3_trigger = yes
+		dr_free_cast_tier_2_trigger = yes
 		dr_xp_cast_gift_3_trigger = yes
 		AND = { dr_witch_ing_tea_trigger = yes dr_witch_can_pay_3_trigger = yes }
 	}
@@ -694,7 +694,7 @@ dr_witch_path_cast_buff_3_tea_trigger = {
 }
 dr_cast_curse_0_leather_trigger = {
 	OR = {
-		dr_free_cast_curse_1_trigger = yes
+		dr_free_cast_tier_1_trigger = yes
 		AND = { dr_witch_ing_leather_trigger = yes dr_witch_can_pay_1_trigger = yes }
 	}
 }
@@ -703,7 +703,7 @@ dr_witch_path_cast_curse_0_leather_trigger = {
 }
 dr_cast_curse_0_stone_trigger = {
 	OR = {
-		dr_free_cast_curse_1_trigger = yes
+		dr_free_cast_tier_1_trigger = yes
 		AND = { dr_witch_ing_stone_trigger = yes dr_witch_can_pay_1_trigger = yes }
 	}
 }
@@ -712,7 +712,7 @@ dr_witch_path_cast_curse_0_stone_trigger = {
 }
 dr_cast_curse_2_glass_trigger = {
 	OR = {
-		dr_free_cast_curse_2_trigger = yes
+		dr_free_cast_tier_2_trigger = yes
 		dr_xp_cast_curse_2_trigger = yes
 		AND = { dr_witch_ing_glass_trigger = yes dr_witch_can_pay_2_trigger = yes }
 	}
@@ -722,7 +722,7 @@ dr_witch_path_cast_curse_2_glass_trigger = {
 }
 dr_cast_curse_2_ceramics_trigger = {
 	OR = {
-		dr_free_cast_curse_2_trigger = yes
+		dr_free_cast_tier_2_trigger = yes
 		dr_xp_cast_curse_2_trigger = yes
 		AND = { dr_witch_ing_ceramics_trigger = yes dr_witch_can_pay_2_trigger = yes }
 	}
@@ -732,7 +732,7 @@ dr_witch_path_cast_curse_2_ceramics_trigger = {
 }
 dr_cast_curse_2_dyes_trigger = {
 	OR = {
-		dr_free_cast_curse_2_trigger = yes
+		dr_free_cast_tier_2_trigger = yes
 		dr_xp_cast_curse_2_trigger = yes
 		AND = { dr_witch_ing_dyes_trigger = yes dr_witch_can_pay_2_trigger = yes }
 	}
@@ -742,7 +742,7 @@ dr_witch_path_cast_curse_2_dyes_trigger = {
 }
 dr_cast_curse_3_lacquerware_trigger = {
 	OR = {
-		dr_free_cast_curse_3_trigger = yes
+		dr_free_cast_tier_2_trigger = yes
 		dr_xp_cast_curse_3_trigger = yes
 		AND = { dr_witch_ing_lacquerware_trigger = yes dr_witch_can_pay_3_trigger = yes }
 	}
@@ -752,7 +752,7 @@ dr_witch_path_cast_curse_3_lacquerware_trigger = {
 }
 dr_cast_curse_3_gold_trigger = {
 	OR = {
-		dr_free_cast_curse_3_trigger = yes
+		dr_free_cast_tier_2_trigger = yes
 		dr_xp_cast_curse_3_trigger = yes
 		AND = { dr_witch_ing_gold_trigger = yes dr_witch_can_pay_3_trigger = yes }
 	}
@@ -762,7 +762,7 @@ dr_witch_path_cast_curse_3_gold_trigger = {
 }
 dr_cast_heal_2_medicaments_trigger = {
 	OR = {
-		dr_free_cast_health_2_trigger = yes
+		dr_free_cast_tier_2_trigger = yes
 		dr_xp_cast_health_2_trigger = yes
 		AND = { dr_witch_ing_medicaments_trigger = yes }
 	}
@@ -772,7 +772,7 @@ dr_witch_path_cast_heal_2_medicaments_trigger = {
 }
 dr_cast_heal_2_grain_trigger = {
 	OR = {
-		dr_free_cast_health_2_trigger = yes
+		dr_free_cast_tier_2_trigger = yes
 		dr_xp_cast_health_2_trigger = yes
 		AND = { dr_witch_ing_grain_trigger = yes }
 	}
@@ -782,7 +782,7 @@ dr_witch_path_cast_heal_2_grain_trigger = {
 }
 dr_cast_heal_2_cotton_trigger = {
 	OR = {
-		dr_free_cast_health_2_trigger = yes
+		dr_free_cast_tier_2_trigger = yes
 		dr_xp_cast_health_2_trigger = yes
 		AND = { dr_witch_ing_cotton_trigger = yes }
 	}
@@ -792,7 +792,7 @@ dr_witch_path_cast_heal_2_cotton_trigger = {
 }
 dr_cast_heal_3_medicaments_trigger = {
 	OR = {
-		dr_free_cast_health_3_trigger = yes
+		dr_free_cast_tier_2_trigger = yes
 		dr_xp_cast_health_3_trigger = yes
 		AND = { dr_witch_ing_medicaments_trigger = yes }
 	}
@@ -804,50 +804,50 @@ dr_witch_path_cast_heal_3_medicaments_trigger = {
 # Building requirement of a spell tier, checked in is_shown. Demons pass on their trait alone.
 dr_show_heal_2_trigger = {
 	OR = {
-		dr_free_cast_health_1_trigger = yes
+		dr_free_cast_tier_1_trigger = yes
 		dr_witch_heal_lab_2_trigger = yes
 	}
 }
 dr_show_heal_3_trigger = {
 	OR = {
-		dr_free_cast_health_1_trigger = yes
+		dr_free_cast_tier_1_trigger = yes
 		dr_witch_heal_lab_3_trigger = yes
 	}
 }
 dr_show_buff_2_trigger = {
 	OR = {
-		dr_free_cast_gift_1_trigger = yes
+		dr_free_cast_tier_1_trigger = yes
 		dr_witch_lab_2_trigger = yes
 	}
 }
 dr_show_buff_3_trigger = {
 	OR = {
-		dr_free_cast_gift_1_trigger = yes
+		dr_free_cast_tier_1_trigger = yes
 		dr_witch_lab_3_trigger = yes
 	}
 }
 dr_show_curse_2_trigger = {
 	OR = {
-		dr_free_cast_curse_1_trigger = yes
+		dr_free_cast_tier_1_trigger = yes
 		dr_witch_lab_2_trigger = yes
 	}
 }
 dr_show_curse_3_trigger = {
 	OR = {
-		dr_free_cast_curse_1_trigger = yes
+		dr_free_cast_tier_1_trigger = yes
 		dr_witch_lab_3_trigger = yes
 	}
 }
 dr_show_makeup_2_trigger = {
 	OR = {
-		dr_free_cast_makeup_1_trigger = yes
+		dr_free_cast_tier_1_trigger = yes
 		dr_witch_brothel_2_trigger = yes
 	}
 }
 dr_show_construction_trigger = {
 	OR = {
 		has_trait = dr_true_demon
-		AND = { dr_free_cast_makeup_2_trigger = yes dr_realm_has_brothel_2_trigger = yes }
-		AND = { NOT = { dr_free_cast_makeup_2_trigger = yes } dr_witch_brothel_2_trigger = yes }
+		AND = { dr_free_cast_tier_2_trigger = yes dr_realm_has_brothel_2_trigger = yes }
+		AND = { NOT = { dr_free_cast_tier_2_trigger = yes } dr_witch_brothel_2_trigger = yes }
 	}
 }
