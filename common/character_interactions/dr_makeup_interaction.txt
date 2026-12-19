@@ -119,27 +119,6 @@
 			scope:actor = { dr_show_makeup_2_trigger = yes }
 		}
 		is_valid = {
-			NOR = {
-				scope:recipient = character:andalusian_0003
-				scope:recipient = character:japanese_taira_kanmu_134
-				scope:recipient = character:131
-				scope:recipient = character:367
-				scope:recipient = character:1183
-				scope:recipient = character:41552
-				scope:recipient = character:7757
-				scope:recipient = character:1128
-				scope:recipient = character:466517
-				scope:recipient = character:223541
-				scope:recipient = character:168314
-				scope:recipient = character:212501
-				scope:recipient = character:140
-				scope:recipient = character:102531
-				scope:recipient = character:226000
-				scope:recipient = character:215530
-				scope:recipient = character:7627
-				scope:recipient = character:107590
-				scope:recipient = character:125501
-			}
 			scope:actor = { dr_cast_makeup_2_dyes_trigger = yes }
 		}
 		flag = dna
