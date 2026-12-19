@@ -11,6 +11,7 @@
 	send_option = {
 		flag = use_contraception
 		localization = use_contraception
+		starts_enabled = { scope:actor = { is_ai = yes } }
 	}
 
 	send_option = {
