@@ -1,0 +1,16 @@
+﻿# AI weights shared by the orgy event options (events/dr_orgy_events.txt).
+
+# Root is lustful, rakish or deviant: ADD for each.
+dr_orgy_lust_ai_modifier = {
+	modifier = { has_trait = lustful add = $ADD$ }
+	modifier = { has_trait = rakish add = $ADD$ }
+	modifier = { OR = { has_trait = deviant any_secret = { type = secret_deviant } } add = $ADD$ }
+}
+
+# The partner (scope:dr_orgy_guest) is eager; CHASTE is the penalty when the partner is chaste.
+dr_orgy_guest_lust_ai_modifier = {
+	modifier = { scope:dr_orgy_guest = { has_trait = lustful } add = 5 }
+	modifier = { scope:dr_orgy_guest = { OR = { has_trait = deviant any_secret = { type = secret_deviant } } } add = 8 }
+	modifier = { scope:dr_orgy_guest = { has_trait = rakish } add = 5 }
+	modifier = { scope:dr_orgy_guest = { has_trait = chaste } add = $CHASTE$ }
+}
