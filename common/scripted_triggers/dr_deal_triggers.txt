@@ -1,0 +1,234 @@
+﻿# Shared by dr_deal_with_the_devil_interaction (customer = actor) and dr_devil_dead_interaction (customer = recipient).
+
+# Customer scope. Has something a deal can heal.
+dr_deal_needs_healing_trigger = {
+	OR = {
+		has_trait = drunkard
+		has_trait = hashishiyah
+		has_trait = rakish
+		has_trait = reclusive
+		has_trait = irritable
+		has_trait = flagellant
+		has_trait = profligate
+		has_trait = improvident
+		has_trait = contrite
+		has_trait = comfort_eater
+		has_trait = inappetetic
+		has_trait = depressed_1
+		has_trait = depressed_genetic
+		has_trait = lunatic_1
+		has_trait = lunatic_genetic
+		has_trait = possessed_1
+		has_trait = possessed_genetic
+		has_trait = scarred
+		has_trait = one_eyed
+		has_trait = clouded_eyes
+		has_trait = faltering_heart
+		has_trait = fragile_bones
+		has_trait = withering_mind
+		has_trait = maimed
+		has_trait = one_legged
+		has_trait = disfigured
+		has_trait = eunuch_1
+		has_trait = beardless_eunuch
+		has_trait = blind
+		has_trait = sickly
+		has_trait = infirm
+		has_trait = incapable
+		has_trait = leper
+		has_trait = wounded_1
+		has_trait = wounded_2
+		has_trait = wounded_3
+		has_trait = early_great_pox
+		has_trait = ill
+		has_trait = pneumonic
+		has_trait = gout_ridden
+		has_trait = typhus
+		has_trait = consumption
+		has_trait = measles
+		has_trait = cancer
+		has_trait = great_pox
+		has_trait = smallpox
+		has_trait = bubonic_plague
+		has_trait = lovers_pox
+		has_trait = dysentery
+		has_trait = ergotism
+		has_trait = albino
+		has_trait = lisping
+		has_trait = stuttering
+		has_trait = giant
+		has_trait = scaly
+		has_trait = clubfooted
+		has_trait = dwarf
+		has_trait = hunchbacked
+		has_trait = infertile
+		has_trait = impotent
+		has_trait = wheezing
+		has_trait = spindly
+		has_trait = bleeder
+		has_trait = weak
+		has_trait = dull
+		has_trait = beauty_bad_1
+		has_trait = beauty_bad_2
+		has_trait = beauty_bad_3
+		has_trait = intellect_bad_1
+		has_trait = intellect_bad_2
+		has_trait = intellect_bad_3
+		has_trait = physique_bad_1
+		has_trait = physique_bad_2
+		has_trait = physique_bad_3
+		has_trait = inbred
+		has_character_modifier = rejected_from_marriage_bed_modifier
+		has_character_modifier = dr_seal
+		has_character_modifier = dr_debuff
+		has_character_modifier = stanky_modifier
+		has_character_modifier = confused_modifier
+		has_character_modifier = stress_smelling_of_sweat
+		has_character_modifier = party_baron_murdered_the_joy_of_life_modifier
+		has_character_modifier = totally_lost_modifier
+		has_character_modifier = bad_omen_modifier
+		has_character_modifier = lost_in_lust_modifier
+		has_character_modifier = intrigue_starved_and_deprived_modifier
+		stress_level >= 1
+		current_weight >= 25
+		current_weight <= -25
+	}
+}
+
+# Interaction scope. At least one heal option is ticked.
+dr_deal_any_option_selected_trigger = {
+	OR = {
+		scope:stress = yes
+		scope:weight = yes
+		scope:drunkard = yes
+		scope:hashishiyah = yes
+		scope:reclusive = yes
+		scope:irritable = yes
+		scope:flagellant = yes
+		scope:profligate = yes
+		scope:improvident = yes
+		scope:contrite = yes
+		scope:comfort_eater = yes
+		scope:inappetetic = yes
+		scope:rakish = yes
+		scope:rejected_from_marriage_bed_modifier = yes
+		scope:depressed_1 = yes
+		scope:depressed_genetic = yes
+		scope:lunatic_1 = yes
+		scope:lunatic_genetic = yes
+		scope:possessed_1 = yes
+		scope:possessed_genetic = yes
+		scope:scarred = yes
+		scope:one_eyed = yes
+		scope:clouded_eyes = yes
+		scope:faltering_heart = yes
+		scope:fragile_bones = yes
+		scope:withering_mind = yes
+		scope:maimed = yes
+		scope:one_legged = yes
+		scope:disfigured = yes
+		scope:eunuch_1 = yes
+		scope:beardless_eunuch = yes
+		scope:blind = yes
+		scope:sickly = yes
+		scope:infirm = yes
+		scope:incapable = yes
+		scope:leper = yes
+		scope:wounded_1 = yes
+		scope:wounded_2 = yes
+		scope:wounded_3 = yes
+		scope:early_great_pox = yes
+		scope:ill = yes
+		scope:pneumonic = yes
+		scope:gout_ridden = yes
+		scope:typhus = yes
+		scope:consumption = yes
+		scope:measles = yes
+		scope:cancer = yes
+		scope:great_pox = yes
+		scope:smallpox = yes
+		scope:bubonic_plague = yes
+		scope:lovers_pox = yes
+		scope:dysentery = yes
+		scope:ergotism = yes
+		scope:albino = yes
+		scope:lisping = yes
+		scope:stuttering = yes
+		scope:giant = yes
+		scope:scaly = yes
+		scope:clubfooted = yes
+		scope:dwarf = yes
+		scope:hunchbacked = yes
+		scope:infertile = yes
+		scope:impotent = yes
+		scope:wheezing = yes
+		scope:spindly = yes
+		scope:bleeder = yes
+		scope:weak = yes
+		scope:dull = yes
+		scope:beauty_bad_1 = yes
+		scope:beauty_bad_2 = yes
+		scope:beauty_bad_3 = yes
+		scope:intellect_bad_1 = yes
+		scope:intellect_bad_2 = yes
+		scope:intellect_bad_3 = yes
+		scope:physique_bad_1 = yes
+		scope:physique_bad_2 = yes
+		scope:physique_bad_3 = yes
+		scope:inbred = yes
+		scope:dr_seal = yes
+		scope:dr_debuff = yes
+		scope:stanky_modifier = yes
+		scope:confused_modifier = yes
+		scope:stress_smelling_of_sweat = yes
+		scope:party_baron_murdered_the_joy_of_life_modifier = yes
+		scope:totally_lost_modifier = yes
+		scope:bad_omen_modifier = yes
+		scope:lost_in_lust_modifier = yes
+		scope:intrigue_starved_and_deprived_modifier = yes
+	}
+}
+
+# Caster scope. Tier 2/3 heals of a lesser demon need the XP milestone, or alchemy with its requirements.
+dr_deal_lesser_demon_can_cast_trigger = {
+	trigger_if = {
+		limit = { dr_is_lesser_demon_trigger = yes }
+		trigger_if = { limit = { scope:depressed_genetic ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_tea_trigger = yes } } }
+		trigger_if = { limit = { scope:lunatic_genetic ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_tea_trigger = yes } } }
+		trigger_if = { limit = { scope:possessed_genetic ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_medicaments_trigger = yes } } }
+		trigger_if = { limit = { scope:one_eyed ?= yes } OR = { dr_xp_cast_health_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_3_glass_trigger = yes } } }
+		trigger_if = { limit = { scope:clouded_eyes ?= yes } OR = { dr_xp_cast_health_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_3_glass_trigger = yes } } }
+		trigger_if = { limit = { scope:faltering_heart ?= yes } OR = { dr_xp_cast_health_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_3_gold_trigger = yes } } }
+		trigger_if = { limit = { scope:fragile_bones ?= yes } OR = { dr_xp_cast_health_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_3_ivory_trigger = yes } } }
+		trigger_if = { limit = { scope:withering_mind ?= yes } OR = { dr_xp_cast_health_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_3_medicaments_trigger = yes } } }
+		trigger_if = { limit = { scope:maimed ?= yes } OR = { dr_xp_cast_health_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_3_ivory_trigger = yes } } }
+		trigger_if = { limit = { scope:one_legged ?= yes } OR = { dr_xp_cast_health_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_3_jade_trigger = yes } } }
+		trigger_if = { limit = { scope:disfigured ?= yes } OR = { dr_xp_cast_health_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_3_ivory_trigger = yes } } }
+		trigger_if = { limit = { scope:eunuch_1 ?= yes } OR = { dr_xp_cast_health_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_3_jade_trigger = yes } } }
+		trigger_if = { limit = { scope:beardless_eunuch ?= yes } OR = { dr_xp_cast_health_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_3_medicaments_trigger = yes } } }
+		trigger_if = { limit = { scope:blind ?= yes } OR = { dr_xp_cast_health_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_3_glass_trigger = yes } } }
+		trigger_if = { limit = { scope:albino ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_medicaments_trigger = yes } } }
+		trigger_if = { limit = { scope:lisping ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_honey_trigger = yes } } }
+		trigger_if = { limit = { scope:stuttering ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_honey_trigger = yes } } }
+		trigger_if = { limit = { scope:giant ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_grain_trigger = yes } } }
+		trigger_if = { limit = { scope:scaly ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_oil_trigger = yes } } }
+		trigger_if = { limit = { scope:clubfooted ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_leather_trigger = yes } } }
+		trigger_if = { limit = { scope:dwarf ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_cattle_trigger = yes } } }
+		trigger_if = { limit = { scope:hunchbacked ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_wood_trigger = yes } } }
+		trigger_if = { limit = { scope:infertile ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_medicaments_trigger = yes } } }
+		trigger_if = { limit = { scope:impotent ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_medicaments_trigger = yes } } }
+		trigger_if = { limit = { scope:wheezing ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_hemp_trigger = yes } } }
+		trigger_if = { limit = { scope:spindly ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_meat_trigger = yes } } }
+		trigger_if = { limit = { scope:bleeder ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_medicaments_trigger = yes } } }
+		trigger_if = { limit = { scope:beauty_bad_1 ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_textiles_trigger = yes } } }
+		trigger_if = { limit = { scope:beauty_bad_2 ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_cotton_trigger = yes } } }
+		trigger_if = { limit = { scope:beauty_bad_3 ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_medicaments_trigger = yes } } }
+		trigger_if = { limit = { scope:intellect_bad_1 ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_tea_trigger = yes } } }
+		trigger_if = { limit = { scope:intellect_bad_2 ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_sugar_trigger = yes } } }
+		trigger_if = { limit = { scope:intellect_bad_3 ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_medicaments_trigger = yes } } }
+		trigger_if = { limit = { scope:physique_bad_1 ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_meat_trigger = yes } } }
+		trigger_if = { limit = { scope:physique_bad_2 ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_cattle_trigger = yes } } }
+		trigger_if = { limit = { scope:physique_bad_3 ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_medicaments_trigger = yes } } }
+		trigger_if = { limit = { scope:inbred ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_medicaments_trigger = yes } } }
+	}
+}

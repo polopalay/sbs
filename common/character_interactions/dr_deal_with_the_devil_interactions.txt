@@ -11,233 +11,15 @@
 	is_shown = {
 		scope:actor != scope:recipient
 		scope:actor = {
-			OR = {
-				has_trait = drunkard
-				has_trait = hashishiyah
-				has_trait = rakish
-				has_trait = reclusive
-				has_trait = irritable
-				has_trait = flagellant
-				has_trait = profligate
-				has_trait = improvident
-				has_trait = contrite
-				has_trait = comfort_eater
-				has_trait = inappetetic
-				has_trait = depressed_1
-				has_trait = depressed_genetic
-				has_trait = lunatic_1
-				has_trait = lunatic_genetic
-				has_trait = possessed_1
-				has_trait = possessed_genetic
-				has_trait = scarred
-				has_trait = one_eyed
-				has_trait = clouded_eyes
-				has_trait = faltering_heart
-				has_trait = fragile_bones
-				has_trait = withering_mind
-				has_trait = maimed
-				has_trait = one_legged
-				has_trait = disfigured
-				has_trait = eunuch_1
-				has_trait = beardless_eunuch
-				has_trait = blind
-				has_trait = sickly
-				has_trait = infirm
-				has_trait = incapable
-				has_trait = leper
-				has_trait = wounded_1
-				has_trait = wounded_2
-				has_trait = wounded_3
-				has_trait = early_great_pox
-				has_trait = ill
-				has_trait = pneumonic
-				has_trait = gout_ridden
-				has_trait = typhus
-				has_trait = consumption
-				has_trait = measles
-				has_trait = cancer
-				has_trait = great_pox
-				has_trait = smallpox
-				has_trait = bubonic_plague
-				has_trait = lovers_pox
-				has_trait = dysentery
-				has_trait = ergotism
-				has_trait = albino
-				has_trait = lisping
-				has_trait = stuttering
-				has_trait = giant
-				has_trait = scaly
-				has_trait = clubfooted
-				has_trait = dwarf
-				has_trait = hunchbacked
-				has_trait = infertile
-				has_trait = impotent
-				has_trait = wheezing
-				has_trait = spindly
-				has_trait = bleeder
-				has_trait = weak
-				has_trait = dull
-				has_trait = beauty_bad_1
-				has_trait = beauty_bad_2
-				has_trait = beauty_bad_3
-				has_trait = intellect_bad_1
-				has_trait = intellect_bad_2
-				has_trait = intellect_bad_3
-				has_trait = physique_bad_1
-				has_trait = physique_bad_2
-				has_trait = physique_bad_3
-				has_trait = inbred
-				has_character_modifier = rejected_from_marriage_bed_modifier
-				has_character_modifier = dr_seal
-				has_character_modifier = dr_debuff
-				has_character_modifier = stanky_modifier
-				has_character_modifier = confused_modifier
-				has_character_modifier = stress_smelling_of_sweat
-				has_character_modifier = party_baron_murdered_the_joy_of_life_modifier
-				has_character_modifier = totally_lost_modifier
-				has_character_modifier = bad_omen_modifier
-				has_character_modifier = lost_in_lust_modifier
-				has_character_modifier = intrigue_starved_and_deprived_modifier
-				stress_level >= 1
-				current_weight >= 25
-				current_weight <= -25
-			}
+			dr_deal_needs_healing_trigger = yes
 		}
 		scope:recipient = { dr_is_magic_user_trigger = yes }
 	}
 	can_send = {
-		OR = {
-			scope:stress = yes
-			scope:weight = yes
-			scope:drunkard = yes
-			scope:hashishiyah = yes
-			scope:reclusive = yes
-			scope:irritable = yes
-			scope:flagellant = yes
-			scope:profligate = yes
-			scope:improvident = yes
-			scope:contrite = yes
-			scope:comfort_eater = yes
-			scope:inappetetic = yes
-			scope:rakish = yes
-			scope:rejected_from_marriage_bed_modifier = yes
-			scope:depressed_1 = yes
-			scope:depressed_genetic = yes
-			scope:lunatic_1 = yes
-			scope:lunatic_genetic = yes
-			scope:possessed_1 = yes
-			scope:possessed_genetic = yes
-			scope:scarred = yes
-			scope:one_eyed = yes
-			scope:clouded_eyes = yes
-			scope:faltering_heart = yes
-			scope:fragile_bones = yes
-			scope:withering_mind = yes
-			scope:maimed = yes
-			scope:one_legged = yes
-			scope:disfigured = yes
-			scope:eunuch_1 = yes
-			scope:beardless_eunuch = yes
-			scope:blind = yes
-			scope:sickly = yes
-			scope:infirm = yes
-			scope:incapable = yes
-			scope:leper = yes
-			scope:wounded_1 = yes
-			scope:wounded_2 = yes
-			scope:wounded_3 = yes
-			scope:early_great_pox = yes
-			scope:ill = yes
-			scope:pneumonic = yes
-			scope:gout_ridden = yes
-			scope:typhus = yes
-			scope:consumption = yes
-			scope:measles = yes
-			scope:cancer = yes
-			scope:great_pox = yes
-			scope:smallpox = yes
-			scope:bubonic_plague = yes
-			scope:lovers_pox = yes
-			scope:dysentery = yes
-			scope:ergotism = yes
-			scope:albino = yes
-			scope:lisping = yes
-			scope:stuttering = yes
-			scope:giant = yes
-			scope:scaly = yes
-			scope:clubfooted = yes
-			scope:dwarf = yes
-			scope:hunchbacked = yes
-			scope:infertile = yes
-			scope:impotent = yes
-			scope:wheezing = yes
-			scope:spindly = yes
-			scope:bleeder = yes
-			scope:weak = yes
-			scope:dull = yes
-			scope:beauty_bad_1 = yes
-			scope:beauty_bad_2 = yes
-			scope:beauty_bad_3 = yes
-			scope:intellect_bad_1 = yes
-			scope:intellect_bad_2 = yes
-			scope:intellect_bad_3 = yes
-			scope:physique_bad_1 = yes
-			scope:physique_bad_2 = yes
-			scope:physique_bad_3 = yes
-			scope:inbred = yes
-			scope:dr_seal = yes
-			scope:dr_debuff = yes
-			scope:stanky_modifier = yes
-			scope:confused_modifier = yes
-			scope:stress_smelling_of_sweat = yes
-			scope:party_baron_murdered_the_joy_of_life_modifier = yes
-			scope:totally_lost_modifier = yes
-			scope:bad_omen_modifier = yes
-			scope:lost_in_lust_modifier = yes
-			scope:intrigue_starved_and_deprived_modifier = yes
-		}
+		dr_deal_any_option_selected_trigger = yes
 		# Tier 2/3 spells of a lesser demon need the XP milestone, or alchemy with its requirements.
 		scope:recipient = {
-			trigger_if = {
-				limit = { dr_is_lesser_demon_trigger = yes }
-				trigger_if = { limit = { scope:depressed_genetic ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_tea_trigger = yes } } }
-				trigger_if = { limit = { scope:lunatic_genetic ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_tea_trigger = yes } } }
-				trigger_if = { limit = { scope:possessed_genetic ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_medicaments_trigger = yes } } }
-				trigger_if = { limit = { scope:one_eyed ?= yes } OR = { dr_xp_cast_health_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_3_glass_trigger = yes } } }
-				trigger_if = { limit = { scope:clouded_eyes ?= yes } OR = { dr_xp_cast_health_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_3_glass_trigger = yes } } }
-				trigger_if = { limit = { scope:faltering_heart ?= yes } OR = { dr_xp_cast_health_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_3_gold_trigger = yes } } }
-				trigger_if = { limit = { scope:fragile_bones ?= yes } OR = { dr_xp_cast_health_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_3_ivory_trigger = yes } } }
-				trigger_if = { limit = { scope:withering_mind ?= yes } OR = { dr_xp_cast_health_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_3_medicaments_trigger = yes } } }
-				trigger_if = { limit = { scope:maimed ?= yes } OR = { dr_xp_cast_health_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_3_ivory_trigger = yes } } }
-				trigger_if = { limit = { scope:one_legged ?= yes } OR = { dr_xp_cast_health_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_3_jade_trigger = yes } } }
-				trigger_if = { limit = { scope:disfigured ?= yes } OR = { dr_xp_cast_health_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_3_ivory_trigger = yes } } }
-				trigger_if = { limit = { scope:eunuch_1 ?= yes } OR = { dr_xp_cast_health_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_3_jade_trigger = yes } } }
-				trigger_if = { limit = { scope:beardless_eunuch ?= yes } OR = { dr_xp_cast_health_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_3_medicaments_trigger = yes } } }
-				trigger_if = { limit = { scope:blind ?= yes } OR = { dr_xp_cast_health_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_3_glass_trigger = yes } } }
-				trigger_if = { limit = { scope:albino ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_medicaments_trigger = yes } } }
-				trigger_if = { limit = { scope:lisping ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_honey_trigger = yes } } }
-				trigger_if = { limit = { scope:stuttering ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_honey_trigger = yes } } }
-				trigger_if = { limit = { scope:giant ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_grain_trigger = yes } } }
-				trigger_if = { limit = { scope:scaly ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_oil_trigger = yes } } }
-				trigger_if = { limit = { scope:clubfooted ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_leather_trigger = yes } } }
-				trigger_if = { limit = { scope:dwarf ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_cattle_trigger = yes } } }
-				trigger_if = { limit = { scope:hunchbacked ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_wood_trigger = yes } } }
-				trigger_if = { limit = { scope:infertile ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_medicaments_trigger = yes } } }
-				trigger_if = { limit = { scope:impotent ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_medicaments_trigger = yes } } }
-				trigger_if = { limit = { scope:wheezing ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_hemp_trigger = yes } } }
-				trigger_if = { limit = { scope:spindly ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_meat_trigger = yes } } }
-				trigger_if = { limit = { scope:bleeder ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_medicaments_trigger = yes } } }
-				trigger_if = { limit = { scope:beauty_bad_1 ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_textiles_trigger = yes } } }
-				trigger_if = { limit = { scope:beauty_bad_2 ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_cotton_trigger = yes } } }
-				trigger_if = { limit = { scope:beauty_bad_3 ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_medicaments_trigger = yes } } }
-				trigger_if = { limit = { scope:intellect_bad_1 ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_tea_trigger = yes } } }
-				trigger_if = { limit = { scope:intellect_bad_2 ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_sugar_trigger = yes } } }
-				trigger_if = { limit = { scope:intellect_bad_3 ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_medicaments_trigger = yes } } }
-				trigger_if = { limit = { scope:physique_bad_1 ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_meat_trigger = yes } } }
-				trigger_if = { limit = { scope:physique_bad_2 ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_cattle_trigger = yes } } }
-				trigger_if = { limit = { scope:physique_bad_3 ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_medicaments_trigger = yes } } }
-				trigger_if = { limit = { scope:inbred ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_medicaments_trigger = yes } } }
-			}
+			dr_deal_lesser_demon_can_cast_trigger = yes
 		}
 		scope:actor = {
 			trigger_if = {
@@ -269,7 +51,6 @@
 
 	send_option = {
 		is_shown = {
-			scope:actor != scope:recipient
 			scope:recipient = {
 				dynasty ?= { has_dynasty_perk = fp1_pillage_legacy_3 }
 			}
@@ -282,7 +63,6 @@
 	}
 	send_option = {
 		is_shown = {
-			scope:actor != scope:recipient
 			scope:recipient = {
 				dynasty ?= { has_dynasty_perk = fp1_pillage_legacy_3 }
 			}
@@ -298,7 +78,6 @@
 	}
 	send_option = {
 		is_shown = {
-			scope:actor != scope:recipient
 			scope:recipient = {
 				OR = {
 					is_lowborn = yes
@@ -314,7 +93,6 @@
 	}
 	send_option = {
 		is_shown = {
-			 scope:actor != scope:recipient
 			scope:recipient = {
 				OR = {
 					is_lowborn = yes
@@ -332,8 +110,6 @@
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
 	send_option = {
-		is_shown = { scope:actor != scope:recipient
-		}
 		is_valid = {
 			scope:actor = { has_usable_hook = scope:recipient }
 		}
@@ -343,8 +119,6 @@
 		can_be_changed = { scope:actor = { is_ai = no } }
 	}
 	send_option = {
-		is_shown = { scope:actor != scope:recipient
-		}
 		is_valid = {
 			scope:recipient = {
 				can_add_hook = {
@@ -396,13 +170,9 @@
 				NOT = { scope:actor ?= scope:recipient.diarch }
 			}
 		}
-		is_valid = {
-			scope:actor = { NOT = { government_has_flag = government_is_administrative } }
-		}
 	}
 	send_option = {
 		is_shown = {
-			scope:actor != scope:recipient
 			scope:actor = {
 				is_adult = yes
 				is_ruler = yes
@@ -1641,133 +1411,7 @@
 			limit = { scope:actor = { dr_deal_fee_value > 0 } }
 			scope:actor = { remove_short_term_gold = dr_deal_fee_value }
 		}
-		deal_with_the_devil_healing = {
-			DEALER = scope:actor
-			DEVIL = scope:recipient
-			STRESS = scope:stress
-			WEIGHT = scope:weight
-			DRUNKARD = scope:drunkard
-			HASHISHIYAH = scope:hashishiyah
-			RAKISH = scope:rakish
-			RECLUSIVE = scope:reclusive
-			IRRITABLE = scope:irritable
-			FLAGELLANT = scope:flagellant
-			PROFLIGATE = scope:profligate
-			IMPROVIDENT = scope:improvident
-			CONTRITE = scope:contrite
-			COMFORT_EATER = scope:comfort_eater
-			INAPPETETIC = scope:inappetetic
-			REJECTED_FROM_MARRIAGE_BED_MODIFIER = scope:rejected_from_marriage_bed_modifier
-			DR_SEAL = scope:dr_seal
-			DR_DEBUFF = scope:dr_debuff
-			STANKY_MODIFIER = scope:stanky_modifier
-			CONFUSED_MODIFIER = scope:confused_modifier
-			STRESS_SMELLING_OF_SWEAT = scope:stress_smelling_of_sweat
-			PARTY_BARON_MURDERED_THE_JOY_OF_LIFE_MODIFIER = scope:party_baron_murdered_the_joy_of_life_modifier
-			TOTALLY_LOST_MODIFIER = scope:totally_lost_modifier
-			BAD_OMEN_MODIFIER = scope:bad_omen_modifier
-			LOST_IN_LUST_MODIFIER = scope:lost_in_lust_modifier
-			INTRIGUE_STARVED_AND_DEPRIVED_MODIFIER = scope:intrigue_starved_and_deprived_modifier
-			DEPRESSED_1 = scope:depressed_1
-			DEPRESSED_GENETIC = scope:depressed_genetic
-			LUNATIC_1 = scope:lunatic_1
-			LUNATIC_GENETIC = scope:lunatic_genetic
-			POSSESSED_1 = scope:possessed_1
-			POSSESSED_GENETIC = scope:possessed_genetic
-			SCARRED = scope:scarred
-			ONE_EYED = scope:one_eyed
-			CLOUDED_EYES = scope:clouded_eyes
-			FALTERING_HEART = scope:faltering_heart
-			FRAGILE_BONES = scope:fragile_bones
-			WITHERING_MIND = scope:withering_mind
-			MAIMED = scope:maimed
-			ONE_LEGGED = scope:one_legged
-			DISFIGURED = scope:disfigured
-			EUNUCH_1 = scope:eunuch_1
-			BEARDLESS_EUNUCH = scope:beardless_eunuch
-			BLIND = scope:blind
-			SICKLY = scope:sickly
-			INFIRM = scope:infirm
-			INCAPABLE = scope:incapable
-			LEPER = scope:leper
-			WOUNDED_1 = scope:wounded_1
-			WOUNDED_2 = scope:wounded_2
-			WOUNDED_3 = scope:wounded_3
-			EARLY_GREAT_POX = scope:early_great_pox
-			ILL = scope:ill
-			PNEUMONIC = scope:pneumonic
-			GOUT_RIDDEN = scope:gout_ridden
-			TYPHUS = scope:typhus
-			CONSUMPTION = scope:consumption
-			MEASLES = scope:measles
-			CANCER = scope:cancer
-			GREAT_POX = scope:great_pox
-			SMALLPOX = scope:smallpox
-			BUBONIC_PLAGUE = scope:bubonic_plague
-			LOVERS_POX = scope:lovers_pox
-			DYSENTERY = scope:dysentery
-			ERGOTISM = scope:ergotism
-			ALBINO = scope:albino
-			LISPING = scope:lisping
-			STUTTERING = scope:stuttering
-			GIANT = scope:giant
-			SCALY = scope:scaly
-			CLUBFOOTED = scope:clubfooted
-			DWARF = scope:dwarf
-			HUNCHBACKED = scope:hunchbacked
-			INFERTILE = scope:infertile
-			IMPOTENT = scope:impotent
-			WHEEZING = scope:wheezing
-			SPINDLY = scope:spindly
-			BLEEDER = scope:bleeder
-			WEAK = scope:weak
-			DULL = scope:dull
-			BEAUTY_BAD_1 = scope:beauty_bad_1
-			BEAUTY_BAD_2 = scope:beauty_bad_2
-			BEAUTY_BAD_3 = scope:beauty_bad_3
-			INTELLECT_BAD_1 = scope:intellect_bad_1
-			INTELLECT_BAD_2 = scope:intellect_bad_2
-			INTELLECT_BAD_3 = scope:intellect_bad_3
-			PHYSIQUE_BAD_1 = scope:physique_bad_1
-			PHYSIQUE_BAD_2 = scope:physique_bad_2
-			PHYSIQUE_BAD_3 = scope:physique_bad_3
-			INBRED = scope:inbred
-		}
-		scope:actor = {
-			if = {
-				limit = { OR = { scope:gold = yes scope:extortionate_gold = yes } }
-				pay_short_term_gold = { target = scope:recipient gold = scope:actor.deal_price_value }
-			}
-			if = {
-				limit = { OR = { scope:current_gold = yes scope:extortionate_current_gold = yes } }
-				pay_short_term_gold = { target = scope:recipient gold = this.gold }
-			}
-			if = {
-				limit = { scope:hook = yes has_hook = scope:recipient }
-				use_hook = scope:recipient
-			}
-			if = {
-				limit = { scope:demand_admin = yes }
-				change_to_administrative_effect = yes
-			}
-			if = {
-				limit = { scope:expose_secret = yes }
-				random_secret = {
-					limit = { NOT = { is_known_by = scope:recipient } }
-					reveal_to = scope:recipient
-				}
-			}
-		}
-			scope:recipient = {
-			if = {
-				limit = { scope:favor = yes }
-				add_hook = { target = scope:actor type = favor_hook }
-			}
-		}
-		if = {
-			limit = { scope:demand_conversion = yes }
-			scope:actor = { set_character_faith = scope:recipient.faith }
-		}
+		dr_deal_settle_effect = { CUSTOMER = scope:actor CASTER = scope:recipient }
 	}
 
 	ai_accept = {
@@ -1781,7 +1425,6 @@
 		}
 		modifier = {
 			factor = 0
-			scope:actor != scope:recipient
 			NOR = {
 				scope:extortionate_gold = yes
 				scope:extortionate_current_gold = yes
@@ -2095,232 +1738,14 @@ dr_devil_dead_interaction = {
 	is_shown = {
 		scope:actor = { dr_is_magic_user_trigger = yes }
 		scope:recipient = {
-			OR = {
-				has_trait = drunkard
-				has_trait = hashishiyah
-				has_trait = rakish
-				has_trait = reclusive
-				has_trait = irritable
-				has_trait = flagellant
-				has_trait = profligate
-				has_trait = improvident
-				has_trait = contrite
-				has_trait = comfort_eater
-				has_trait = inappetetic
-				has_trait = depressed_1
-				has_trait = depressed_genetic
-				has_trait = lunatic_1
-				has_trait = lunatic_genetic
-				has_trait = possessed_1
-				has_trait = possessed_genetic
-				has_trait = scarred
-				has_trait = one_eyed
-				has_trait = clouded_eyes
-				has_trait = faltering_heart
-				has_trait = fragile_bones
-				has_trait = withering_mind
-				has_trait = maimed
-				has_trait = one_legged
-				has_trait = disfigured
-				has_trait = eunuch_1
-				has_trait = beardless_eunuch
-				has_trait = blind
-				has_trait = sickly
-				has_trait = infirm
-				has_trait = incapable
-				has_trait = leper
-				has_trait = wounded_1
-				has_trait = wounded_2
-				has_trait = wounded_3
-				has_trait = early_great_pox
-				has_trait = ill
-				has_trait = pneumonic
-				has_trait = gout_ridden
-				has_trait = typhus
-				has_trait = consumption
-				has_trait = measles
-				has_trait = cancer
-				has_trait = great_pox
-				has_trait = smallpox
-				has_trait = bubonic_plague
-				has_trait = lovers_pox
-				has_trait = dysentery
-				has_trait = ergotism
-				has_trait = albino
-				has_trait = lisping
-				has_trait = stuttering
-				has_trait = giant
-				has_trait = scaly
-				has_trait = clubfooted
-				has_trait = dwarf
-				has_trait = hunchbacked
-				has_trait = infertile
-				has_trait = impotent
-				has_trait = wheezing
-				has_trait = spindly
-				has_trait = bleeder
-				has_trait = weak
-				has_trait = dull
-				has_trait = beauty_bad_1
-				has_trait = beauty_bad_2
-				has_trait = beauty_bad_3
-				has_trait = intellect_bad_1
-				has_trait = intellect_bad_2
-				has_trait = intellect_bad_3
-				has_trait = physique_bad_1
-				has_trait = physique_bad_2
-				has_trait = physique_bad_3
-				has_trait = inbred
-				has_character_modifier = rejected_from_marriage_bed_modifier
-				has_character_modifier = dr_seal
-				has_character_modifier = dr_debuff
-				has_character_modifier = stanky_modifier
-				has_character_modifier = confused_modifier
-				has_character_modifier = stress_smelling_of_sweat
-				has_character_modifier = party_baron_murdered_the_joy_of_life_modifier
-				has_character_modifier = totally_lost_modifier
-				has_character_modifier = bad_omen_modifier
-				has_character_modifier = lost_in_lust_modifier
-				has_character_modifier = intrigue_starved_and_deprived_modifier
-				stress_level >= 1
-				current_weight >= 25
-				current_weight <= -25
-			}
+			dr_deal_needs_healing_trigger = yes
 		}
 	}
 	can_send = {
-		OR = {
-			scope:stress = yes
-			scope:weight = yes
-			scope:drunkard = yes
-			scope:hashishiyah = yes
-			scope:reclusive = yes
-			scope:irritable = yes
-			scope:flagellant = yes
-			scope:profligate = yes
-			scope:improvident = yes
-			scope:contrite = yes
-			scope:comfort_eater = yes
-			scope:inappetetic = yes
-			scope:rakish = yes
-			scope:rejected_from_marriage_bed_modifier = yes
-			scope:depressed_1 = yes
-			scope:depressed_genetic = yes
-			scope:lunatic_1 = yes
-			scope:lunatic_genetic = yes
-			scope:possessed_1 = yes
-			scope:possessed_genetic = yes
-			scope:scarred = yes
-			scope:one_eyed = yes
-			scope:clouded_eyes = yes
-			scope:faltering_heart = yes
-			scope:fragile_bones = yes
-			scope:withering_mind = yes
-			scope:maimed = yes
-			scope:one_legged = yes
-			scope:disfigured = yes
-			scope:eunuch_1 = yes
-			scope:beardless_eunuch = yes
-			scope:blind = yes
-			scope:sickly = yes
-			scope:infirm = yes
-			scope:incapable = yes
-			scope:leper = yes
-			scope:wounded_1 = yes
-			scope:wounded_2 = yes
-			scope:wounded_3 = yes
-			scope:early_great_pox = yes
-			scope:ill = yes
-			scope:pneumonic = yes
-			scope:gout_ridden = yes
-			scope:typhus = yes
-			scope:consumption = yes
-			scope:measles = yes
-			scope:cancer = yes
-			scope:great_pox = yes
-			scope:smallpox = yes
-			scope:bubonic_plague = yes
-			scope:lovers_pox = yes
-			scope:dysentery = yes
-			scope:ergotism = yes
-			scope:albino = yes
-			scope:lisping = yes
-			scope:stuttering = yes
-			scope:giant = yes
-			scope:scaly = yes
-			scope:clubfooted = yes
-			scope:dwarf = yes
-			scope:hunchbacked = yes
-			scope:infertile = yes
-			scope:impotent = yes
-			scope:wheezing = yes
-			scope:spindly = yes
-			scope:bleeder = yes
-			scope:weak = yes
-			scope:dull = yes
-			scope:beauty_bad_1 = yes
-			scope:beauty_bad_2 = yes
-			scope:beauty_bad_3 = yes
-			scope:intellect_bad_1 = yes
-			scope:intellect_bad_2 = yes
-			scope:intellect_bad_3 = yes
-			scope:physique_bad_1 = yes
-			scope:physique_bad_2 = yes
-			scope:physique_bad_3 = yes
-			scope:inbred = yes
-			scope:dr_seal = yes
-			scope:dr_debuff = yes
-			scope:stanky_modifier = yes
-			scope:confused_modifier = yes
-			scope:stress_smelling_of_sweat = yes
-			scope:party_baron_murdered_the_joy_of_life_modifier = yes
-			scope:totally_lost_modifier = yes
-			scope:bad_omen_modifier = yes
-			scope:lost_in_lust_modifier = yes
-			scope:intrigue_starved_and_deprived_modifier = yes
-		}
+		dr_deal_any_option_selected_trigger = yes
 		# Tier 2/3 spells of a lesser demon need the XP milestone, or alchemy with its requirements.
 		scope:actor = {
-			trigger_if = {
-				limit = { dr_is_lesser_demon_trigger = yes }
-				trigger_if = { limit = { scope:depressed_genetic ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_tea_trigger = yes } } }
-				trigger_if = { limit = { scope:lunatic_genetic ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_tea_trigger = yes } } }
-				trigger_if = { limit = { scope:possessed_genetic ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_medicaments_trigger = yes } } }
-				trigger_if = { limit = { scope:one_eyed ?= yes } OR = { dr_xp_cast_health_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_3_glass_trigger = yes } } }
-				trigger_if = { limit = { scope:clouded_eyes ?= yes } OR = { dr_xp_cast_health_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_3_glass_trigger = yes } } }
-				trigger_if = { limit = { scope:faltering_heart ?= yes } OR = { dr_xp_cast_health_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_3_gold_trigger = yes } } }
-				trigger_if = { limit = { scope:fragile_bones ?= yes } OR = { dr_xp_cast_health_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_3_ivory_trigger = yes } } }
-				trigger_if = { limit = { scope:withering_mind ?= yes } OR = { dr_xp_cast_health_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_3_medicaments_trigger = yes } } }
-				trigger_if = { limit = { scope:maimed ?= yes } OR = { dr_xp_cast_health_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_3_ivory_trigger = yes } } }
-				trigger_if = { limit = { scope:one_legged ?= yes } OR = { dr_xp_cast_health_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_3_jade_trigger = yes } } }
-				trigger_if = { limit = { scope:disfigured ?= yes } OR = { dr_xp_cast_health_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_3_ivory_trigger = yes } } }
-				trigger_if = { limit = { scope:eunuch_1 ?= yes } OR = { dr_xp_cast_health_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_3_jade_trigger = yes } } }
-				trigger_if = { limit = { scope:beardless_eunuch ?= yes } OR = { dr_xp_cast_health_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_3_medicaments_trigger = yes } } }
-				trigger_if = { limit = { scope:blind ?= yes } OR = { dr_xp_cast_health_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_3_glass_trigger = yes } } }
-				trigger_if = { limit = { scope:albino ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_medicaments_trigger = yes } } }
-				trigger_if = { limit = { scope:lisping ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_honey_trigger = yes } } }
-				trigger_if = { limit = { scope:stuttering ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_honey_trigger = yes } } }
-				trigger_if = { limit = { scope:giant ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_grain_trigger = yes } } }
-				trigger_if = { limit = { scope:scaly ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_oil_trigger = yes } } }
-				trigger_if = { limit = { scope:clubfooted ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_leather_trigger = yes } } }
-				trigger_if = { limit = { scope:dwarf ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_cattle_trigger = yes } } }
-				trigger_if = { limit = { scope:hunchbacked ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_wood_trigger = yes } } }
-				trigger_if = { limit = { scope:infertile ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_medicaments_trigger = yes } } }
-				trigger_if = { limit = { scope:impotent ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_medicaments_trigger = yes } } }
-				trigger_if = { limit = { scope:wheezing ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_hemp_trigger = yes } } }
-				trigger_if = { limit = { scope:spindly ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_meat_trigger = yes } } }
-				trigger_if = { limit = { scope:bleeder ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_medicaments_trigger = yes } } }
-				trigger_if = { limit = { scope:beauty_bad_1 ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_textiles_trigger = yes } } }
-				trigger_if = { limit = { scope:beauty_bad_2 ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_cotton_trigger = yes } } }
-				trigger_if = { limit = { scope:beauty_bad_3 ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_medicaments_trigger = yes } } }
-				trigger_if = { limit = { scope:intellect_bad_1 ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_tea_trigger = yes } } }
-				trigger_if = { limit = { scope:intellect_bad_2 ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_sugar_trigger = yes } } }
-				trigger_if = { limit = { scope:intellect_bad_3 ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_medicaments_trigger = yes } } }
-				trigger_if = { limit = { scope:physique_bad_1 ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_meat_trigger = yes } } }
-				trigger_if = { limit = { scope:physique_bad_2 ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_cattle_trigger = yes } } }
-				trigger_if = { limit = { scope:physique_bad_3 ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_medicaments_trigger = yes } } }
-				trigger_if = { limit = { scope:inbred ?= yes } OR = { dr_xp_cast_health_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_heal_2_medicaments_trigger = yes } } }
-			}
+			dr_deal_lesser_demon_can_cast_trigger = yes
 		}
 		scope:actor = {
 			trigger_if = { limit = { dr_deal_gold_cost_value > 0 } gold >= dr_deal_gold_cost_value }
@@ -2476,9 +1901,6 @@ dr_devil_dead_interaction = {
 				NOT = { scope:recipient ?= scope:recipient.faith.religious_head }
 				NOT = { scope:recipient ?= scope:actor.diarch }
 			}
-		}
-		is_valid = {
-			scope:recipient = { NOT = { government_has_flag = government_is_administrative } }
 		}
 	}
 	send_option = {
@@ -3721,133 +3143,7 @@ dr_devil_dead_interaction = {
 			dr_make_devil_puppet_effect = { MASTER = scope:actor PUPPET = scope:recipient }
 		}
 		scope:actor = { dr_pay_magic_cost_effect = { NAME = deal TRACK = power } }
-		deal_with_the_devil_healing = {
-			DEALER = scope:recipient
-			DEVIL = scope:actor
-			STRESS = scope:stress
-			WEIGHT = scope:weight
-			DRUNKARD = scope:drunkard
-			HASHISHIYAH = scope:hashishiyah
-			RAKISH = scope:rakish
-			RECLUSIVE = scope:reclusive
-			IRRITABLE = scope:irritable
-			FLAGELLANT = scope:flagellant
-			PROFLIGATE = scope:profligate
-			IMPROVIDENT = scope:improvident
-			CONTRITE = scope:contrite
-			COMFORT_EATER = scope:comfort_eater
-			INAPPETETIC = scope:inappetetic
-			REJECTED_FROM_MARRIAGE_BED_MODIFIER = scope:rejected_from_marriage_bed_modifier
-			DR_SEAL = scope:dr_seal
-			DR_DEBUFF = scope:dr_debuff
-			STANKY_MODIFIER = scope:stanky_modifier
-			CONFUSED_MODIFIER = scope:confused_modifier
-			STRESS_SMELLING_OF_SWEAT = scope:stress_smelling_of_sweat
-			PARTY_BARON_MURDERED_THE_JOY_OF_LIFE_MODIFIER = scope:party_baron_murdered_the_joy_of_life_modifier
-			TOTALLY_LOST_MODIFIER = scope:totally_lost_modifier
-			BAD_OMEN_MODIFIER = scope:bad_omen_modifier
-			LOST_IN_LUST_MODIFIER = scope:lost_in_lust_modifier
-			INTRIGUE_STARVED_AND_DEPRIVED_MODIFIER = scope:intrigue_starved_and_deprived_modifier
-			DEPRESSED_1 = scope:depressed_1
-			DEPRESSED_GENETIC = scope:depressed_genetic
-			LUNATIC_1 = scope:lunatic_1
-			LUNATIC_GENETIC = scope:lunatic_genetic
-			POSSESSED_1 = scope:possessed_1
-			POSSESSED_GENETIC = scope:possessed_genetic
-			SCARRED = scope:scarred
-			ONE_EYED = scope:one_eyed
-			CLOUDED_EYES = scope:clouded_eyes
-			FALTERING_HEART = scope:faltering_heart
-			FRAGILE_BONES = scope:fragile_bones
-			WITHERING_MIND = scope:withering_mind
-			MAIMED = scope:maimed
-			ONE_LEGGED = scope:one_legged
-			DISFIGURED = scope:disfigured
-			EUNUCH_1 = scope:eunuch_1
-			BEARDLESS_EUNUCH = scope:beardless_eunuch
-			BLIND = scope:blind
-			SICKLY = scope:sickly
-			INFIRM = scope:infirm
-			INCAPABLE = scope:incapable
-			LEPER = scope:leper
-			WOUNDED_1 = scope:wounded_1
-			WOUNDED_2 = scope:wounded_2
-			WOUNDED_3 = scope:wounded_3
-			EARLY_GREAT_POX = scope:early_great_pox
-			ILL = scope:ill
-			PNEUMONIC = scope:pneumonic
-			GOUT_RIDDEN = scope:gout_ridden
-			TYPHUS = scope:typhus
-			CONSUMPTION = scope:consumption
-			MEASLES = scope:measles
-			CANCER = scope:cancer
-			GREAT_POX = scope:great_pox
-			SMALLPOX = scope:smallpox
-			BUBONIC_PLAGUE = scope:bubonic_plague
-			LOVERS_POX = scope:lovers_pox
-			DYSENTERY = scope:dysentery
-			ERGOTISM = scope:ergotism
-			ALBINO = scope:albino
-			LISPING = scope:lisping
-			STUTTERING = scope:stuttering
-			GIANT = scope:giant
-			SCALY = scope:scaly
-			CLUBFOOTED = scope:clubfooted
-			DWARF = scope:dwarf
-			HUNCHBACKED = scope:hunchbacked
-			INFERTILE = scope:infertile
-			IMPOTENT = scope:impotent
-			WHEEZING = scope:wheezing
-			SPINDLY = scope:spindly
-			BLEEDER = scope:bleeder
-			WEAK = scope:weak
-			DULL = scope:dull
-			BEAUTY_BAD_1 = scope:beauty_bad_1
-			BEAUTY_BAD_2 = scope:beauty_bad_2
-			BEAUTY_BAD_3 = scope:beauty_bad_3
-			INTELLECT_BAD_1 = scope:intellect_bad_1
-			INTELLECT_BAD_2 = scope:intellect_bad_2
-			INTELLECT_BAD_3 = scope:intellect_bad_3
-			PHYSIQUE_BAD_1 = scope:physique_bad_1
-			PHYSIQUE_BAD_2 = scope:physique_bad_2
-			PHYSIQUE_BAD_3 = scope:physique_bad_3
-			INBRED = scope:inbred
-		}
-		scope:actor = {
-			if = {
-				limit = { scope:favor = yes }
-				add_hook = { target = scope:recipient type = favor_hook }
-			}
-		}
-		scope:recipient = {
-			if = {
-				limit = { OR = { scope:gold = yes scope:extortionate_gold = yes } }
-				pay_short_term_gold = { target = scope:actor gold = scope:recipient.deal_price_value }
-			}
-			if = {
-				limit = { OR = { scope:current_gold = yes scope:extortionate_current_gold = yes } }
-				pay_short_term_gold = { target = scope:actor gold = this.gold }
-			}
-			if = {
-				limit = { scope:hook = yes has_hook = scope:actor }
-				use_hook = scope:actor
-			}
-			if = {
-				limit = { scope:demand_conversion = yes }
-				set_character_faith = scope:actor.faith
-			}
-			if = {
-				limit = { scope:demand_admin = yes }
-				change_to_administrative_effect = yes
-			}
-			if = {
-				limit = { scope:expose_secret = yes }
-				random_secret = {
-					limit = { NOT = { is_known_by = scope:actor } }
-					reveal_to = scope:actor
-				}
-			}
-		}
+		dr_deal_settle_effect = { CUSTOMER = scope:recipient CASTER = scope:actor }
 	}
 	auto_accept = { scope:actor = scope:recipient }
 	ai_accept = {

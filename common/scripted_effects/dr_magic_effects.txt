@@ -281,378 +281,379 @@ dr_swap_body_identity_traits = {
 	}
 }
 
+# Heals the options ticked on the deal interaction; reads the option flags (scope:drunkard, ...) directly.
 deal_with_the_devil_healing = {
 	$DEALER$ = { save_scope_as = dealer }
 	$DEVIL$ = { save_scope_as = devil }
 	scope:dealer = {
 		if = {
-			limit = { $STRESS$ = yes }
+			limit = { scope:stress = yes }
 			stress_impact = { base = massive_stress_impact_loss }
 		}
 		if = {
-			limit = { $WEIGHT$ = yes }
+			limit = { scope:weight = yes }
 			change_current_weight = -200
 			change_current_weight = 100
 		}
 		if = {
-			limit = { $DRUNKARD$ = yes }
+			limit = { scope:drunkard = yes }
 			remove_trait = drunkard
 		}
 		if = {
-			limit = { $HASHISHIYAH$ = yes }
+			limit = { scope:hashishiyah = yes }
 			remove_trait = hashishiyah
 		}
 		if = {
-			limit = { $RAKISH$ = yes }
+			limit = { scope:rakish = yes }
 			remove_trait = rakish
 		}
 		if = {
-			limit = { $RECLUSIVE$ = yes }
+			limit = { scope:reclusive = yes }
 			remove_trait = reclusive
 		}
 		if = {
-			limit = { $IRRITABLE$ = yes }
+			limit = { scope:irritable = yes }
 			remove_trait = irritable
 		}
 		if = {
-			limit = { $FLAGELLANT$ = yes }
+			limit = { scope:flagellant = yes }
 			remove_trait = flagellant
 		}
 		if = {
-			limit = { $PROFLIGATE$ = yes }
+			limit = { scope:profligate = yes }
 			remove_trait = profligate
 		}
 		if = {
-			limit = { $IMPROVIDENT$ = yes }
+			limit = { scope:improvident = yes }
 			remove_trait = improvident
 		}
 		if = {
-			limit = { $CONTRITE$ = yes }
+			limit = { scope:contrite = yes }
 			remove_trait = contrite
 		}
 		if = {
-			limit = { $COMFORT_EATER$ = yes }
+			limit = { scope:comfort_eater = yes }
 			remove_trait = comfort_eater
 		}
 		if = {
-			limit = { $INAPPETETIC$ = yes }
+			limit = { scope:inappetetic = yes }
 			remove_trait = inappetetic
 		}
 		if = {
-			limit = { $REJECTED_FROM_MARRIAGE_BED_MODIFIER$ = yes }
+			limit = { scope:rejected_from_marriage_bed_modifier = yes }
 			remove_character_modifier = rejected_from_marriage_bed_modifier
 		}
 		if = {
-			limit = { $DR_SEAL$ = yes }
+			limit = { scope:dr_seal = yes }
 			remove_character_modifier = dr_seal
 		}
 		if = {
-			limit = { $DR_DEBUFF$ = yes }
+			limit = { scope:dr_debuff = yes }
 			remove_character_modifier = dr_debuff
 		}
 		if = {
-			limit = { $STANKY_MODIFIER$ = yes }
+			limit = { scope:stanky_modifier = yes }
 			remove_character_modifier = stanky_modifier
 		}
 		if = {
-			limit = { $CONFUSED_MODIFIER$ = yes }
+			limit = { scope:confused_modifier = yes }
 			remove_character_modifier = confused_modifier
 		}
 		if = {
-			limit = { $STRESS_SMELLING_OF_SWEAT$ = yes }
+			limit = { scope:stress_smelling_of_sweat = yes }
 			remove_character_modifier = stress_smelling_of_sweat
 		}
 		if = {
-			limit = { $PARTY_BARON_MURDERED_THE_JOY_OF_LIFE_MODIFIER$ = yes }
+			limit = { scope:party_baron_murdered_the_joy_of_life_modifier = yes }
 			remove_character_modifier = party_baron_murdered_the_joy_of_life_modifier
 		}
 		if = {
-			limit = { $TOTALLY_LOST_MODIFIER$ = yes }
+			limit = { scope:totally_lost_modifier = yes }
 			remove_character_modifier = totally_lost_modifier
 		}
 		if = {
-			limit = { $BAD_OMEN_MODIFIER$ = yes }
+			limit = { scope:bad_omen_modifier = yes }
 			remove_character_modifier = bad_omen_modifier
 		}
 		if = {
-			limit = { $LOST_IN_LUST_MODIFIER$ = yes }
+			limit = { scope:lost_in_lust_modifier = yes }
 			remove_character_modifier = lost_in_lust_modifier
 		}
 		if = {
-			limit = { $INTRIGUE_STARVED_AND_DEPRIVED_MODIFIER$ = yes }
+			limit = { scope:intrigue_starved_and_deprived_modifier = yes }
 			remove_character_modifier = intrigue_starved_and_deprived_modifier
 		}
 		if = {
-			limit = { $DEPRESSED_1$ = yes }
+			limit = { scope:depressed_1 = yes }
 			remove_trait = depressed_1
 		}
 		if = {
-			limit = { $DEPRESSED_GENETIC$ = yes }
+			limit = { scope:depressed_genetic = yes }
 			remove_trait = depressed_genetic
 		}
 		if = {
-			limit = { $LUNATIC_1$ = yes }
+			limit = { scope:lunatic_1 = yes }
 			remove_trait = lunatic_1
 		}
 		if = {
-			limit = { $LUNATIC_GENETIC$ = yes }
+			limit = { scope:lunatic_genetic = yes }
 			remove_trait = lunatic_genetic
 		}
 		if = {
-			limit = { $POSSESSED_1$ = yes }
+			limit = { scope:possessed_1 = yes }
 			remove_trait = possessed_1
 		}
 		if = {
-			limit = { $POSSESSED_GENETIC$ = yes }
+			limit = { scope:possessed_genetic = yes }
 			remove_trait = possessed_genetic
 		}
 		if = {
-			limit = { $SCARRED$ = yes }
+			limit = { scope:scarred = yes }
 			remove_trait = scarred
 		}
 		if = {
-			limit = { $ONE_EYED$ = yes }
+			limit = { scope:one_eyed = yes }
 			remove_trait = one_eyed
 		}
 		if = {
-			limit = { $CLOUDED_EYES$ = yes }
+			limit = { scope:clouded_eyes = yes }
 			remove_trait = clouded_eyes
 		}
 		if = {
-			limit = { $FALTERING_HEART$ = yes }
+			limit = { scope:faltering_heart = yes }
 			remove_trait = faltering_heart
 		}
 		if = {
-			limit = { $FRAGILE_BONES$ = yes }
+			limit = { scope:fragile_bones = yes }
 			remove_trait = fragile_bones
 		}
 		if = {
-			limit = { $WITHERING_MIND$ = yes }
+			limit = { scope:withering_mind = yes }
 			remove_trait = withering_mind
 		}
 		if = {
-			limit = { $MAIMED$ = yes }
+			limit = { scope:maimed = yes }
 			remove_trait = maimed
 		}
 		if = {
-			limit = { $ONE_LEGGED$ = yes }
+			limit = { scope:one_legged = yes }
 			remove_trait = one_legged
 		}
 		if = {
-			limit = { $DISFIGURED$ = yes }
+			limit = { scope:disfigured = yes }
 			remove_trait = disfigured
 		}
 		if = {
-			limit = { $EUNUCH_1$ = yes }
+			limit = { scope:eunuch_1 = yes }
 			remove_trait = eunuch_1
 		}
 		if = {
-			limit = { $BEARDLESS_EUNUCH$ = yes }
+			limit = { scope:beardless_eunuch = yes }
 			remove_trait = beardless_eunuch
 		}
 		if = {
-			limit = { $BLIND$ = yes }
+			limit = { scope:blind = yes }
 			remove_trait = blind
 		}
 		if = {
-			limit = { $SICKLY$ = yes }
+			limit = { scope:sickly = yes }
 			remove_trait = sickly
 		}
 		if = {
-			limit = { $INFIRM$ = yes }
+			limit = { scope:infirm = yes }
 			remove_trait = infirm
 		}
 		if = {
-			limit = { $INCAPABLE$ = yes }
+			limit = { scope:incapable = yes }
 			remove_trait = incapable
 		}
 		if = {
-			limit = { $LEPER$ = yes }
+			limit = { scope:leper = yes }
 			remove_trait = leper
 		}
 		if = {
-			limit = { $WOUNDED_1$ = yes }
+			limit = { scope:wounded_1 = yes }
 			remove_trait = wounded_1
 		}
 		if = {
-			limit = { $WOUNDED_2$ = yes }
+			limit = { scope:wounded_2 = yes }
 			remove_trait = wounded_2
 		}
 		if = {
-			limit = { $WOUNDED_3$ = yes }
+			limit = { scope:wounded_3 = yes }
 			remove_trait = wounded_3
 		}
 		if = {
-			limit = { $EARLY_GREAT_POX$ = yes }
+			limit = { scope:early_great_pox = yes }
 			remove_trait = early_great_pox
 		}
 		if = {
-			limit = { $ILL$ = yes }
+			limit = { scope:ill = yes }
 			recover_from_disease_effect = { DISEASE = ill }
 		}
 		if = {
-			limit = { $PNEUMONIC$ = yes }
+			limit = { scope:pneumonic = yes }
 			recover_from_disease_effect = { DISEASE = pneumonic }
 		}
 		if = {
-			limit = { $GOUT_RIDDEN$ = yes }
+			limit = { scope:gout_ridden = yes }
 			recover_from_disease_effect = { DISEASE = gout_ridden }
 		}
 		if = {
-			limit = { $TYPHUS$ = yes }
+			limit = { scope:typhus = yes }
 			recover_from_disease_effect = { DISEASE = typhus }
 		}
 		if = {
-			limit = { $CONSUMPTION$ = yes }
+			limit = { scope:consumption = yes }
 			recover_from_disease_effect = { DISEASE = consumption }
 		}
 		if = {
-			limit = { $MEASLES$ = yes }
+			limit = { scope:measles = yes }
 			recover_from_disease_effect = { DISEASE = measles }
 		}
 		if = {
-			limit = { $CANCER$ = yes }
+			limit = { scope:cancer = yes }
 			recover_from_disease_effect = { DISEASE = cancer }
 		}
 		if = {
-			limit = { $GREAT_POX$ = yes }
+			limit = { scope:great_pox = yes }
 			recover_from_disease_effect = { DISEASE = great_pox }
 		}
 		if = {
-			limit = { $SMALLPOX$ = yes }
+			limit = { scope:smallpox = yes }
 			recover_from_disease_effect = { DISEASE = smallpox }
 		}
 		if = {
-			limit = { $BUBONIC_PLAGUE$ = yes }
+			limit = { scope:bubonic_plague = yes }
 			recover_from_disease_effect = { DISEASE = bubonic_plague }
 		}
 		if = {
-			limit = { $LOVERS_POX$ = yes }
+			limit = { scope:lovers_pox = yes }
 			recover_from_disease_effect = { DISEASE = lovers_pox }
 		}
 		if = {
-			limit = { $DYSENTERY$ = yes }
+			limit = { scope:dysentery = yes }
 			recover_from_disease_effect = { DISEASE = dysentery }
 		}
 		if = {
-			limit = { $ERGOTISM$ = yes }
+			limit = { scope:ergotism = yes }
 			recover_from_disease_effect = { DISEASE = ergotism }
 		}
 		if = {
-			limit = { $ALBINO$ = yes }
+			limit = { scope:albino = yes }
 			remove_trait = albino
 		}
 		if = {
-			limit = { $LISPING$ = yes }
+			limit = { scope:lisping = yes }
 			remove_trait = lisping
 		}
 		if = {
-			limit = { $STUTTERING$ = yes }
+			limit = { scope:stuttering = yes }
 			remove_trait = stuttering
 		}
 		if = {
-			limit = { $GIANT$ = yes }
+			limit = { scope:giant = yes }
 			remove_trait = giant
 		}
 		if = {
-			limit = { $SCALY$ = yes }
+			limit = { scope:scaly = yes }
 			remove_trait = scaly
 		}
 		if = {
-			limit = { $CLUBFOOTED$ = yes }
+			limit = { scope:clubfooted = yes }
 			remove_trait = clubfooted
 		}
 		if = {
-			limit = { $DWARF$ = yes }
+			limit = { scope:dwarf = yes }
 			remove_trait = dwarf
 		}
 		if = {
-			limit = { $HUNCHBACKED$ = yes }
+			limit = { scope:hunchbacked = yes }
 			remove_trait = hunchbacked
 		}
 		if = {
-			limit = { $INFERTILE$ = yes }
+			limit = { scope:infertile = yes }
 			remove_trait = infertile
 		}
 		if = {
-			limit = { $IMPOTENT$ = yes }
+			limit = { scope:impotent = yes }
 			remove_trait = impotent
 		}
 		if = {
-			limit = { $WHEEZING$ = yes }
+			limit = { scope:wheezing = yes }
 			remove_trait = wheezing
 		}
 		if = {
-			limit = { $SPINDLY$ = yes }
+			limit = { scope:spindly = yes }
 			remove_trait = spindly
 		}
 		if = {
-			limit = { $BLEEDER$ = yes }
+			limit = { scope:bleeder = yes }
 			remove_trait = bleeder
 		}
 		if = {
-			limit = { $WEAK$ = yes }
+			limit = { scope:weak = yes }
 			remove_trait = weak
 		}
 		if = {
-			limit = { $DULL$ = yes }
+			limit = { scope:dull = yes }
 			remove_trait = dull
 		}
 		if = {
-			limit = { $BEAUTY_BAD_1$ = yes }
+			limit = { scope:beauty_bad_1 = yes }
 			set_trait_rank = { trait = beauty_bad rank = 0 }
 		}
 		if = {
-			limit = { $BEAUTY_BAD_2$ = yes }
+			limit = { scope:beauty_bad_2 = yes }
 			set_trait_rank = { trait = beauty_bad rank = 0 }
 		}
 		if = {
-			limit = { $BEAUTY_BAD_3$ = yes }
+			limit = { scope:beauty_bad_3 = yes }
 			set_trait_rank = { trait = beauty_bad rank = 0 }
 		}
 		if = {
-			limit = { $INTELLECT_BAD_1$ = yes }
+			limit = { scope:intellect_bad_1 = yes }
 			set_trait_rank = { trait = intellect_bad rank = 0 }
 		}
 		if = {
-			limit = { $INTELLECT_BAD_2$ = yes }
+			limit = { scope:intellect_bad_2 = yes }
 			set_trait_rank = { trait = intellect_bad rank = 0 }
 		}
 		if = {
-			limit = { $INTELLECT_BAD_3$ = yes }
+			limit = { scope:intellect_bad_3 = yes }
 			set_trait_rank = { trait = intellect_bad rank = 0 }
 		}
 		if = {
-			limit = { $PHYSIQUE_BAD_1$ = yes }
+			limit = { scope:physique_bad_1 = yes }
 			set_trait_rank = { trait = physique_bad rank = 0 }
 		}
 		if = {
-			limit = { $PHYSIQUE_BAD_2$ = yes }
+			limit = { scope:physique_bad_2 = yes }
 			set_trait_rank = { trait = physique_bad rank = 0 }
 		}
 		if = {
-			limit = { $PHYSIQUE_BAD_3$ = yes }
+			limit = { scope:physique_bad_3 = yes }
 			set_trait_rank = { trait = physique_bad rank = 0 }
 		}
 		if = {
-			limit = { $INBRED$ = yes }
+			limit = { scope:inbred = yes }
 			remove_trait = inbred
 		}
 
 		if = {
 			limit = {
 				OR = {
-					$STRESS$ = yes
-					$DRUNKARD$ = yes
-					$HASHISHIYAH$ = yes
-					$RECLUSIVE$ = yes
-					$IRRITABLE$ = yes
-					$FLAGELLANT$ = yes
-					$PROFLIGATE$ = yes
-					$IMPROVIDENT$ = yes
-					$CONTRITE$ = yes
-					$COMFORT_EATER$ = yes
-					$INAPPETETIC$ = yes
+					scope:stress = yes
+					scope:drunkard = yes
+					scope:hashishiyah = yes
+					scope:reclusive = yes
+					scope:irritable = yes
+					scope:flagellant = yes
+					scope:profligate = yes
+					scope:improvident = yes
+					scope:contrite = yes
+					scope:comfort_eater = yes
+					scope:inappetetic = yes
 				}
 				scope:devil = { NOR = { has_trait = dr_true_demon dr_realm_has_brothel_1_trigger = yes } }
 				NOT = { has_trait = rakish }
@@ -1404,6 +1405,51 @@ dr_gift_effect = {
 
 # MASTER is the devil. PUPPET is the character paying the small price.
 # With By God Alone, PUPPET becomes the devil's vanilla puppet. Otherwise vanilla deviant trait or secret.
+
+# Shared on_accept of the two deal interactions, after the caster's payment.
+# CUSTOMER is the character healed and paying, CASTER the demon or witch.
+dr_deal_settle_effect = {
+	deal_with_the_devil_healing = {
+		DEALER = $CUSTOMER$
+		DEVIL = $CASTER$
+	}
+	$CUSTOMER$ = {
+		if = {
+			limit = { OR = { scope:gold = yes scope:extortionate_gold = yes } }
+			pay_short_term_gold = { target = $CASTER$ gold = $CUSTOMER$.deal_price_value }
+		}
+		if = {
+			limit = { OR = { scope:current_gold = yes scope:extortionate_current_gold = yes } }
+			pay_short_term_gold = { target = $CASTER$ gold = this.gold }
+		}
+		if = {
+			limit = { scope:hook = yes has_hook = $CASTER$ }
+			use_hook = $CASTER$
+		}
+		if = {
+			limit = { scope:demand_admin = yes }
+			change_to_administrative_effect = yes
+		}
+		if = {
+			limit = { scope:expose_secret = yes }
+			random_secret = {
+				limit = { NOT = { is_known_by = $CASTER$ } }
+				reveal_to = $CASTER$
+			}
+		}
+		if = {
+			limit = { scope:demand_conversion = yes }
+			set_character_faith = $CASTER$.faith
+		}
+	}
+	$CASTER$ = {
+		if = {
+			limit = { scope:favor = yes }
+			add_hook = { target = $CUSTOMER$ type = favor_hook }
+		}
+	}
+}
+
 
 dr_make_devil_puppet_effect = {
 	if = {
