@@ -1,0 +1,36 @@
+﻿# Candidates for the slave market events (events/carnia_slave_market_events.txt).
+# Used inside *_living_character iterators, so is_alive is not checked. root is the event's root.
+
+# An adult free character with no land and no court to protect them.
+carn_market_captive_base_trigger = {
+	is_adult = yes
+	this != root
+	is_ruler = no
+	is_landed = no
+	NOT = { has_trait = slave }
+	OR = {
+		is_pool_character = yes
+		NOT = { exists = liege }
+	}
+}
+
+# A noble of a faith hostile to root, without ruling close family.
+carn_market_hostile_noble_captive_trigger = {
+	carn_market_captive_base_trigger = yes
+	is_lowborn = no
+	faith = {
+		faith_hostility_level = {
+			target = root.faith
+			value >= faith_hostile_level
+		}
+	}
+	NOT = {
+		any_close_family_member = { is_ruler = yes }
+	}
+}
+
+# Out of root's diplomatic range.
+carn_market_far_captive_trigger = {
+	carn_market_captive_base_trigger = yes
+	NOT = { in_diplomatic_range = root }
+}

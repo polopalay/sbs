@@ -13,26 +13,7 @@ carnia_slave_market.0001 = {
 			0 = {
 				modifier = {
 					any_living_character = {
-						is_alive = yes
-						is_adult = yes
-						this != root
-						is_ruler = no
-						is_landed = no
-						NOT = { has_trait = slave }
-						is_lowborn = no
-						OR = {
-							is_pool_character = yes
-							NOT = { exists = liege }
-						}
-						faith = {
-							faith_hostility_level = {
-								target = root.faith
-								value >= faith_hostile_level
-							}
-						}
-						NOT = {
-							any_close_family_member = { is_ruler = yes }
-						}
+						carn_market_hostile_noble_captive_trigger = yes
 					}
 					add = 3
 				}
@@ -41,17 +22,7 @@ carnia_slave_market.0001 = {
 			0 = {
 				modifier = {
 					any_living_character = {
-						is_alive = yes
-						is_adult = yes
-						this != root
-						is_ruler = no
-						is_landed = no
-						NOT = { has_trait = slave }
-						NOT = { in_diplomatic_range = root }
-						OR = {
-							is_pool_character = yes
-							NOT = { exists = liege }
-						}
+						carn_market_far_captive_trigger = yes
 					}
 					add = 3
 				}
@@ -177,52 +148,14 @@ carnia_slave_market.0003 = {
 
 	trigger = {
 		any_living_character = {
-			is_alive = yes
-			is_adult = yes
-			this != root
-			is_ruler = no
-			is_landed = no
-			NOT = { has_trait = slave }
-			is_lowborn = no
-			OR = {
-				is_pool_character = yes
-				NOT = { exists = liege }
-			}
-			faith = {
-				faith_hostility_level = {
-					target = root.faith
-					value >= faith_hostile_level
-				}
-			}
-			NOT = {
-				any_close_family_member = { is_ruler = yes }
-			}
+			carn_market_hostile_noble_captive_trigger = yes
 		}
 	}
 
 	immediate = {
 		random_living_character = {
 			limit = {
-				is_alive = yes
-				is_adult = yes
-				this != root
-				is_ruler = no
-				is_landed = no
-				NOT = { has_trait = slave }
-				is_lowborn = no
-				OR = {
-					is_pool_character = yes
-					NOT = { exists = liege }
-				}
-				faith = {
-					faith_hostility_level = {
-						target = root.faith
-						value >= faith_hostile_level
-					}
-				}
-				NOT = {
-					any_close_family_member = { is_ruler = yes }
-				}
+				carn_market_hostile_noble_captive_trigger = yes
 			}
 			save_scope_as = carnia_slave_noble
 		}
@@ -264,34 +197,14 @@ carnia_slave_market.0004 = {
 
 	trigger = {
 		any_living_character = {
-			is_alive = yes
-			is_adult = yes
-			this != root
-			is_ruler = no
-			is_landed = no
-			NOT = { has_trait = slave }
-			NOT = { in_diplomatic_range = root }
-			OR = {
-				is_pool_character = yes
-				NOT = { exists = liege }
-			}
+			carn_market_far_captive_trigger = yes
 		}
 	}
 
 	immediate = {
 		random_living_character = {
 			limit = {
-				is_alive = yes
-				is_adult = yes
-				this != root
-				is_ruler = no
-				is_landed = no
-				NOT = { has_trait = slave }
-				NOT = { in_diplomatic_range = root }
-				OR = {
-					is_pool_character = yes
-					NOT = { exists = liege }
-				}
+				carn_market_far_captive_trigger = yes
 			}
 			save_scope_as = carnia_slave_pilgrim
 		}
