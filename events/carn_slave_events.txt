@@ -66,7 +66,10 @@ carn_slave.0003 = {
 						set_relation_slave_owner = prev
 					}
 				}
-				add_courtier = scope:child
+				if = {
+					limit = { is_ruler = yes NOT = { highest_held_title_tier = tier_barony } scope:child = { NOT = { court_owner ?= prev } } }
+					add_courtier = scope:child
+				}
 			}
 			scope:child = {
 				#set_to_lowborn = yes
@@ -86,10 +89,28 @@ carn_slave.0004 = {
 		has_relation_slave_owner = scope:old_employer
 		is_alive = yes
 		NOT = { is_courtier_of = scope:old_employer }
-		scope:old_employer = { is_ruler = yes }
+		NOT = { court_owner ?= scope:old_employer }
+		# add_courtier cannot keep a concubine, spouse or prisoner: the engine moves them straight back.
+		is_concubine = no
+		is_married = no
+		is_imprisoned = no
+		# Never re-enter while this event is already moving the slave.
+		NOT = { has_character_flag = carn_slave_returning }
+		scope:old_employer = { is_ruler = yes NOT = { highest_held_title_tier = tier_barony } }
 	}
 
 	immediate = {
+		if = {
+			limit = { any_relation = { type = slave_owner count >= 2 } }
+			error_log = "carn_slave.0004: slave has 2+ owners"
+			# Keep only the owner the slave just left.
+			every_relation = {
+				type = slave_owner
+				limit = { NOT = { this = scope:old_employer } }
+				remove_relation_slave = root
+			}
+		}
+		add_character_flag = { flag = carn_slave_returning days = 1 }
 		scope:old_employer = { add_courtier = root }
 	}
 }

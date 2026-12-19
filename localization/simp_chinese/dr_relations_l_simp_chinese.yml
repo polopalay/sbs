@@ -1,5 +1,5 @@
 ﻿l_simp_chinese:
- puppet: "[dr_puppet|El]"
+ puppet: "[puppet|El]"
  relation_puppet: "傀儡"
  relation_puppet_possessive: "傀儡的"
  relation_master: "主宰"

@@ -54,4 +54,5 @@
  dr_pray_for_interaction.desc: "Pray for [recipient.GetShortUIName] and ask God to grant a blessing according to your Level of Devotion."
  dr_ask_for_blessing_interaction: "Ask for a Blessing"
  dr_ask_for_blessing_interaction.desc: "Ask [recipient.GetShortUIName] to pray for you. The blessing is determined automatically by [recipient.GetHerHis] Level of Devotion."
-
+ carn_msg_protected_tt: "Protection was used."
+ carn_msg_unprotected_tt: "No protection was used."

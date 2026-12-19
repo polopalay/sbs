@@ -12,11 +12,6 @@
  demonic_adherent_plural: "$dr_demonic$"
  demonic_desc: "$demonic_religion_desc$"
 
- satanic: "$demonic_religion$"
- satanic_adj: "$demonic_religion_adj$"
- satanic_adherent: "$demonic_religion_adherent$"
- satanic_adherent_plural: "$demonic_religion_adherent_plural$"
- satanic_desc: "$demonic_religion_desc$"
 
  nature: "Naturism"
  nature_adj: "Naturistic"
@@ -42,17 +37,7 @@
  greedy_adherent_plural: "Greedists"
  greedy_desc: "Greedism celebrates wealth, greed, and opportunism, viewing money as the ultimate expression of power. Followers are encouraged to accumulate as much wealth as possible, believing that fortune is a divine right. Mammon, the demon of greed and excess, serves as the head of this faith, representing the endless pursuit of wealth and the material pleasures it brings."
 
- asmodeus: "Incestism"
- asmodeus_adj: "Incestic"
- asmodeus_adherent: "Incestist"
- asmodeus_adherent_plural: "Incestists"
- asmodeus_desc: "Incestism places family above all else, even sanctioning incestuous relationships as sacred bonds. The religion views familial loyalty and unity as more important than societal norms. Asmodeus, the demon of lust and family loyalty, is the leader of this faith, guiding his followers to strengthen their familial ties beyond moral constraints."
 
- belial: "Scientism"
- belial_adj: "Scientistic"
- belial_adherent: "Scientist"
- belial_adherent_plural: "Scientists"
- belial_desc: "Scientism is a pursuit of knowledge at any cost, even if the methods are immoral or unethical. Followers of Scientism believe that only through unrestricted discovery can they attain true enlightenment. Belial, the cunning demon of knowledge and manipulation, stands as the head of this faith, pushing his adherents to break moral boundaries in their quest for understanding."
 
  dr_high_god_name: "Satan"
  dr_high_god_name_2: "$dr_high_god_name$"

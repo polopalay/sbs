@@ -12,33 +12,29 @@
 	}
 
 	send_option = {
-		is_shown = { scope:recipient = { dr_location_has_building_trigger = { B = dr_bathhouse_1 } } }
-		is_valid = {
-			scope:actor = { gold >= { value = scope:recipient.prostitute_price_value multiply = 3 } }
-		}
+		is_shown = { scope:recipient = { dr_location_has_building_trigger = { B = bathhouses_1 } } }
 		flag = dr_bathhouse_service
 		localization = dr_bathhouse_service
 	}
 
 	send_option = {
-		is_shown = { scope:recipient = { dr_location_has_building_trigger = { B = dr_sextemple_1 } } }
-		is_valid = {
-			scope:actor = { gold >= { value = scope:recipient.prostitute_price_value multiply = 3 } }
-		}
-		flag = dr_sextemple_rite
-		localization = dr_sextemple_rite
+		is_shown = { scope:recipient = { dr_location_has_building_trigger = { B = pleasure_dome } } }
+		flag = dr_pleasure_dome_service
+		localization = dr_pleasure_dome_service
 	}
 
 	send_option = {
-		is_shown = { scope:recipient = { dr_location_has_building_trigger = { B = dr_slavedungeon_1 } } }
-		is_valid = {
-			scope:actor = { gold >= { value = scope:recipient.prostitute_price_value multiply = 3 } }
-		}
-		flag = dr_slavedungeon_session
-		localization = dr_slavedungeon_session
+		is_shown = { scope:recipient = { dr_location_has_building_trigger = { B = performance_stage_1 } } }
+		flag = dr_stage_show
+		localization = dr_stage_show
 	}
 
 	send_options_exclusive = no
+
+	# The customer must afford everything ticked, so their gold never goes negative.
+	can_send = {
+		scope:actor = { gold >= scope:recipient.dr_sex_total_cost_value }
+	}
 
 	is_shown = {
 		scope:recipient != scope:actor
@@ -75,24 +71,13 @@
 			else = {
 				prostitute_effect = { PROSTITUTE = scope:recipient PREGNANCY_CHANCE = pregnancy_chance }
 			}
-			dr_prostitute_extras_effect = yes
+			dr_prostitute_extras_effect = { CUSTOMER = scope:actor PROSTITUTE = scope:recipient }
 		}
 	}
 
 
-	ai_accept = {
-		base = 0
-		modifier = { add = 100 scope:dr_bathhouse_service = no scope:dr_sextemple_rite = no scope:dr_slavedungeon_session = no desc = DR_PROSTITUTE_PLAIN_REQUEST }
-		# gentle services (bathhouse, temple rite)
-		modifier = { add = 20 OR = { scope:dr_bathhouse_service = yes scope:dr_sextemple_rite = yes } scope:recipient = { OR = { has_trait = forgiving ai_compassion >= 0.5 } } desc = DR_PROSTITUTE_GENTLE_FORGIVING }
-		modifier = { add = -25 OR = { scope:dr_bathhouse_service = yes scope:dr_sextemple_rite = yes } scope:recipient = { OR = { has_trait = vengeful ai_vengefulness >= 0.5 } } desc = DR_PROSTITUTE_GENTLE_VENGEFUL }
-		modifier = { add = 15 scope:dr_sextemple_rite = yes scope:recipient = { has_trait = zealous } desc = DR_PROSTITUTE_RITE_ZEALOUS }
-		# dungeon session
-		modifier = { add = 40 scope:dr_slavedungeon_session = yes scope:recipient = { has_trait = sadistic } desc = DR_PROSTITUTE_DUNGEON_SADISTIC }
-		modifier = { add = 20 scope:dr_slavedungeon_session = yes scope:recipient = { ai_vengefulness >= 0.5 } desc = DR_PROSTITUTE_DUNGEON_VENGEFUL }
-		modifier = { add = -40 scope:dr_slavedungeon_session = yes scope:recipient = { OR = { has_trait = forgiving has_trait = compassionate ai_compassion >= 0.5 } } desc = DR_PROSTITUTE_DUNGEON_GENTLE }
-		modifier = { add = -15 scope:dr_slavedungeon_session = yes scope:recipient = { has_trait = craven } desc = DR_PROSTITUTE_DUNGEON_CRAVEN }
-	}
+	# Working prostitutes always agree.
+	auto_accept = yes
 
 	ai_potential = { always = yes }
 	ai_frequency = 12

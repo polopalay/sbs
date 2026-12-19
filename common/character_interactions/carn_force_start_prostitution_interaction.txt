@@ -27,14 +27,23 @@
 	}
 
 	is_valid_showing_failures_only = {
-		scope:actor = {
-			any_courtier = {
-				OR = {
-					has_character_modifier = carn_working_as_prostitute_1_modifier
-					has_character_modifier = carn_working_as_prostitute_2_modifier
-					has_character_modifier = carn_working_as_prostitute_3_modifier
+		# Yourself: needs a basic venue where you stand (brothel, inn, tavern, stage, Private Tents).
+		# Others (pimp / madam): needs brothels_2 or higher (Private Tents count as level 3); the cap grows with the brothel level.
+		OR = {
+			AND = {
+				scope:recipient = scope:actor
+				scope:actor = { dr_location_has_sex_work_venue_trigger = yes }
+			}
+			scope:actor = {
+				dr_realm_has_brothel_2_trigger = yes
+				any_courtier = {
+					OR = {
+						has_character_modifier = carn_working_as_prostitute_1_modifier
+						has_character_modifier = carn_working_as_prostitute_2_modifier
+						has_character_modifier = carn_working_as_prostitute_3_modifier
+					}
+					count < scope:actor.maximum_prostitute
 				}
-				count < scope:actor.maximum_prostitute
 			}
 		}
 	}

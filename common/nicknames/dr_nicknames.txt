@@ -1,3 +1,8 @@
 ﻿nickname_the_demon_queen = {}
 nickname_the_demon_king = {}
 nickname_the_devil_creation = {}
+
+nickname_the_bitch = { is_bad = yes }
+nickname_the_slut = { is_bad = yes }
+nickname_the_whore = { is_bad = yes }
+nickname_the_wench = { is_bad = yes }

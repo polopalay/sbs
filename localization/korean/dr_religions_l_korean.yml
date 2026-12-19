@@ -13,11 +13,6 @@
  demonic_desc: "$demonic_religion_desc$"
   
 
- satanic: "$demonic_religion$"
- satanic_adj: "$demonic_religion_adj$"
- satanic_adherent: "$demonic_religion_adherent$"
- satanic_adherent_plural: "$demonic_religion_adherent_plural$"
- satanic_desc: "$demonic_religion_desc$"
   nature: "자연주의"
   nature_adj: "자연주의적"
   nature_adherent: "자연주의자"
@@ -42,17 +37,7 @@
   greedy_adherent_plural: "탐욕주의자들"
   greedy_desc: "탐욕주의는 재물과 기회를 찬양하며, 돈을 힘의 궁극적 표현으로 봅니다. 신자들은 가능한 한 많은 재물을 축적하도록 권장되며, 재산이 신성한 권리라고 믿습니다. 탐욕과 과잉의 악마인 마몬이 이 신앙의 수장으로, 부와 물질적 쾌락을 끝없이 추구하는 것을 상징합니다."
   
-  asmodeus: "근친주의"
-  asmodeus_adj: "근친적"
-  asmodeus_adherent: "근친주의자"
-  asmodeus_adherent_plural: "근친주의자들"
-  asmodeus_desc: "근친주의는 가족을 가장 중요한 것으로 여기며, 심지어 근친 관계도 신성한 유대관계로 여깁니다. 이 종교는 가족의 충성과 단결을 사회적 규범보다 더 중요하게 생각합니다. 아스모데우스는 욕망과 가족 충성의 악마로, 도덕적 제약을 넘어 가족 관계를 강화하도록 신도들을 이끌고 있습니다."
   
-  belial: "과학주의"
-  belial_adj: "과학적"
-  belial_adherent: "과학주의자"
-  belial_adherent_plural: "과학주의자들"
-  belial_desc: "과학주의는 지식을 얻기 위해 윤리적이거나 도덕적이지 않은 방법이라도 마다하지 않는 종교입니다. 과학주의 신자들은 제한 없는 발견만이 진정한 계몽을 이끌어 낼 수 있다고 믿습니다. 지식과 조작의 교활한 악마 벨리알은 이 신앙의 수장이며, 이해를 추구하는 과정에서 도덕적 경계를 넘도록 신도들을 자극합니다."
 
   dr_high_god_name: "사탄"
   dr_high_god_name_2: "$dr_high_god_name$"

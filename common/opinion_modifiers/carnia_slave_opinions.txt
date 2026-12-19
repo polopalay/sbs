@@ -16,24 +16,6 @@ carn_enslaved_close_relation_opinion = {
 	decaying = yes
 }
 
-carn_freed_me_from_slavery_opinion = {
-	opinion = 100
-	years = 50
-	decaying = yes
-}
-
-free_slave_close_family_opinion = {
-	opinion = 50
-	years = 50
-	decaying = yes
-}
-
-free_slave_friend_opinion = {
-	opinion = 25
-	years = 50
-	decaying = yes
-}
-
 carn_wants_to_be_your_slave_opinion = {
 	opinion = 10
 }

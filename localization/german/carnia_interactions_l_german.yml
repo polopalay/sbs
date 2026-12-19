@@ -52,3 +52,5 @@
   dr_pray_for_interaction.desc: "Für [recipient.GetShortUIName] beten und Gott um einen Segen entsprechend eurer Frömmigkeitsstufe bitten."
   dr_ask_for_blessing_interaction: "Um einen Segen bitten"
   dr_ask_for_blessing_interaction.desc: "[recipient.GetShortUIName] bitten, für euch zu beten. Der Segen richtet sich automatisch nach [recipient.GetHerHis] Frömmigkeitsstufe."
+ carn_msg_protected_tt: "Es wurde verhütet."
+ carn_msg_unprotected_tt: "Es wurde nicht verhütet."

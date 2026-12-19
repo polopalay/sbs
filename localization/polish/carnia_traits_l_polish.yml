@@ -14,7 +14,7 @@
  trait_track_lifestyle_prostitute_desc: "Życie pełne seksu"
 
  trait_dick_small: "Małe Kutasy"
- trait_dick_small_bad: "$trait_dick_small$"!
+ trait_dick_small_bad: "$trait_dick_small$!"
  trait_dick_small_1: "Mały Dick"
  trait_dick_small_1_desc: "Postać ta nie została obdarzona znaczną męskością."
  trait_dick_small_1_character_desc: "[ROOT.GetCharacter.GetFirstNameNoTooltip] nie została pobłogosławiona dużą męskością."

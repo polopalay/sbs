@@ -3,9 +3,6 @@
  carn_enslaved_me_opinion: "나를 노예로 삼음"
  carn_enslaved_close_family_opinion: "가까운 가족을 노예로 삼음"
  carn_enslaved_close_relation_opinion: "친구를 노예로 삼음"
- carn_freed_me_from_slavery_opinion: "나를 해방시킴"
- free_slave_close_family_opinion: "가까운 가족을 해방시킴"
- free_slave_friend_opinion: "친구를 해방시킴"
 
  carn_working_as_prostitute_1_modifier: "$trait_lifestyle_prostitute$로 일하는 중"
  carn_working_as_prostitute_1_modifier_desc: "이 인물은 돈이 있다면 아무에게나 하룻밤을 팔고 있습니다."
@@ -15,7 +12,7 @@
  carn_working_as_prostitute_3_modifier_desc: "귀족과 왕족은 밤마다 이 인물을 찾습니다."
 
  carn_prostitution_crime_opinion: "알려진 [GetTrait('prostitute').GetName( GetNullCharacter )]"
- prostitute_shunned_opinion: "알려진 [GetTrait('prostitute').GetName( GetNullCharacter )]"
+ carn_prostitution_shunned_opinion: "알려진 [GetTrait('prostitute').GetName( GetNullCharacter )]"
 
  face_cum: "정자 쉬르 르 얼굴" 
  face_cum_desc: "얼굴의 정자에 대한 인물이 수신되었습니다." 

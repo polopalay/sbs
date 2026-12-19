@@ -253,6 +253,7 @@
 			scope:recipient = { add_character_flag = { flag = is_being_tortured months = 6 } }
 			scope:actor = { save_scope_as = bg_override_char }
 			torture_interaction_actor_effect = yes
+			save_scope_value_as = { name = torture_method value = flag:whip }
 			torturer_interaction_recipient_effect = yes
 			scope:actor = { add_tyranny = 10 }
 		}

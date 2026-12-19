@@ -13,11 +13,6 @@
  demonic_desc: "$demonic_religion_desc$"
   
 
- satanic: "$demonic_religion$"
- satanic_adj: "$demonic_religion_adj$"
- satanic_adherent: "$demonic_religion_adherent$"
- satanic_adherent_plural: "$demonic_religion_adherent_plural$"
- satanic_desc: "$demonic_religion_desc$"
   nature: "Naturismo"
   nature_adj: "Naturístico"
   nature_adherent: "Naturista"
@@ -42,17 +37,7 @@
   greedy_adherent_plural: "Codiciaístas"
   greedy_desc: "El codiciaísmo celebra la riqueza, la avaricia y el oportunismo, viendo el dinero como la máxima expresión de poder. Los seguidores son alentados a acumular tanta riqueza como sea posible, creyendo que la fortuna es un derecho divino. Mammon, el demonio de la codicia y el exceso, sirve como cabeza de esta fe, representando la búsqueda interminable de la riqueza y los placeres materiales."
   
-  asmodeus: "Incestismo"
-  asmodeus_adj: "Incestístico"
-  asmodeus_adherent: "Incestista"
-  asmodeus_adherent_plural: "Incestistas"
-  asmodeus_desc: "El incestismo coloca a la familia por encima de todo, incluso sancionando las relaciones incestuosas como vínculos sagrados. La religión considera la lealtad familiar y la unidad como más importantes que las normas sociales. Asmodeo, el demonio de la lujuria y la lealtad familiar, es el líder de esta fe, guiando a sus seguidores para fortalecer sus lazos familiares más allá de las limitaciones morales."
   
-  belial: "Cientificismo"
-  belial_adj: "Cientificístico"
-  belial_adherent: "Cientificista"
-  belial_adherent_plural: "Cientificistas"
-  belial_desc: "El cientificismo es una búsqueda del conocimiento a cualquier costo, incluso si los métodos son inmorales o poco éticos. Los seguidores del cientificismo creen que solo a través del descubrimiento sin restricciones pueden alcanzar la verdadera iluminación. Belial, el astuto demonio del conocimiento y la manipulación, está al frente de esta fe, empujando a sus adeptos a romper los límites morales en su búsqueda de comprensión."
 
   dr_high_god_name: "Satanás"
   dr_high_god_name_2: "$dr_high_god_name$"

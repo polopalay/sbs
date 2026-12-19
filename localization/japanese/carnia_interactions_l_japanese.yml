@@ -53,3 +53,5 @@
  dr_pray_for_interaction.desc: "[recipient.GetShortUIName]のために祈り、信仰の深さに応じた祝福を神に願う。"
  dr_ask_for_blessing_interaction: "祝福を求める"
  dr_ask_for_blessing_interaction.desc: "[recipient.GetShortUIName]に自分のため祈るよう頼む。祝福は相手の信仰の深さに応じて自動的に決まる。"
+ carn_msg_protected_tt: "避妊をしました。"
+ carn_msg_unprotected_tt: "避妊をしませんでした。"

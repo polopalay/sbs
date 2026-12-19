@@ -29,7 +29,7 @@
   carn_doctrine_prostitution_accepted_name: "Aceptada"
   carn_doctrine_prostitution_accepted_desc: "El sexo es parte natural de nuestra sociedad, y comerciar con sexo por dinero es un negocio más como cualquier otro."
   carn_doctrine_prostitution_virtuous_name: "Prostitución virtuosa"
-  carn_doctrine_prostitution_virtuous_desc: "La prostitución es una profesión legítima y honorable, y quienes la ejercen deben ser respetados por su trabajo".
+  carn_doctrine_prostitution_virtuous_desc: "La prostitución es una profesión legítima y honorable, y quienes la ejercen deben ser respetados por su trabajo."
   doctrine_parameter_carn_prostitution_illegal: "Los personajes [prostitute|E] [trait|E] son [criminals|E]"
   doctrine_parameter_carn_prostitution_shunned: "Los personajes [prostitute|E] [trait|E] son [shunned|E]"
   doctrine_parameter_carn_prostitution_accepted: "Los personajes [prostitute|E] [trait|E] son aceptados"

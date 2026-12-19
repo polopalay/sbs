@@ -558,24 +558,6 @@ dr_orgy.1100 = {
 		had_sex_with_effect = { CHARACTER = scope:dr_orgy_guest PREGNANCY_CHANCE = 1 }
 		random_list = {
 			40 = { }
-			40 = {
-				trigger = {
-					dr_is_magic_user_trigger = yes
-					scope:dr_orgy_guest = { NOT = { has_character_modifier = dr_essence_seal } }
-				}
-				dr_refill_essence_vessel_effect = yes
-				scope:dr_orgy_guest = { add_character_modifier = { modifier = dr_essence_seal years = 1 } }
-			}
-			10 = {
-				trigger = {
-					dr_is_magic_user_trigger = yes
-					scope:dr_orgy_guest = { NOT = { has_character_modifier = dr_essence_seal } }
-				}
-				# dr_cost_tier_1 = 5; two calls = 10
-				dr_refill_essence_vessel_effect = yes
-				dr_refill_essence_vessel_effect = yes
-				scope:dr_orgy_guest = { add_character_modifier = { modifier = dr_essence_seal years = 1 } }
-			}
 			10 = {
 				# A chosen Woo target gets a much stronger chance to become a Lover here.
 				modifier = { has_activity_intent = woo_attendee_intent intent_target ?= scope:dr_orgy_guest add = 300 }
@@ -1228,24 +1210,6 @@ dr_orgy.2100 = {
 		had_sex_with_effect = { CHARACTER = scope:dr_orgy_guest PREGNANCY_CHANCE = 1 }
 		random_list = {
 			40 = { }
-			40 = {
-				trigger = {
-					dr_is_magic_user_trigger = yes
-					scope:dr_orgy_guest = { NOT = { has_character_modifier = dr_essence_seal } }
-				}
-				dr_refill_essence_vessel_effect = yes
-				scope:dr_orgy_guest = { add_character_modifier = { modifier = dr_essence_seal years = 1 } }
-			}
-			10 = {
-				trigger = {
-					dr_is_magic_user_trigger = yes
-					scope:dr_orgy_guest = { NOT = { has_character_modifier = dr_essence_seal } }
-				}
-				# dr_cost_tier_1 = 5; two calls = 10
-				dr_refill_essence_vessel_effect = yes
-				dr_refill_essence_vessel_effect = yes
-				scope:dr_orgy_guest = { add_character_modifier = { modifier = dr_essence_seal years = 1 } }
-			}
 			10 = {
 				modifier = { rite = { rite_has_tenet = tenet_polyamory } add = 20 }
 				modifier = { scope:dr_orgy_guest = { rite = { rite_has_tenet = tenet_polyamory } } add = 20 }
@@ -1498,24 +1462,6 @@ dr_orgy.2300 = {
 		had_sex_with_effect = { CHARACTER = scope:dr_orgy_guest PREGNANCY_CHANCE = 1 }
 		random_list = {
 			40 = { }
-			40 = {
-				trigger = {
-					dr_is_magic_user_trigger = yes
-					scope:dr_orgy_guest = { NOT = { has_character_modifier = dr_essence_seal } }
-				}
-				dr_refill_essence_vessel_effect = yes
-				scope:dr_orgy_guest = { add_character_modifier = { modifier = dr_essence_seal years = 1 } }
-			}
-			10 = {
-				trigger = {
-					dr_is_magic_user_trigger = yes
-					scope:dr_orgy_guest = { NOT = { has_character_modifier = dr_essence_seal } }
-				}
-				# dr_cost_tier_1 = 5; two calls = 10
-				dr_refill_essence_vessel_effect = yes
-				dr_refill_essence_vessel_effect = yes
-				scope:dr_orgy_guest = { add_character_modifier = { modifier = dr_essence_seal years = 1 } }
-			}
 			10 = {
 				modifier = { has_activity_intent = woo_attendee_intent intent_target ?= scope:dr_orgy_guest add = 300 }
 				set_relation_lover = { target = scope:dr_orgy_guest }
@@ -2064,24 +2010,6 @@ dr_orgy.2800 = {
 		had_sex_with_effect = { CHARACTER = scope:dr_orgy_guest PREGNANCY_CHANCE = 1 }
 		random_list = {
 			40 = { }
-			40 = {
-				trigger = {
-					dr_is_magic_user_trigger = yes
-					scope:dr_orgy_guest = { NOT = { has_character_modifier = dr_essence_seal } }
-				}
-				dr_refill_essence_vessel_effect = yes
-				scope:dr_orgy_guest = { add_character_modifier = { modifier = dr_essence_seal years = 1 } }
-			}
-			10 = {
-				trigger = {
-					dr_is_magic_user_trigger = yes
-					scope:dr_orgy_guest = { NOT = { has_character_modifier = dr_essence_seal } }
-				}
-				# dr_cost_tier_1 = 5; two calls = 10
-				dr_refill_essence_vessel_effect = yes
-				dr_refill_essence_vessel_effect = yes
-				scope:dr_orgy_guest = { add_character_modifier = { modifier = dr_essence_seal years = 1 } }
-			}
 			10 = {
 				modifier = { rite = { rite_has_tenet = tenet_polyamory } add = 20 }
 				modifier = { scope:dr_orgy_guest = { rite = { rite_has_tenet = tenet_polyamory } } add = 20 }

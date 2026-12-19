@@ -5,11 +5,11 @@
 	piety_cost = {
 		value = faith_doctrine_cost_mid
 		if = {
-			limit = { has_doctrine = carn_doctrine_same_slavery_crime }
+			limit = { rite_has_doctrine = carn_doctrine_same_slavery_crime }
 			multiply = 0
 		}
 		else_if = {
-			limit = { has_doctrine = carn_doctrine_same_slavery_accepted }
+			limit = { rite_has_doctrine = carn_doctrine_same_slavery_accepted }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 	}
@@ -25,7 +25,7 @@ carn_doctrine_same_slavery_shunned = {
 	piety_cost = {
 		value = faith_doctrine_cost_mid
 		if = {
-			limit = { has_doctrine = carn_doctrine_same_slavery_shunned }
+			limit = { rite_has_doctrine = carn_doctrine_same_slavery_shunned }
 			multiply = 0
 		}
 	}
@@ -41,11 +41,11 @@ carn_doctrine_same_slavery_accepted = {
 	piety_cost = {
 		value = faith_doctrine_cost_mid
 		if = {
-			limit = { has_doctrine = carn_doctrine_same_slavery_accepted }
+			limit = { rite_has_doctrine = carn_doctrine_same_slavery_accepted }
 			multiply = 0
 		}
 		else_if = {
-			limit = { has_doctrine = carn_doctrine_same_slavery_crime }
+			limit = { rite_has_doctrine = carn_doctrine_same_slavery_crime }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 	}
@@ -61,11 +61,11 @@ carn_doctrine_other_slavery_crime = {
 	piety_cost = {
 		value = faith_doctrine_cost_mid
 		if = {
-			limit = { has_doctrine = carn_doctrine_other_slavery_crime }
+			limit = { rite_has_doctrine = carn_doctrine_other_slavery_crime }
 			multiply = 0
 		}
 		else_if = {
-			limit = { has_doctrine = carn_doctrine_other_slavery_accepted }
+			limit = { rite_has_doctrine = carn_doctrine_other_slavery_accepted }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 	}
@@ -81,7 +81,7 @@ carn_doctrine_other_slavery_shunned = {
 	piety_cost = {
 		value = faith_doctrine_cost_mid
 		if = {
-			limit = { has_doctrine = carn_doctrine_other_slavery_shunned }
+			limit = { rite_has_doctrine = carn_doctrine_other_slavery_shunned }
 			multiply = 0
 		}
 	}
@@ -97,11 +97,11 @@ carn_doctrine_other_slavery_accepted = {
 	piety_cost = {
 		value = faith_doctrine_cost_mid
 		if = {
-			limit = { has_doctrine = carn_doctrine_other_slavery_accepted }
+			limit = { rite_has_doctrine = carn_doctrine_other_slavery_accepted }
 			multiply = 0
 		}
 		else_if = {
-			limit = { has_doctrine = carn_doctrine_other_slavery_crime }
+			limit = { rite_has_doctrine = carn_doctrine_other_slavery_crime }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 	}
@@ -117,15 +117,15 @@ carn_doctrine_prostitution_crime = {
 	piety_cost = {
 		value = faith_doctrine_cost_mid
 		if = {
-			limit = { has_doctrine = carn_doctrine_prostitution_crime }
+			limit = { rite_has_doctrine = carn_doctrine_prostitution_crime }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = carn_doctrine_prostitution_accepted }
+			limit = { rite_has_doctrine = carn_doctrine_prostitution_accepted }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 		else_if = {
-			limit = { has_doctrine = carn_doctrine_prostitution_virtuous }
+			limit = { rite_has_doctrine = carn_doctrine_prostitution_virtuous }
 			multiply = faith_changed_doctrine_cost_mult_three_step
 		}
 	}
@@ -141,11 +141,11 @@ carn_doctrine_prostitution_shunned = {
 	piety_cost = {
 		value = faith_doctrine_cost_mid
 		if = {
-			limit = { has_doctrine = carn_doctrine_prostitution_shunned }
+			limit = { rite_has_doctrine = carn_doctrine_prostitution_shunned }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = carn_doctrine_prostitution_virtuous }
+			limit = { rite_has_doctrine = carn_doctrine_prostitution_virtuous }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 	}
@@ -171,11 +171,11 @@ carn_doctrine_prostitution_accepted = {
 	piety_cost = {
 		value = faith_doctrine_cost_mid
 		if = {
-			limit = { has_doctrine = carn_doctrine_prostitution_accepted }
+			limit = { rite_has_doctrine = carn_doctrine_prostitution_accepted }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = carn_doctrine_prostitution_crime }
+			limit = { rite_has_doctrine = carn_doctrine_prostitution_crime }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 	}
@@ -202,15 +202,15 @@ carn_doctrine_prostitution_virtuous = {
 	piety_cost = {
 		value = faith_doctrine_cost_mid
 		if = {
-			limit = { has_doctrine = carn_doctrine_prostitution_virtuous }
+			limit = { rite_has_doctrine = carn_doctrine_prostitution_virtuous }
 			multiply = faith_unchanged_doctrine_cost_mult
 		}
 		else_if = {
-			limit = { has_doctrine = carn_doctrine_prostitution_shunned }
+			limit = { rite_has_doctrine = carn_doctrine_prostitution_shunned }
 			multiply = faith_changed_doctrine_cost_mult_two_step
 		}
 		else_if = {
-			limit = { has_doctrine = carn_doctrine_prostitution_crime }
+			limit = { rite_has_doctrine = carn_doctrine_prostitution_crime }
 			multiply = faith_changed_doctrine_cost_mult_three_step
 		}
 

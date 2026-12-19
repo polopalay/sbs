@@ -52,3 +52,5 @@
   dr_pray_for_interaction.desc: "Prier pour [recipient.GetShortUIName] et demander à Dieu une bénédiction selon votre niveau de dévotion."
   dr_ask_for_blessing_interaction: "Demander une bénédiction"
   dr_ask_for_blessing_interaction.desc: "Demander à [recipient.GetShortUIName] de prier pour vous. La bénédiction dépend automatiquement du niveau de dévotion de [recipient.GetHerHis]."
+ carn_msg_protected_tt: "Une protection a été utilisée."
+ carn_msg_unprotected_tt: "Aucune protection n'a été utilisée."

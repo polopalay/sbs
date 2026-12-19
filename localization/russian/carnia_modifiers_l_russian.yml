@@ -3,9 +3,6 @@
  carn_enslaved_me_opinion: "Поработил меня"
  carn_enslaved_close_family_opinion: "Поработил близкого члена семьи"
  carn_enslaved_close_relation_opinion: "Поработил друга"
- carn_freed_me_from_slavery_opinion: "Освободил меня"
- free_slave_close_family_opinion: "Освободил близкого члена семьи"
- free_slave_friend_opinion: "Освободил друга"
 
  carn_working_as_prostitute_1_modifier: "Работает как $trait_lifestyle_prostitute$"
  carn_working_as_prostitute_1_modifier_desc: "Этот персонаж бесстыдно продает свое тело любому, у кого есть деньги."
@@ -15,7 +12,7 @@
  carn_working_as_prostitute_3_modifier_desc: "Этот персонаж получает ночные визиты от дворянства и королей."
 
  carn_prostitution_crime_opinion: "Известно, что [GetTrait('prostitute').GetName( GetNullCharacter )]"
- prostitute_shunned_opinion: "Известно, что [GetTrait('prostitute').GetName( GetNullCharacter )]"
+ carn_prostitution_shunned_opinion: "Известно, что [GetTrait('prostitute').GetName( GetNullCharacter )]"
 
  face_cum: "Сперма на лице" 
  face_cum_desc: "Этот персонаж хочет получить сперму на лице." 

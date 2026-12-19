@@ -13,11 +13,6 @@
  demonic_desc: "$demonic_religion_desc$"
   
 
- satanic: "$demonic_religion$"
- satanic_adj: "$demonic_religion_adj$"
- satanic_adherent: "$demonic_religion_adherent$"
- satanic_adherent_plural: "$demonic_religion_adherent_plural$"
- satanic_desc: "$demonic_religion_desc$"
   nature: "Naturismus"
   nature_adj: "Naturistisch"
   nature_adherent: "Naturist"
@@ -42,17 +37,7 @@
   greedy_adherent_plural: "Habgieristen"
   greedy_desc: "Der Habgierismus feiert Reichtum, Gier und Opportunismus und sieht Geld als den ultimativen Ausdruck von Macht. Die Anhänger werden ermutigt, so viel Reichtum wie möglich anzuhäufen, da sie glauben, dass Wohlstand ein göttliches Recht ist. Mammon, der Dämon der Gier und des Übermaßes, steht an der Spitze dieses Glaubens und repräsentiert die endlose Jagd nach Reichtum und den materiellen Freuden, die er mit sich bringt."
   
-  asmodeus: "Inzestismus"
-  asmodeus_adj: "Inzestisch"
-  asmodeus_adherent: "Inzestist"
-  asmodeus_adherent_plural: "Inzestisten"
-  asmodeus_desc: "Der Inzestismus stellt die Familie über alles, selbst inzestuöse Beziehungen werden als heilige Bindungen angesehen. Die Religion betrachtet familiäre Loyalität und Einheit als wichtiger als gesellschaftliche Normen. Asmodeus, der Dämon der Lust und familiären Loyalität, ist der Führer dieses Glaubens und leitet seine Anhänger an, ihre familiären Bindungen jenseits der moralischen Grenzen zu stärken."
   
-  belial: "Wissenschaftismus"
-  belial_adj: "Wissenschaftistisch"
-  belial_adherent: "Wissenschaftist"
-  belial_adherent_plural: "Wissenschaftisten"
-  belial_desc: "Der Wissenschaftismus ist die Suche nach Wissen um jeden Preis, selbst wenn die Methoden unmoralisch oder unethisch sind. Die Anhänger des Wissenschaftismus glauben, dass sie nur durch uneingeschränkte Entdeckungen wahre Erleuchtung erlangen können. Belial, der listige Dämon des Wissens und der Manipulation, steht an der Spitze dieses Glaubens und drängt seine Anhänger, moralische Grenzen auf ihrer Suche nach Verständnis zu durchbrechen."
 
   dr_high_god_name: "Satan"
   dr_high_god_name_2: "$dr_high_god_name$"

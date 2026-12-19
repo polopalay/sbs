@@ -1,5 +1,5 @@
 ﻿l_japanese:
- puppet: "[dr_puppet|El]"
+ puppet: "[puppet|El]"
  relation_puppet: "傀儡"
  relation_puppet_possessive: "傀儡の"
  relation_master: "主"

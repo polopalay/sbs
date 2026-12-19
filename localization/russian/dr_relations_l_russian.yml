@@ -1,5 +1,5 @@
 ﻿l_russian:
- puppet: "[dr_puppet|El]"
+ puppet: "[puppet|El]"
  relation_puppet: "марионетка"
  relation_puppet_possessive: "марионетки"
  relation_master: "господин"

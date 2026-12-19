@@ -37,6 +37,7 @@
 		is_available = yes
 		short_term_gold >= minor_gold_value
 		is_eunuch_trigger = no
+		has_std_trigger = no
 		NOT = { has_trait = celibate }
 	}
 
@@ -64,6 +65,7 @@
 		if = {
 			limit = { exists = scope:prostitute }
 			prostitute_effect = { PROSTITUTE = scope:prostitute PREGNANCY_CHANCE = pregnancy_chance }
+			dr_prostitute_extras_effect = { CUSTOMER = root PROSTITUTE = scope:prostitute }
 		}
 		else = {
 

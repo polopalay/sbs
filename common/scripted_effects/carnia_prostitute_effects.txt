@@ -83,6 +83,8 @@ prostitute_effect = {
 
 	custom_tooltip = prostitute_effect.tt
 
+	scope:prostitute = { save_scope_value_as = { name = prostitute_gold_before value = gold } }
+
 	add_stress = medium_stress_loss
 	if = {
 		limit = { exists = scope:broker }
@@ -217,16 +219,10 @@ prostitute_effect = {
 					}
 				}
 			}
-			send_interface_message = {
-				type = carn_prostitute_random_event_good
-				title = carnia_prostitute_interaction
-				left_icon = scope:prostitute
-				right_icon = scope:had_sex_root_character
-			}
 		}
 
 		if = {
-			limit = { scope:use_contraception = no }
+			limit = { NOT = { scope:use_contraception ?= yes } }
 			risk_of_std_from_effect = { PARTNER = $PROSTITUTE$ }
 			$PROSTITUTE$ = { risk_of_std_from_effect = { PARTNER = scope:had_sex_root_character } }
 		}

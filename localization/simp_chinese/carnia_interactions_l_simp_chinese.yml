@@ -43,3 +43,5 @@
  dr_pray_for_interaction.desc: "为[recipient.GetShortUIName]祈祷，并依你的虔诚等级向神祈求赐福。"
  dr_ask_for_blessing_interaction: "请求赐福"
  dr_ask_for_blessing_interaction.desc: "请[recipient.GetShortUIName]为你祈祷。赐福将依对方的虔诚等级自动决定。"
+ carn_msg_protected_tt: "采取了避孕措施。"
+ carn_msg_unprotected_tt: "没有采取避孕措施。"

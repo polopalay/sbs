@@ -3509,7 +3509,7 @@ window = {
 
 								blockoverride "header_text"
 								{
-									text = "game_concept_dr_puppets"
+									text = "game_concept_puppets"
 								}
 
 								blockoverride "remaining_items"
@@ -3579,7 +3579,7 @@ window = {
 
 							blockoverride "header_text"
 							{
-								text = "game_concept_dr_puppets"
+								text = "game_concept_puppets"
 							}
 
 							blockoverride "expand_button_inside" {

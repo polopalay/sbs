@@ -37,7 +37,7 @@ dr_on_action = {
 			every_relation = {
 				type = slave
 				root = {
-					add_trait_xp = { trait = dr_lesser_demon value = 5 }
+					add_trait_xp = { trait = dr_lesser_demon value = 1 }
 				}
 			}
 		}

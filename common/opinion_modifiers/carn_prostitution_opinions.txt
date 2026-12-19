@@ -7,3 +7,6 @@
 carn_prostitution_shunned_opinion = {
 	opinion = -15
 }
+
+dr_bathhouse_opinion = { opinion = 5 decaying = yes days = 365 }
+dr_stage_opinion = { opinion = 5 decaying = yes days = 365 }

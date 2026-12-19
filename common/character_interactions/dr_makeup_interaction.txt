@@ -5,33 +5,35 @@
 	common_interaction = yes
 
 	is_shown = {
-		scope:actor = { dr_is_demon_or_has_tier_1_reagent_makeup_trigger = yes dr_is_magic_user_trigger = yes }
+		scope:actor = { dr_is_magic_user_trigger = yes }
 	}
 
-	is_valid_showing_failures_only = {
-		scope:actor = {
-			OR = {
-				has_trait = dr_true_demon
-				has_trait = dr_demon
-				has_trait = dr_succubus
-				has_trait = witch
-				has_trait_xp = {
-					trait = dr_lesser_succubus
-					track = daring
-					value >= 10
-				}
-				has_trait_xp = {
-					trait = dr_lesser_demon
-					value >= 10
-				}
+	send_option = {
+		is_shown = {
+			scope:actor = {
+				dr_is_lesser_demon_trigger = yes
+				gold >= dr_witch_gold_tier_1
 			}
 		}
+		flag = dr_alchemy
+		localization = dr_alchemy_option
+		starts_enabled = { scope:actor = { is_ai = yes } }
 	}
 
 	send_option = {
 		is_shown = { scope:recipient = { has_trait_with_flag = dr_demon_trait } }
 		flag = true_form
 		localization = "dr_true_form"
+		starts_enabled = {
+			scope:actor = { is_ai = yes }
+			scope:recipient = {
+				OR = {
+					AND = { is_at_war = no has_character_modifier = dr_true_form }
+					AND = { is_at_war = yes NOT = { has_character_modifier = dr_true_form } }
+					AND = { age >= 75 is_immortal = no NOT = { has_character_modifier = dr_true_form } }
+				}
+			}
+		}
 	}
 
 	send_option = {
@@ -44,6 +46,15 @@
 			}
 		}
 		flag = naked
+		starts_enabled = {
+			scope:actor = { is_ai = yes }
+			scope:recipient = {
+				OR = {
+					AND = { carn_is_working_as_prostitute_trigger = yes should_be_naked_trigger = no }
+					AND = { carn_is_working_as_prostitute_trigger = no has_character_modifier = diplomacy_majesty_4090_no_raiment_modifier }
+				}
+			}
+		}
 	}
 
 	send_option = {
@@ -74,50 +85,22 @@
 	}
 
 	send_option = {
+		is_shown = {
+			scope:actor = { dr_show_makeup_2_trigger = yes }
+		}
 		is_valid = {
-			scope:actor = {
-				OR = {
-					has_trait = dr_true_demon
-					has_trait = dr_demon
-					has_trait = dr_succubus
-					has_trait = witch
-					has_trait_xp = {
-						trait = dr_lesser_succubus
-						track = daring
-						value >= 100
-						}
-					has_trait_xp = {
-						trait = dr_lesser_demon
-						value >= 100
-					}
-				}
-				dr_has_alchemy_1_makeup_trigger = yes
-			}
+			scope:actor = { dr_cast_makeup_2_oil_trigger = yes }
 		}
 		flag = physique_good
 		localization = trait_physique_good
 	}
 
 	send_option = {
+		is_shown = {
+			scope:actor = { dr_show_makeup_2_trigger = yes }
+		}
 		is_valid = {
-			scope:actor = {
-				OR = {
-					has_trait = dr_true_demon
-					has_trait = dr_demon
-					has_trait = dr_succubus
-					has_trait = witch
-					has_trait_xp = {
-						trait = dr_lesser_succubus
-						track = daring
-						value >= 100
-						}
-					has_trait_xp = {
-						trait = dr_lesser_demon
-						value >= 100
-					}
-				}
-				dr_has_alchemy_1_makeup_trigger = yes
-			}
+			scope:actor = { dr_cast_makeup_2_honey_trigger = yes }
 		}
 		flag = beauty_good
 		localization = trait_beauty_good
@@ -133,6 +116,7 @@
 			scope:recipient = {
 				dr_has_custom_model_trigger = no
 			}
+			scope:actor = { dr_show_makeup_2_trigger = yes }
 		}
 		is_valid = {
 			NOR = {
@@ -156,9 +140,7 @@
 				scope:recipient = character:107590
 				scope:recipient = character:125501
 			}
-			scope:recipient = {
-				dr_has_custom_model_trigger = no
-			}
+			scope:actor = { dr_cast_makeup_2_dyes_trigger = yes }
 		}
 		flag = dna
 		localization = DNA_MODIFIERS
@@ -171,10 +153,11 @@
 			scope:recipient = {
 				dr_has_custom_model_trigger = no
 			}
+			scope:actor = { dr_show_construction_trigger = yes }
 		}
 		is_valid = {
 			scope:actor = {
-				dr_makeup_construction_1_trigger = yes
+				dr_makeup_construction_2_trigger = yes
 			}
 		}
 		flag = andalusian_0003
@@ -188,10 +171,11 @@
 			scope:recipient = {
 				dr_has_custom_model_trigger = no
 			}
+			scope:actor = { dr_show_construction_trigger = yes }
 		}
 		is_valid = {
 			scope:actor = {
-				dr_makeup_construction_1_trigger = yes
+				dr_makeup_construction_2_trigger = yes
 			}
 		}
 		flag = japanese_taira_kanmu_134
@@ -205,10 +189,11 @@
 			scope:recipient = {
 				dr_has_custom_model_trigger = no
 			}
+			scope:actor = { dr_show_construction_trigger = yes }
 		}
 		is_valid = {
 			scope:actor = {
-				dr_makeup_construction_1_trigger = yes
+				dr_makeup_construction_2_trigger = yes
 			}
 		}
 		flag = 131
@@ -221,10 +206,11 @@
 			scope:recipient = {
 				dr_has_custom_model_trigger = no
 			}
+			scope:actor = { dr_show_construction_trigger = yes }
 		}
 		is_valid = {
 			scope:actor = {
-				dr_makeup_construction_1_trigger = yes
+				dr_makeup_construction_2_trigger = yes
 			}
 		}
 		flag = 367
@@ -238,10 +224,11 @@
 			scope:recipient = {
 				dr_has_custom_model_trigger = no
 			}
+			scope:actor = { dr_show_construction_trigger = yes }
 		}
 		is_valid = {
 			scope:actor = {
-				dr_makeup_construction_1_trigger = yes
+				dr_makeup_construction_2_trigger = yes
 			}
 		}
 		flag = 1183
@@ -255,10 +242,11 @@
 			scope:recipient = {
 				dr_has_custom_model_trigger = no
 			}
+			scope:actor = { dr_show_construction_trigger = yes }
 		}
 		is_valid = {
 			scope:actor = {
-				dr_makeup_construction_1_trigger = yes
+				dr_makeup_construction_2_trigger = yes
 			}
 		}
 		flag = 41552
@@ -272,10 +260,11 @@
 			scope:recipient = {
 				dr_has_custom_model_trigger = no
 			}
+			scope:actor = { dr_show_construction_trigger = yes }
 		}
 		is_valid = {
 			scope:actor = {
-				dr_makeup_construction_1_trigger = yes
+				dr_makeup_construction_2_trigger = yes
 			}
 		}
 		flag = 7757
@@ -289,6 +278,7 @@
 			scope:recipient = {
 				dr_has_custom_model_trigger = no
 			}
+			scope:actor = { dr_show_construction_trigger = yes }
 		}
 		is_valid = {
 			scope:actor = {
@@ -306,6 +296,7 @@
 			scope:recipient = {
 				dr_has_custom_model_trigger = no
 			}
+			scope:actor = { dr_show_construction_trigger = yes }
 		}
 		is_valid = {
 			scope:actor = {
@@ -323,6 +314,7 @@
 			scope:recipient = {
 				dr_has_custom_model_trigger = no
 			}
+			scope:actor = { dr_show_construction_trigger = yes }
 		}
 		is_valid = {
 			scope:actor = {
@@ -340,6 +332,7 @@
 			scope:recipient = {
 				dr_has_custom_model_trigger = no
 			}
+			scope:actor = { dr_show_construction_trigger = yes }
 		}
 		is_valid = {
 			scope:actor = {
@@ -357,6 +350,7 @@
 			scope:recipient = {
 				dr_has_custom_model_trigger = no
 			}
+			scope:actor = { dr_show_construction_trigger = yes }
 		}
 		is_valid = {
 			scope:actor = {
@@ -374,6 +368,7 @@
 			scope:recipient = {
 				dr_has_custom_model_trigger = no
 			}
+			scope:actor = { dr_show_construction_trigger = yes }
 		}
 		is_valid = {
 			scope:actor = {
@@ -391,10 +386,11 @@
 			scope:recipient = {
 				dr_has_custom_model_trigger = no
 			}
+			scope:actor = { dr_show_construction_trigger = yes }
 		}
 		is_valid = {
 			scope:actor = {
-				dr_makeup_construction_3_trigger = yes
+				dr_makeup_construction_2_trigger = yes
 			}
 		}
 		flag = 102531
@@ -408,10 +404,11 @@
 			scope:recipient = {
 				dr_has_custom_model_trigger = no
 			}
+			scope:actor = { dr_show_construction_trigger = yes }
 		}
 		is_valid = {
 			scope:actor = {
-				dr_makeup_construction_3_trigger = yes
+				dr_makeup_construction_2_trigger = yes
 			}
 		}
 		flag = 226000
@@ -425,10 +422,11 @@
 			scope:recipient = {
 				dr_has_custom_model_trigger = no
 			}
+			scope:actor = { dr_show_construction_trigger = yes }
 		}
 		is_valid = {
 			scope:actor = {
-				dr_makeup_construction_3_trigger = yes
+				dr_makeup_construction_2_trigger = yes
 			}
 		}
 		flag = 215530
@@ -442,10 +440,11 @@
 			scope:recipient = {
 				dr_has_custom_model_trigger = no
 			}
+			scope:actor = { dr_show_construction_trigger = yes }
 		}
 		is_valid = {
 			scope:actor = {
-				dr_makeup_construction_3_trigger = yes
+				dr_makeup_construction_2_trigger = yes
 			}
 		}
 		flag = 7627
@@ -459,10 +458,11 @@
 			scope:recipient = {
 				dr_has_custom_model_trigger = no
 			}
+			scope:actor = { dr_show_construction_trigger = yes }
 		}
 		is_valid = {
 			scope:actor = {
-				dr_makeup_construction_3_trigger = yes
+				dr_makeup_construction_2_trigger = yes
 			}
 		}
 		flag = 107590
@@ -476,17 +476,89 @@
 			scope:recipient = {
 				dr_has_custom_model_trigger = no
 			}
+			scope:actor = { dr_show_construction_trigger = yes }
 		}
 		is_valid = {
 			scope:actor = {
-				dr_makeup_construction_3_trigger = yes
+				dr_makeup_construction_2_trigger = yes
 			}
 		}
 		flag = 125501
 		localization = "Temujin"
 	}
 
-	send_options_exclusive = yes
+	# Without this the interaction can be sent with no option when none is available.
+	can_send = {
+		custom_tooltip = {
+			text = dr_must_choose_spell_tt
+			OR = {
+				scope:true_form = yes
+				scope:naked = yes
+				scope:tits_big_good = yes
+				scope:dick_big_good = yes
+				scope:physique_good = yes
+				scope:beauty_good = yes
+				scope:dna = yes
+				scope:andalusian_0003 = yes
+				scope:japanese_taira_kanmu_134 = yes
+				scope:131 = yes
+				scope:367 = yes
+				scope:1183 = yes
+				scope:41552 = yes
+				scope:7757 = yes
+				scope:1128 = yes
+				scope:466517 = yes
+				scope:223541 = yes
+				scope:168314 = yes
+				scope:212501 = yes
+				scope:140 = yes
+				scope:102531 = yes
+				scope:226000 = yes
+				scope:215530 = yes
+				scope:7627 = yes
+				scope:107590 = yes
+				scope:125501 = yes
+			}
+		}
+		# Only one new appearance at a time.
+		custom_tooltip = {
+			text = dr_makeup_one_look_tt
+			dr_makeup_look_count_value <= 1
+		}
+		# Tier 2/3 spells of a lesser demon need the XP milestone, or alchemy with its requirements.
+		scope:actor = {
+			trigger_if = {
+				limit = { dr_is_lesser_demon_trigger = yes }
+				trigger_if = { limit = { scope:physique_good ?= yes } OR = { dr_xp_cast_makeup_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_makeup_2_oil_trigger = yes } } }
+				trigger_if = { limit = { scope:beauty_good ?= yes } OR = { dr_xp_cast_makeup_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_makeup_2_honey_trigger = yes } } }
+				trigger_if = { limit = { scope:dna ?= yes } OR = { dr_xp_cast_makeup_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_makeup_2_dyes_trigger = yes } } }
+				trigger_if = { limit = { scope:andalusian_0003 ?= yes } OR = { dr_xp_cast_makeup_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_makeup_construction_2_trigger = yes } } }
+				trigger_if = { limit = { scope:japanese_taira_kanmu_134 ?= yes } OR = { dr_xp_cast_makeup_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_makeup_construction_2_trigger = yes } } }
+				trigger_if = { limit = { scope:131 ?= yes } OR = { dr_xp_cast_makeup_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_makeup_construction_2_trigger = yes } } }
+				trigger_if = { limit = { scope:367 ?= yes } OR = { dr_xp_cast_makeup_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_makeup_construction_2_trigger = yes } } }
+				trigger_if = { limit = { scope:1183 ?= yes } OR = { dr_xp_cast_makeup_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_makeup_construction_2_trigger = yes } } }
+				trigger_if = { limit = { scope:41552 ?= yes } OR = { dr_xp_cast_makeup_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_makeup_construction_2_trigger = yes } } }
+				trigger_if = { limit = { scope:7757 ?= yes } OR = { dr_xp_cast_makeup_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_makeup_construction_2_trigger = yes } } }
+				trigger_if = { limit = { scope:1128 ?= yes } OR = { dr_xp_cast_makeup_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_makeup_construction_2_trigger = yes } } }
+				trigger_if = { limit = { scope:466517 ?= yes } OR = { dr_xp_cast_makeup_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_makeup_construction_2_trigger = yes } } }
+				trigger_if = { limit = { scope:223541 ?= yes } OR = { dr_xp_cast_makeup_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_makeup_construction_2_trigger = yes } } }
+				trigger_if = { limit = { scope:168314 ?= yes } OR = { dr_xp_cast_makeup_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_makeup_construction_2_trigger = yes } } }
+				trigger_if = { limit = { scope:212501 ?= yes } OR = { dr_xp_cast_makeup_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_makeup_construction_2_trigger = yes } } }
+				trigger_if = { limit = { scope:140 ?= yes } OR = { dr_xp_cast_makeup_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_makeup_construction_2_trigger = yes } } }
+				trigger_if = { limit = { scope:102531 ?= yes } OR = { dr_xp_cast_makeup_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_makeup_construction_2_trigger = yes } } }
+				trigger_if = { limit = { scope:226000 ?= yes } OR = { dr_xp_cast_makeup_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_makeup_construction_2_trigger = yes } } }
+				trigger_if = { limit = { scope:215530 ?= yes } OR = { dr_xp_cast_makeup_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_makeup_construction_2_trigger = yes } } }
+				trigger_if = { limit = { scope:7627 ?= yes } OR = { dr_xp_cast_makeup_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_makeup_construction_2_trigger = yes } } }
+				trigger_if = { limit = { scope:107590 ?= yes } OR = { dr_xp_cast_makeup_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_makeup_construction_2_trigger = yes } } }
+				trigger_if = { limit = { scope:125501 ?= yes } OR = { dr_xp_cast_makeup_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_makeup_construction_2_trigger = yes } } }
+			}
+		}
+		scope:actor = {
+			trigger_if = { limit = { dr_makeup_gold_cost_value > 0 } gold >= dr_makeup_gold_cost_value }
+		}
+	}
+
+	send_options_exclusive = no
 
 	on_accept = {
 		scope:recipient = {
@@ -543,7 +615,7 @@
 					add_character_modifier = dr_true_form
 				}
 			}
-			else_if = {
+			if = {
 				limit = { scope:naked = yes }
 				if = {
 					limit = { has_character_modifier = diplomacy_majesty_4090_no_raiment_modifier }
@@ -553,49 +625,29 @@
 					add_character_modifier = diplomacy_majesty_4090_no_raiment_modifier
 				}
 			}
-			else_if = {
+			if = {
 				limit = { scope:physique_good = yes }
 				if = {
 					limit = { has_trait_rank = { trait = physique_good rank < 3 } }
 					change_trait_rank = { trait = physique_good rank = 1 }
-					scope:actor = {
-						if = {
-							limit = { has_trait = dr_lesser_succubus }
-							add_trait_xp = { trait = dr_lesser_succubus track = daring value = -90 }
-						}
-						else_if = {
-							limit = { has_trait = dr_lesser_demon }
-							add_trait_xp = { trait = dr_lesser_demon value = -90 }
-						}
-					}
 				}
 				else = {
 					set_trait_rank = { trait = physique_good rank = 0 }
 				}
 			}
-			else_if = {
+			if = {
 				limit = { scope:beauty_good = yes }
 
 				if = {
 					limit = { has_trait_rank = { trait = beauty_good rank < 3 } }
 					change_trait_rank = { trait = beauty_good rank = 1 }
-					scope:actor = {
-						if = {
-							limit = { has_trait = dr_lesser_succubus }
-							add_trait_xp = { trait = dr_lesser_succubus track = daring value = -90 }
-						}
-						else_if = {
-							limit = { has_trait = dr_lesser_demon }
-							add_trait_xp = { trait = dr_lesser_demon value = -90 }
-						}
-					}
 				}
 				else = {
 					set_trait_rank = { trait = beauty_good rank = 0 }
 				}
 			}
 
-			else_if = {
+			if = {
 				limit = { scope:tits_big_good = yes }
 				remove_trait = tits_small_bad_1
 				remove_trait = tits_small_bad_2
@@ -608,7 +660,7 @@
 					set_trait_rank = { trait = tits_big_good rank = 0 }
 				}
 			}
-			else_if = {
+			if = {
 				limit = { scope:dick_big_good = yes }
 				remove_trait = dick_small_bad_1
 				remove_trait = dick_small_bad_2
@@ -622,32 +674,32 @@
 					add_trait = dick_big_good_1
 				}
 			}
-			else_if = {
+			if = {
 				limit = { scope:dna = yes }
 				scope:actor = { copy_inheritable_appearance_from = scope:recipient }
 			}
-			else_if = {
+			if = {
 				limit = {
 					scope:367 = yes
 					exists = character:367
 				}
 				copy_inheritable_appearance_from = character:367
 			}
-			else_if = {
+			if = {
 				limit = {
 					scope:1183 = yes
 					exists = character:1183
 				}
 				copy_inheritable_appearance_from = character:1183
 			}
-			else_if = {
+			if = {
 				limit = {
 					scope:41552 = yes
 					exists = character:41552
 				}
 				copy_inheritable_appearance_from = character:41552
 			}
-			else_if = {
+			if = {
 				limit = {
 					scope:7757 = yes
 					exists = character:7757
@@ -658,7 +710,7 @@
 				}
 				copy_inheritable_appearance_from = character:7757
 			}
-			else_if = {
+			if = {
 				limit = {
 					scope:1128 = yes
 					exists = character:1128
@@ -669,98 +721,98 @@
 				}
 				copy_inheritable_appearance_from = character:1128
 			}
-			else_if = {
+			if = {
 				limit = {
 					scope:466517 = yes
 					exists = character:466517
 				}
 				copy_inheritable_appearance_from = character:466517
 			}
-			else_if = {
+			if = {
 				limit = {
 					scope:223541 = yes
 					exists = character:223541
 				}
 				copy_inheritable_appearance_from = character:223541
 			}
-			else_if = {
+			if = {
 				limit = {
 					scope:168314 = yes
 					exists = character:168314
 				}
 				copy_inheritable_appearance_from = character:168314
 			}
-			else_if = {
+			if = {
 				limit = {
 					scope:212501 = yes
 					exists = character:212501
 				}
 				copy_inheritable_appearance_from = character:212501
 			}
-			else_if = {
+			if = {
 				limit = {
 					scope:140 = yes
 					exists = character:140
 				}
 				copy_inheritable_appearance_from = character:140
 			}
-			else_if = {
+			if = {
 				limit = {
 					scope:102531 = yes
 					exists = character:102531
 				}
 				copy_inheritable_appearance_from = character:102531
 			}
-			else_if = {
+			if = {
 				limit = {
 					scope:226000 = yes
 					exists = character:226000
 				}
 				copy_inheritable_appearance_from = character:226000
 			}
-			else_if = {
+			if = {
 				limit = {
 					scope:215530 = yes
 					exists = character:215530
 				}
 				copy_inheritable_appearance_from = character:215530
 			}
-			else_if = {
+			if = {
 				limit = {
 					scope:andalusian_0003 = yes
 					exists = character:andalusian_0003
 				}
 				copy_inheritable_appearance_from = character:andalusian_0003
 			}
-			else_if = {
+			if = {
 				limit = {
 					scope:japanese_taira_kanmu_134 = yes
 					exists = character:japanese_taira_kanmu_134
 				}
 				copy_inheritable_appearance_from = character:japanese_taira_kanmu_134
 			}
-			else_if = {
+			if = {
 				limit = {
 					scope:131 = yes
 					exists = character:131
 				}
 				copy_inheritable_appearance_from = character:131
 			}
-			else_if = {
+			if = {
 				limit = {
 					scope:7627 = yes
 					exists = character:7627
 				}
 				copy_inheritable_appearance_from = character:7627
 			}
-			else_if = {
+			if = {
 				limit = {
 					scope:107590 = yes
 					exists = character:107590
 				}
 				copy_inheritable_appearance_from = character:107590
 			}
-			else_if = {
+			if = {
 				limit = {
 					scope:125501 = yes
 					exists = character:125501
@@ -769,7 +821,7 @@
 			}
 		}
 
-		scope:actor = { dr_pay_tier_1_magic_cost_effect = { TRACK = daring } }
+		scope:actor = { dr_pay_magic_cost_effect = { NAME = makeup TRACK = daring } }
 	}
 
 	auto_accept = {

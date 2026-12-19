@@ -1,7 +1,0 @@
-﻿dr_reagent_template = {
-	can_equip = { always = yes }
-	can_benefit = { always = yes }
-	can_repair = { always = no }
-	can_reforge = { always = no }
-	fallback = { monthly_prestige = 0.01 }
-}

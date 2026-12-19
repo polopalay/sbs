@@ -11,6 +11,7 @@
 		tradition_horse_lords
 		tradition_swords_for_hire
 		tradition_by_the_sword
+		tradition_nudists
 	}
 	dlc_tradition = {
 		trait = tradition_malleable_invaders
@@ -19,16 +20,25 @@
 	
 	name_list = name_list_hell
 	
-	coa_gfx = { norse_coa_gfx western_coa_gfx }
-	building_gfx = { norse_building_gfx }
-	clothing_gfx = { papuan_clothing_gfx southeast_asian_clothing_gfx }
-	unit_gfx = { norse_unit_gfx }
+	coa_gfx = { latin_group_coa_gfx western_coa_gfx israelite_group_coa_gfx byzantine_group_coa_gfx arabic_group_coa_gfx }
+	building_gfx = { mediterranean_building_gfx mena_building_gfx arabic_group_building_gfx }
+	clothing_gfx = { western_clothing_gfx byzantine_clothing_gfx }
+	unit_gfx = { western_unit_gfx eastern_unit_gfx mena_unit_gfx }
 	
 	ethnicities = {
-		2 = asian_han_chinese
-		2 = mediterranean_byzantine
-		2 = slavic_northern_blond
-		2 = east_african
-		2 = caucasian_northern_blond
+		# gothic + hebrew + trojan + carthaginian
+		10 = caucasian_northern_blond
+		3 = caucasian_northern_ginger
+		3 = caucasian_northern_brown_hair
+		2 = caucasian_northern_dark_hair
+		10 = mediterranean_byzantine
+		10 = mediterranean_dark_hair
+		5 = mediterranean_brown_hair
+		3 = mediterranean_fair_hair
+		10 = arab
+		10 = levantine_dark_hair
+		5 = levantine_brown_hair
+		3 = levantine_fair_hair
+		2 = levantine_ginger
 	}
 }

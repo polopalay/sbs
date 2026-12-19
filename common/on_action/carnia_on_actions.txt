@@ -24,8 +24,8 @@ carn_on_sex_v2 = {
 			limit = { has_trait = dr_lesser_succubus }
 			random = { chance = 25 add_trait_xp = { trait = dr_lesser_succubus track = corruption value = 1 } }
 			random = { chance = 25 add_trait_xp = { trait = dr_lesser_succubus track = loyalty value = 1 } }
-			random = { chance = 50 add_trait_xp = { trait = dr_lesser_succubus track = power value = 5 } }
-			random = { chance = 50 add_trait_xp = { trait = dr_lesser_succubus track = daring value = 5 } }
+			random = { chance = 25 add_trait_xp = { trait = dr_lesser_succubus track = power value = 2 } }
+			random = { chance = 25 add_trait_xp = { trait = dr_lesser_succubus track = daring value = 2 } }
 		}
 		scope:carn_sex_partner = {
 			random = { chance = 0 modifier = { scope:carn_sex_player = { is_female = no } add = 25 } add_character_modifier = { modifier = face_cum months = 6 } }
@@ -36,9 +36,44 @@ carn_on_sex_v2 = {
 				limit = { has_trait = dr_lesser_succubus }
 				random = { chance = 25 add_trait_xp = { trait = dr_lesser_succubus track = corruption value = 1 } }
 				random = { chance = 25 add_trait_xp = { trait = dr_lesser_succubus track = loyalty value = 1 } }
-				random = { chance = 50 add_trait_xp = { trait = dr_lesser_succubus track = power value = 5 } }
-				random = { chance = 50 add_trait_xp = { trait = dr_lesser_succubus track = daring value = 5 } }
+				random = { chance = 25 add_trait_xp = { trait = dr_lesser_succubus track = power value = 2 } }
+				random = { chance = 25 add_trait_xp = { trait = dr_lesser_succubus track = daring value = 2 } }
 			}
 		}
+	}
+}
+
+on_game_start_after_lobby = {
+  events = {
+    carn_slavery_doctrine_seeding.0001
+	carn_prostitution_doctrine_seeding.0001
+  }
+}
+
+on_faith_created = {
+  events = {
+    carn_slavery_doctrine_seeding.0002
+	carn_prostitution_doctrine_seeding.0002
+  }
+}
+
+random_yearly_everyone_pulse = {
+	on_actions = {
+		delay = { days = { 30 60 } }
+		carn_slave_prostitution_events
+	}
+}
+
+carn_slave_prostitution_events = {
+	trigger = {
+		has_trait = slave
+		is_female = yes
+		is_adult = yes
+		carn_is_working_as_prostitute_trigger = yes
+		fertility >= 0.1
+	}
+	random_events = {
+		chance_to_happen = 25
+		100 = carn_slave_prostitution.0001
 	}
 }

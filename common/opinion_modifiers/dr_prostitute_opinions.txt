@@ -1,3 +1,0 @@
-﻿dr_bathhouse_opinion = { opinion = 5 decaying = yes days = 365 }
-dr_rite_opinion = { opinion = 5 decaying = yes days = 365 }
-dr_dungeon_opinion = { opinion = -10 decaying = yes days = 730 }

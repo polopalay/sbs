@@ -8,16 +8,7 @@ dr_gift_effect = { global = dr_gift_effect first = dr_gift_effect third = dr_gif
 dr_receive_blessing_effect = { global = dr_receive_blessing_effect first = dr_receive_blessing_effect third = dr_receive_blessing_effect }
 dr_mind_break_effect = { global = dr_mind_break_effect first = dr_mind_break_effect third = dr_mind_break_effect }
 dr_make_devil_puppet_effect = { global = dr_make_devil_puppet_effect first = dr_make_devil_puppet_effect third = dr_make_devil_puppet_effect }
-dr_refill_herbal_vessel_effect = { global = dr_refill_herbal_vessel_effect first = dr_refill_herbal_vessel_effect third = dr_refill_herbal_vessel_effect }
-dr_refill_essence_vessel_effect = { global = dr_refill_essence_vessel_effect first = dr_refill_essence_vessel_effect third = dr_refill_essence_vessel_effect }
-dr_refill_ritual_skull_effect = { global = dr_refill_ritual_skull_effect first = dr_refill_ritual_skull_effect third = dr_refill_ritual_skull_effect }
-dr_subtract_reagent_durability_effect = { global = dr_subtract_reagent_durability_effect first = dr_subtract_reagent_durability_effect third = dr_subtract_reagent_durability_effect }
 dr_pay_magic_cost_effect = { global = dr_pay_magic_cost_effect first = dr_pay_magic_cost_effect third = dr_pay_magic_cost_effect }
-dr_pay_tier_1_magic_cost_effect = { global = dr_pay_tier_1_magic_cost_effect first = dr_pay_tier_1_magic_cost_effect third = dr_pay_tier_1_magic_cost_effect }
-dr_pay_tier_2_magic_cost_effect = { global = dr_pay_tier_2_magic_cost_effect first = dr_pay_tier_2_magic_cost_effect third = dr_pay_tier_2_magic_cost_effect }
-dr_pay_tier_3_magic_cost_effect = { global = dr_pay_tier_3_magic_cost_effect first = dr_pay_tier_3_magic_cost_effect third = dr_pay_tier_3_magic_cost_effect }
-dr_pay_scheme_magic_cost_effect = { global = dr_pay_scheme_magic_cost_effect first = dr_pay_scheme_magic_cost_effect third = dr_pay_scheme_magic_cost_effect }
-dr_pay_selected_deal_magic_cost_effect = { global = dr_pay_selected_deal_magic_cost_effect first = dr_pay_selected_deal_magic_cost_effect third = dr_pay_selected_deal_magic_cost_effect }
 
 seal_nature = {
 	global = seal_nature

@@ -13,11 +13,6 @@
  demonic_desc: "$demonic_religion_desc$"
  
 
- satanic: "$demonic_religion$"
- satanic_adj: "$demonic_religion_adj$"
- satanic_adherent: "$demonic_religion_adherent$"
- satanic_adherent_plural: "$demonic_religion_adherent_plural$"
- satanic_desc: "$demonic_religion_desc$"
  nature: "Naturisme"
  nature_adj: "Naturistique"
  nature_adherent: "Naturiste"
@@ -42,17 +37,7 @@
  greedy_adherent_plural: "Aviditistes"
  greedy_desc: "L'aviditéisme célèbre la richesse, l'avidité et l'opportunisme, voyant l'argent comme l'expression ultime du pouvoir. Les adeptes sont encouragés à accumuler autant de richesses que possible, croyant que la fortune est un droit divin. Mammon, le démon de la cupidité et de l'excès, est à la tête de cette foi, représentant la poursuite sans fin de la richesse et des plaisirs matériels."
   
- asmodeus: "Incestisme"
- asmodeus_adj: "Incestique"
- asmodeus_adherent: "Incestiste"
- asmodeus_adherent_plural: "Incestistes"
- asmodeus_desc: "L'incestisme place la famille au-dessus de tout, allant jusqu'à sanctifier les relations incestueuses comme des liens sacrés. La religion considère que la loyauté familiale et l'unité sont plus importantes que les normes sociales. Asmodée, le démon de la luxure et de la loyauté familiale, est le chef de cette foi, guidant ses fidèles à renforcer leurs liens familiaux au-delà des contraintes morales."
   
- belial: "Scientisme"
- belial_adj: "Scientistique"
- belial_adherent: "Scientiste"
- belial_adherent_plural: "Scientistes"
- belial_desc: "Le scientisme est une quête de connaissance à tout prix, même si les méthodes sont immorales ou contraires à l'éthique. Les adeptes du scientisme croient que seule la découverte sans restriction peut leur permettre d'atteindre la véritable illumination. Belial, le démon rusé de la connaissance et de la manipulation, est à la tête de cette foi, poussant ses adeptes à briser les barrières morales dans leur quête de compréhension."
 
  dr_high_god_name: "Satan"
  dr_high_god_name_2: "$dr_high_god_name$"

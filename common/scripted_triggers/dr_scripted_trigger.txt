@@ -1,112 +1,17 @@
 ﻿dr_is_magic_user_trigger = {
 	OR = {
-		has_trait_with_flag = dr_demon_trait
-		has_trait = witch
-	}
-}
-
-dr_has_herbal_reagent_trigger = { any_character_artifact = { has_variable = dr_herbal_vessel artifact_durability >= dr_cost_tier_1 } }
-dr_has_essence_reagent_trigger = { any_character_artifact = { has_variable = dr_essence_vessel artifact_durability >= dr_cost_tier_2 } }
-dr_has_ritual_skull_reagent_trigger = { any_character_artifact = { has_variable = dr_ritual_skull artifact_durability >= dr_cost_tier_3 } }
-dr_has_tier_1_reagent_trigger = {
-	OR = {
-		any_character_artifact = { has_variable = dr_herbal_vessel artifact_durability >= dr_cost_tier_1 }
-		any_character_artifact = { has_variable = dr_essence_vessel artifact_durability >= dr_cost_tier_1 }
-		any_character_artifact = { has_variable = dr_ritual_skull artifact_durability >= dr_cost_tier_1 }
-	}
-}
-dr_is_demon_or_has_tier_1_reagent_trigger = {
-	OR = {
-		has_trait_with_flag = dr_demon_trait
-		dr_has_tier_1_reagent_trigger = yes
-	}
-}
-
-is_valid_construction_alchemy_trigger = {
-	OR = {
 		has_trait = dr_true_demon
-		any_sub_realm_county = { any_county_province = { has_building_or_higher = alchemy1 } }
-		any_realm_county = { any_county_province = { has_building_or_higher = alchemy2 } }
-		any_sub_realm_county = { any_county_province = { has_building_or_higher = alchemy3 } }
-	}
-}
-is_valid_construction_brothel_trigger = {
-	OR = {
-		has_trait = dr_true_demon
-		any_sub_realm_county = { any_county_province = { has_building_or_higher = brothel1 } }
-		any_realm_county = { any_county_province = { has_building_or_higher = brothel2 } }
-		any_sub_realm_county = { any_county_province = { has_building_or_higher = brothel3 } }
+		has_trait_with_flag = dr_demon_trait
+		is_witch_trigger = yes
 	}
 }
 
-
-dr_has_alchemy_1_trigger = {
-	OR = {
-		AND = {
-			 has_trait_with_flag = dr_demon_trait
-			OR = {
-				has_trait = dr_true_demon
-				any_sub_realm_county = { any_county_province = { has_building_or_higher = alchemy1 } }
-			}
-		}
-		any_character_artifact = { has_variable = dr_herbal_vessel artifact_durability >= dr_cost_tier_1 }
-		any_character_artifact = { has_variable = dr_essence_vessel artifact_durability >= dr_cost_tier_1 }
-		any_character_artifact = { has_variable = dr_ritual_skull artifact_durability >= dr_cost_tier_1 }
-	}
-}
-dr_has_alchemy_2_trigger = {
-	OR = {
-		AND = {
-			 has_trait_with_flag = dr_demon_trait
-			OR = {
-				has_trait = dr_true_demon
-				any_sub_realm_county = { any_county_province = { has_building_or_higher = alchemy2 } }
-			}
-		}
-		any_character_artifact = { has_variable = dr_essence_vessel artifact_durability >= dr_cost_tier_2 }
-		any_character_artifact = { has_variable = dr_ritual_skull artifact_durability >= dr_cost_tier_2 }
-	}
-}
-dr_has_alchemy_3_trigger = {
-	OR = {
-		AND = {
-			 has_trait_with_flag = dr_demon_trait
-			OR = {
-				has_trait = dr_true_demon
-				any_sub_realm_county = { any_county_province = { has_building_or_higher = alchemy3 } }
-			}
-		}
-		dr_has_ritual_skull_reagent_trigger = yes
-	}
-}
 dr_has_brothel_1_trigger = {
 	OR = {
 		has_trait = dr_true_demon
-		any_sub_realm_county = { any_county_province = { has_building_or_higher = brothel1 } }
+		dr_realm_has_brothel_1_trigger = yes
 	}
 }
-dr_has_brothel_2_trigger = {
-	OR = {
-		has_trait = dr_true_demon
-		any_sub_realm_county = { any_county_province = { has_building_or_higher = brothel2 } }
-	}
-}
-dr_has_brothel_3_trigger = {
-	OR = {
-		has_trait = dr_true_demon
-		any_sub_realm_county = { any_county_province = { has_building_or_higher = brothel3 } }
-	}
-}
-
-have_devil_nicknames_trigger = {
-	OR = {
-		has_nickname = nickname_the_demon_queen
-		has_nickname = nickname_the_demon_king
-		has_nickname = nickname_the_devil_creation
-	}
-}
-
-
 dr_has_bad_habit_trait_trigger = {
 	OR = {
 		has_trait = drunkard
@@ -210,14 +115,6 @@ dr_orgy_sex_positive_trigger = {
 		rite = { rite_has_parameter = carn_prostitution_accepted }
 		AND = { is_female = yes rite = { rite_has_parameter = adultery_female_accepted } }
 		AND = { is_female = no rite = { rite_has_parameter = adultery_male_accepted } }
-	}
-}
-
-dr_orgy_nudity_context_trigger = {
-	OR = {
-		rite = { rite_has_parameter = naked_priests_active }
-		rite = { rite_has_tenet = tenet_natural_primitivism }
-		has_character_modifier = diplomacy_majesty_4090_no_raiment_modifier
 	}
 }
 
@@ -707,3 +604,193 @@ dr_has_custom_model_trigger = {
 	}
 }
 
+# Full demons cast everything free; lesser demons get tier 1 free.
+# Tier 2/3: a lesser demon at the XP milestone spends a little XP; otherwise the witch way (gold, goods, buildings).
+dr_is_lesser_demon_trigger = {
+	OR = { has_trait = dr_lesser_succubus has_trait = dr_lesser_demon }
+}
+dr_free_cast_health_1_trigger = {
+	OR = {
+		has_trait = dr_true_demon
+		has_trait = dr_demon
+		has_trait = dr_succubus
+		dr_is_lesser_demon_trigger = yes
+	}
+}
+dr_free_cast_health_2_trigger = {
+	OR = {
+		has_trait = dr_true_demon
+		has_trait = dr_demon
+		has_trait = dr_succubus
+	}
+}
+dr_xp_cast_health_2_trigger = {
+	custom_tooltip = {
+		text = dr_xp_health_2_tt
+		OR = {
+			has_trait_xp = { trait = dr_lesser_succubus track = power value >= 66 }
+			has_trait_xp = { trait = dr_lesser_demon value >= 66 }
+		}
+	}
+}
+dr_free_cast_health_3_trigger = {
+	OR = {
+		has_trait = dr_true_demon
+		has_trait = dr_demon
+		has_trait = dr_succubus
+	}
+}
+dr_xp_cast_health_3_trigger = {
+	custom_tooltip = {
+		text = dr_xp_health_3_tt
+		OR = {
+			has_trait_xp = { trait = dr_lesser_succubus track = power value >= 100 }
+			has_trait_xp = { trait = dr_lesser_demon value >= 100 }
+		}
+	}
+}
+dr_free_cast_gift_1_trigger = {
+	OR = {
+		has_trait = dr_true_demon
+		has_trait = dr_demon
+		has_trait = dr_succubus
+		dr_is_lesser_demon_trigger = yes
+	}
+}
+dr_free_cast_gift_2_trigger = {
+	OR = {
+		has_trait = dr_true_demon
+		has_trait = dr_demon
+		has_trait = dr_succubus
+	}
+}
+dr_xp_cast_gift_2_trigger = {
+	custom_tooltip = {
+		text = dr_xp_gift_2_tt
+		OR = {
+			has_trait_xp = { trait = dr_lesser_succubus track = corruption value >= 50 }
+			has_trait_xp = { trait = dr_lesser_demon value >= 50 }
+		}
+	}
+}
+dr_free_cast_gift_3_trigger = {
+	OR = {
+		has_trait = dr_true_demon
+		has_trait = dr_demon
+		has_trait = dr_succubus
+	}
+}
+dr_xp_cast_gift_3_trigger = {
+	custom_tooltip = {
+		text = dr_xp_gift_3_tt
+		OR = {
+			has_trait_xp = { trait = dr_lesser_succubus track = corruption value >= 100 }
+			has_trait_xp = { trait = dr_lesser_demon value >= 100 }
+		}
+	}
+}
+dr_free_cast_curse_1_trigger = {
+	OR = {
+		has_trait = dr_true_demon
+		has_trait = dr_demon
+		has_trait = dr_succubus
+		dr_is_lesser_demon_trigger = yes
+	}
+}
+dr_free_cast_curse_2_trigger = {
+	OR = {
+		has_trait = dr_true_demon
+		has_trait = dr_demon
+		has_trait = dr_succubus
+	}
+}
+dr_xp_cast_curse_2_trigger = {
+	custom_tooltip = {
+		text = dr_xp_curse_2_tt
+		OR = {
+			has_trait_xp = { trait = dr_lesser_succubus track = loyalty value >= 66 }
+			has_trait_xp = { trait = dr_lesser_demon value >= 66 }
+		}
+	}
+}
+dr_free_cast_curse_3_trigger = {
+	OR = {
+		has_trait = dr_true_demon
+		has_trait = dr_demon
+		has_trait = dr_succubus
+	}
+}
+dr_xp_cast_curse_3_trigger = {
+	custom_tooltip = {
+		text = dr_xp_curse_3_tt
+		OR = {
+			has_trait_xp = { trait = dr_lesser_succubus track = loyalty value >= 100 }
+			has_trait_xp = { trait = dr_lesser_demon value >= 100 }
+		}
+	}
+}
+dr_free_cast_makeup_1_trigger = {
+	OR = {
+		has_trait = dr_true_demon
+		has_trait = dr_demon
+		has_trait = dr_succubus
+		dr_is_lesser_demon_trigger = yes
+	}
+}
+dr_free_cast_makeup_2_trigger = {
+	OR = {
+		has_trait = dr_true_demon
+		has_trait = dr_demon
+		has_trait = dr_succubus
+	}
+}
+dr_xp_cast_makeup_2_trigger = {
+	custom_tooltip = {
+		text = dr_xp_makeup_2_tt
+		OR = {
+			has_trait_xp = { trait = dr_lesser_succubus track = daring value >= 50 }
+			has_trait_xp = { trait = dr_lesser_demon value >= 50 }
+		}
+	}
+}
+dr_alchemy_ticked_trigger = {
+	custom_tooltip = {
+		text = dr_alchemy_ticked_tt
+		scope:dr_alchemy ?= yes
+	}
+}
+
+# Camp building baggage_train_pleasure_tents ("Private Tents") counts as a brothel of level 1-3 (single-level building; domicile owner only).
+# Tribal traders_meet_N counts as brothels_N.
+# Mod buildings were removed; vanilla brothels/bathhouses stand in. Character scope, checks directly owned holdings only.
+# Edit the building lists here to retune. has_building_or_higher also matches higher levels of the same chain.
+dr_realm_has_brothel_1_trigger = {
+	custom_tooltip = {
+		text = dr_brothel_realm_tt
+		OR = {
+			any_directly_owned_province = { OR = { has_building_or_higher = brothels_1 has_building_or_higher = traders_meet_1 } }
+			domicile ?= { has_domicile_building = baggage_train_pleasure_tents }
+		}
+	}
+}
+dr_realm_has_brothel_2_trigger = {
+	custom_tooltip = {
+		text = dr_brothel_realm_2_tt
+		OR = {
+			any_directly_owned_province = { OR = { has_building_or_higher = brothels_2 has_building_or_higher = traders_meet_2 } }
+			domicile ?= { has_domicile_building = baggage_train_pleasure_tents }
+		}
+	}
+}
+dr_realm_has_brothel_3_trigger = {
+	OR = {
+		any_directly_owned_province = { OR = { has_building_or_higher = brothels_3 has_building_or_higher = traders_meet_3 } }
+		domicile ?= { has_domicile_building = baggage_train_pleasure_tents }
+	}
+}
+dr_realm_has_brothel_4_trigger = {
+	any_directly_owned_province = { OR = { has_building_or_higher = brothels_4 has_building_or_higher = traders_meet_4 } }
+}
+dr_realm_has_brothel_5_trigger = {
+	any_directly_owned_province = { OR = { has_building_or_higher = brothels_5 has_building_or_higher = traders_meet_5 } }
+}

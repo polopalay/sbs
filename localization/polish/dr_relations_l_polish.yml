@@ -1,5 +1,5 @@
 ﻿l_polish:
- puppet: "[dr_puppet|El]"
+ puppet: "[puppet|El]"
  relation_puppet: "marionetka"
  relation_puppet_possessive: "marionetki"
  relation_master: "pan"

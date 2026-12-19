@@ -52,4 +52,5 @@
   dr_pray_for_interaction.desc: "Молиться за [recipient.GetShortUIName] и просить Бога о благословении по уровню вашей набожности."
   dr_ask_for_blessing_interaction: "Просить благословения"
   dr_ask_for_blessing_interaction.desc: "Попросить [recipient.GetShortUIName] помолиться за вас. Благословение определяется автоматически по уровню набожности [recipient.GetHerHis]."
-
+ carn_msg_protected_tt: "Предохранение использовалось."
+ carn_msg_unprotected_tt: "Предохранение не использовалось."

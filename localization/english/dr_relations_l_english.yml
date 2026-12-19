@@ -1,5 +1,5 @@
 ﻿l_english:
- puppet: "[dr_puppet|El]"
+ puppet: "[puppet|El]"
  relation_puppet: "puppet"
  relation_puppet_possessive: "puppet's"
  relation_master: "master"

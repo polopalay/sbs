@@ -23,8 +23,7 @@
 	stack = 100
 	max_sub_regiments = 10
 	can_recruit = {
-		has_trait_with_flag = dr_demon_trait
-		dr_has_alchemy_1_trigger = yes
+		OR = { has_trait = dr_demon has_trait = dr_succubus has_trait = dr_lesser_demon has_trait = dr_lesser_succubus }
 	}
 
 	buy_cost = { gold = heavy_infantry_recruitment_cost }
@@ -65,8 +64,7 @@ dr_death_korps  = {
 	stack = 100
 	max_sub_regiments = 10
 	can_recruit = {
-		has_trait_with_flag = dr_demon_trait
-		dr_has_alchemy_2_trigger = yes
+		OR = { has_trait = dr_demon has_trait = dr_succubus has_trait = dr_lesser_demon has_trait = dr_lesser_succubus }
 	}
 
 	buy_cost = { gold = heavy_cavalry_recruitment_cost }
@@ -82,14 +80,13 @@ dr_zombie = {
 	icon = skirmishers
 	type = skirmishers
 	can_recruit = {
-		has_trait_with_flag = dr_demon_trait
-		dr_has_alchemy_3_trigger = yes
+		OR = { has_trait = dr_demon has_trait = dr_succubus has_trait = dr_lesser_demon has_trait = dr_lesser_succubus }
 	}
 
 	pursuit = 15
 	screen = 5
-	damage = 10
-	toughness = 10
+	damage = 15
+	toughness = 15
 
 	terrain_bonus = {
 		plains = { damage = 13 }
@@ -104,7 +101,7 @@ dr_zombie = {
 		pikemen = 1
 	}
 
-	stack = 200
+	stack = 100
 	buy_cost = { gold = 0 }
 	low_maintenance_cost = { gold = 0 }
 	high_maintenance_cost = { gold = 0 }
@@ -118,14 +115,13 @@ dr_skeleton = {
 	icon = skirmishers
 	type = skirmishers
 	can_recruit = {
-		has_trait_with_flag = dr_demon_trait
-		dr_has_alchemy_3_trigger = yes
+		OR = { has_trait = dr_demon has_trait = dr_succubus has_trait = dr_lesser_demon has_trait = dr_lesser_succubus }
 	}
 
 	pursuit = 25
 	screen = 0
 	damage = 25
-	toughness = 0
+	toughness = 5
 
 	terrain_bonus = {
 		plains = { damage = -13 }
@@ -140,7 +136,7 @@ dr_skeleton = {
 		pikemen = 1
 	}
 
-	stack = 200
+	stack = 100
 	buy_cost = { gold = 0 }
 	low_maintenance_cost = { gold = 0 }
 	high_maintenance_cost = { gold = 0 }

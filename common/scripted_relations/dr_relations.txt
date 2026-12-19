@@ -8,3 +8,14 @@ master = {
 	corresponding = puppet
 	opinion = -25
 }
+
+slave = {
+  	corresponding = slave_owner
+	special_guest = yes
+  	opinion = 200
+}
+
+slave_owner = {
+  	corresponding = slave
+  	opinion = -10
+}

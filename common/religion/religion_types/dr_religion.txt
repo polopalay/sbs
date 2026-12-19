@@ -42,6 +42,12 @@
 	#Allow pilgrimages
 	doctrine = doctrine_pilgrimage_encouraged
 
+	#Food and drink
+	doctrine = doctrine_alcohol_permitted
+
+	#Usury (faiths override)
+	doctrine = doctrine_usury_outsiders_only
+
 	#Funeral tradition
 	doctrine = doctrine_funeral_mummification
 	

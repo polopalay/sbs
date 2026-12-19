@@ -2,7 +2,9 @@
 	effect = {
 		# inheritance of slaves
 		if = {
-			limit = { exists = primary_heir }
+			limit = { primary_heir ?= { is_alive = yes } scope:target = { is_alive = yes } }
+			# Drop the dead owner first, otherwise the slave keeps two owners.
+			remove_relation_slave = scope:target
 			primary_heir = {
 				if = {
 					limit = { NOT = { has_relation_slave = scope:target } }
@@ -16,8 +18,8 @@
 				}
 				if = {
 					limit = {
-						is_ruler = yes
-						NOT = { scope:target = { is_courtier_of = prev } }
+						is_ruler = yes NOT = { highest_held_title_tier = tier_barony }
+						scope:target = { NOT = { court_owner ?= prev } }
 					}
 					add_courtier = scope:target
 				}
@@ -93,6 +95,7 @@ carn_on_slave_enslaved = {
 }
 
 carn_on_slave_freed = {
+	trigger = { exists = scope:former_owner }
 	effect = {
 		create_character_memory = {
 			type = carnx_freed_memory

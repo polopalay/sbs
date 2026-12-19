@@ -11,16 +11,15 @@ The demonic religion includes five faiths: Nature, Pleasure, Violence, Greedy, a
 ## Features
 
 * **Demonic transformation and progression:** Become a Lesser Demon or Lesser Succubus through dealings with True Demons, develop trait experience, and unlock ascension and supernatural abilities.
-* **Ritual magic:** Use Devil's Gift and Devil's Curse schemes, with three ritual tiers, preparation, skill checks, and magical costs. Collect Herbal Vessels, Essence Vessels, and Ritual Skulls to support your magic.
-* **Herbal Expeditions:** Search the countryside for reagents through discoveries and dangerous encounters, including hidden remains and a rare golden skull deep inside a cave.
-* **Private Orgies:** Host gatherings with different sizes, venues, and guest lists, with relationship events and opportunities for magic users to harvest Essence.
+* **Ritual magic:** Use Devil's Gift and Devil's Curse schemes, with three ritual tiers, preparation, skill checks, and magical costs. 
+* **Private Orgies:** Host gatherings with different sizes, venues, and guest lists, with relationship events.
 * **Devil's Puppets:** Bind characters through demonic deals and direct them using the game's puppet actions, when the required DLC is available.
 * **Saints and blessings:** Holy characters can heal, cleanse harmful traits, grant blessings, and oppose demonic influence.
 * **Slavery and prostitution:** Expanded slave interactions, prostitution mechanics, and a slave market with randomized offerings.
-* **Infernal infrastructure:** Brothels, alchemical buildings, demonic armies, Absorption, and appearance-changing powers support demonic play.
+* **Infernal infrastructure:** Demonic armies, Absorption, and appearance-changing powers support demonic play.
 
 ## Magic and Immortality
 
-Witches can gain access to magic through reagents and alchemical infrastructure. Demonic characters also use trait progression to support their powers, while True Demons can cast without the normal magical infrastructure or costs.
+Witches (non-demons) cast from the market they stand in: it needs a surplus of the matching goods (medicaments, incense, books, herbs, chemicals) and costs gold (5x the spell's base cost). Demons need no building; lesser demons spend trait XP. Demonic characters also use trait progression to support their powers, while True Demons can cast without the normal magical infrastructure or costs.
 
 Lesser forms develop through trait experience. Ascended Demons, Succubi, and True Demons have immortal traits.

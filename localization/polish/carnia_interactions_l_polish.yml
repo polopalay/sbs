@@ -52,3 +52,5 @@
  dr_pray_for_interaction.desc: "Módl się za [recipient.GetShortUIName] i proś Boga o błogosławieństwo zgodne z poziomem oddania."
  dr_ask_for_blessing_interaction: "Poproś o błogosławieństwo"
  dr_ask_for_blessing_interaction.desc: "Poproś [recipient.GetShortUIName], by pomodlił się za ciebie. Błogosławieństwo zależy automatycznie od poziomu oddania [recipient.GetHerHis]."
+ carn_msg_protected_tt: "Użyto zabezpieczenia."
+ carn_msg_unprotected_tt: "Nie użyto zabezpieczenia."

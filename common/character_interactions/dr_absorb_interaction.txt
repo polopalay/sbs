@@ -176,28 +176,13 @@
 						track = corruption
 						value = 2
 					}
+					# Brothel bonus: base 2 xp x highest brothels level (x1..x5)
 					if = {
-						limit = {
-							is_valid_construction_brothel_trigger = yes
-						}
+						limit = { dr_realm_brothel_level_value > 0 }
 						add_trait_xp = {
 							trait = dr_lesser_succubus
 							track = corruption
-							value = 2
-						}
-					}
-					if = {
-						limit = {
-							any_sub_realm_county = {
-								any_county_province = {
-									has_building_or_higher = brothel3
-								}
-							}
-						}
-						add_trait_xp = {
-							trait = dr_lesser_succubus
-							track = corruption
-							value = 5
+							value = { value = dr_realm_brothel_level_value multiply = 2 }
 						}
 					}
 				}
@@ -212,28 +197,13 @@
 						track = loyalty
 						value = 2
 					}
+					# Brothel bonus: base 2 xp x highest brothels level (x1..x5)
 					if = {
-						limit = {
-							is_valid_construction_brothel_trigger = yes
-						}
+						limit = { dr_realm_brothel_level_value > 0 }
 						add_trait_xp = {
 							trait = dr_lesser_succubus
 							track = loyalty
-							value = 2
-						}
-					}
-					if = {
-						limit = {
-							any_sub_realm_county = {
-								any_county_province = {
-									has_building_or_higher = brothel3
-								}
-							}
-						}
-						add_trait_xp = {
-							trait = dr_lesser_succubus
-							track = loyalty
-							value = 5
+							value = { value = dr_realm_brothel_level_value multiply = 2 }
 						}
 					}
 				}
@@ -248,28 +218,13 @@
 						track = power
 						value = 10
 					}
+					# Brothel bonus: base xp x highest brothels level (x1..x5)
 					if = {
-						limit = {
-							is_valid_construction_brothel_trigger = yes
-						}
+						limit = { dr_realm_brothel_level_value > 0 }
 						add_trait_xp = {
 							trait = dr_lesser_succubus
 							track = power
-							value = 10
-						}
-					}
-					if = {
-						limit = {
-							any_sub_realm_county = {
-								any_county_province = {
-									has_building_or_higher = brothel3
-								}
-							}
-						}
-						add_trait_xp = {
-							trait = dr_lesser_succubus
-							track = power
-							value = 20
+							value = { value = dr_realm_brothel_level_value multiply = 10 }
 						}
 					}
 				}
@@ -284,28 +239,13 @@
 						track = daring
 						value = 10
 					}
+					# Brothel bonus: base xp x highest brothels level (x1..x5)
 					if = {
-						limit = {
-							is_valid_construction_brothel_trigger = yes
-						}
+						limit = { dr_realm_brothel_level_value > 0 }
 						add_trait_xp = {
 							trait = dr_lesser_succubus
 							track = daring
-							value = 10
-						}
-					}
-					if = {
-						limit = {
-							any_sub_realm_county = {
-								any_county_province = {
-									has_building_or_higher = brothel3
-								}
-							}
-						}
-						add_trait_xp = {
-							trait = dr_lesser_succubus
-							track = daring
-							value = 20
+							value = { value = dr_realm_brothel_level_value multiply = 10 }
 						}
 					}
 				}
@@ -322,7 +262,7 @@
 					}
 					add_trait_xp = {
 						trait = dr_lesser_demon
-						value = 25
+						value = 1
 					}
 				}
 				if = {
@@ -333,7 +273,7 @@
 					}
 					add_trait_xp = {
 						trait = dr_lesser_demon
-						value = 25
+						value = 1
 					}
 				}
 				if = {
@@ -344,7 +284,7 @@
 					}
 					add_trait_xp = {
 						trait = dr_lesser_demon
-						value = 50
+						value = 2
 					}
 				}
 			}

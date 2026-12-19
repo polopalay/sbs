@@ -654,7 +654,7 @@ deal_with_the_devil_healing = {
 					$COMFORT_EATER$ = yes
 					$INAPPETETIC$ = yes
 				}
-				scope:devil = { dr_has_brothel_2_trigger = no }
+				scope:devil = { NOR = { has_trait = dr_true_demon dr_realm_has_brothel_1_trigger = yes } }
 				NOT = { has_trait = rakish }
 			}
 			add_trait = rakish
@@ -876,13 +876,10 @@ dr_replace_one_sin_effect = {
 dr_blessing_positive_modifier_effect = {
 	random_list = {
 		10 = { add_character_modifier = { modifier = divine_guidance_modifier years = 5 } }
-		10 = { add_character_modifier = { modifier = good_omen_modifier years = 5 } }
-		10 = { add_character_modifier = { modifier = strong_willed_modifier years = 5 } }
-		10 = { add_character_modifier = { modifier = confident_diplomat years = 5 } }
-		10 = { add_character_modifier = { modifier = confident_strategist years = 5 } }
-		10 = { add_character_modifier = { modifier = confident_organizer years = 5 } }
-		10 = { add_character_modifier = { modifier = confident_schemer years = 5 } }
-		10 = { add_character_modifier = { modifier = confident_scholar years = 5 } }
+		10 = { add_character_modifier = { modifier = divine_happenstance_modifier years = 5 } }
+		10 = { add_character_modifier = { modifier = pam_blessed_passing_modifier years = 5 } }
+		10 = { add_character_modifier = { modifier = pilgrimage_touched_divine_modifier years = 5 } }
+		10 = { add_character_modifier = { modifier = divine_springs_modifier years = 5 } }
 	}
 }
 
@@ -1061,234 +1058,102 @@ dr_ritual_easy_effect = {
 }
 
 dr_ritual_medium_effect = {
-	set_variable = dr_ritual_medium
 	add_scheme_modifier = { type = dr_ritual_medium_modifier }
 }
 
 dr_ritual_hard_effect = {
-	set_variable = dr_ritual_hard
 	add_scheme_modifier = { type = dr_ritual_hard_modifier }
 }
 
 # Store selected Curse.
 dr_store_curse_effect = {
+	# Every selected spell is stored; the hardest one sets the difficulty.
+	if = { limit = { scope:player ?= yes } set_variable = player }
+	if = { limit = { scope:intrigue_starved_and_deprived_modifier ?= yes } set_variable = intrigue_starved_and_deprived_modifier }
+	if = { limit = { scope:plagued_by_nightmares_modifier ?= yes } set_variable = plagued_by_nightmares_modifier }
+	if = { limit = { scope:county_corruption_bandits_rampant_modifier ?= yes } set_variable = county_corruption_bandits_rampant_modifier }
+	if = { limit = { scope:county_corruption_thieves_guild_modifier ?= yes } set_variable = county_corruption_thieves_guild_modifier }
+	if = { limit = { scope:county_corruption_roaming_bandits_modifier ?= yes } set_variable = county_corruption_roaming_bandits_modifier }
+	if = { limit = { scope:smallpox ?= yes } set_variable = smallpox }
+	if = { limit = { scope:typhus ?= yes } set_variable = typhus }
+	if = { limit = { scope:consumption ?= yes } set_variable = consumption }
+	if = { limit = { scope:bubonic_plague ?= yes } set_variable = bubonic_plague }
+	if = { limit = { scope:measles ?= yes } set_variable = measles }
+	if = { limit = { scope:dysentery ?= yes } set_variable = dysentery }
+	if = { limit = { scope:ergotism ?= yes } set_variable = ergotism }
+	if = { limit = { scope:party_baron_murdered_the_joy_of_life_modifier ?= yes } set_variable = party_baron_murdered_the_joy_of_life_modifier }
+	if = { limit = { scope:totally_lost_modifier ?= yes } set_variable = totally_lost_modifier }
+	if = { limit = { scope:bad_omen_modifier ?= yes } set_variable = bad_omen_modifier }
+	if = { limit = { scope:lost_in_lust_modifier ?= yes } set_variable = lost_in_lust_modifier }
+	if = { limit = { scope:dr_seal ?= yes } set_variable = dr_seal }
+	if = { limit = { scope:dr_debuff ?= yes } set_variable = dr_debuff }
+	if = { limit = { scope:stanky_modifier ?= yes } set_variable = stanky_modifier }
+	if = { limit = { scope:confused_modifier ?= yes } set_variable = confused_modifier }
+	if = { limit = { scope:stress_smelling_of_sweat ?= yes } set_variable = stress_smelling_of_sweat }
 	if = {
-		limit = { scope:player ?= yes }
-		set_variable = player
+		limit = { OR = { scope:player ?= yes scope:intrigue_starved_and_deprived_modifier ?= yes scope:plagued_by_nightmares_modifier ?= yes scope:county_corruption_bandits_rampant_modifier ?= yes scope:county_corruption_thieves_guild_modifier ?= yes scope:county_corruption_roaming_bandits_modifier ?= yes scope:smallpox ?= yes scope:typhus ?= yes scope:consumption ?= yes scope:bubonic_plague ?= yes scope:measles ?= yes scope:dysentery ?= yes scope:ergotism ?= yes } }
 		dr_ritual_hard_effect = yes
 	}
 	else_if = {
-		limit = { scope:intrigue_starved_and_deprived_modifier ?= yes }
-		set_variable = intrigue_starved_and_deprived_modifier
-		dr_ritual_hard_effect = yes
-	}
-	else_if = {
-		limit = { scope:plagued_by_nightmares_modifier ?= yes }
-		set_variable = plagued_by_nightmares_modifier
-		dr_ritual_hard_effect = yes
-	}
-	else_if = {
-		limit = { scope:county_corruption_bandits_rampant_modifier ?= yes }
-		set_variable = county_corruption_bandits_rampant_modifier
-		dr_ritual_hard_effect = yes
-	}
-	else_if = {
-		limit = { scope:county_corruption_thieves_guild_modifier ?= yes }
-		set_variable = county_corruption_thieves_guild_modifier
-		dr_ritual_hard_effect = yes
-	}
-	else_if = {
-		limit = { scope:county_corruption_roaming_bandits_modifier ?= yes }
-		set_variable = county_corruption_roaming_bandits_modifier
-		dr_ritual_hard_effect = yes
-	}
-	else_if = {
-		limit = { scope:smallpox ?= yes }
-		set_variable = smallpox
-		dr_ritual_hard_effect = yes
-	}
-	else_if = {
-		limit = { scope:typhus ?= yes }
-		set_variable = typhus
-		dr_ritual_hard_effect = yes
-	}
-	else_if = {
-		limit = { scope:consumption ?= yes }
-		set_variable = consumption
-		dr_ritual_hard_effect = yes
-	}
-	else_if = {
-		limit = { scope:bubonic_plague ?= yes }
-		set_variable = bubonic_plague
-		dr_ritual_hard_effect = yes
-	}
-	else_if = {
-		limit = { scope:measles ?= yes }
-		set_variable = measles
-		dr_ritual_hard_effect = yes
-	}
-	else_if = {
-		limit = { scope:dysentery ?= yes }
-		set_variable = dysentery
-		dr_ritual_hard_effect = yes
-	}
-	else_if = {
-		limit = { scope:ergotism ?= yes }
-		set_variable = ergotism
-		dr_ritual_hard_effect = yes
-	}
-	else_if = {
-		limit = { scope:party_baron_murdered_the_joy_of_life_modifier ?= yes }
-		set_variable = party_baron_murdered_the_joy_of_life_modifier
+		limit = { OR = { scope:party_baron_murdered_the_joy_of_life_modifier ?= yes scope:totally_lost_modifier ?= yes scope:bad_omen_modifier ?= yes scope:lost_in_lust_modifier ?= yes } }
 		dr_ritual_medium_effect = yes
 	}
-	else_if = {
-		limit = { scope:totally_lost_modifier ?= yes }
-		set_variable = totally_lost_modifier
-		dr_ritual_medium_effect = yes
-	}
-	else_if = {
-		limit = { scope:bad_omen_modifier ?= yes }
-		set_variable = bad_omen_modifier
-		dr_ritual_medium_effect = yes
-	}
-	else_if = {
-		limit = { scope:lost_in_lust_modifier ?= yes }
-		set_variable = lost_in_lust_modifier
-		dr_ritual_medium_effect = yes
-	}
-	else_if = {
-		limit = { scope:dr_seal ?= yes }
-		set_variable = dr_seal
-		dr_ritual_easy_effect = yes
-	}
-	else_if = {
-		limit = { scope:dr_debuff ?= yes }
-		set_variable = dr_debuff
-		dr_ritual_easy_effect = yes
-	}
-	else_if = {
-		limit = { scope:stanky_modifier ?= yes }
-		set_variable = stanky_modifier
-		dr_ritual_easy_effect = yes
-	}
-	else_if = {
-		limit = { scope:confused_modifier ?= yes }
-		set_variable = confused_modifier
-		dr_ritual_easy_effect = yes
-	}
-	else = {
-		set_variable = stress_smelling_of_sweat
-		dr_ritual_easy_effect = yes
-	}
+	else = { dr_ritual_easy_effect = yes }
+	# Each extra spell in the same ritual lowers the success chance.
+	if = { limit = { dr_curse_option_count_value >= 10 } add_scheme_modifier = { type = dr_ritual_extra_9_modifier } }
+	else_if = { limit = { dr_curse_option_count_value >= 9 } add_scheme_modifier = { type = dr_ritual_extra_8_modifier } }
+	else_if = { limit = { dr_curse_option_count_value >= 8 } add_scheme_modifier = { type = dr_ritual_extra_7_modifier } }
+	else_if = { limit = { dr_curse_option_count_value >= 7 } add_scheme_modifier = { type = dr_ritual_extra_6_modifier } }
+	else_if = { limit = { dr_curse_option_count_value >= 6 } add_scheme_modifier = { type = dr_ritual_extra_5_modifier } }
+	else_if = { limit = { dr_curse_option_count_value >= 5 } add_scheme_modifier = { type = dr_ritual_extra_4_modifier } }
+	else_if = { limit = { dr_curse_option_count_value >= 4 } add_scheme_modifier = { type = dr_ritual_extra_3_modifier } }
+	else_if = { limit = { dr_curse_option_count_value >= 3 } add_scheme_modifier = { type = dr_ritual_extra_2_modifier } }
+	else_if = { limit = { dr_curse_option_count_value >= 2 } add_scheme_modifier = { type = dr_ritual_extra_1_modifier } }
 }
 
 # Store selected Devil's Gift.
 dr_store_gift_effect = {
+	# Every selected spell is stored; the hardest one sets the difficulty.
+	if = { limit = { scope:game_concept_ruler ?= yes } set_variable = game_concept_ruler }
+	if = { limit = { scope:intellect_good ?= yes } set_variable = intellect_good }
+	if = { limit = { scope:education_learning ?= yes } set_variable = education_learning }
+	if = { limit = { scope:education_martial ?= yes } set_variable = education_martial }
+	if = { limit = { scope:education_intrigue ?= yes } set_variable = education_intrigue }
+	if = { limit = { scope:education_diplomacy ?= yes } set_variable = education_diplomacy }
+	if = { limit = { scope:education_stewardship ?= yes } set_variable = education_stewardship }
+	if = { limit = { scope:learned_in_demonology ?= yes } set_variable = learned_in_demonology }
+	if = { limit = { scope:possessed_prophetic_visions ?= yes } set_variable = possessed_prophetic_visions }
+	if = { limit = { scope:convert_diplomacy_perk ?= yes } set_variable = convert_diplomacy_perk }
+	if = { limit = { scope:convert_martial_perk ?= yes } set_variable = convert_martial_perk }
+	if = { limit = { scope:convert_stewardship_perk ?= yes } set_variable = convert_stewardship_perk }
+	if = { limit = { scope:convert_intrigue_perk ?= yes } set_variable = convert_intrigue_perk }
+	if = { limit = { scope:convert_learning_perk ?= yes } set_variable = convert_learning_perk }
+	if = { limit = { scope:reset_perks ?= yes } set_variable = reset_perks }
+	if = { limit = { scope:deviant ?= yes } set_variable = deviant }
+	if = { limit = { scope:witch ?= yes } set_variable = witch }
+	if = { limit = { scope:dr_seal ?= yes } set_variable = dr_seal }
+	if = { limit = { scope:possessed_by_lust_demon_modifier ?= yes } set_variable = possessed_by_lust_demon_modifier }
+	if = { limit = { scope:legend_bloodthirsty_warrior ?= yes } set_variable = legend_bloodthirsty_warrior }
+	if = { limit = { scope:dr_buff ?= yes } set_variable = dr_buff }
 	if = {
-		limit = { scope:game_concept_ruler ?= yes }
-		set_variable = game_concept_ruler
+		limit = { OR = { scope:game_concept_ruler ?= yes scope:intellect_good ?= yes scope:education_learning ?= yes scope:education_martial ?= yes scope:education_intrigue ?= yes scope:education_diplomacy ?= yes scope:education_stewardship ?= yes } }
 		dr_ritual_hard_effect = yes
 	}
 	else_if = {
-		limit = { scope:intellect_good ?= yes }
-		set_variable = intellect_good
-		dr_ritual_hard_effect = yes
-	}
-	else_if = {
-		limit = { scope:education_learning ?= yes }
-		set_variable = education_learning
-		dr_ritual_hard_effect = yes
-	}
-	else_if = {
-		limit = { scope:education_martial ?= yes }
-		set_variable = education_martial
-		dr_ritual_hard_effect = yes
-	}
-	else_if = {
-		limit = { scope:education_intrigue ?= yes }
-		set_variable = education_intrigue
-		dr_ritual_hard_effect = yes
-	}
-	else_if = {
-		limit = { scope:education_diplomacy ?= yes }
-		set_variable = education_diplomacy
-		dr_ritual_hard_effect = yes
-	}
-	else_if = {
-		limit = { scope:education_stewardship ?= yes }
-		set_variable = education_stewardship
-		dr_ritual_hard_effect = yes
-	}
-	else_if = {
-		limit = { scope:learned_in_demonology ?= yes }
-		set_variable = learned_in_demonology
+		limit = { OR = { scope:learned_in_demonology ?= yes scope:possessed_prophetic_visions ?= yes scope:convert_diplomacy_perk ?= yes scope:convert_martial_perk ?= yes scope:convert_stewardship_perk ?= yes scope:convert_intrigue_perk ?= yes scope:convert_learning_perk ?= yes scope:reset_perks ?= yes } }
 		dr_ritual_medium_effect = yes
 	}
-	else_if = {
-		limit = { scope:possessed_prophetic_visions ?= yes }
-		set_variable = possessed_prophetic_visions
-		dr_ritual_medium_effect = yes
-	}
-	else_if = {
-		limit = { scope:convert_diplomacy_perk ?= yes }
-		set_variable = convert_diplomacy_perk
-		dr_ritual_medium_effect = yes
-	}
-	else_if = {
-		limit = { scope:convert_martial_perk ?= yes }
-		set_variable = convert_martial_perk
-		dr_ritual_medium_effect = yes
-	}
-	else_if = {
-		limit = { scope:convert_stewardship_perk ?= yes }
-		set_variable = convert_stewardship_perk
-		dr_ritual_medium_effect = yes
-	}
-	else_if = {
-		limit = { scope:convert_intrigue_perk ?= yes }
-		set_variable = convert_intrigue_perk
-		dr_ritual_medium_effect = yes
-	}
-	else_if = {
-		limit = { scope:convert_learning_perk ?= yes }
-		set_variable = convert_learning_perk
-		dr_ritual_medium_effect = yes
-	}
-	else_if = {
-		limit = { scope:reset_perks ?= yes }
-		set_variable = reset_perks
-		dr_ritual_medium_effect = yes
-	}
-	else_if = {
-		limit = { scope:deviant ?= yes }
-		set_variable = deviant
-		dr_ritual_easy_effect = yes
-	}
-	else_if = {
-		limit = { scope:witch ?= yes }
-		set_variable = witch
-		dr_ritual_easy_effect = yes
-	}
-	else_if = {
-		limit = { scope:dr_seal ?= yes }
-		set_variable = dr_seal
-		dr_ritual_easy_effect = yes
-	}
-	else_if = {
-		limit = { scope:possessed_by_lust_demon_modifier ?= yes }
-		set_variable = possessed_by_lust_demon_modifier
-		dr_ritual_easy_effect = yes
-	}
-	else_if = {
-		limit = { scope:legend_bloodthirsty_warrior ?= yes }
-		set_variable = legend_bloodthirsty_warrior
-		dr_ritual_easy_effect = yes
-	}
-	else = {
-		set_variable = dr_buff
-		dr_ritual_easy_effect = yes
-	}
+	else = { dr_ritual_easy_effect = yes }
+	# Each extra spell in the same ritual lowers the success chance.
+	if = { limit = { dr_gift_option_count_value >= 10 } add_scheme_modifier = { type = dr_ritual_extra_9_modifier } }
+	else_if = { limit = { dr_gift_option_count_value >= 9 } add_scheme_modifier = { type = dr_ritual_extra_8_modifier } }
+	else_if = { limit = { dr_gift_option_count_value >= 8 } add_scheme_modifier = { type = dr_ritual_extra_7_modifier } }
+	else_if = { limit = { dr_gift_option_count_value >= 7 } add_scheme_modifier = { type = dr_ritual_extra_6_modifier } }
+	else_if = { limit = { dr_gift_option_count_value >= 6 } add_scheme_modifier = { type = dr_ritual_extra_5_modifier } }
+	else_if = { limit = { dr_gift_option_count_value >= 5 } add_scheme_modifier = { type = dr_ritual_extra_4_modifier } }
+	else_if = { limit = { dr_gift_option_count_value >= 4 } add_scheme_modifier = { type = dr_ritual_extra_3_modifier } }
+	else_if = { limit = { dr_gift_option_count_value >= 3 } add_scheme_modifier = { type = dr_ritual_extra_2_modifier } }
+	else_if = { limit = { dr_gift_option_count_value >= 2 } add_scheme_modifier = { type = dr_ritual_extra_1_modifier } }
 }
 
 # Apply selected Curse.
@@ -1298,54 +1163,50 @@ dr_curse_effect = {
 			limit = { scope:scheme = { has_variable = dr_seal } }
 			add_character_modifier = dr_seal
 		}
-		else_if = {
-			limit = { scope:scheme = { has_variable = player } }
-			dr_steal_body = { VICTIM = scope:target STEALER = scope:owner }
-		}
-		else_if = {
+		if = {
 			limit = { scope:scheme = { has_variable = dr_debuff } }
 			add_character_modifier = { modifier = dr_debuff years = 10 }
 		}
-		else_if = {
+		if = {
 			limit = { scope:scheme = { has_variable = stanky_modifier } }
 			add_character_modifier = { modifier = stanky_modifier years = 5 }
 		}
-		else_if = {
+		if = {
 			limit = { scope:scheme = { has_variable = party_baron_murdered_the_joy_of_life_modifier } }
 			add_character_modifier = { modifier = party_baron_murdered_the_joy_of_life_modifier years = 5 }
 		}
-		else_if = {
+		if = {
 			limit = { scope:scheme = { has_variable = bad_omen_modifier } }
 			add_character_modifier = { modifier = bad_omen_modifier years = 5 }
 		}
-		else_if = {
+		if = {
 			limit = { scope:scheme = { has_variable = totally_lost_modifier } }
 			add_character_modifier = { modifier = totally_lost_modifier years = 5 }
 		}
-		else_if = {
+		if = {
 			limit = { scope:scheme = { has_variable = confused_modifier } }
 			add_character_modifier = { modifier = confused_modifier years = 5 }
 		}
-		else_if = {
+		if = {
 			limit = { scope:scheme = { has_variable = intrigue_starved_and_deprived_modifier } }
 			add_character_modifier = { modifier = intrigue_starved_and_deprived_modifier years = 5 }
 		}
-		else_if = {
+		if = {
 			limit = { scope:scheme = { has_variable = lost_in_lust_modifier } }
 			add_character_modifier = { modifier = lost_in_lust_modifier years = 5 }
 		}
-		else_if = {
+		if = {
 			limit = { scope:scheme = { has_variable = stress_smelling_of_sweat } }
 			add_character_modifier = { modifier = stress_smelling_of_sweat years = 5 }
 		}
-		else_if = {
+		if = {
 			limit = { scope:scheme = { has_variable = plagued_by_nightmares_modifier } }
 			random_directly_owned_province = {
 				limit = { NOT = { has_province_modifier = plagued_by_nightmares_modifier } }
 				add_province_modifier = { modifier = plagued_by_nightmares_modifier years = 10 }
 			}
 		}
-		else_if = {
+		if = {
 			limit = { scope:scheme = { has_variable = county_corruption_bandits_rampant_modifier } }
 			random_held_county = {
 				limit = {
@@ -1358,7 +1219,7 @@ dr_curse_effect = {
 				add_county_modifier = { modifier = county_corruption_bandits_rampant_modifier years = 10 }
 			}
 		}
-		else_if = {
+		if = {
 			limit = { scope:scheme = { has_variable = county_corruption_thieves_guild_modifier } }
 			random_held_county = {
 				limit = {
@@ -1371,7 +1232,7 @@ dr_curse_effect = {
 				add_county_modifier = { modifier = county_corruption_thieves_guild_modifier years = 10 }
 			}
 		}
-		else_if = {
+		if = {
 			limit = { scope:scheme = { has_variable = county_corruption_roaming_bandits_modifier } }
 			random_held_county = {
 				limit = {
@@ -1384,33 +1245,38 @@ dr_curse_effect = {
 				add_county_modifier = { modifier = county_corruption_roaming_bandits_modifier years = 10 }
 			}
 		}
-		else_if = {
+		if = {
 			limit = { scope:scheme = { has_variable = smallpox } }
 			capital_province = { create_epidemic_outbreak = { type = smallpox intensity = minor } }
 		}
-		else_if = {
+		if = {
 			limit = { scope:scheme = { has_variable = typhus } }
 			capital_province = { create_epidemic_outbreak = { type = typhus intensity = minor } }
 		}
-		else_if = {
+		if = {
 			limit = { scope:scheme = { has_variable = consumption } }
 			capital_province = { create_epidemic_outbreak = { type = consumption intensity = minor } }
 		}
-		else_if = {
+		if = {
 			limit = { scope:scheme = { has_variable = bubonic_plague } }
 			capital_province = { create_epidemic_outbreak = { type = bubonic_plague intensity = minor } }
 		}
-		else_if = {
+		if = {
 			limit = { scope:scheme = { has_variable = measles } }
 			capital_province = { create_epidemic_outbreak = { type = measles intensity = minor } }
 		}
-		else_if = {
+		if = {
 			limit = { scope:scheme = { has_variable = dysentery } }
 			capital_province = { create_epidemic_outbreak = { type = dysentery intensity = minor } }
 		}
-		else_if = {
+		if = {
 			limit = { scope:scheme = { has_variable = ergotism } }
 			capital_province = { create_epidemic_outbreak = { type = ergotism intensity = minor } }
+		}
+		# Body swap goes last so the other curses still hit the original target.
+		if = {
+			limit = { scope:scheme = { has_variable = player } }
+			dr_steal_body = { VICTIM = scope:target STEALER = scope:owner }
 		}
 	}
 }
@@ -1423,7 +1289,7 @@ dr_gift_effect = {
 			# Run from a character-rooted event: the vanilla effect compares root to characters, and root here is the scheme.
 			trigger_event = dr_magic.0001
 		}
-		else_if = {
+		if = {
 			limit = { scope:scheme = { has_variable = dr_buff } }
 			random_list = {
 				5 = {
@@ -1431,18 +1297,18 @@ dr_gift_effect = {
 				}
 				10 = {
 					modifier = {
-						scope:owner = { dr_has_alchemy_1_trigger = yes }
+						scope:owner = { has_trait_with_flag = dr_demon_trait }
 						add = 20
 					}
 					add_character_modifier = { modifier = dr_buff years = 100 }
 				}
 			}
 		}
-		else_if = {
+		if = {
 			limit = { scope:scheme = { has_variable = dr_seal } }
 			remove_character_modifier = dr_seal
 		}
-		else_if = {
+		if = {
 			limit = { scope:scheme = { has_variable = deviant } }
 			if = {
 				limit = { trait_is_shunned_or_criminal_in_faith_or_liege_trigger = { TRAIT = trait:deviant } }
@@ -1450,7 +1316,7 @@ dr_gift_effect = {
 			}
 			else = { add_trait = deviant }
 		}
-		else_if = {
+		if = {
 			limit = { scope:scheme = { has_variable = witch } }
 			if = {
 				limit = { trait_is_shunned_or_criminal_in_faith_or_liege_trigger = { TRAIT = trait:witch } }
@@ -1458,23 +1324,23 @@ dr_gift_effect = {
 			}
 			else = { add_trait = witch }
 		}
-		else_if = {
+		if = {
 			limit = { scope:scheme = { has_variable = possessed_by_lust_demon_modifier } }
 			add_character_modifier = { modifier = possessed_by_lust_demon_modifier years = 10 }
 		}
-		else_if = {
+		if = {
 			limit = { scope:scheme = { has_variable = legend_bloodthirsty_warrior } }
 			add_character_modifier = { modifier = legend_bloodthirsty_warrior years = 10 }
 		}
-		else_if = {
+		if = {
 			limit = { scope:scheme = { has_variable = possessed_prophetic_visions } }
 			add_character_modifier = { modifier = possessed_prophetic_visions years = 10 }
 		}
-		else_if = {
+		if = {
 			limit = { scope:scheme = { has_variable = learned_in_demonology } }
 			add_character_modifier = { modifier = learned_in_demonology years = 10 }
 		}
-		else_if = {
+		if = {
 			limit = { scope:scheme = { has_variable = intellect_good } }
 			if = {
 				limit = { has_trait_rank = { trait = intellect_good rank < 3 } }
@@ -1482,54 +1348,54 @@ dr_gift_effect = {
 			}
 			else = { set_trait_rank = { trait = intellect_good rank = 0 } }
 		}
-		else_if = {
+		if = {
 			limit = { scope:scheme = { has_variable = convert_diplomacy_perk } }
 			add_diplomacy_lifestyle_perk_points = -1
 			add_diplomacy_skill = 1
 		}
-		else_if = {
+		if = {
 			limit = { scope:scheme = { has_variable = convert_martial_perk } }
 			add_martial_lifestyle_perk_points = -1
 			add_martial_skill = 1
 		}
-		else_if = {
+		if = {
 			limit = { scope:scheme = { has_variable = convert_stewardship_perk } }
 			add_stewardship_lifestyle_perk_points = -1
 			add_stewardship_skill = 1
 		}
-		else_if = {
+		if = {
 			limit = { scope:scheme = { has_variable = convert_intrigue_perk } }
 			add_intrigue_lifestyle_perk_points = -1
 			add_intrigue_skill = 1
 		}
-		else_if = {
+		if = {
 			limit = { scope:scheme = { has_variable = convert_learning_perk } }
 			add_learning_lifestyle_perk_points = -1
 			add_learning_skill = 1
 		}
-		else_if = {
+		if = {
 			limit = { scope:scheme = { has_variable = reset_perks } }
 			refund_all_perks = yes
 			remove_all_landless_inspector_modifiers = yes
 			remove_all_perk_lifestyle_traits_effect = yes
 		}
-		else_if = {
+		if = {
 			limit = { scope:scheme = { has_variable = education_learning } }
 			change_trait_rank = { trait = education_learning rank = 1 }
 		}
-		else_if = {
+		if = {
 			limit = { scope:scheme = { has_variable = education_martial } }
 			change_trait_rank = { trait = education_martial rank = 1 }
 		}
-		else_if = {
+		if = {
 			limit = { scope:scheme = { has_variable = education_intrigue } }
 			change_trait_rank = { trait = education_intrigue rank = 1 }
 		}
-		else_if = {
+		if = {
 			limit = { scope:scheme = { has_variable = education_diplomacy } }
 			change_trait_rank = { trait = education_diplomacy rank = 1 }
 		}
-		else_if = {
+		if = {
 			limit = { scope:scheme = { has_variable = education_stewardship } }
 			change_trait_rank = { trait = education_stewardship rank = 1 }
 		}
@@ -1541,7 +1407,7 @@ dr_gift_effect = {
 
 dr_make_devil_puppet_effect = {
 	if = {
-		limit = { has_pam_dlc_trigger = yes }
+		limit = { $MASTER$ = { can_have_external_ruler_puppet_trigger = yes } }
 		$PUPPET$ = {
 			if = {
 				limit = { exists = puppeteer }
@@ -1550,10 +1416,10 @@ dr_make_devil_puppet_effect = {
 		}
 		$MASTER$ = {
 			# one puppet per type: free the slot, else set_puppet is a silent no-op
-			puppet:dr_deal_puppet ?= { clear_puppet_status = yes }
+			puppet:external_ruler_puppet ?= { clear_puppet_status = yes }
 			set_puppet = {
 				target = $PUPPET$
-				type = dr_deal_puppet
+				type = external_ruler_puppet
 			}
 		}
 	}
@@ -1562,222 +1428,22 @@ dr_make_devil_puppet_effect = {
 	}
 }
 
-# Reagent artifacts. Durability is stored quantity. First find starts at dr_cost_tier_1; later finds add the same amount.
-# can_repair = no on dr_reagent_template blocks gold repairs.
-
-dr_refill_herbal_vessel_effect = {
+# NAME = gift / curse / makeup / deal. XP first: the gold value depends on the gold the caster still has.
+dr_pay_magic_xp_effect = {
 	if = {
-		limit = { any_character_artifact = { has_variable = dr_herbal_vessel } }
-		random_character_artifact = { limit = { has_variable = dr_herbal_vessel } add_durability = dr_cost_tier_1 }
-	}
-	else = {
-		hidden_effect_new_object = {
-			create_artifact = {
-				name = dr_herbal_vessel_name
-				description = dr_herbal_vessel_desc
-				template = dr_reagent_template
-				type = miscellaneous
-				visuals = flask
-				modifier = artifact_health_gain_1_modifier
-				wealth = 25
-				quality = 25
-				max_durability = 100
-				generate_history = no
-				decaying = no
-				save_scope_as = dr_new_herbal_vessel
-			}
-			scope:dr_new_herbal_vessel ?= {
-				set_variable = { name = dr_herbal_vessel value = yes }
-				add_durability = { value = dr_cost_tier_1 subtract = 100 }
-			}
-		}
-	}
-}
-
-dr_refill_essence_vessel_effect = {
-	if = {
-		limit = { any_character_artifact = { has_variable = dr_essence_vessel } }
-		random_character_artifact = { limit = { has_variable = dr_essence_vessel } add_durability = dr_cost_tier_1 }
-	}
-	else = {
-		hidden_effect_new_object = {
-			create_artifact = {
-				name = dr_essence_vessel_name
-				description = dr_essence_vessel_desc
-				template = dr_reagent_template
-				type = miscellaneous
-				visuals = flask
-				modifier = artifact_fertility_gain_1_modifier
-				wealth = 40
-				quality = 40
-				max_durability = 100
-				generate_history = no
-				decaying = no
-				save_scope_as = dr_new_essence_vessel
-			}
-			scope:dr_new_essence_vessel ?= {
-				set_variable = { name = dr_essence_vessel value = yes }
-				add_durability = { value = dr_cost_tier_1 subtract = 100 }
-			}
-		}
-	}
-}
-
-dr_refill_ritual_skull_effect = {
-	if = {
-		limit = { any_character_artifact = { has_variable = dr_ritual_skull } }
-		random_character_artifact = { limit = { has_variable = dr_ritual_skull } add_durability = $AMOUNT$ }
-	}
-	else = {
-		hidden_effect_new_object = {
-			create_artifact = {
-				name = dr_ritual_skull_name
-				description = dr_ritual_skull_desc
-				template = dr_reagent_template
-				type = miscellaneous
-				visuals = human_skull
-				modifier = artifact_dread_gain_mult_1_modifier
-				wealth = 60
-				quality = 60
-				max_durability = 100
-				generate_history = no
-				decaying = no
-				save_scope_as = dr_new_ritual_skull
-			}
-			scope:dr_new_ritual_skull ?= {
-				set_variable = { name = dr_ritual_skull value = yes }
-				add_durability = { value = dr_cost_tier_1 subtract = 100 }
-			}
-		}
-	}
-}
-
-# Pay AMOUNT from a reagent artifact, cheaper vessels first. Call in character scope.
-dr_subtract_reagent_durability_effect = {
-	if = {
-		limit = { any_character_artifact = { has_variable = dr_herbal_vessel artifact_durability >= $AMOUNT$ } }
-		random_character_artifact = { limit = { has_variable = dr_herbal_vessel artifact_durability >= $AMOUNT$ } add_durability = { value = 0 subtract = $AMOUNT$ } }
+		limit = { has_trait = dr_lesser_succubus dr_$NAME$_xp_cost_value > 0 }
+		add_trait_xp = { trait = dr_lesser_succubus track = $TRACK$ value = { value = 0 subtract = dr_$NAME$_xp_cost_value } }
 	}
 	else_if = {
-		limit = { any_character_artifact = { has_variable = dr_essence_vessel artifact_durability >= $AMOUNT$ } }
-		random_character_artifact = { limit = { has_variable = dr_essence_vessel artifact_durability >= $AMOUNT$ } add_durability = { value = 0 subtract = $AMOUNT$ } }
-	}
-	else = {
-		random_character_artifact = { limit = { has_variable = dr_ritual_skull artifact_durability >= $AMOUNT$ } add_durability = { value = 0 subtract = $AMOUNT$ } }
+		limit = { has_trait = dr_lesser_demon dr_$NAME$_xp_cost_value > 0 }
+		add_trait_xp = { trait = dr_lesser_demon value = { value = 0 subtract = dr_$NAME$_xp_cost_value } }
 	}
 }
 
-# TRACK is the lesser succubus track (daring / loyalty / corruption / power).
-dr_spend_magic_xp_effect = {
-	if = {
-		limit = { has_trait = dr_lesser_succubus }
-		add_trait_xp = { trait = dr_lesser_succubus track = $TRACK$ value = { value = 0 subtract = $AMOUNT$ } }
-	}
-	else_if = {
-		limit = { has_trait = dr_lesser_demon }
-		add_trait_xp = { trait = dr_lesser_demon value = { value = 0 subtract = $AMOUNT$ } }
-	}
-}
-
-# Full demons pay nothing; lesser demons use artifacts first, then trait XP.
 dr_pay_magic_cost_effect = {
-	if = { limit = { OR = { has_trait = dr_true_demon has_trait = dr_demon has_trait = dr_succubus } } }
-	else_if = {
-		limit = {
-			OR = {
-				any_character_artifact = { has_variable = dr_herbal_vessel artifact_durability >= $AMOUNT$ }
-				any_character_artifact = { has_variable = dr_essence_vessel artifact_durability >= $AMOUNT$ }
-				any_character_artifact = { has_variable = dr_ritual_skull artifact_durability >= $AMOUNT$ }
-			}
-		}
-		dr_subtract_reagent_durability_effect = { AMOUNT = $AMOUNT$ }
-	}
-	else_if = { limit = { has_trait = witch NOT = { has_trait_with_flag = dr_demon_trait } } }
-	else = { dr_spend_magic_xp_effect = { AMOUNT = $AMOUNT$ TRACK = $TRACK$ } }
-}
-
-dr_pay_tier_1_magic_cost_effect = { dr_pay_magic_cost_effect = { AMOUNT = dr_cost_tier_1 TRACK = $TRACK$ } }
-dr_pay_tier_2_magic_cost_effect = {
-	if = { limit = { OR = { has_trait = dr_true_demon has_trait = dr_demon has_trait = dr_succubus } } }
-	else_if = {
-		limit = {
-			OR = {
-				any_character_artifact = { has_variable = dr_essence_vessel artifact_durability >= dr_cost_tier_2 }
-				any_character_artifact = { has_variable = dr_ritual_skull artifact_durability >= dr_cost_tier_2 }
-			}
-		}
-		if = {
-			limit = { any_character_artifact = { has_variable = dr_essence_vessel artifact_durability >= dr_cost_tier_2 } }
-			random_character_artifact = { limit = { has_variable = dr_essence_vessel artifact_durability >= dr_cost_tier_2 } add_durability = { value = 0 subtract = dr_cost_tier_2 } }
-		}
-		else = { random_character_artifact = { limit = { has_variable = dr_ritual_skull artifact_durability >= dr_cost_tier_2 } add_durability = { value = 0 subtract = dr_cost_tier_2 } } }
-	}
-	else_if = { limit = { has_trait = witch NOT = { has_trait_with_flag = dr_demon_trait } } }
-	else = { dr_spend_magic_xp_effect = { AMOUNT = dr_cost_tier_2 TRACK = $TRACK$ } }
-}
-dr_pay_tier_3_magic_cost_effect = {
-	if = { limit = { OR = { has_trait = dr_true_demon has_trait = dr_demon has_trait = dr_succubus } } }
-	else_if = {
-		limit = { any_character_artifact = { has_variable = dr_ritual_skull artifact_durability >= dr_cost_tier_3 } }
-		random_character_artifact = { limit = { has_variable = dr_ritual_skull artifact_durability >= dr_cost_tier_3 } add_durability = { value = 0 subtract = dr_cost_tier_3 } }
-	}
-	else_if = { limit = { has_trait = witch NOT = { has_trait_with_flag = dr_demon_trait } } }
-	else = { dr_spend_magic_xp_effect = { AMOUNT = dr_cost_tier_3 TRACK = $TRACK$ } }
-}
-
-dr_pay_scheme_magic_cost_effect = {
+	dr_pay_magic_xp_effect = { NAME = $NAME$ TRACK = $TRACK$ }
 	if = {
-		limit = { scope:new_scheme = { has_variable = dr_ritual_hard } }
-		custom_tooltip = dr_magic_scheme_cost_tier_3_tt
-		dr_pay_tier_3_magic_cost_effect = { TRACK = $TRACK$ }
+		limit = { dr_$NAME$_gold_cost_value > 0 }
+		remove_short_term_gold = dr_$NAME$_gold_cost_value
 	}
-	else_if = {
-		limit = { scope:new_scheme = { has_variable = dr_ritual_medium } }
-		custom_tooltip = dr_magic_scheme_cost_tier_2_tt
-		dr_pay_tier_2_magic_cost_effect = { TRACK = $TRACK$ }
-	}
-	else = {
-		custom_tooltip = dr_magic_scheme_cost_tier_1_tt
-		dr_pay_tier_1_magic_cost_effect = { TRACK = $TRACK$ }
-	}
-}
-
-dr_pay_selected_deal_magic_cost_effect = {
-	if = {
-		limit = {
-			OR = {
-				scope:maimed = yes scope:one_eyed = yes scope:one_legged = yes scope:disfigured = yes
-				scope:eunuch_1 = yes scope:beardless_eunuch = yes scope:blind = yes
-			}
-		}
-		dr_pay_tier_3_magic_cost_effect = { TRACK = $TRACK$ }
-	}
-	else_if = {
-		limit = {
-			OR = {
-				scope:albino = yes scope:beauty_bad_1 = yes scope:beauty_bad_2 = yes scope:beauty_bad_3 = yes
-				scope:bleeder = yes scope:clubfooted = yes scope:depressed_genetic = yes scope:dwarf = yes scope:giant = yes
-				scope:hunchbacked = yes scope:inbred = yes scope:infertile = yes
-				scope:intellect_bad_1 = yes scope:intellect_bad_2 = yes scope:intellect_bad_3 = yes
-				scope:lisping = yes scope:lunatic_genetic = yes
-				scope:physique_bad_1 = yes scope:physique_bad_2 = yes scope:physique_bad_3 = yes
-				scope:possessed_genetic = yes scope:scaly = yes scope:spindly = yes scope:stuttering = yes scope:wheezing = yes
-			}
-		}
-		dr_pay_tier_2_magic_cost_effect = { TRACK = $TRACK$ }
-	}
-	else = { dr_pay_tier_1_magic_cost_effect = { TRACK = $TRACK$ } }
-}
-
-
-dr_clear_herbal_expedition_state_effect = {
-	remove_character_flag = dr_herbal_active
-	if = { limit = { has_variable = dr_herbal_round } remove_variable = dr_herbal_round }
-	remove_character_flag = dr_herbal_seen_thorns
-	remove_character_flag = dr_herbal_seen_rat_king
-	remove_character_flag = dr_herbal_seen_blood
-	remove_character_flag = dr_herbal_seen_plant
-	remove_character_flag = dr_herbal_seen_crow
-	remove_character_flag = dr_herbal_seen_corpse
-	remove_character_flag = dr_herbal_seen_cave
 }

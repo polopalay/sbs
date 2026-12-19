@@ -1,60 +1,68 @@
-﻿# Actor scope, scope:recipient = prostitute. Runs only if the recipient accepted.
-# Extra charge scales with the building level: all options: actor pays recipient.
+﻿# Scope = the paying customer. Params: CUSTOMER, PROSTITUTE (scopes). Runs only after acceptance. Service flags are scope:dr_* send options.
+# Pleasure dome = special building, flat top tier. Extra charge scales with the building level: all options: actor pays recipient.
 dr_prostitute_extras_effect = {
-	if = { limit = { scope:dr_bathhouse_service = yes }
-		scope:recipient = { add_opinion = { target = scope:actor modifier = dr_bathhouse_opinion opinion = 5 } }
+	if = { limit = { scope:dr_bathhouse_service ?= yes }
+		$PROSTITUTE$ = { add_opinion = { target = $CUSTOMER$ modifier = dr_bathhouse_opinion opinion = 5 } }
 	if = {
-		limit = { scope:recipient = { dr_location_has_building_trigger = { B = dr_bathhouse_3 } } }
-		pay_short_term_gold = { target = scope:recipient gold = scope:recipient.dr_fee_tier_3_value }
+		limit = { $PROSTITUTE$ = { dr_location_has_building_trigger = { B = bathhouses_3 } } }
+		pay_short_term_gold = { target = $PROSTITUTE$ gold = $PROSTITUTE$.dr_fee_tier_3_value }
 		add_stress = major_stress_loss
 		add_prestige = medium_prestige_gain
 	}
 	else_if = {
-		limit = { scope:recipient = { dr_location_has_building_trigger = { B = dr_bathhouse_2 } } }
-		pay_short_term_gold = { target = scope:recipient gold = scope:recipient.dr_fee_tier_2_value }
+		limit = { $PROSTITUTE$ = { dr_location_has_building_trigger = { B = bathhouses_2 } } }
+		pay_short_term_gold = { target = $PROSTITUTE$ gold = $PROSTITUTE$.dr_fee_tier_2_value }
 		add_stress = medium_stress_loss
 		add_prestige = minor_prestige_gain
 	}
 	else = {
-		pay_short_term_gold = { target = scope:recipient gold = scope:recipient.dr_fee_tier_1_value }
+		pay_short_term_gold = { target = $PROSTITUTE$ gold = $PROSTITUTE$.dr_fee_tier_1_value }
 		add_stress = minor_stress_loss
 	}
 	}
-	if = { limit = { scope:dr_sextemple_rite = yes }
-		scope:recipient = { add_opinion = { target = scope:actor modifier = dr_rite_opinion opinion = 5 } }
+	if = { limit = { scope:dr_stage_show ?= yes }
+		$PROSTITUTE$ = { add_opinion = { target = $CUSTOMER$ modifier = dr_stage_opinion opinion = 5 } }
 	if = {
-		limit = { scope:recipient = { dr_location_has_building_trigger = { B = dr_sextemple_3 } } }
-		pay_short_term_gold = { target = scope:recipient gold = scope:recipient.dr_fee_tier_3_value }
-		add_piety = major_piety_gain
+		limit = { $PROSTITUTE$ = { dr_location_has_building_trigger = { B = performance_stage_3 } } }
+		pay_short_term_gold = { target = $PROSTITUTE$ gold = $PROSTITUTE$.dr_fee_tier_3_value }
+		add_stress = major_stress_loss
+		add_prestige = medium_prestige_gain
 	}
 	else_if = {
-		limit = { scope:recipient = { dr_location_has_building_trigger = { B = dr_sextemple_2 } } }
-		pay_short_term_gold = { target = scope:recipient gold = scope:recipient.dr_fee_tier_2_value }
-		add_piety = medium_piety_gain
+		limit = { $PROSTITUTE$ = { dr_location_has_building_trigger = { B = performance_stage_2 } } }
+		pay_short_term_gold = { target = $PROSTITUTE$ gold = $PROSTITUTE$.dr_fee_tier_2_value }
+		add_stress = medium_stress_loss
+		add_prestige = minor_prestige_gain
 	}
 	else = {
-		pay_short_term_gold = { target = scope:recipient gold = scope:recipient.dr_fee_tier_1_value }
-		add_piety = minor_piety_gain
+		pay_short_term_gold = { target = $PROSTITUTE$ gold = $PROSTITUTE$.dr_fee_tier_1_value }
+		add_stress = minor_stress_loss
+		add_prestige = miniscule_prestige_gain
 	}
 	}
-	if = { limit = { scope:dr_slavedungeon_session = yes }
-		scope:recipient = {
-			add_opinion = { target = scope:actor modifier = dr_dungeon_opinion opinion = -5 }
-			add_stress = medium_stress_impact_gain
+	if = { limit = { scope:dr_pleasure_dome_service ?= yes }
+		$PROSTITUTE$ = { add_opinion = { target = $CUSTOMER$ modifier = dr_bathhouse_opinion opinion = 10 } }
+		pay_short_term_gold = { target = $PROSTITUTE$ gold = $PROSTITUTE$.dr_fee_tier_3_value }
+		add_stress = major_stress_loss
+		add_prestige = major_prestige_gain
+	}
+
+	# Runs after every payment so the message shows the full amount earned.
+	hidden_effect = {
+		scope:prostitute = {
+			save_scope_value_as = { name = prostitute_earned value = { value = gold subtract = scope:prostitute_gold_before } }
+			send_interface_message = {
+				type = carn_prostitute_random_event_good
+				title = carnia_prostitute_interaction
+				left_icon = scope:prostitute
+				right_icon = $CUSTOMER$
+				show_as_tooltip = { add_gold = scope:prostitute_earned }
+				if = {
+					limit = { scope:use_contraception ?= yes }
+					custom_tooltip = carn_msg_protected_tt
+				}
+				else = { custom_tooltip = carn_msg_unprotected_tt }
+			}
 		}
-	if = {
-		limit = { scope:recipient = { dr_location_has_building_trigger = { B = dr_slavedungeon_3 } } }
-		pay_short_term_gold = { target = scope:recipient gold = scope:recipient.dr_fee_tier_3_value }
-		add_dread = 15
-	}
-	else_if = {
-		limit = { scope:recipient = { dr_location_has_building_trigger = { B = dr_slavedungeon_2 } } }
-		pay_short_term_gold = { target = scope:recipient gold = scope:recipient.dr_fee_tier_2_value }
-		add_dread = 10
-	}
-	else = {
-		pay_short_term_gold = { target = scope:recipient gold = scope:recipient.dr_fee_tier_1_value }
-		add_dread = 5
-	}
 	}
 }

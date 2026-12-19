@@ -3,9 +3,6 @@
   carn_enslaved_me_opinion: "Hat mich versklavt"
   carn_enslaved_close_family_opinion: "Hat ein Familienmitglied versklavt"
   carn_enslaved_close_relation_opinion: "Hat einen Freund/eine Freundin versklavt"
-  carn_freed_me_from_slavery_opinion: "Hat mich befreit"
-  free_slave_close_family_opinion: "Hat ein Familienmitglied befreit"
-  free_slave_friend_opinion: "Hat einen Freund/eine Freundin befreit"
 
   carn_working_as_prostitute_1_modifier: "Arbeitet als $trait_lifestyle_prostitute$"
   carn_working_as_prostitute_1_modifier_desc: "Diese Figur verkauft schamlos ihren Körper an jeden, der Münzen hat."
@@ -15,7 +12,7 @@
   carn_working_as_prostitute_3_modifier_desc: "Diese Figur erhält nächtliche Besuche von Adeligen und Königen."
 
   carn_prostitution_crime_opinion: "[GetTrait('prostitute').GetName( GetNullCharacter )] bekannt"
-  prostitute_shunned_opinion: "[GetTrait('prostitute').GetName( GetNullCharacter )] bekannt"
+  carn_prostitution_shunned_opinion: "[GetTrait('prostitute').GetName( GetNullCharacter )] bekannt"
 
   face_cum: "Gesichtssperma“"
   face_cum_desc: "Diese Figur mag es, wenn ihr Sperma ins Gesicht kommt."

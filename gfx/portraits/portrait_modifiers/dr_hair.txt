@@ -1,0 +1,24 @@
+﻿# Vanilla only stops balding for the `immortal` trait, not for demon traits.
+dr_demon_no_baldness = {
+	usage = game
+	priority = 11
+
+	dr_demon_full_head = {
+		dna_modifiers = {
+			morph = {
+				mode = add
+				gene = gene_balding_hair_effect
+				template = no_baldness
+				value = 1
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				exists = this
+				has_trait_with_flag = dr_demon_trait
+			}
+		}
+	}
+}

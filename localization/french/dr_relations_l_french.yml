@@ -1,5 +1,5 @@
 ﻿l_french:
- puppet: "[dr_puppet|El]"
+ puppet: "[puppet|El]"
  relation_puppet: "marionnette"
  relation_puppet_possessive: "de la marionnette"
  relation_master: "maître"

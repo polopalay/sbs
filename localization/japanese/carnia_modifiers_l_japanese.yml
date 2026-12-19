@@ -3,9 +3,6 @@
  carn_enslaved_me_opinion: "私を奴隷にした"
  carn_enslaved_close_family_opinion: "近親者を奴隷にした"
  carn_enslaved_close_relation_opinion: "友人を奴隷にした"
- carn_freed_me_from_slavery_opinion: "私を解放した"
- free_slave_close_family_opinion: "近親者を解放した"
- free_slave_friend_opinion: "友人を解放した"
 
  carn_working_as_prostitute_1_modifier: "$trait_lifestyle_prostitute$ として働いている"
  carn_working_as_prostitute_1_modifier_desc: "このキャラクターは、金さえあれば誰にでも恥知らずに体を売っている。"
@@ -15,7 +12,7 @@
  carn_working_as_prostitute_3_modifier_desc: "このキャラクターは毎晩、貴族や王族の訪問を受けています。"
 
  carn_prostitution_crime_opinion: "[GetTrait('prostitute').GetName( GetNullCharacter )]として認識されています"
- prostitute_shunned_opinion: "[GetTrait('prostitute').GetName( GetNullCharacter )]として認識されています"
+ carn_prostitution_shunned_opinion: "[GetTrait('prostitute').GetName( GetNullCharacter )]として認識されています"
 
  face_cum: "精子の外観"
  face_cum_desc: "この人物は、外見上の精子を受け取ります。"
