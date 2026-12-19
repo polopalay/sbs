@@ -1,10 +1,15 @@
-﻿carn_is_working_as_prostitute_trigger = {
-	is_adult = yes
+﻿# Has any of the three working-as-prostitute modifiers.
+carn_has_prostitute_modifier_trigger = {
 	OR = {
 		has_character_modifier = carn_working_as_prostitute_1_modifier
 		has_character_modifier = carn_working_as_prostitute_2_modifier
 		has_character_modifier = carn_working_as_prostitute_3_modifier
 	}
+}
+
+carn_is_working_as_prostitute_trigger = {
+	is_adult = yes
+	carn_has_prostitute_modifier_trigger = yes
 	is_pregnant = no
 	has_std_trigger = no
 }

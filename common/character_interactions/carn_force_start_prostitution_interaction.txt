@@ -13,11 +13,7 @@
 		}
 		scope:recipient = {
 			is_adult = yes
-			NOT = {
-				has_character_modifier = carn_working_as_prostitute_1_modifier
-				has_character_modifier = carn_working_as_prostitute_2_modifier
-				has_character_modifier = carn_working_as_prostitute_3_modifier
-			}
+			carn_has_prostitute_modifier_trigger = no
 			OR = {
 				is_courtier_of = scope:actor
 				scope:actor = scope:recipient
@@ -37,11 +33,7 @@
 			scope:actor = {
 				dr_realm_has_brothel_2_trigger = yes
 				any_courtier = {
-					OR = {
-						has_character_modifier = carn_working_as_prostitute_1_modifier
-						has_character_modifier = carn_working_as_prostitute_2_modifier
-						has_character_modifier = carn_working_as_prostitute_3_modifier
-					}
+					carn_has_prostitute_modifier_trigger = yes
 					count < scope:actor.maximum_prostitute
 				}
 			}

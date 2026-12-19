@@ -12,11 +12,7 @@
 		}
 		scope:recipient = {
 			is_adult = yes
-			OR = {
-				has_character_modifier = carn_working_as_prostitute_1_modifier
-				has_character_modifier = carn_working_as_prostitute_2_modifier
-				has_character_modifier = carn_working_as_prostitute_3_modifier
-			}
+			carn_has_prostitute_modifier_trigger = yes
 			OR = {
 				scope:actor = scope:recipient
 				is_courtier_of = scope:actor
