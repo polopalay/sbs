@@ -400,26 +400,18 @@ dr_orgy.0001 = {
 
 # 0002: An Empty House. Fallback if the gathering has no guests.
 dr_orgy.0002 = {
-	type = activity_event
+	# Fired from the activity's on_invalidated, when the activity no longer exists,
+	# so it cannot be an activity_event (the game skips activity events of invalid activities).
+	type = character_event
 	title = dr_orgy.0002.t
 	desc = dr_orgy.0002.desc
 	theme = feast_activity
 	override_background = {
-		trigger = {
-			involved_activity = {
-				has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
-			}
-		}
+		trigger = { exists = scope:dr_orgy_was_outdoor }
 		reference = wilderness
 	}
 	override_background = {
-		trigger = {
-			involved_activity = {
-				NOT = {
-					has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
-				}
-			}
-		}
+		trigger = { NOT = { exists = scope:dr_orgy_was_outdoor } }
 		reference = sitting_room
 	}
 	right_portrait = { character = root animation = boredom }

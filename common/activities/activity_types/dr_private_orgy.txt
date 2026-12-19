@@ -69,20 +69,24 @@
 		}
 
 		# Safety cleanup for the host in case the attendee iterator does not include it.
+		# The host can already be dead when the activity is invalidated (that is often why it is invalidated).
 		scope:host = {
-			remove_character_flag = dr_orgy_active
 			if = {
-				limit = { has_variable = dr_orgy_round }
-				remove_variable = dr_orgy_round
-			}
-			if = {
-				limit = { has_variable = dr_orgy_target_rounds }
-				remove_variable = dr_orgy_target_rounds
-			}
-			if = {
-				limit = { has_character_flag = dr_orgy_forced_naked }
-				remove_character_flag = is_naked
-				remove_character_flag = dr_orgy_forced_naked
+				limit = { is_alive = yes }
+				remove_character_flag = dr_orgy_active
+				if = {
+					limit = { has_variable = dr_orgy_round }
+					remove_variable = dr_orgy_round
+				}
+				if = {
+					limit = { has_variable = dr_orgy_target_rounds }
+					remove_variable = dr_orgy_target_rounds
+				}
+				if = {
+					limit = { has_character_flag = dr_orgy_forced_naked }
+					remove_character_flag = is_naked
+					remove_character_flag = dr_orgy_forced_naked
+				}
 			}
 		}
 
@@ -90,6 +94,14 @@
 			limit = {
 				scope:host = { is_alive = yes is_imprisoned = no }
 				has_attending_activity_guests = no
+			}
+			# The activity is already invalid here, so dr_orgy.0002 is a character_event, not an activity_event.
+			# Remember the location so the event can still pick the right background.
+			if = {
+				limit = {
+					has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
+				}
+				save_scope_value_as = { name = dr_orgy_was_outdoor value = yes }
 			}
 			scope:host = { trigger_event = dr_orgy.0002 }
 		}

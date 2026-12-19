@@ -56,19 +56,28 @@ carn_slave.0003 = {
 				liege = { save_scope_as = owner }
 			}
 			else = {
-				location.province_owner = { save_scope_as = owner }
-			}
-			scope:owner = {
-				set_relation_slave = scope:child
-				scope:child = {
-					if = {
-						limit = { NOT = { has_relation_slave_owner = prev } }
-						set_relation_slave_owner = prev
-					}
+				location ?= {
+					province_owner ?= { save_scope_as = owner }
 				}
-				if = {
-					limit = { is_ruler = yes NOT = { highest_held_title_tier = tier_barony } scope:child = { NOT = { court_owner ?= prev } } }
-					add_courtier = scope:child
+			}
+			# No owner could be found (e.g. a landless mother in a province with no holder).
+			if = {
+				limit = {
+					exists = scope:owner
+					NOT = { scope:owner = scope:child }
+				}
+				scope:owner = {
+					set_relation_slave = scope:child
+					scope:child = {
+						if = {
+							limit = { NOT = { has_relation_slave_owner = prev } }
+							set_relation_slave_owner = prev
+						}
+					}
+					if = {
+						limit = { is_ruler = yes NOT = { highest_held_title_tier = tier_barony } scope:child = { NOT = { court_owner ?= prev } } }
+						add_courtier = scope:child
+					}
 				}
 			}
 			scope:child = {

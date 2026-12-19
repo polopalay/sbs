@@ -20,10 +20,13 @@
 	
 	name_list = name_list_hell
 	
-	coa_gfx = { latin_group_coa_gfx western_coa_gfx israelite_group_coa_gfx byzantine_group_coa_gfx arabic_group_coa_gfx }
-	building_gfx = { mediterranean_building_gfx mena_building_gfx arabic_group_building_gfx }
-	clothing_gfx = { western_clothing_gfx byzantine_clothing_gfx }
-	unit_gfx = { western_unit_gfx eastern_unit_gfx mena_unit_gfx }
+	# Each gfx list is a fallback chain, and the game requires every chain to match the one vanilla
+	# already uses for the same entry (e.g. gothic: latin_group_coa_gfx -> western_coa_gfx -> end).
+	# western/mediterranean are complete base sets, so entries after them were never reached anyway.
+	coa_gfx = { latin_group_coa_gfx western_coa_gfx }
+	building_gfx = { mediterranean_building_gfx }
+	clothing_gfx = { western_clothing_gfx }
+	unit_gfx = { western_unit_gfx }
 	
 	ethnicities = {
 		# gothic + hebrew + trojan + carthaginian
