@@ -41,9 +41,7 @@ dr_orgy.0001 = {
 			5 = {
 				trigger = {
 					involved_activity = {
-						NOT = {
-							has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
-						}
+						dr_orgy_is_outdoor_trigger = no
 						any_attending_character = { this != root is_adult = yes }
 					}
 				}
@@ -52,9 +50,7 @@ dr_orgy.0001 = {
 			4 = {
 				trigger = {
 					involved_activity = {
-						NOT = {
-							has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
-						}
+						dr_orgy_is_outdoor_trigger = no
 						any_attending_character = { count >= 4 this != root is_adult = yes }
 					}
 				}
@@ -110,7 +106,7 @@ dr_orgy.0001 = {
 				trigger = {
 					is_female = yes
 					involved_activity = {
-						has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
+						dr_orgy_is_outdoor_trigger = yes
 					}
 				}
 				trigger_event = dr_orgy.6100
@@ -119,7 +115,7 @@ dr_orgy.0001 = {
 				trigger = {
 					is_female = yes
 					involved_activity = {
-						has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
+						dr_orgy_is_outdoor_trigger = yes
 						any_attending_character = { this != root is_adult = yes }
 					}
 				}
@@ -129,7 +125,7 @@ dr_orgy.0001 = {
 				trigger = {
 					is_female = yes
 					involved_activity = {
-						has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
+						dr_orgy_is_outdoor_trigger = yes
 						any_attending_character = { this != root is_adult = yes is_female = yes }
 					}
 				}
@@ -139,7 +135,7 @@ dr_orgy.0001 = {
 				trigger = {
 					is_female = yes
 					involved_activity = {
-						has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
+						dr_orgy_is_outdoor_trigger = yes
 						any_attending_character = { count >= 1 this != root is_adult = yes is_female = yes }
 						any_attending_character = { count >= 2 this != root is_adult = yes is_male = yes }
 					}
@@ -328,9 +324,7 @@ dr_orgy.0001 = {
 				6 = {
 					trigger = {
 						involved_activity = {
-							NOT = {
-								has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
-							}
+							dr_orgy_is_outdoor_trigger = no
 							any_attending_character = { this != root is_adult = yes }
 						}
 					}
@@ -339,9 +333,7 @@ dr_orgy.0001 = {
 				6 = {
 					trigger = {
 						involved_activity = {
-							NOT = {
-								has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
-							}
+							dr_orgy_is_outdoor_trigger = no
 							any_attending_character = { this != root is_adult = yes }
 						}
 					}
@@ -352,7 +344,7 @@ dr_orgy.0001 = {
 				5 = {
 					trigger = {
 						involved_activity = {
-							has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
+							dr_orgy_is_outdoor_trigger = yes
 						}
 					}
 					trigger_event = dr_orgy.5100
@@ -360,7 +352,7 @@ dr_orgy.0001 = {
 				5 = {
 					trigger = {
 						involved_activity = {
-							has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
+							dr_orgy_is_outdoor_trigger = yes
 							any_attending_character = { count >= 2 this != root is_adult = yes }
 						}
 					}
@@ -370,7 +362,7 @@ dr_orgy.0001 = {
 					trigger = {
 						is_female = yes
 						involved_activity = {
-							has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
+							dr_orgy_is_outdoor_trigger = yes
 							any_attending_character = { this != root is_adult = yes is_male = yes }
 						}
 					}
@@ -380,7 +372,7 @@ dr_orgy.0001 = {
 					trigger = {
 						is_male = yes
 						involved_activity = {
-							has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
+							dr_orgy_is_outdoor_trigger = yes
 							any_attending_character = { this != root is_adult = yes is_female = yes }
 						}
 					}
@@ -467,7 +459,7 @@ dr_orgy.1100 = {
 	override_background = {
 		trigger = {
 			involved_activity = {
-				has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
+				dr_orgy_is_outdoor_trigger = yes
 			}
 		}
 		reference = ep3_camp
@@ -475,9 +467,7 @@ dr_orgy.1100 = {
 	override_background = {
 		trigger = {
 			involved_activity = {
-				NOT = {
-					has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
-				}
+				dr_orgy_is_outdoor_trigger = no
 			}
 		}
 		reference = bedchamber
@@ -811,7 +801,7 @@ dr_orgy.1200 = {
 	override_background = {
 		trigger = {
 			involved_activity = {
-				has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
+				dr_orgy_is_outdoor_trigger = yes
 			}
 		}
 		reference = ep3_camp
@@ -819,9 +809,7 @@ dr_orgy.1200 = {
 	override_background = {
 		trigger = {
 			involved_activity = {
-				NOT = {
-					has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
-				}
+				dr_orgy_is_outdoor_trigger = no
 			}
 		}
 		reference = bedchamber
@@ -987,7 +975,7 @@ dr_orgy.1300 = {
 
 	trigger = {
 		involved_activity = {
-			NOT = { has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor } }
+			NOT = { dr_orgy_is_outdoor_trigger = yes }
 			any_attending_character = { this != root is_adult = yes }
 		}
 	}
@@ -1051,7 +1039,7 @@ dr_orgy.1400 = {
 
 	trigger = {
 		involved_activity = {
-			NOT = { has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor } }
+			NOT = { dr_orgy_is_outdoor_trigger = yes }
 			any_attending_character = { this != root is_adult = yes }
 		}
 	}
@@ -1132,7 +1120,7 @@ dr_orgy.2100 = {
 	override_background = {
 		trigger = {
 			involved_activity = {
-				has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
+				dr_orgy_is_outdoor_trigger = yes
 			}
 		}
 		reference = wilderness_forest
@@ -1140,9 +1128,7 @@ dr_orgy.2100 = {
 	override_background = {
 		trigger = {
 			involved_activity = {
-				NOT = {
-					has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
-				}
+				dr_orgy_is_outdoor_trigger = no
 			}
 		}
 		reference = bedchamber
@@ -1252,7 +1238,7 @@ dr_orgy.2200 = {
 	override_background = {
 		trigger = {
 			involved_activity = {
-				has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
+				dr_orgy_is_outdoor_trigger = yes
 			}
 		}
 		reference = wilderness_forest
@@ -1260,9 +1246,7 @@ dr_orgy.2200 = {
 	override_background = {
 		trigger = {
 			involved_activity = {
-				NOT = {
-					has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
-				}
+				dr_orgy_is_outdoor_trigger = no
 			}
 		}
 		reference = bedchamber
@@ -1362,7 +1346,7 @@ dr_orgy.2300 = {
 	override_background = {
 		trigger = {
 			involved_activity = {
-				has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
+				dr_orgy_is_outdoor_trigger = yes
 			}
 		}
 		reference = ep3_campfire
@@ -1370,9 +1354,7 @@ dr_orgy.2300 = {
 	override_background = {
 		trigger = {
 			involved_activity = {
-				NOT = {
-					has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
-				}
+				dr_orgy_is_outdoor_trigger = no
 			}
 		}
 		reference = bedchamber
@@ -1499,7 +1481,7 @@ dr_orgy.2400 = {
 	override_background = {
 		trigger = {
 			involved_activity = {
-				has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
+				dr_orgy_is_outdoor_trigger = yes
 			}
 		}
 		reference = ep3_campfire
@@ -1507,9 +1489,7 @@ dr_orgy.2400 = {
 	override_background = {
 		trigger = {
 			involved_activity = {
-				NOT = {
-					has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
-				}
+				dr_orgy_is_outdoor_trigger = no
 			}
 		}
 		reference = sitting_room
@@ -1607,7 +1587,7 @@ dr_orgy.2500 = {
 	override_background = {
 		trigger = {
 			involved_activity = {
-				has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
+				dr_orgy_is_outdoor_trigger = yes
 			}
 		}
 		reference = courtyard
@@ -1615,9 +1595,7 @@ dr_orgy.2500 = {
 	override_background = {
 		trigger = {
 			involved_activity = {
-				NOT = {
-					has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
-				}
+				dr_orgy_is_outdoor_trigger = no
 			}
 		}
 		reference = throne_room
@@ -1740,7 +1718,7 @@ dr_orgy.2600 = {
 	override_background = {
 		trigger = {
 			involved_activity = {
-				has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
+				dr_orgy_is_outdoor_trigger = yes
 			}
 		}
 		reference = ep3_campfire
@@ -1748,9 +1726,7 @@ dr_orgy.2600 = {
 	override_background = {
 		trigger = {
 			involved_activity = {
-				NOT = {
-					has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
-				}
+				dr_orgy_is_outdoor_trigger = no
 			}
 		}
 		reference = bedchamber
@@ -1803,7 +1779,7 @@ dr_orgy.2700 = {
 	override_background = {
 		trigger = {
 			involved_activity = {
-				has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
+				dr_orgy_is_outdoor_trigger = yes
 			}
 		}
 		reference = ep3_campfire
@@ -1811,9 +1787,7 @@ dr_orgy.2700 = {
 	override_background = {
 		trigger = {
 			involved_activity = {
-				NOT = {
-					has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
-				}
+				dr_orgy_is_outdoor_trigger = no
 			}
 		}
 		reference = council_chamber
@@ -1905,7 +1879,7 @@ dr_orgy.2800 = {
 	override_background = {
 		trigger = {
 			involved_activity = {
-				has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
+				dr_orgy_is_outdoor_trigger = yes
 			}
 		}
 		reference = ep3_campfire
@@ -1913,9 +1887,7 @@ dr_orgy.2800 = {
 	override_background = {
 		trigger = {
 			involved_activity = {
-				NOT = {
-					has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
-				}
+				dr_orgy_is_outdoor_trigger = no
 			}
 		}
 		reference = sitting_room
@@ -2068,7 +2040,7 @@ dr_orgy.2900 = {
 	override_background = {
 		trigger = {
 			involved_activity = {
-				has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
+				dr_orgy_is_outdoor_trigger = yes
 			}
 		}
 		reference = ep3_campfire
@@ -2076,9 +2048,7 @@ dr_orgy.2900 = {
 	override_background = {
 		trigger = {
 			involved_activity = {
-				NOT = {
-					has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
-				}
+				dr_orgy_is_outdoor_trigger = no
 			}
 		}
 		reference = throne_room
@@ -2177,7 +2147,7 @@ dr_orgy.2920 = {
 	override_background = {
 		trigger = {
 			involved_activity = {
-				has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
+				dr_orgy_is_outdoor_trigger = yes
 			}
 		}
 		reference = ep3_camp
@@ -2185,9 +2155,7 @@ dr_orgy.2920 = {
 	override_background = {
 		trigger = {
 			involved_activity = {
-				NOT = {
-					has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
-				}
+				dr_orgy_is_outdoor_trigger = no
 			}
 		}
 		reference = dungeon
@@ -2277,7 +2245,7 @@ dr_orgy.3100 = {
 	override_background = {
 		trigger = {
 			involved_activity = {
-				has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
+				dr_orgy_is_outdoor_trigger = yes
 			}
 		}
 		reference = ep3_campfire
@@ -2285,9 +2253,7 @@ dr_orgy.3100 = {
 	override_background = {
 		trigger = {
 			involved_activity = {
-				NOT = {
-					has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
-				}
+				dr_orgy_is_outdoor_trigger = no
 			}
 		}
 		reference = courtyard
@@ -2364,7 +2330,7 @@ dr_orgy.3200 = {
 	override_background = {
 		trigger = {
 			involved_activity = {
-				has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
+				dr_orgy_is_outdoor_trigger = yes
 			}
 		}
 		reference = ep3_campfire
@@ -2372,9 +2338,7 @@ dr_orgy.3200 = {
 	override_background = {
 		trigger = {
 			involved_activity = {
-				NOT = {
-					has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
-				}
+				dr_orgy_is_outdoor_trigger = no
 			}
 		}
 		reference = courtyard
@@ -2450,7 +2414,7 @@ dr_orgy.3300 = {
 	override_background = {
 		trigger = {
 			involved_activity = {
-				has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
+				dr_orgy_is_outdoor_trigger = yes
 			}
 		}
 		reference = ep3_campfire
@@ -2458,9 +2422,7 @@ dr_orgy.3300 = {
 	override_background = {
 		trigger = {
 			involved_activity = {
-				NOT = {
-					has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
-				}
+				dr_orgy_is_outdoor_trigger = no
 			}
 		}
 		reference = courtyard
@@ -2541,7 +2503,7 @@ dr_orgy.3400 = {
 	override_background = {
 		trigger = {
 			involved_activity = {
-				has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
+				dr_orgy_is_outdoor_trigger = yes
 			}
 		}
 		reference = ep3_campfire
@@ -2549,9 +2511,7 @@ dr_orgy.3400 = {
 	override_background = {
 		trigger = {
 			involved_activity = {
-				NOT = {
-					has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
-				}
+				dr_orgy_is_outdoor_trigger = no
 			}
 		}
 		reference = courtyard
@@ -2627,7 +2587,7 @@ dr_orgy.3500 = {
 	override_background = {
 		trigger = {
 			involved_activity = {
-				has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
+				dr_orgy_is_outdoor_trigger = yes
 			}
 		}
 		reference = ep3_campfire
@@ -2635,9 +2595,7 @@ dr_orgy.3500 = {
 	override_background = {
 		trigger = {
 			involved_activity = {
-				NOT = {
-					has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
-				}
+				dr_orgy_is_outdoor_trigger = no
 			}
 		}
 		reference = courtyard
@@ -2710,7 +2668,7 @@ dr_orgy.3600 = {
 	override_background = {
 		trigger = {
 			involved_activity = {
-				has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
+				dr_orgy_is_outdoor_trigger = yes
 			}
 		}
 		reference = village
@@ -2718,9 +2676,7 @@ dr_orgy.3600 = {
 	override_background = {
 		trigger = {
 			involved_activity = {
-				NOT = {
-					has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
-				}
+				dr_orgy_is_outdoor_trigger = no
 			}
 		}
 		reference = feast
@@ -2812,30 +2768,11 @@ dr_orgy.4100 = {
 		triggered_desc = { trigger = { is_female = yes } desc = dr_orgy.4100.female.desc }
 	}
 	theme = diplomacy
-	override_background = {
-		trigger = {
-			involved_activity = {
-				has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
-			}
-		}
-		reference = throne_room
-	}
-	override_background = {
-		trigger = {
-			involved_activity = {
-				NOT = {
-					has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
-				}
-			}
-		}
-		reference = throne_room
-	}
+	override_background = { reference = throne_room }
 	trigger = {
 		# Indoor-only nudity scene.
 		involved_activity = {
-			NOT = {
-				has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
-			}
+			dr_orgy_is_outdoor_trigger = no
 			any_attending_character = { this != root is_adult = yes }
 		}
 	}
@@ -2897,29 +2834,10 @@ dr_orgy.4200 = {
 		triggered_desc = { trigger = { is_female = yes } desc = dr_orgy.4200.female.desc }
 	}
 	theme = feast_activity
-	override_background = {
-		trigger = {
-			involved_activity = {
-				has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
-			}
-		}
-		reference = throne_room
-	}
-	override_background = {
-		trigger = {
-			involved_activity = {
-				NOT = {
-					has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
-				}
-			}
-		}
-		reference = throne_room
-	}
+	override_background = { reference = throne_room }
 	trigger = {
 		involved_activity = {
-			NOT = {
-				has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
-			}
+			dr_orgy_is_outdoor_trigger = no
 			any_attending_character = { count >= 4 this != root is_adult = yes }
 		}
 	}
@@ -3017,7 +2935,7 @@ dr_orgy.5100 = {
 
 	trigger = {
 		involved_activity = {
-			has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
+			dr_orgy_is_outdoor_trigger = yes
 		}
 	}
 
@@ -3055,7 +2973,7 @@ dr_orgy.5200 = {
 
 	trigger = {
 		involved_activity = {
-			has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
+			dr_orgy_is_outdoor_trigger = yes
 			any_attending_character = { count >= 2 this != root is_adult = yes }
 		}
 	}
@@ -3124,7 +3042,7 @@ dr_orgy.5300 = {
 	trigger = {
 		is_female = yes
 		involved_activity = {
-			has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
+			dr_orgy_is_outdoor_trigger = yes
 			any_attending_character = { this != root is_adult = yes is_male = yes }
 		}
 	}
@@ -3191,7 +3109,7 @@ dr_orgy.5400 = {
 	trigger = {
 		is_male = yes
 		involved_activity = {
-			has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
+			dr_orgy_is_outdoor_trigger = yes
 			any_attending_character = { this != root is_adult = yes is_female = yes }
 		}
 	}
@@ -3266,29 +3184,12 @@ dr_orgy.6100 = {
 		}
 	}
 	theme = seduction
-	override_background = {
-		trigger = {
-			involved_activity = {
-				has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
-			}
-		}
-		reference = farmland
-	}
-	override_background = {
-		trigger = {
-			involved_activity = {
-				NOT = {
-					has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
-				}
-			}
-		}
-		reference = farmland
-	}
+	override_background = { reference = farmland }
 
 	trigger = {
 		is_female = yes
 		involved_activity = {
-			has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
+			dr_orgy_is_outdoor_trigger = yes
 		}
 	}
 
@@ -3334,29 +3235,12 @@ dr_orgy.6200 = {
 		}
 	}
 	theme = seduction
-	override_background = {
-		trigger = {
-			involved_activity = {
-				has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
-			}
-		}
-		reference = wilderness
-	}
-	override_background = {
-		trigger = {
-			involved_activity = {
-				NOT = {
-					has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
-				}
-			}
-		}
-		reference = wilderness
-	}
+	override_background = { reference = wilderness }
 
 	trigger = {
 		is_female = yes
 		involved_activity = {
-			has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
+			dr_orgy_is_outdoor_trigger = yes
 			any_attending_character = { this != root is_adult = yes }
 		}
 	}
@@ -3439,29 +3323,12 @@ dr_orgy.6300 = {
 		}
 	}
 	theme = seduction
-	override_background = {
-		trigger = {
-			involved_activity = {
-				has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
-			}
-		}
-		reference = wilderness
-	}
-	override_background = {
-		trigger = {
-			involved_activity = {
-				NOT = {
-					has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
-				}
-			}
-		}
-		reference = wilderness
-	}
+	override_background = { reference = wilderness }
 
 	trigger = {
 		is_female = yes
 		involved_activity = {
-			has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
+			dr_orgy_is_outdoor_trigger = yes
 			any_attending_character = { this != root is_adult = yes is_female = yes }
 		}
 	}
@@ -3522,7 +3389,7 @@ dr_orgy.6400 = {
 	trigger = {
 		is_female = yes
 		involved_activity = {
-			has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
+			dr_orgy_is_outdoor_trigger = yes
 			any_attending_character = { count >= 1 this != root is_adult = yes is_female = yes }
 			any_attending_character = { count >= 2 this != root is_adult = yes is_male = yes }
 		}
