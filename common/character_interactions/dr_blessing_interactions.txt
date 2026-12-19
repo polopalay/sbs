@@ -66,13 +66,7 @@
 			}
 			scope:recipient = scope:actor
 			scope:recipient = {
-				OR = {
-					dr_has_bad_habit_trait_trigger = yes
-					dr_has_sinful_trait_trigger = yes
-					dr_has_injury_trait_trigger = yes
-					dr_has_physical_issue_trait_trigger = yes
-					dr_has_bad_fame_trait_trigger = yes
-				}
+				dr_has_blessing_target_trait_trigger = yes
 			}
 			add = 50
 		}
@@ -85,13 +79,7 @@
 				piety >= medium_piety_value
 			}
 			scope:recipient = {
-				OR = {
-					dr_has_bad_habit_trait_trigger = yes
-					dr_has_sinful_trait_trigger = yes
-					dr_has_injury_trait_trigger = yes
-					dr_has_physical_issue_trait_trigger = yes
-					dr_has_bad_fame_trait_trigger = yes
-				}
+				dr_has_blessing_target_trait_trigger = yes
 			}
 			add = 1
 		}
@@ -182,13 +170,7 @@ dr_ask_for_blessing_interaction = {
 				piety >= medium_piety_value
 			}
 			scope:actor = {
-				OR = {
-					dr_has_bad_habit_trait_trigger = yes
-					dr_has_sinful_trait_trigger = yes
-					dr_has_injury_trait_trigger = yes
-					dr_has_physical_issue_trait_trigger = yes
-					dr_has_bad_fame_trait_trigger = yes
-				}
+				dr_has_blessing_target_trait_trigger = yes
 			}
 			add = 50
 		}

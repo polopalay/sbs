@@ -608,10 +608,7 @@ dr_has_custom_model_trigger = {
 dr_is_lesser_demon_trigger = {
 	OR = { has_trait = dr_lesser_succubus has_trait = dr_lesser_demon }
 }
-# Tier 1 spells of every school: any demon trait, lesser ones included.
-dr_free_cast_tier_1_trigger = {
-	has_trait_with_flag = dr_demon_trait
-}
+# Tier 1 spells of every school are free with any demon trait: has_trait_with_flag = dr_demon_trait.
 # Tier 2/3 spells of every school: full demons only.
 dr_free_cast_tier_2_trigger = {
 	OR = {
@@ -677,4 +674,15 @@ dr_realm_has_brothel_4_trigger = {
 }
 dr_realm_has_brothel_5_trigger = {
 	any_directly_owned_province = { OR = { has_building_or_higher = brothels_5 has_building_or_higher = traders_meet_5 } }
+}
+
+# Something a blessing can remove or heal.
+dr_has_blessing_target_trait_trigger = {
+	OR = {
+		dr_has_bad_habit_trait_trigger = yes
+		dr_has_sinful_trait_trigger = yes
+		dr_has_injury_trait_trigger = yes
+		dr_has_physical_issue_trait_trigger = yes
+		dr_has_bad_fame_trait_trigger = yes
+	}
 }

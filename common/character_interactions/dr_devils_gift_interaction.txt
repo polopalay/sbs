@@ -158,7 +158,7 @@
 
 	send_option = {
 		is_shown = {
-			scope:actor = { dr_show_buff_3_trigger = yes }
+			scope:actor = { dr_show_lab_3_trigger = yes }
 		}
 		is_valid = {
 			scope:actor = { dr_cast_buff_3_amber_trigger = yes }
@@ -170,7 +170,7 @@
 	send_option = {
 		is_shown = {
 			scope:recipient = { diplomacy_lifestyle_perk_points >= 1 }
-			scope:actor = { dr_show_buff_2_trigger = yes }
+			scope:actor = { dr_show_lab_2_trigger = yes }
 		}
 		is_valid = {
 			scope:actor = {
@@ -184,7 +184,7 @@
 	send_option = {
 		is_shown = {
 			scope:recipient = { martial_lifestyle_perk_points >= 1 }
-			scope:actor = { dr_show_buff_2_trigger = yes }
+			scope:actor = { dr_show_lab_2_trigger = yes }
 		}
 		is_valid = {
 			scope:actor = {
@@ -198,7 +198,7 @@
 	send_option = {
 		is_shown = {
 			scope:recipient = { stewardship_lifestyle_perk_points >= 1 }
-			scope:actor = { dr_show_buff_2_trigger = yes }
+			scope:actor = { dr_show_lab_2_trigger = yes }
 		}
 		is_valid = {
 			scope:actor = {
@@ -212,7 +212,7 @@
 	send_option = {
 		is_shown = {
 			scope:recipient = { intrigue_lifestyle_perk_points >= 1 }
-			scope:actor = { dr_show_buff_2_trigger = yes }
+			scope:actor = { dr_show_lab_2_trigger = yes }
 		}
 		is_valid = {
 			scope:actor = {
@@ -226,7 +226,7 @@
 	send_option = {
 		is_shown = {
 			scope:recipient = { learning_lifestyle_perk_points >= 1 }
-			scope:actor = { dr_show_buff_2_trigger = yes }
+			scope:actor = { dr_show_lab_2_trigger = yes }
 		}
 		is_valid = {
 			scope:actor = {
@@ -257,7 +257,7 @@
 			scope:actor = {
 				faith.religion = religion:demonic_religion
 			}
-			scope:actor = { dr_show_buff_3_trigger = yes }
+			scope:actor = { dr_show_lab_3_trigger = yes }
 		}
 		is_valid = {
 			scope:actor = {
@@ -280,7 +280,7 @@
 			scope:actor = {
 				faith.religion = religion:demonic_religion
 			}
-			scope:actor = { dr_show_buff_3_trigger = yes }
+			scope:actor = { dr_show_lab_3_trigger = yes }
 		}
 		is_valid = {
 			scope:actor = {
@@ -303,7 +303,7 @@
 			scope:actor = {
 				faith.religion = religion:demonic_religion
 			}
-			scope:actor = { dr_show_buff_3_trigger = yes }
+			scope:actor = { dr_show_lab_3_trigger = yes }
 		}
 		is_valid = {
 			scope:actor = {
@@ -326,7 +326,7 @@
 			scope:actor = {
 				faith.religion = religion:demonic_religion
 			}
-			scope:actor = { dr_show_buff_3_trigger = yes }
+			scope:actor = { dr_show_lab_3_trigger = yes }
 		}
 		is_valid = {
 			scope:actor = {
@@ -349,7 +349,7 @@
 			scope:actor = {
 				faith.religion = religion:demonic_religion
 			}
-			scope:actor = { dr_show_buff_3_trigger = yes }
+			scope:actor = { dr_show_lab_3_trigger = yes }
 		}
 		is_valid = {
 			scope:actor = {
