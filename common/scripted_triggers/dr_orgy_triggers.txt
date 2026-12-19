@@ -1,0 +1,13 @@
+﻿# Character scope. The faith accepts adultery for both genders and prostitution.
+dr_orgy_rite_allows_trigger = {
+	rite = {
+		rite_has_parameter = adultery_female_accepted
+		rite_has_parameter = adultery_male_accepted
+		rite_has_parameter = carn_prostitution_accepted
+	}
+}
+
+# Activity scope. The orgy was set up outdoors.
+dr_orgy_is_outdoor_trigger = {
+	has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
+}

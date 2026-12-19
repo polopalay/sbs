@@ -2,22 +2,12 @@
 	is_shown = {
 		is_ruler = yes
 		is_available_adult = yes
-		rite = {
-			rite_has_parameter = adultery_female_accepted
-			rite_has_parameter = adultery_male_accepted
-			rite_has_parameter = carn_prostitution_accepted
-		}
+		dr_orgy_rite_allows_trigger = yes
 		has_std_trigger = no
 	}
 
+	# is_shown already covers ruler, adult and faith.
 	can_start_showing_failures_only = {
-		is_ruler = yes
-		is_available_adult = yes
-		rite = {
-			rite_has_parameter = adultery_female_accepted
-			rite_has_parameter = adultery_male_accepted
-			rite_has_parameter = carn_prostitution_accepted
-		}
 		NOT = { is_activity_type_on_cooldown = dr_private_orgy }
 	}
 
@@ -26,21 +16,14 @@
 			is_alive = yes
 			is_ruler = yes
 			is_adult = yes
-			rite = {
-				rite_has_parameter = adultery_female_accepted
-				rite_has_parameter = adultery_male_accepted
-				rite_has_parameter = carn_prostitution_accepted
-			}
+			dr_orgy_rite_allows_trigger = yes
 		}
 		# Any unlanded ruler can only host the outdoor version.
 		trigger_if = {
 			limit = {
 				scope:host = { is_landed = no }
 			}
-			has_activity_option = {
-				category = dr_orgy_option_location
-				option = dr_orgy_location_outdoor
-			}
+			dr_orgy_is_outdoor_trigger = yes
 		}
 
 		trigger_if = {
@@ -52,20 +35,7 @@
 	on_invalidated = {
 		every_attending_character = {
 			limit = { is_alive = yes }
-			remove_character_flag = dr_orgy_active
-			if = {
-				limit = { has_variable = dr_orgy_round }
-				remove_variable = dr_orgy_round
-			}
-			if = {
-				limit = { has_variable = dr_orgy_target_rounds }
-				remove_variable = dr_orgy_target_rounds
-			}
-			if = {
-				limit = { has_character_flag = dr_orgy_forced_naked }
-				remove_character_flag = is_naked
-				remove_character_flag = dr_orgy_forced_naked
-			}
+			dr_orgy_cleanup_effect = yes
 		}
 
 		# Safety cleanup for the host in case the attendee iterator does not include it.
@@ -73,20 +43,7 @@
 		scope:host = {
 			if = {
 				limit = { is_alive = yes }
-				remove_character_flag = dr_orgy_active
-				if = {
-					limit = { has_variable = dr_orgy_round }
-					remove_variable = dr_orgy_round
-				}
-				if = {
-					limit = { has_variable = dr_orgy_target_rounds }
-					remove_variable = dr_orgy_target_rounds
-				}
-				if = {
-					limit = { has_character_flag = dr_orgy_forced_naked }
-					remove_character_flag = is_naked
-					remove_character_flag = dr_orgy_forced_naked
-				}
+				dr_orgy_cleanup_effect = yes
 			}
 		}
 
@@ -99,7 +56,7 @@
 			# Remember the location so the event can still pick the right background.
 			if = {
 				limit = {
-					has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
+					dr_orgy_is_outdoor_trigger = yes
 				}
 				save_scope_value_as = { name = dr_orgy_was_outdoor value = yes }
 			}
@@ -309,55 +266,21 @@
 	# Passive state is deliberately quiet: arrival itself produces no popup.
 	# Attendees still undress as soon as they reach the venue.
 	on_enter_passive_state = {
-		if = {
-			limit = { NOT = { has_character_flag = is_naked } }
-			add_character_flag = dr_orgy_forced_naked
-			add_character_flag = is_naked
-		}
+		dr_orgy_undress_effect = yes
 	}
 
 	on_enter_active_state = {
 		add_character_flag = dr_orgy_active
-		if = {
-			limit = { NOT = { has_character_flag = is_naked } }
-			add_character_flag = dr_orgy_forced_naked
-			add_character_flag = is_naked
-		}
+		dr_orgy_undress_effect = yes
 	}
 
 	on_leave_active_state = {
 		# Any delayed 0001 already in the queue now fails its trigger.
-		remove_character_flag = dr_orgy_active
-		if = {
-			limit = { has_variable = dr_orgy_round }
-			remove_variable = dr_orgy_round
-		}
-		if = {
-			limit = { has_variable = dr_orgy_target_rounds }
-			remove_variable = dr_orgy_target_rounds
-		}
-		if = {
-			limit = { has_character_flag = dr_orgy_forced_naked }
-			remove_character_flag = is_naked
-			remove_character_flag = dr_orgy_forced_naked
-		}
+		dr_orgy_cleanup_effect = yes
 	}
 
 	on_complete = {
-		remove_character_flag = dr_orgy_active
-		if = {
-			limit = { has_variable = dr_orgy_round }
-			remove_variable = dr_orgy_round
-		}
-		if = {
-			limit = { has_variable = dr_orgy_target_rounds }
-			remove_variable = dr_orgy_target_rounds
-		}
-		if = {
-			limit = { has_character_flag = dr_orgy_forced_naked }
-			remove_character_flag = is_naked
-			remove_character_flag = dr_orgy_forced_naked
-		}
+		dr_orgy_cleanup_effect = yes
 	}
 
 	# Short activity summaries, in the same style as vanilla Feast/Hunt.
@@ -531,10 +454,7 @@
 		trigger = {
 			scope:host.location = scope:activity.activity_location
 			scope:activity = {
-				has_activity_option = {
-					category = dr_orgy_option_location
-					option = dr_orgy_location_outdoor
-				}
+				dr_orgy_is_outdoor_trigger = yes
 			}
 		}
 		texture = "gfx/interface/illustrations/event_scenes/ep3_campfire.dds"
@@ -547,10 +467,7 @@
 			scope:host.location = scope:activity.activity_location
 			scope:activity = {
 				NOT = {
-					has_activity_option = {
-						category = dr_orgy_option_location
-						option = dr_orgy_location_outdoor
-					}
+					dr_orgy_is_outdoor_trigger = yes
 				}
 			}
 		}
