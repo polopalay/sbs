@@ -65,15 +65,25 @@ on_title_lost = {
 random_yearly_everyone_pulse = {
 	on_actions = {
 		delay = { days = { 30 60 } }
+		carn_slave_yearly_pulse
+	}
+}
+
+# Shared gate of the yearly slave events; the children add their own conditions.
+carn_slave_yearly_pulse = {
+	trigger = {
+		has_trait = slave
+		is_female = yes
+		is_adult = yes
+	}
+	on_actions = {
 		carn_slave_events
+		carn_slave_prostitution_events
 	}
 }
 
 carn_slave_events = {
 	trigger = {
-		has_trait = slave
-		is_female = yes
-		is_adult = yes
 		fertility > 0
 		has_std_trigger = no
 	}
