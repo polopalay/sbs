@@ -1101,15 +1101,16 @@ dr_store_curse_effect = {
 	}
 	else = { dr_ritual_easy_effect = yes }
 	# Each extra spell in the same ritual lowers the success chance.
-	if = { limit = { dr_curse_option_count_value >= 10 } add_scheme_modifier = { type = dr_ritual_extra_9_modifier } }
-	else_if = { limit = { dr_curse_option_count_value >= 9 } add_scheme_modifier = { type = dr_ritual_extra_8_modifier } }
-	else_if = { limit = { dr_curse_option_count_value >= 8 } add_scheme_modifier = { type = dr_ritual_extra_7_modifier } }
-	else_if = { limit = { dr_curse_option_count_value >= 7 } add_scheme_modifier = { type = dr_ritual_extra_6_modifier } }
-	else_if = { limit = { dr_curse_option_count_value >= 6 } add_scheme_modifier = { type = dr_ritual_extra_5_modifier } }
-	else_if = { limit = { dr_curse_option_count_value >= 5 } add_scheme_modifier = { type = dr_ritual_extra_4_modifier } }
-	else_if = { limit = { dr_curse_option_count_value >= 4 } add_scheme_modifier = { type = dr_ritual_extra_3_modifier } }
-	else_if = { limit = { dr_curse_option_count_value >= 3 } add_scheme_modifier = { type = dr_ritual_extra_2_modifier } }
-	else_if = { limit = { dr_curse_option_count_value >= 2 } add_scheme_modifier = { type = dr_ritual_extra_1_modifier } }
+	save_temporary_scope_value_as = { name = dr_ritual_option_count value = dr_curse_option_count_value }
+	if = { limit = { scope:dr_ritual_option_count >= 10 } add_scheme_modifier = { type = dr_ritual_extra_9_modifier } }
+	else_if = { limit = { scope:dr_ritual_option_count >= 9 } add_scheme_modifier = { type = dr_ritual_extra_8_modifier } }
+	else_if = { limit = { scope:dr_ritual_option_count >= 8 } add_scheme_modifier = { type = dr_ritual_extra_7_modifier } }
+	else_if = { limit = { scope:dr_ritual_option_count >= 7 } add_scheme_modifier = { type = dr_ritual_extra_6_modifier } }
+	else_if = { limit = { scope:dr_ritual_option_count >= 6 } add_scheme_modifier = { type = dr_ritual_extra_5_modifier } }
+	else_if = { limit = { scope:dr_ritual_option_count >= 5 } add_scheme_modifier = { type = dr_ritual_extra_4_modifier } }
+	else_if = { limit = { scope:dr_ritual_option_count >= 4 } add_scheme_modifier = { type = dr_ritual_extra_3_modifier } }
+	else_if = { limit = { scope:dr_ritual_option_count >= 3 } add_scheme_modifier = { type = dr_ritual_extra_2_modifier } }
+	else_if = { limit = { scope:dr_ritual_option_count >= 2 } add_scheme_modifier = { type = dr_ritual_extra_1_modifier } }
 }
 
 # Store selected Devil's Gift.
@@ -1146,15 +1147,16 @@ dr_store_gift_effect = {
 	}
 	else = { dr_ritual_easy_effect = yes }
 	# Each extra spell in the same ritual lowers the success chance.
-	if = { limit = { dr_gift_option_count_value >= 10 } add_scheme_modifier = { type = dr_ritual_extra_9_modifier } }
-	else_if = { limit = { dr_gift_option_count_value >= 9 } add_scheme_modifier = { type = dr_ritual_extra_8_modifier } }
-	else_if = { limit = { dr_gift_option_count_value >= 8 } add_scheme_modifier = { type = dr_ritual_extra_7_modifier } }
-	else_if = { limit = { dr_gift_option_count_value >= 7 } add_scheme_modifier = { type = dr_ritual_extra_6_modifier } }
-	else_if = { limit = { dr_gift_option_count_value >= 6 } add_scheme_modifier = { type = dr_ritual_extra_5_modifier } }
-	else_if = { limit = { dr_gift_option_count_value >= 5 } add_scheme_modifier = { type = dr_ritual_extra_4_modifier } }
-	else_if = { limit = { dr_gift_option_count_value >= 4 } add_scheme_modifier = { type = dr_ritual_extra_3_modifier } }
-	else_if = { limit = { dr_gift_option_count_value >= 3 } add_scheme_modifier = { type = dr_ritual_extra_2_modifier } }
-	else_if = { limit = { dr_gift_option_count_value >= 2 } add_scheme_modifier = { type = dr_ritual_extra_1_modifier } }
+	save_temporary_scope_value_as = { name = dr_ritual_option_count value = dr_gift_option_count_value }
+	if = { limit = { scope:dr_ritual_option_count >= 10 } add_scheme_modifier = { type = dr_ritual_extra_9_modifier } }
+	else_if = { limit = { scope:dr_ritual_option_count >= 9 } add_scheme_modifier = { type = dr_ritual_extra_8_modifier } }
+	else_if = { limit = { scope:dr_ritual_option_count >= 8 } add_scheme_modifier = { type = dr_ritual_extra_7_modifier } }
+	else_if = { limit = { scope:dr_ritual_option_count >= 7 } add_scheme_modifier = { type = dr_ritual_extra_6_modifier } }
+	else_if = { limit = { scope:dr_ritual_option_count >= 6 } add_scheme_modifier = { type = dr_ritual_extra_5_modifier } }
+	else_if = { limit = { scope:dr_ritual_option_count >= 5 } add_scheme_modifier = { type = dr_ritual_extra_4_modifier } }
+	else_if = { limit = { scope:dr_ritual_option_count >= 4 } add_scheme_modifier = { type = dr_ritual_extra_3_modifier } }
+	else_if = { limit = { scope:dr_ritual_option_count >= 3 } add_scheme_modifier = { type = dr_ritual_extra_2_modifier } }
+	else_if = { limit = { scope:dr_ritual_option_count >= 2 } add_scheme_modifier = { type = dr_ritual_extra_1_modifier } }
 }
 
 # Apply selected Curse.
