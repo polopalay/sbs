@@ -12,28 +12,13 @@
   dr_create_lesser_demon_interaction.desc: "[recipient.GetShortUIName] deviendra une Succube Inférieure"
   recipient_secondary_dr_create_lesser_demon_interaction: "Choisir un"
 
-  recipient_secondary_dr_create_succubus_interaction: "Choisir un"
 
   dr_absorb_interaction: "Absorber"
   dr_absorb_interaction.desc: "Absorbez la puissance de [recipient.GetShortUIName] en loyauté"
 
   dr_makeup_interaction: "Maquillage"
   dr_makeup_interaction.desc: "Appliquez du maquillage à [recipient.GetShortUIName]"
-  dr_no_eyes: "Sans yeux smokey"
-  dr_marking_1: "Yeux smokey pleurants"
-  dr_marking_2: "Yeux smokey éraflés"
-  dr_marking_3: "Yeux smokey éraflés"
-  dr_marking_4: "Yeux smokey floraux"
-  dr_marking_5: "Petits yeux smokey"
-  dr_marking_6: "Minuscules yeux smokey"
-  dr_default_eyes: "Yeux par défaut"
-  dr_white_eyes: "Yeux Blancs"
-  dr_red_eyes: "Yeux Rouges"
-  dr_default_hair: "Cheveux par défaut"
-  dr_white_hair: "Cheveux Blancs"
-  dr_red_hair: "Cheveux Rouges"
   naked: "Nue"
-  glass: "Verre"
 
   dr_deal_with_the_devil_interaction: "Faire un pacte avec le diable"
   dr_deal_with_the_devil_interaction.desc: "Faites un pacte avec le diable pour obtenir ce que vous voulez à un \"petit\" prix."
@@ -43,16 +28,17 @@
   dr_ask_for_become_lesser_demon_interaction.desc: "Demander au diable de devenir une Sucube inférieure."
   recipient_secondary_dr_ask_for_become_lesser_demon_interaction: "Choisir un"
 
-  dr_ask_for_become_succubus_interaction: "Demander à devenir Sucube"
   dr_ask_for_become_succubus_interaction.desc: "Demander au diable de devenir une Sucube."
   recipient_secondary_dr_ask_for_become_succubus_interaction: "Choisir un"
 
-  dr_looking_new_owner_interaction: "Chercher un nouveau propriétaire"
   dr_looking_new_owner_interaction.desc: "Cherchez un nouveau propriétaire pour [recipient.GetShortUIName]"
 
   dr_seal_the_devil_interaction: "Sceller le Diable"
   dr_seal_the_devil_interaction.desc: "Scellez le diable dans un objet"
 
-  dr_change_character_interaction: "Changer de personnage"
   dr_change_character_interaction.desc: "Changez le personnage de [recipient.GetShortUIName]"
 
+ dr_wax_option: "Épilation"
+ dr_nude_option: "Nu"
+ dr_dress_option: "Habiller"
+ DR_PROSTITUTE_WAXED: "$dr_waxed$: $VALUE|=+0$"

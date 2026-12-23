@@ -12,28 +12,13 @@
  dr_create_lesser_demon_interaction.desc: "[recipient.GetShortUIName]はレッサーサキュバスになります"
  recipient_secondary_dr_create_lesser_demon_interaction: "いずれかを選択してください"
 
- recipient_secondary_dr_create_succubus_interaction: "いずれかを選択してください"
 
  dr_absorb_interaction: "吸収"
  dr_absorb_interaction.desc: "[recipient.GetShortUIName]の力を忠誠度に吸収します"
 
  dr_makeup_interaction: "メイクアップ"
  dr_makeup_interaction.desc: "[recipient.GetShortUIName]にメイクアップを適用"
- dr_no_eyes: "スモーキーアイなし"
- dr_marking_1: "泣きスモーキーアイ"
- dr_marking_2: "傷ついたスモーキーアイ"
- dr_marking_3: "傷ついたスモーキーアイ"
- dr_marking_4: "花のスモーキーアイ"
- dr_marking_5: "小さなスモーキーアイ"
- dr_marking_6: "小さなスモーキー目"
- dr_default_eyes: "デフォルトの目"
- dr_white_eyes: "白い目"
- dr_red_eyes: "赤い目"
- dr_default_hair: "デフォルトの髪"
- dr_white_hair: "白い髪"
- dr_red_hair: "赤い髪"
  naked: "裸"
- glass: "ガラス"
 
  dr_deal_with_the_devil_interaction: "悪魔と取引"
  dr_deal_with_the_devil_interaction.desc: "悪魔と取引して、\"わずかな\"代償で欲しいものを手に入れよう"
@@ -43,16 +28,17 @@
  dr_ask_for_become_lesser_demon_interaction.desc: "悪魔に下級サキュバスになるよう頼む"
  recipient_secondary_dr_ask_for_become_lesser_demon_interaction: "いずれかを選択してください"
 
- dr_ask_for_become_succubus_interaction: "サキュバスになるよう頼む"
  dr_ask_for_become_succubus_interaction.desc: "悪魔にサキュバスになるよう頼む"
  recipient_secondary_dr_ask_for_become_succubus_interaction: "いずれかを選択してください"
 
- dr_looking_new_owner_interaction: "新しいオーナーを探しています"
  dr_looking_new_owner_interaction.desc: "[recipient.GetShortUIName]の新しいオーナーを探しています"
 
  dr_seal_the_devil_interaction: "悪魔を封印する"
  dr_seal_the_devil_interaction.desc: "神の剣の名において、この異端者たちを封印する。アーメン"
 
- dr_change_character_interaction: "キャラクター変更"
  dr_change_character_interaction.desc: "[recipient.GetShortUIName]でプレイ"
 
+ dr_wax_option: "脱毛"
+ dr_nude_option: "裸"
+ dr_dress_option: "着衣"
+ DR_PROSTITUTE_WAXED: "$dr_waxed$: $VALUE|=+0$"

@@ -36,8 +36,7 @@
 						has_trait = gluttonous
 						has_trait = profligate
 						has_trait = seducer
-						has_trait = deviant
-						any_secret = { type = secret_deviant }
+						is_deviant_trigger = yes
 					}
 					any_in_list = {
 						list = prostitute_list

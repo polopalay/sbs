@@ -1,7 +1,6 @@
 ﻿l_korean:
  carn_enslave_interaction: "노예화"
  carn_enslave_interaction.desc: "[recipient.GetShortUINameNoTooltip]를 당신의 노예로 만듭니다."
- carn_wants_to_be_your_slave: "당신을 주인으로 원합니다: $VALUE|=+0$"
  carn_enslave_recipient_is_noble: "[recipient.GetShortUIName|U]는 [noble|E]입니다: $VALUE|=+0$"
  carn_enslave_you_have_no_reason: "당신은 [execute_reason|E]이 없습니다: $VALUE|=+0$"
 
@@ -10,9 +9,8 @@
  recipient_secondary_carn_buy_slave_on_market_interaction: "노예"
 
  carn_sell_slave_interaction: "노예 판매"
- carn_sell_slave_interaction.desc: "[recipient.GetShortUINameNoTooltip]를 노예 시장에서 #high [gold_i]#!에 판매합니다."
- recipient_secondary_carn_sell_slave_interaction: "구매자"
- carn_buyer_not_enough_gold_for_slave_price_tooltip: "지불 #high [gold_i]#!"
+ carn_sell_slave_interaction.desc: "[recipient.GetShortUINameNoTooltip]에게 [gold|E]를 받고 노예를 판매합니다."
+ recipient_secondary_carn_sell_slave_interaction: "노예"
  carn_secondary_recipient_is_my_knight_reason: "[secondary_recipient.GetShortUIName|U]는 내 [recipient.Custom('KnightCulture')]입니다: $VALUE|=+0$"
  carn_secondary_recipient_is_my_councillor_reason: "[secondary_recipient.GetShortUIName|U]는 내 [councillor|E]입니다: $VALUE|=+0$"
  carn_secondary_recipient_is_my_friend_reason: "[secondary_recipient.GetShortUIName|U]는 내 [friend|E]입니다: $VALUE|=+0$"
@@ -30,8 +28,6 @@
  carnia_prostitute_interaction.desc: "[recipient.GetShortUIName]에게 성 서비스를 요청합니다."
  use_contraception: "피임 사용"
  cant_have_sex_without_contraception: "피임 없이 성관계를 가질 수 없습니다: $VALUE|=+0$"
- can_have_sex_without_contraception: "성관계 필요 결과: $VALUE|=+0$"
- NOT_IS_IMMORTAL_TRIGGER: "불사의 존재가 아닙니다."
 
  carnia_offer_carnia_prostitute_interaction: "매춘 제공"
  carnia_offer_carnia_prostitute_interaction.desc: "[recipient.GetShortUIName]에게 성 서비스를 제공합니다."
@@ -44,8 +40,8 @@
  carn_force_stop_prostitution_interaction.desc: "[recipient.GetShortUINameNoTooltip]가 당신을 위해 [gold|E]를 벌도록 강요하는 것을 중지합니다."
 
  carn_demand_free_illegal_slaves_interaction: "해방을 요구한다"
- carn_demand_free_slaves_interaction_desc: "[recipient.GetShortUINameNoTooltip]에게 소유한 [illegal|E] [slaves|E]를 풀어 주라고 요구한다"
- carn_demand_free_illegal_slaves_is_crime: "\\n불법 노예의 해방을 거부하는 것은 [crime|E]이다"
+ carn_demand_free_slaves_interaction_desc: "[recipient.GetShortUINameNoTooltip]에게 소유한 불법 [slaves|E]를 풀어 주라고 요구한다"
+ carn_demand_free_illegal_slaves_is_crime: "\n불법 노예의 해방을 거부하는 것은 [crime|E]이다"
  carn_seize_slave_interaction: "노예를 탈취한다"
  carn_seize_slave_interaction_desc: "[recipient.GetShortUINameNoTooltip]을(를) 자신의 [slave|E]로 삼는다"
  dr_pray_for_interaction: "을(를) 위해 기도한다"

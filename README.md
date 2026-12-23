@@ -22,4 +22,6 @@ The demonic religion includes five faiths: Nature, Pleasure, Violence, Greedy, a
 
 Witches (non-demons) cast from the market they stand in: it needs a surplus of the matching goods (medicaments, incense, books, herbs, chemicals) and costs gold (5x the spell's base cost). Demons need no building; lesser demons spend trait XP. Demonic characters also use trait progression to support their powers, while True Demons can cast without the normal magical infrastructure or costs.
 
+Deals with the devil are simpler: only Demons, Succubi and True Demons heal for free. Witches and lesser demons need the goods, the building and the spell fee, which the customer pays.
+
 Lesser forms develop through trait experience. Ascended Demons, Succubi, and True Demons have immortal traits.

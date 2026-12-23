@@ -1,7 +1,6 @@
 ﻿l_spanish:
   carn_enslave_interaction: "Esclavizar"
   carn_enslave_interaction.desc: "Convierte a [recipient.GetShortUINameNoTooltip] en tu esclavo."
-  carn_wants_to_be_your_slave: "Quiere que seas su dueño: $VALUE|=+0$"
   carn_enslave_recipient_is_noble: "[recipient.GetShortUIName|U] es un [noble|E]: $VALUE|=+0$"
   carn_enslave_you_have_no_reason: "No tienes un [execute_reason|E]: $VALUE|=+0$"
 
@@ -10,9 +9,8 @@
   recipient_secondary_carn_buy_slave_on_market_interaction: "Esclavo"
 
   carn_sell_slave_interaction: "Vender Esclavo"
-  carn_sell_slave_interaction.desc: "Vende a [recipient.GetShortUINameNoTooltip] en el mercado de esclavos por #high [gold_i]#!"
-  recipient_secondary_carn_sell_slave_interaction: "Comprador"
-  carn_buyer_not_enough_gold_for_slave_price_tooltip: "Paga #high [gold_i]#!"
+  carn_sell_slave_interaction.desc: "Vende uno de tus esclavos a [recipient.GetShortUINameNoTooltip] por [gold|E]"
+  recipient_secondary_carn_sell_slave_interaction: "Esclavo"
   carn_secondary_recipient_is_my_knight_reason: "[secondary_recipient.GetShortUIName|U] es mi [recipient.Custom('KnightCulture')]: $VALUE|=+0$"
   carn_secondary_recipient_is_my_councillor_reason: "[secondary_recipient.GetShortUIName|U] es mi [councillor|E]: $VALUE|=+0$"
   carn_secondary_recipient_is_my_friend_reason: "[secondary_recipient.GetShortUIName|U] es mi [friend|E]: $VALUE|=+0$"
@@ -30,8 +28,6 @@
   carnia_prostitute_interaction.desc: "Solicitar a [recipient.GetShortUIName] que proporcione servicios sexuales"
   use_contraception: "Usar Contracepción"
   cant_have_sex_without_contraception: "No se puede tener sexo sin usar anticonceptivos: $VALUE|=+0$"
-  can_have_sex_without_contraception: "El sexo necesita resultados: $VALUE|=+0$"
-  NOT_IS_IMMORTAL_TRIGGER: "No es inmortal"
 
   carnia_offer_carnia_prostitute_interaction: "Ofrecer Prostitución"
   carnia_offer_carnia_prostitute_interaction.desc: "Ofrecer a [recipient.GetShortUIName] servicios sexuales"
@@ -44,8 +40,8 @@
   carn_force_stop_prostitution_interaction.desc: "Dejar de forzar a [recipient.GetShortUINameNoTooltip] a ganar [gold|E] para ti como prostituta"
 
   carn_demand_free_illegal_slaves_interaction: "Exigir la manumisión"
-  carn_demand_free_slaves_interaction_desc: "Exigir que [recipient.GetShortUINameNoTooltip] libere a los [slaves|E] [illegal|E] que posee"
-  carn_demand_free_illegal_slaves_is_crime: "\\nNegarse a liberar esclavos ilegales es un [crime|E]"
+  carn_demand_free_slaves_interaction_desc: "Exigir que [recipient.GetShortUINameNoTooltip] libere a los [slaves|E] ilegales que posee"
+  carn_demand_free_illegal_slaves_is_crime: "\nNegarse a liberar esclavos ilegales es un [crime|E]"
   carn_seize_slave_interaction: "Confiscar esclavo"
   carn_seize_slave_interaction_desc: "Tomar a [recipient.GetShortUINameNoTooltip] como [slave|E] propio"
   dr_pray_for_interaction: "Rezar por"

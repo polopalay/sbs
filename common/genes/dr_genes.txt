@@ -382,6 +382,30 @@
 	}
 
 
+
+	# Waxed adult women: hairless patch decal (same layout as dr_womb).
+	dr_body_wax = {
+		no_wax = {
+			index = 0
+		}
+		waxed = {
+			index = 1
+			male = {
+				decal = {
+					body_part = torso
+					textures = {
+						diffuse = "gfx/models/portraits/decals/waxed.dds"
+					}
+					blend_modes = { diffuse = replace }
+					decal_apply_order = pre_skin_color
+					priority = 10
+				}
+			}
+			female = male
+			boy = male
+			girl = male
+		}
+	}
 }
 
 accessory_genes = {

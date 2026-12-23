@@ -25,7 +25,6 @@
 		every_claim = { scope:new_slave = { remove_claim = prev } }
 		remove_trait = former_slave
 		add_trait = slave
-		every_spouse = { divorce = scope:new_slave }
 		if = {
 			limit = { exists = betrothed }
 			break_betrothal = betrothed
@@ -39,7 +38,6 @@
 			add_legitimacy = -1000
 		}
 		change_influence_level = -6
-		add_character_flag = blocked_from_leaving
 		#set_to_lowborn = yes
 		if = {
 			limit = { 
@@ -68,20 +66,22 @@
 				add_opinion = { target = scope:new_owner modifier = carn_enslaved_close_family_opinion }
 			}
 			every_close_family_member = {
-				limit = { NOT = { this = scope:new_owner is_spouse_of = scope:new_slave } rite = { NOT = { rite_has_parameter = same_slavery_accepted } } faith = { faith_hostility_level = { target = scope:new_slave.faith value < faith_hostile_level } } }
+				limit = { NOR = { this = scope:new_owner is_spouse_of = scope:new_slave } rite = { NOT = { rite_has_parameter = same_slavery_accepted } } faith = { faith_hostility_level = { target = scope:new_slave.faith value < faith_hostile_level } } }
 				add_opinion = { target = scope:new_owner modifier = carn_enslaved_close_family_opinion }
 			}
 			every_relation = {
 				type = friend
-				limit = { NOT = { this = scope:new_owner is_spouse_of = scope:new_slave is_close_family_of = scope:new_slave } rite = { NOT = { rite_has_parameter = same_slavery_accepted } } faith = { faith_hostility_level = { target = scope:new_slave.faith value < faith_hostile_level } } }
+				limit = { NOR = { this = scope:new_owner is_spouse_of = scope:new_slave is_close_family_of = scope:new_slave } rite = { NOT = { rite_has_parameter = same_slavery_accepted } } faith = { faith_hostility_level = { target = scope:new_slave.faith value < faith_hostile_level } } }
 				add_opinion = { target = scope:new_owner modifier = carn_enslaved_close_relation_opinion }
 			}
 			every_relation = {
 				type = lover
-				limit = { NOT = { this = scope:new_owner is_spouse_of = scope:new_slave is_close_family_of = scope:new_slave has_relation_friend = scope:new_slave } rite = { NOT = { rite_has_parameter = same_slavery_accepted } } faith = { faith_hostility_level = { target = scope:new_slave.faith value < faith_hostile_level } } }
+				limit = { NOR = { this = scope:new_owner is_spouse_of = scope:new_slave is_close_family_of = scope:new_slave has_relation_friend = scope:new_slave } rite = { NOT = { rite_has_parameter = same_slavery_accepted } } faith = { faith_hostility_level = { target = scope:new_slave.faith value < faith_hostile_level } } }
 				add_opinion = { target = scope:new_owner modifier = carn_enslaved_close_relation_opinion }
 			}
 		}
+		# After the opinions above: they look the spouses up.
+		every_spouse = { divorce = scope:new_slave }
 		every_relation = {
 			type = slave_owner
 			remove_relation_slave = scope:new_slave
@@ -106,7 +106,7 @@
 		}
 		scope:new_owner = {
 			if = {
-				limit = { is_ruler = yes NOT = { highest_held_title_tier = tier_barony } scope:new_slave = { NOT = { court_owner ?= prev } } }
+				limit = { is_ruler = yes scope:new_slave = { NOT = { court_owner ?= prev } } }
 				add_courtier = scope:new_slave
 			}
 		}
@@ -170,7 +170,7 @@ carn_buy_slave_effect = {
 	}
 	scope:buyer = {
 		if = {
-			limit = { is_ruler = yes NOT = { highest_held_title_tier = tier_barony } scope:slave = { NOT = { court_owner ?= prev } } }
+			limit = { is_ruler = yes scope:slave = { NOT = { court_owner ?= prev } } }
 			add_courtier = scope:slave
 		}
 		save_scope_as = slave_owner
@@ -193,5 +193,29 @@ carn_free_slave_effect = {
 			}
 		}
 	}
-	remove_character_flag = blocked_from_leaving
+}
+
+# Scope = a slave living in $HOST$'s court while owned by someone else: $HOST$ buys them at the normal price.
+# Forced sale: the buyer's gold is not checked and may go negative.
+carn_slave_host_buys_effect = {
+	save_scope_as = slave
+	$HOST$ = { save_scope_as = buyer }
+	random_relation = { type = slave_owner save_scope_as = seller }
+	carn_buy_slave_effect = { SLAVE_PRICE = scope:slave.carn_slave_price_value }
+}
+
+# Scope = a slave, scope:owner = the new owner. One set also adds the corresponding relation on the other side.
+carn_slave_assign_owner_effect = {
+	set_relation_slave_owner = scope:owner
+	# add_courtier cannot keep a concubine, spouse or prisoner: the engine moves them straight back.
+	if = {
+		limit = {
+			is_concubine = no
+			is_married = no
+			is_imprisoned = no
+			scope:owner = { is_ruler = yes }
+			NOT = { court_owner ?= scope:owner }
+		}
+		scope:owner = { add_courtier = prev }
+	}
 }

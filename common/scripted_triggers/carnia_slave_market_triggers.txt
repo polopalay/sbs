@@ -34,3 +34,19 @@ carn_market_far_captive_trigger = {
 	carn_market_captive_base_trigger = yes
 	NOT = { in_diplomatic_range = root }
 }
+
+# Scope = a would-be owner. Same crime rule as carn_enslave_interaction: their faith does not ban holding $SLAVE$.
+carn_can_own_slave_trigger = {
+	NOT = {
+		faith = {
+			has_doctrine = carn_doctrine_same_slavery_crime
+			faith_hostility_level = { target = $SLAVE$.faith value < faith_hostile_level }
+		}
+	}
+	NOT = {
+		faith = {
+			has_doctrine = carn_doctrine_other_slavery_crime
+			faith_hostility_level = { target = $SLAVE$.faith value >= faith_hostile_level }
+		}
+	}
+}

@@ -12,28 +12,13 @@
   dr_create_lesser_demon_interaction.desc: "[recipient.GetShortUIName] wird zu einem niederen Succubus"
   recipient_secondary_dr_create_lesser_demon_interaction: "Wählen eine"
 
-  recipient_secondary_dr_create_succubus_interaction: "Wählen eine"
 
   dr_absorb_interaction: "Absorbieren"
   dr_absorb_interaction.desc: "Absorbieren Sie die Macht von [recipient.GetShortUIName] in Loyalität"
 
   dr_makeup_interaction: "Make-up"
   dr_makeup_interaction.desc: "Tragen Sie Make-up auf [recipient.GetShortUIName] auf"
-  dr_no_eyes: "Ohne rauchige Augen"
-  dr_marking_1: "Weinende rauchige Augen"
-  dr_marking_2: "Abgeriebene rauchige Augen"
-  dr_marking_3: "Abgeriebene rauchige Augen"
-  dr_marking_4: "Blumige rauchige Augen"
-  dr_marking_5: "Kleine rauchige Augen"
-  dr_marking_6: "Minimale rauchige Augen"
-  dr_default_eyes: "Standardaugen"
-  dr_white_eyes: "Weiße Augen"
-  dr_red_eyes: "Rote Augen"
-  dr_default_hair: "Standardhaare"
-  dr_white_hair: "Weiße Haare"
-  dr_red_hair: "Rote Haare"
   naked: "Nackt"
-  glass: "Glas"
 
   dr_deal_with_the_devil_interaction: "Pakt mit dem Teufel"
   dr_deal_with_the_devil_interaction.desc: "Schließe einen Pakt mit dem Teufel und erhalte, was immer du willst, zu einem \"kleinen\" Preis."
@@ -43,16 +28,17 @@
   dr_ask_for_become_lesser_demon_interaction.desc: "Bitte den Teufel, um eine geringere Succubus zu werden."
   recipient_secondary_dr_ask_for_become_lesser_demon_interaction: "Wähle eine"
 
-  dr_ask_for_become_succubus_interaction: "Bitte um die Transformation zur Succubus"
   dr_ask_for_become_succubus_interaction.desc: "Bitte den Teufel, um eine Succubus zu werden."
   recipient_secondary_dr_ask_for_become_succubus_interaction: "Wähle eine"
   
-  dr_looking_new_owner_interaction: "Suche nach einem neuen Besitzer"
   dr_looking_new_owner_interaction.desc: "Suche nach einem neuen Besitzer für [recipient.GetShortUIName]"
 
   dr_seal_the_devil_interaction: "Den Teufel versiegeln"
   dr_seal_the_devil_interaction.desc: "Im Namen des Schwertes Gottes werde ich diese Ketzer versiegeln, Amen."
 
-  dr_change_character_interaction: "Charakter wechseln"
   dr_change_character_interaction.desc: "Ändern Sie den Charakter von [recipient.GetShortUIName]"
 
+ dr_wax_option: "Wachsen"
+ dr_nude_option: "Nackt"
+ dr_dress_option: "Ankleiden"
+ DR_PROSTITUTE_WAXED: "$dr_waxed$: $VALUE|=+0$"

@@ -12,28 +12,13 @@
  dr_create_lesser_demon_interaction.desc: "[recipient.GetShortUIName] will become Lesser Demon"
  recipient_secondary_dr_create_lesser_demon_interaction: "Choose one"
 
- recipient_secondary_dr_create_succubus_interaction: "Choose one"
 
  dr_absorb_interaction: "Absorb"
  dr_absorb_interaction.desc: "Absorb the power from [recipient.GetShortUIName] into loyalty"
 
  dr_makeup_interaction: "Makeup"
  dr_makeup_interaction.desc: "Apply makeup to [recipient.GetShortUIName]"
- dr_no_eyes: "No smokey Eyes"
- dr_marking_1: "Crying smokey eyes"
- dr_marking_2: "Scratched smokey eyes"
- dr_marking_3: "Scratched smokey eyes"
- dr_marking_4: "Flower smokey eyes"
- dr_marking_5: "Small smokey eyes"
- dr_marking_6: "Tiny smokey eyes"
- dr_default_eyes: "Default Eyes"
- dr_white_eyes: "White Eyes"
- dr_red_eyes: "Red Eyes"
- dr_default_hair: "Default Hair"
- dr_white_hair: "White Hair"
- dr_red_hair: "Red Hair"
  naked: "Naked"
- glass: "Glass"
 
  dr_deal_with_the_devil_interaction: "Deal with the Devil"
  dr_deal_with_the_devil_interaction.desc: "Make a deal with the Devil and get whatever you want for a \"small\" price."
@@ -43,16 +28,17 @@
  dr_ask_for_become_lesser_demon_interaction.desc: "Ask the devil to become a Lesser Demon"
  recipient_secondary_dr_ask_for_become_lesser_demon_interaction: "Choose one"
 
- dr_ask_for_become_succubus_interaction: "Ask for become Succubus"
  dr_ask_for_become_succubus_interaction.desc: "Ask the devil to become a Succubus"
  recipient_secondary_dr_ask_for_become_succubus_interaction: "Choose one"
 
- dr_looking_new_owner_interaction: "Looking for a new owner"
  dr_looking_new_owner_interaction.desc: "Looking for a new owner for [recipient.GetShortUIName]"
 
  dr_seal_the_devil_interaction: "Seal the Devil"
  dr_seal_the_devil_interaction.desc: "In the name of the sword of God, I will seal these heretics away, amen"
 
- dr_change_character_interaction: "Change Character"
  dr_change_character_interaction.desc: "Play as [recipient.GetShortUIName]"
 
+ dr_wax_option: "Wax"
+ dr_nude_option: "Nude"
+ dr_dress_option: "Dressing"
+ DR_PROSTITUTE_WAXED: "$dr_waxed$: $VALUE|=+0$"

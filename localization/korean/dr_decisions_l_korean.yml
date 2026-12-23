@@ -8,3 +8,8 @@
  seal_the_gates_of_hell.desc: "지옥의 문이 열렸으며, 악마들이 인간 세계로 침입하려고 합니다. 지옥의 문을 봉인하고 악마들이 인간 세계로 침입하는 것을 막을 방법을 찾아야 합니다."
  seal_the_gates_of_hell.t: "지옥의 문을 봉인"
  seal_the_gates_of_hell.c: "지옥의 문을 봉인"
+ dr_declare_faith_decision: "숨겨진 신앙 선포"
+ dr_declare_faith_decision.desc: "이제 숨지 않아도 될 만큼 강력해졌습니다. 세상 앞에 진정한 신앙을 선포하십시오."
+ dr_declare_faith_decision.c: "모두에게 보이리라"
+ dr_declare_faith_decision.t: "비밀 신앙을 선포합니다"
+ dr_declare_faith_decision.tt: "비밀 신앙이 공개 신앙이 됩니다. 같은 신앙을 가진 봉신, 궁정인, 가족, 배우자, 후손이 뒤따릅니다."

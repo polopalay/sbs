@@ -48,12 +48,6 @@ dr_grant_family_first_branch_effect = {
 	add_trait = family_first
 }
 
-dr_grant_all_diplomacy_perks_effect = {
-	dr_grant_diplomat_branch_effect = yes
-	dr_grant_august_branch_effect = yes
-	dr_grant_family_first_branch_effect = yes
-}
-
 dr_grant_schemer_branch_effect = {
 	add_perk = truth_is_relative_perk
 	add_perk = digging_for_dirt_perk
@@ -91,12 +85,6 @@ dr_grant_torturer_branch_effect = {
 	add_perk = prison_feudal_complex_perk
 	add_perk = torturer_perk
 	add_trait = torturer
-}
-
-dr_grant_all_intrigue_perks_effect = {
-	dr_grant_schemer_branch_effect = yes
-	dr_grant_seducer_branch_effect = yes
-	dr_grant_torturer_branch_effect = yes
 }
 
 dr_grant_whole_of_body_branch_effect = {
@@ -138,12 +126,6 @@ dr_grant_theologian_branch_effect = {
 	add_trait = theologian
 }
 
-dr_grant_all_learning_perks_effect = {
-	dr_grant_whole_of_body_branch_effect = yes
-	dr_grant_scholar_branch_effect = yes
-	dr_grant_theologian_branch_effect = yes
-}
-
 dr_grant_strategist_branch_effect = {
 	add_perk = bellum_justum_perk
 	add_perk = parthian_tactics_perk
@@ -183,12 +165,6 @@ dr_grant_gallant_branch_effect = {
 	add_trait = gallant
 }
 
-dr_grant_all_martial_perks_effect = {
-	dr_grant_strategist_branch_effect = yes
-	dr_grant_overseer_branch_effect = yes
-	dr_grant_gallant_branch_effect = yes
-}
-
 dr_grant_avaricious_branch_effect = {
 	add_perk = golden_obligations_perk
 	add_perk = heregeld_perk
@@ -226,69 +202,4 @@ dr_grant_administrator_branch_effect = {
 	add_perk = honored_to_serve_perk
 	add_perk = administrator_perk
 	add_trait = administrator
-}
-
-dr_grant_all_stewardship_perks_effect = {
-	dr_grant_avaricious_branch_effect = yes
-	dr_grant_architect_branch_effect = yes
-	dr_grant_administrator_branch_effect = yes
-}
-
-dr_grant_surveyor_branch_effect = {
-	add_perk = mustering_the_troops_perk
-	add_perk = local_inspection_perk
-	add_perk = know_your_land_know_your_people_perk
-	add_perk = no_stone_unturned_perk
-	add_perk = travel_logs_perk
-	add_perk = local_arbitration_perk
-	add_perk = realm_charts_perk
-	add_perk = personal_touch_perk
-	add_perk = surveyor_perk
-	add_trait = lifestyle_surveyor
-}
-
-dr_grant_wayfarer_branch_effect = {
-	add_perk = well_prepared_perk
-	add_perk = roaming_perk
-	add_perk = far_and_wide_perk
-	add_perk = just_one_more_hill_perk
-	add_perk = of_the_people_perk
-	add_perk = local_hero_perk
-	add_perk = travel_companion_perk
-	add_perk = the_home_away_from_home_perk
-	add_perk = wayfarer_perk
-	add_trait = lifestyle_wayfarer
-}
-
-dr_grant_voyager_branch_effect = {
-	add_perk = power_at_home_perk
-	add_perk = mercenary_contacts_perk
-	add_perk = journey_perk
-	add_perk = been_there_done_that_perk
-	add_perk = finally_there_perk
-	add_perk = souvenirs_aplenty_perk
-	add_perk = gracious_host_impeccable_guest_perk
-	add_perk = journey_planner_perk
-	add_perk = voyager_perk
-	add_trait = lifestyle_voyager
-}
-
-dr_grant_all_wanderer_perks_effect = {
-	dr_grant_surveyor_branch_effect = yes
-	dr_grant_wayfarer_branch_effect = yes
-	dr_grant_voyager_branch_effect = yes
-}
-
-dr_grant_all_lifestyle_perks_effect = {
-	dr_grant_all_diplomacy_perks_effect = yes
-	dr_grant_all_intrigue_perks_effect = yes
-	dr_grant_all_learning_perks_effect = yes
-	dr_grant_all_martial_perks_effect = yes
-	dr_grant_all_stewardship_perks_effect = yes
-	dr_grant_all_wanderer_perks_effect = yes
-}
-
-dr_reset_and_grant_all_lifestyle_perks_effect = {
-	dr_reset_all_lifestyle_perks_effect = yes
-	dr_grant_all_lifestyle_perks_effect = yes
 }

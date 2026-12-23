@@ -8,3 +8,8 @@
  seal_the_gates_of_hell.desc: "Die Tore der Hölle sind geöffnet, und die Dämonen stehen kurz davor, in die Welt der Menschen einzudringen. Du musst einen Weg finden, die Tore der Hölle zu versiegeln und die Dämonen daran zu hindern, in die Welt der Menschen einzudringen."
  seal_the_gates_of_hell.t: "Die Tore der Hölle versiegeln"
  seal_the_gates_of_hell.c: "Die Tore der Hölle versiegeln"
+ dr_declare_faith_decision: "Den verborgenen Glauben verkünden"
+ dr_declare_faith_decision.desc: "Ihr seid mächtig genug, um Euch nicht länger zu verstecken. Verkündet der Welt Euren wahren Glauben."
+ dr_declare_faith_decision.c: "Sollen alle es sehen"
+ dr_declare_faith_decision.t: "Euren geheimen Glauben verkünden"
+ dr_declare_faith_decision.tt: "Euer geheimer Glaube wird zu Eurem offenen Glauben. Vasallen, Höflinge, Familie, Gemahle und Nachkommen, die ihn teilen, folgen Euch."

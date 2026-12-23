@@ -1,7 +1,6 @@
 ﻿l_french:
   carn_enslave_interaction: "Asservir"
   carn_enslave_interaction.desc: "Transformer [recipient.GetShortUINameNoTooltip] en votre esclave"
-  carn_wants_to_be_your_slave: "Veut que vous soyez leur Maître : $VALUE|=+0$"
   carn_enslave_recipient_is_noble: "[recipient.GetShortUIName|U] est un [noble|E] : $VALUE|=+0$"
   carn_enslave_you_have_no_reason: "Vous n'avez pas de [execute_reason|E] : $VALUE|=+0$"
 
@@ -10,9 +9,8 @@
   recipient_secondary_carn_buy_slave_on_market_interaction: "Esclave"
 
   carn_sell_slave_interaction: "Vendre un Esclave"
-  carn_sell_slave_interaction.desc: "Vendre [recipient.GetShortUINameNoTooltip] sur le marché des esclaves pour #high [gold_i]#!"
-  recipient_secondary_carn_sell_slave_interaction: "Acheteur"
-  carn_buyer_not_enough_gold_for_slave_price_tooltip: "Paie #high [gold_i]#!"
+  carn_sell_slave_interaction.desc: "Vendre l'un de vos esclaves à [recipient.GetShortUINameNoTooltip] pour [gold|E]"
+  recipient_secondary_carn_sell_slave_interaction: "Esclave"
   carn_secondary_recipient_is_my_knight_reason: "[secondary_recipient.GetShortUIName|U] est mon [recipient.Custom('KnightCulture')] : $VALUE|=+0$"
   carn_secondary_recipient_is_my_councillor_reason: "[secondary_recipient.GetShortUIName|U] est mon [councillor|E] : $VALUE|=+0$"
   carn_secondary_recipient_is_my_friend_reason: "[secondary_recipient.GetShortUIName|U] est mon [friend|E] : $VALUE|=+0$"
@@ -30,8 +28,6 @@
   carnia_prostitute_interaction.desc: "Demander à [recipient.GetShortUIName] de fournir des services sexuels"
   use_contraception: "Utiliser une Contraception"
   cant_have_sex_without_contraception: "Impossible d'avoir des relations sexuelles sans utiliser de contraception : $VALUE|=+0$"
-  can_have_sex_without_contraception: "Les relations sexuelles nécessitent des résultats : $VALUE|=+0$"
-  NOT_IS_IMMORTAL_TRIGGER: "N'est pas immortel"
 
   carnia_offer_carnia_prostitute_interaction: "Offrir des Services de Prostitution"
   carnia_offer_carnia_prostitute_interaction.desc: "Offrir les services sexuels de [recipient.GetShortUIName]"
@@ -44,8 +40,8 @@
   carn_force_stop_prostitution_interaction.desc: "Arrêter de forcer [recipient.GetShortUINameNoTooltip] à gagner [gold|E] pour vous en tant que prostituée"
 
   carn_demand_free_illegal_slaves_interaction: "Exiger l'affranchissement"
-  carn_demand_free_slaves_interaction_desc: "Exiger que [recipient.GetShortUINameNoTooltip] affranchisse les [slaves|E] [illegal|E] qu'[recipient.GetSheHe] possède"
-  carn_demand_free_illegal_slaves_is_crime: "\\nRefuser d'affranchir des esclaves illégaux est un [crime|E]"
+  carn_demand_free_slaves_interaction_desc: "Exiger que [recipient.GetShortUINameNoTooltip] affranchisse les [slaves|E] illégaux qu'[recipient.GetSheHe] possède"
+  carn_demand_free_illegal_slaves_is_crime: "\nRefuser d'affranchir des esclaves illégaux est un [crime|E]"
   carn_seize_slave_interaction: "Saisir l'esclave"
   carn_seize_slave_interaction_desc: "Prendre [recipient.GetShortUINameNoTooltip] comme [slave|E]"
   dr_pray_for_interaction: "Prier pour"

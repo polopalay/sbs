@@ -6,7 +6,7 @@ carn_slave_prostitution.0001 = {
 	trigger = {
 		has_trait = slave
 		is_female = yes
-		is_adult = yes
+		age >= 18
 		carn_is_working_as_prostitute_trigger = yes
 		fertility >= 0.1
 		any_relation = { type = slave_owner }
@@ -26,7 +26,7 @@ carn_slave_prostitution.0001 = {
 				has_trait = slave
 				this != scope:slave
 				is_female = no
-				is_adult = yes
+				age >= 18
 				NOT = { is_close_or_extended_family_of = scope:slave }
 				has_std_trigger = no
 			}
@@ -40,6 +40,7 @@ carn_slave_prostitution.0001 = {
 
 		if = {
 			limit = { exists = scope:breeder }
+			save_scope_value_as = { name = ignore_cheating_error_check value = yes }
 			had_sex_with_effect = { CHARACTER = scope:breeder PREGNANCY_CHANCE = pregnancy_chance }
 			every_relation = {
 				type = slave_owner

@@ -35,6 +35,7 @@
 
 	is_valid_showing_failures_only = {
 		is_available = yes
+		age >= 18
 		short_term_gold >= minor_gold_value
 		is_eunuch_trigger = no
 		has_std_trigger = no

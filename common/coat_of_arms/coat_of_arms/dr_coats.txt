@@ -56,19 +56,6 @@
 	}
 }
 
-k_satan={
-	pattern="pattern_solid.dds"
-	color1=red
-	colored_emblem={
-		color1=black
-		color2=grey
-		texture="ce_religion_african_roog_sene.dds"
-		instance={
-			position={ 0.500000 0.520000 }
-		}
-	}
-}
-
 k_pleasure={
 	pattern="pattern_solid.dds"
 	color1=purple

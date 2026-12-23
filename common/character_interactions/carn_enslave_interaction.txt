@@ -141,6 +141,7 @@
 		modifier = { add = -50 scope:recipient = { is_child_of = scope:actor } }
 		modifier = { add = -50 scope:recipient = { is_heir_of = scope:actor } }
 		modifier = { add = -25 scope:recipient = { is_ruler = yes } }
+		modifier = { add = -75 scope:recipient = { OR = { is_councillor = yes has_any_court_position = yes } } }
 		modifier = { add = -25 scope:recipient.primary_title.tier >= tier_county }
 		modifier = { add = -25 scope:recipient.primary_title.tier >= tier_duchy }
 		modifier = { add = -25 scope:recipient.primary_title.tier >= tier_kingdom }

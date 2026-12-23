@@ -5,91 +5,112 @@
 	}
 }
 
-dr_has_brothel_1_trigger = {
+# Trait scope. Traits that travel with the mind in a body swap.
+dr_is_identity_trait_trigger = {
 	OR = {
-		has_trait = dr_true_demon
-		dr_realm_has_brothel_1_trigger = yes
+		has_trait_category = personality
+		this = trait:dr_lesser_succubus
+		this = trait:dr_lesser_demon
+		this = trait:dr_succubus
+		this = trait:dr_demon
+		this = trait:dr_true_demon
+	}
+}
+
+# dr_is_*_trait_trigger: trait scope, the one list. dr_has_*_trait_trigger: character scope.
+dr_is_bad_habit_trait_trigger = {
+	OR = {
+		this = trait:drunkard
+		this = trait:hashishiyah
+		this = trait:rakish
+		this = trait:flagellant
+		this = trait:profligate
+		this = trait:comfort_eater
+		this = trait:inappetetic
+		this = trait:reclusive
+		this = trait:irritable
 	}
 }
 dr_has_bad_habit_trait_trigger = {
-	OR = {
-		has_trait = drunkard
-		has_trait = hashishiyah
-		has_trait = rakish
-		has_trait = flagellant
-		has_trait = profligate
-		has_trait = comfort_eater
-		has_trait = inappetetic
-		has_trait = reclusive
-		has_trait = irritable
-	}
+	any_character_trait = { dr_is_bad_habit_trait_trigger = yes }
 }
 
+# Same traits as vanilla remove_sinful_trait_effect.
 dr_has_sinful_trait_trigger = {
 	save_temporary_scope_as = dr_sinful_character
 	any_character_trait = {
-		has_trait_category = personality
-		scope:dr_sinful_character.faith = {
-			trait_is_sin = prev
-		}
+		trait_can_be_edited_by_yourself_trigger = yes
+		scope:dr_sinful_character.rite = { trait_is_sin_rite = prev }
 	}
 }
 
+dr_is_injury_trait_trigger = {
+	OR = {
+		this = trait:ill
+		this = trait:wounded_1
+		this = trait:wounded_2
+		this = trait:wounded_3
+		this = trait:maimed
+		this = trait:one_eyed
+		this = trait:clouded_eyes
+		this = trait:faltering_heart
+		this = trait:fragile_bones
+		this = trait:withering_mind
+		this = trait:one_legged
+		this = trait:disfigured
+		this = trait:blind
+		this = trait:scarred
+		this = trait:sickly
+		this = trait:infirm
+	}
+}
 dr_has_injury_trait_trigger = {
-	OR = {
-		has_trait = ill
-		has_trait = wounded_1
-		has_trait = wounded_2
-		has_trait = wounded_3
-		has_trait = maimed
-		has_trait = one_eyed
-		has_trait = clouded_eyes
-		has_trait = faltering_heart
-		has_trait = fragile_bones
-		has_trait = withering_mind
-		has_trait = one_legged
-		has_trait = disfigured
-		has_trait = blind
-		has_trait = scarred
-	}
+	any_character_trait = { dr_is_injury_trait_trigger = yes }
 }
 
+dr_is_physical_issue_trait_trigger = {
+	OR = {
+		this = trait:beauty_bad_1
+		this = trait:beauty_bad_2
+		this = trait:beauty_bad_3
+		this = trait:intellect_bad_1
+		this = trait:intellect_bad_2
+		this = trait:intellect_bad_3
+		this = trait:physique_bad_1
+		this = trait:physique_bad_2
+		this = trait:physique_bad_3
+		this = trait:clubfooted
+		this = trait:hunchbacked
+		this = trait:lisping
+		this = trait:stuttering
+		this = trait:dwarf
+		this = trait:inbred
+		this = trait:weak
+		this = trait:dull
+		this = trait:spindly
+		this = trait:scaly
+		this = trait:albino
+		this = trait:wheezing
+		this = trait:bleeder
+		this = trait:infertile
+		this = trait:impotent
+		this = trait:incapable
+	}
+}
 dr_has_physical_issue_trait_trigger = {
-	OR = {
-		has_trait = beauty_bad_1
-		has_trait = beauty_bad_2
-		has_trait = beauty_bad_3
-		has_trait = intellect_bad_1
-		has_trait = intellect_bad_2
-		has_trait = intellect_bad_3
-		has_trait = physique_bad_1
-		has_trait = physique_bad_2
-		has_trait = physique_bad_3
-		has_trait = clubfooted
-		has_trait = hunchbacked
-		has_trait = lisping
-		has_trait = stuttering
-		has_trait = dwarf
-		has_trait = inbred
-		has_trait = weak
-		has_trait = dull
-		has_trait = spindly
-		has_trait = scaly
-		has_trait = albino
-		has_trait = wheezing
-		has_trait = bleeder
-		has_trait = infertile
-		has_trait = impotent
-	}
+	any_character_trait = { dr_is_physical_issue_trait_trigger = yes }
 }
 
-dr_has_bad_fame_trait_trigger = {
+dr_is_bad_fame_trait_trigger = {
 	OR = {
-		has_trait = deviant
-		has_trait = cannibal
-		has_trait = witch
-		has_trait = excommunicated
+		this = trait:deviant
+		this = trait:cannibal
+		this = trait:witch
+		this = trait:excommunicated
 	}
+}
+dr_has_bad_fame_trait_trigger = {
+	any_character_trait = { dr_is_bad_fame_trait_trigger = yes }
 }
 
 dr_can_receive_realm_miracle_trigger = {
@@ -104,12 +125,11 @@ dr_can_receive_realm_miracle_trigger = {
 }
 
 dr_orgy_sex_positive_trigger = {
-	is_adult = yes
+	age >= 18
 	OR = {
 		has_trait = lustful
-		has_trait = deviant
+		is_deviant_trigger = yes
 		has_trait = rakish
-		any_secret = { type = secret_deviant }
 		accepts_adultery_without_penalty_trigger = yes
 		rite = { rite_has_parameter = carn_prostitution_accepted }
 		AND = { is_female = yes rite = { rite_has_parameter = adultery_female_accepted } }
@@ -627,8 +647,6 @@ dr_xp_cast_trigger = {
 		}
 	}
 }
-dr_xp_cast_health_2_trigger = { dr_xp_cast_trigger = { TT = dr_xp_health_2_tt TRACK = power XP = 66 } }
-dr_xp_cast_health_3_trigger = { dr_xp_cast_trigger = { TT = dr_xp_health_3_tt TRACK = power XP = 100 } }
 dr_xp_cast_gift_2_trigger = { dr_xp_cast_trigger = { TT = dr_xp_gift_2_tt TRACK = corruption XP = 50 } }
 dr_xp_cast_gift_3_trigger = { dr_xp_cast_trigger = { TT = dr_xp_gift_3_tt TRACK = corruption XP = 100 } }
 dr_xp_cast_curse_2_trigger = { dr_xp_cast_trigger = { TT = dr_xp_curse_2_tt TRACK = loyalty XP = 66 } }
@@ -684,5 +702,90 @@ dr_has_blessing_target_trait_trigger = {
 		dr_has_injury_trait_trigger = yes
 		dr_has_physical_issue_trait_trigger = yes
 		dr_has_bad_fame_trait_trigger = yes
+	}
+}
+
+# Slave training options (scope = the slave owner): owned holdings or own domicile.
+dr_has_torture_building_trigger = {
+	OR = {
+		any_directly_owned_province = { has_building_or_higher = public_execution_site_1 }
+		domicile ?= { has_domicile_building = barber_tent_torturers_tools }
+	}
+}
+dr_has_confinement_building_trigger = {
+	domicile ?= {
+		OR = {
+			has_domicile_building_or_higher = prison_01
+			has_domicile_building_or_higher = japanese_prison_01
+			has_domicile_building_or_higher = east_asian_estate_prison_01
+			has_domicile_building = baggage_train_ransom_cages
+		}
+	}
+}
+
+# Demon-culture portrait rules (dr_hair.txt). Scripted-appearance females keep their own DNA hair; males have none in DNA.
+dr_demon_hair_trigger = {
+	exists = this
+	scope:culture ?= { has_clothing_gfx = demon_clothing_gfx }
+	scope:age >= 5
+	is_from_ruler_designer = no
+	# Own styles: the couple in dr_hair.txt, the two saints by DNA / bci_hair.txt.
+	NOR = {
+		this = character:moloch_character
+		this = character:spouse_pleasure_character
+		this = character:jeanne_character
+		this = character:catarina_character
+		has_nickname = nick_the_actually_bald
+		has_character_modifier = hajj_halq_modifier
+		has_character_modifier = shaven_bald_modifier
+		has_character_flag = bald_head
+	}
+}
+
+dr_demon_beard_trigger = {
+	exists = this
+	scope:culture ?= { has_clothing_gfx = demon_clothing_gfx }
+	is_male = yes
+	scope:age >= 18
+	is_from_ruler_designer = no
+	NOT = { has_character_flag = no_beard }
+}
+
+# Character scope. Follows the demonic religion, openly or in secret.
+dr_follows_demonic_religion_trigger = {
+	OR = {
+		faith.religion = religion:demonic_religion
+		secret_faith ?= { religion = religion:demonic_religion }
+	}
+}
+
+# Small price: the customer has no secret faith and does not already follow the demons.
+dr_can_take_secret_faith_trigger = {
+	$CUSTOMER$ = {
+		NOT = { exists = secret_faith }
+		NOT = { faith.religion = religion:demonic_religion }
+	}
+	$DEVIL$ = { dr_follows_demonic_religion_trigger = yes }
+}
+
+# Demanding conversion: only from the demon's own vassal or an independent landed ruler,
+# so that no other liege can punish the convert.
+dr_can_demand_conversion_trigger = {
+	$TARGET$ = {
+		OR = {
+			is_vassal_of = $DEMON$
+			AND = {
+				is_landed = yes
+				is_independent_ruler = yes
+			}
+		}
+	}
+}
+
+# Head of faith or head of rite.
+dr_is_religious_leader_trigger = {
+	OR = {
+		faith.religious_head ?= this
+		rite.head_of_rite ?= this
 	}
 }

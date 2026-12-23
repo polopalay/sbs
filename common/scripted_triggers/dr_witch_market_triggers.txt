@@ -73,15 +73,6 @@ dr_witch_heal_lab_3_trigger = {
 }
 
 # The local market only has to carry the good (produced or in surplus); common plants can also come from the camp herbalists.
-dr_witch_ing_alum_trigger = {
-	custom_tooltip = {
-		text = dr_witch_ing_alum_tt
-		OR = {
-			location.barony.trade_market ?= { trade_market_production_of_trade_good_type = { target = trade_good_type:trade_good_alum value > 0 } }
-			location.barony.trade_market ?= { trade_market_surplus_of_trade_good_type = { target = trade_good_type:trade_good_alum value > 0 } }
-		}
-	}
-}
 dr_witch_ing_amber_trigger = {
 	custom_tooltip = {
 		text = dr_witch_ing_amber_tt
@@ -97,15 +88,6 @@ dr_witch_ing_beer_trigger = {
 		OR = {
 			location.barony.trade_market ?= { trade_market_production_of_trade_good_type = { target = trade_good_type:trade_good_beer value > 0 } }
 			location.barony.trade_market ?= { trade_market_surplus_of_trade_good_type = { target = trade_good_type:trade_good_beer value > 0 } }
-		}
-	}
-}
-dr_witch_ing_cattle_trigger = {
-	custom_tooltip = {
-		text = dr_witch_ing_cattle_tt
-		OR = {
-			location.barony.trade_market ?= { trade_market_production_of_trade_good_type = { target = trade_good_type:trade_good_cattle value > 0 } }
-			location.barony.trade_market ?= { trade_market_surplus_of_trade_good_type = { target = trade_good_type:trade_good_cattle value > 0 } }
 		}
 	}
 }
@@ -154,30 +136,12 @@ dr_witch_ing_dyes_trigger = {
 		}
 	}
 }
-dr_witch_ing_fish_trigger = {
-	custom_tooltip = {
-		text = dr_witch_ing_fish_tt
-		OR = {
-			location.barony.trade_market ?= { trade_market_production_of_trade_good_type = { target = trade_good_type:trade_good_fish value > 0 } }
-			location.barony.trade_market ?= { trade_market_surplus_of_trade_good_type = { target = trade_good_type:trade_good_fish value > 0 } }
-		}
-	}
-}
 dr_witch_ing_flax_trigger = {
 	custom_tooltip = {
 		text = dr_witch_ing_flax_tt
 		OR = {
 			location.barony.trade_market ?= { trade_market_production_of_trade_good_type = { target = trade_good_type:trade_good_flax value > 0 } }
 			location.barony.trade_market ?= { trade_market_surplus_of_trade_good_type = { target = trade_good_type:trade_good_flax value > 0 } }
-		}
-	}
-}
-dr_witch_ing_fruit_trigger = {
-	custom_tooltip = {
-		text = dr_witch_ing_fruit_tt
-		OR = {
-			location.barony.trade_market ?= { trade_market_production_of_trade_good_type = { target = trade_good_type:trade_good_fruit value > 0 } }
-			location.barony.trade_market ?= { trade_market_surplus_of_trade_good_type = { target = trade_good_type:trade_good_fruit value > 0 } }
 		}
 	}
 }
@@ -199,15 +163,6 @@ dr_witch_ing_gold_trigger = {
 		}
 	}
 }
-dr_witch_ing_grain_trigger = {
-	custom_tooltip = {
-		text = dr_witch_ing_grain_tt
-		OR = {
-			location.barony.trade_market ?= { trade_market_production_of_trade_good_type = { target = trade_good_type:trade_good_grain value > 0 } }
-			location.barony.trade_market ?= { trade_market_surplus_of_trade_good_type = { target = trade_good_type:trade_good_grain value > 0 } }
-		}
-	}
-}
 dr_witch_ing_hemp_trigger = {
 	custom_tooltip = {
 		text = dr_witch_ing_hemp_tt
@@ -216,17 +171,6 @@ dr_witch_ing_hemp_trigger = {
 			liege_or_court_owner ?= { domicile ?= { has_domicile_building = mess_tent_herbalists } }
 			location.barony.trade_market ?= { trade_market_production_of_trade_good_type = { target = trade_good_type:trade_good_hemp value > 0 } }
 			location.barony.trade_market ?= { trade_market_surplus_of_trade_good_type = { target = trade_good_type:trade_good_hemp value > 0 } }
-		}
-	}
-}
-dr_witch_ing_honey_trigger = {
-	custom_tooltip = {
-		text = dr_witch_ing_honey_tt
-		OR = {
-			domicile ?= { has_domicile_building = mess_tent_herbalists }
-			liege_or_court_owner ?= { domicile ?= { has_domicile_building = mess_tent_herbalists } }
-			location.barony.trade_market ?= { trade_market_production_of_trade_good_type = { target = trade_good_type:trade_good_honey value > 0 } }
-			location.barony.trade_market ?= { trade_market_surplus_of_trade_good_type = { target = trade_good_type:trade_good_honey value > 0 } }
 		}
 	}
 }
@@ -254,15 +198,6 @@ dr_witch_ing_ivory_trigger = {
 		OR = {
 			location.barony.trade_market ?= { trade_market_production_of_trade_good_type = { target = trade_good_type:trade_good_ivory value > 0 } }
 			location.barony.trade_market ?= { trade_market_surplus_of_trade_good_type = { target = trade_good_type:trade_good_ivory value > 0 } }
-		}
-	}
-}
-dr_witch_ing_jade_trigger = {
-	custom_tooltip = {
-		text = dr_witch_ing_jade_tt
-		OR = {
-			location.barony.trade_market ?= { trade_market_production_of_trade_good_type = { target = trade_good_type:trade_good_jade value > 0 } }
-			location.barony.trade_market ?= { trade_market_surplus_of_trade_good_type = { target = trade_good_type:trade_good_jade value > 0 } }
 		}
 	}
 }
@@ -299,15 +234,6 @@ dr_witch_ing_medicaments_trigger = {
 		OR = {
 			location.barony.trade_market ?= { trade_market_production_of_trade_good_type = { target = trade_good_type:trade_good_medicaments value > 0 } }
 			location.barony.trade_market ?= { trade_market_surplus_of_trade_good_type = { target = trade_good_type:trade_good_medicaments value > 0 } }
-		}
-	}
-}
-dr_witch_ing_millet_trigger = {
-	custom_tooltip = {
-		text = dr_witch_ing_millet_tt
-		OR = {
-			location.barony.trade_market ?= { trade_market_production_of_trade_good_type = { target = trade_good_type:trade_good_millet value > 0 } }
-			location.barony.trade_market ?= { trade_market_surplus_of_trade_good_type = { target = trade_good_type:trade_good_millet value > 0 } }
 		}
 	}
 }
@@ -367,15 +293,6 @@ dr_witch_ing_spices_trigger = {
 		}
 	}
 }
-dr_witch_ing_stone_trigger = {
-	custom_tooltip = {
-		text = dr_witch_ing_stone_tt
-		OR = {
-			location.barony.trade_market ?= { trade_market_production_of_trade_good_type = { target = trade_good_type:trade_good_stone value > 0 } }
-			location.barony.trade_market ?= { trade_market_surplus_of_trade_good_type = { target = trade_good_type:trade_good_stone value > 0 } }
-		}
-	}
-}
 dr_witch_ing_sugar_trigger = {
 	custom_tooltip = {
 		text = dr_witch_ing_sugar_tt
@@ -414,25 +331,6 @@ dr_witch_ing_wine_trigger = {
 		}
 	}
 }
-dr_witch_ing_wood_trigger = {
-	custom_tooltip = {
-		text = dr_witch_ing_wood_tt
-		OR = {
-			location.barony.trade_market ?= { trade_market_production_of_trade_good_type = { target = trade_good_type:trade_good_wood value > 0 } }
-			location.barony.trade_market ?= { trade_market_surplus_of_trade_good_type = { target = trade_good_type:trade_good_wood value > 0 } }
-		}
-	}
-}
-dr_witch_ing_wool_trigger = {
-	custom_tooltip = {
-		text = dr_witch_ing_wool_tt
-		OR = {
-			location.barony.trade_market ?= { trade_market_production_of_trade_good_type = { target = trade_good_type:trade_good_wool value > 0 } }
-			location.barony.trade_market ?= { trade_market_surplus_of_trade_good_type = { target = trade_good_type:trade_good_wool value > 0 } }
-		}
-	}
-}
-
 # Market bonuses used by the prostitution interactions.
 dr_market_has_medicaments_trigger = {
 	location.barony.trade_market ?= {

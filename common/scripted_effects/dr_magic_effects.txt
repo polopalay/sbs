@@ -36,56 +36,27 @@
 	}
 
 	else = {
-		if = {
-			limit = { scope:stealer = { is_female = yes } }
+		create_character = {
+			location = scope:victim.location
+			faith = scope:victim.faith
+			culture = scope:victim.culture
+			father = scope:victim.father
+			mother = scope:victim.mother
+			age = scope:victim.age
+			gender = scope:stealer
+			random_traits = no
 
-			create_character = {
-				location = scope:victim.location
-				faith = scope:victim.faith
-				culture = scope:victim.culture
-				father = scope:victim.father
-				mother = scope:victim.mother
-				age = scope:victim.age
-				gender = female
-				random_traits = no
+			after_creation = {
+				change_first_name = { template_character = scope:victim }
 
-				after_creation = {
-					change_first_name = { template_character = scope:victim }
+				set_house = scope:victim.house
+				copy_inheritable_appearance_from = scope:victim
 
-					set_house = scope:victim.house
-					copy_inheritable_appearance_from = scope:victim
-
-					clear_traits = yes
-					copy_traits = scope:victim
-				}
-
-				save_scope_as = demon
+				clear_traits = yes
+				copy_traits = scope:victim
 			}
-		}
 
-		else = {
-			create_character = {
-				location = scope:victim.location
-				faith = scope:victim.faith
-				culture = scope:victim.culture
-				father = scope:victim.father
-				mother = scope:victim.mother
-				age = scope:victim.age
-				gender = male
-				random_traits = no
-
-				after_creation = {
-					change_first_name = { template_character = scope:victim }
-
-					set_house = scope:victim.house
-					copy_inheritable_appearance_from = scope:victim
-
-					clear_traits = yes
-					copy_traits = scope:victim
-				}
-
-				save_scope_as = demon
-			}
+			save_scope_as = demon
 		}
 
 		dr_swap_body_identity_traits = {
@@ -187,6 +158,23 @@
 	}
 }
 
+# Scope = one of the swapped characters.
+dr_swap_body_cleanup_effect = {
+	if = {
+		limit = { is_pregnant = yes }
+		end_pregnancy = yes
+		pregnancy_cleanup_effect = yes
+	}
+	else_if = {
+		limit = { has_trait = pregnant }
+		remove_trait = pregnant
+	}
+	if = {
+		limit = { is_immortal = yes }
+		set_immortal_age = 18
+	}
+}
+
 dr_swap_body_identity_traits = {
 	$FIRST$ = { save_scope_as = dr_identity_first }
 	$SECOND$ = { save_scope_as = dr_identity_second }
@@ -194,16 +182,7 @@ dr_swap_body_identity_traits = {
 	scope:dr_identity_first = {
 		every_character_trait = {
 			if = {
-				limit = {
-					OR = {
-						has_trait_category = personality
-						this = trait:dr_lesser_succubus
-						this = trait:dr_lesser_demon
-						this = trait:dr_succubus
-						this = trait:dr_demon
-						this = trait:dr_true_demon
-					}
-				}
+				limit = { dr_is_identity_trait_trigger = yes }
 				add_to_list = dr_first_identity_traits
 			}
 		}
@@ -212,16 +191,7 @@ dr_swap_body_identity_traits = {
 	scope:dr_identity_second = {
 		every_character_trait = {
 			if = {
-				limit = {
-					OR = {
-						has_trait_category = personality
-						this = trait:dr_lesser_succubus
-						this = trait:dr_lesser_demon
-						this = trait:dr_succubus
-						this = trait:dr_demon
-						this = trait:dr_true_demon
-					}
-				}
+				limit = { dr_is_identity_trait_trigger = yes }
 				add_to_list = dr_second_identity_traits
 			}
 		}
@@ -249,39 +219,37 @@ dr_swap_body_identity_traits = {
 		scope:dr_identity_first = { add_trait = scope:dr_identity_trait }
 	}
 
-	scope:dr_identity_first = {
-		if = {
-			limit = { is_pregnant = yes }
-			end_pregnancy = yes
-			pregnancy_cleanup_effect = yes
-		}
-		else_if = {
-			limit = { has_trait = pregnant }
-			remove_trait = pregnant
-		}
-		if = {
-			limit = { is_immortal = yes }
-			set_immortal_age = 18
-		}
-	}
-	scope:dr_identity_second = {
-		if = {
-			limit = { is_pregnant = yes }
-			end_pregnancy = yes
-			pregnancy_cleanup_effect = yes
-		}
-		else_if = {
-			limit = { has_trait = pregnant }
-			remove_trait = pregnant
-		}
-		if = {
-			limit = { is_immortal = yes }
-			set_immortal_age = 18
-		}
-	}
+	scope:dr_identity_first = { dr_swap_body_cleanup_effect = yes }
+	scope:dr_identity_second = { dr_swap_body_cleanup_effect = yes }
 }
 
 # Heals the options ticked on the deal interaction; reads the option flags (scope:drunkard, ...) directly.
+# Heal T when its send option (scope:T) is ticked.
+dr_deal_heal_trait_effect = {
+	if = {
+		limit = { scope:$T$ = yes }
+		remove_trait = $T$
+	}
+}
+dr_deal_heal_disease_effect = {
+	if = {
+		limit = { scope:$T$ = yes }
+		recover_from_disease_effect = { DISEASE = $T$ }
+	}
+}
+dr_deal_heal_modifier_effect = {
+	if = {
+		limit = { scope:$T$ = yes }
+		remove_character_modifier = $T$
+	}
+}
+dr_deal_heal_rank_effect = {
+	if = {
+		limit = { OR = { scope:$T$_1 = yes scope:$T$_2 = yes scope:$T$_3 = yes } }
+		set_trait_rank = { trait = $T$ rank = 0 }
+	}
+}
+
 deal_with_the_devil_healing = {
 	$DEALER$ = { save_scope_as = dealer }
 	$DEVIL$ = { save_scope_as = devil }
@@ -295,350 +263,86 @@ deal_with_the_devil_healing = {
 			change_current_weight = -200
 			change_current_weight = 100
 		}
-		if = {
-			limit = { scope:drunkard = yes }
-			remove_trait = drunkard
-		}
-		if = {
-			limit = { scope:hashishiyah = yes }
-			remove_trait = hashishiyah
-		}
-		if = {
-			limit = { scope:rakish = yes }
-			remove_trait = rakish
-		}
-		if = {
-			limit = { scope:reclusive = yes }
-			remove_trait = reclusive
-		}
-		if = {
-			limit = { scope:irritable = yes }
-			remove_trait = irritable
-		}
-		if = {
-			limit = { scope:flagellant = yes }
-			remove_trait = flagellant
-		}
-		if = {
-			limit = { scope:profligate = yes }
-			remove_trait = profligate
-		}
-		if = {
-			limit = { scope:improvident = yes }
-			remove_trait = improvident
-		}
-		if = {
-			limit = { scope:contrite = yes }
-			remove_trait = contrite
-		}
-		if = {
-			limit = { scope:comfort_eater = yes }
-			remove_trait = comfort_eater
-		}
-		if = {
-			limit = { scope:inappetetic = yes }
-			remove_trait = inappetetic
-		}
-		if = {
-			limit = { scope:rejected_from_marriage_bed_modifier = yes }
-			remove_character_modifier = rejected_from_marriage_bed_modifier
-		}
-		if = {
-			limit = { scope:dr_seal = yes }
-			remove_character_modifier = dr_seal
-		}
-		if = {
-			limit = { scope:dr_debuff = yes }
-			remove_character_modifier = dr_debuff
-		}
-		if = {
-			limit = { scope:stanky_modifier = yes }
-			remove_character_modifier = stanky_modifier
-		}
-		if = {
-			limit = { scope:confused_modifier = yes }
-			remove_character_modifier = confused_modifier
-		}
-		if = {
-			limit = { scope:stress_smelling_of_sweat = yes }
-			remove_character_modifier = stress_smelling_of_sweat
-		}
-		if = {
-			limit = { scope:party_baron_murdered_the_joy_of_life_modifier = yes }
-			remove_character_modifier = party_baron_murdered_the_joy_of_life_modifier
-		}
-		if = {
-			limit = { scope:totally_lost_modifier = yes }
-			remove_character_modifier = totally_lost_modifier
-		}
-		if = {
-			limit = { scope:bad_omen_modifier = yes }
-			remove_character_modifier = bad_omen_modifier
-		}
-		if = {
-			limit = { scope:lost_in_lust_modifier = yes }
-			remove_character_modifier = lost_in_lust_modifier
-		}
-		if = {
-			limit = { scope:intrigue_starved_and_deprived_modifier = yes }
-			remove_character_modifier = intrigue_starved_and_deprived_modifier
-		}
-		if = {
-			limit = { scope:depressed_1 = yes }
-			remove_trait = depressed_1
-		}
-		if = {
-			limit = { scope:depressed_genetic = yes }
-			remove_trait = depressed_genetic
-		}
-		if = {
-			limit = { scope:lunatic_1 = yes }
-			remove_trait = lunatic_1
-		}
-		if = {
-			limit = { scope:lunatic_genetic = yes }
-			remove_trait = lunatic_genetic
-		}
-		if = {
-			limit = { scope:possessed_1 = yes }
-			remove_trait = possessed_1
-		}
-		if = {
-			limit = { scope:possessed_genetic = yes }
-			remove_trait = possessed_genetic
-		}
-		if = {
-			limit = { scope:scarred = yes }
-			remove_trait = scarred
-		}
-		if = {
-			limit = { scope:one_eyed = yes }
-			remove_trait = one_eyed
-		}
-		if = {
-			limit = { scope:clouded_eyes = yes }
-			remove_trait = clouded_eyes
-		}
-		if = {
-			limit = { scope:faltering_heart = yes }
-			remove_trait = faltering_heart
-		}
-		if = {
-			limit = { scope:fragile_bones = yes }
-			remove_trait = fragile_bones
-		}
-		if = {
-			limit = { scope:withering_mind = yes }
-			remove_trait = withering_mind
-		}
-		if = {
-			limit = { scope:maimed = yes }
-			remove_trait = maimed
-		}
-		if = {
-			limit = { scope:one_legged = yes }
-			remove_trait = one_legged
-		}
-		if = {
-			limit = { scope:disfigured = yes }
-			remove_trait = disfigured
-		}
-		if = {
-			limit = { scope:eunuch_1 = yes }
-			remove_trait = eunuch_1
-		}
-		if = {
-			limit = { scope:beardless_eunuch = yes }
-			remove_trait = beardless_eunuch
-		}
-		if = {
-			limit = { scope:blind = yes }
-			remove_trait = blind
-		}
-		if = {
-			limit = { scope:sickly = yes }
-			remove_trait = sickly
-		}
-		if = {
-			limit = { scope:infirm = yes }
-			remove_trait = infirm
-		}
-		if = {
-			limit = { scope:incapable = yes }
-			remove_trait = incapable
-		}
-		if = {
-			limit = { scope:leper = yes }
-			remove_trait = leper
-		}
-		if = {
-			limit = { scope:wounded_1 = yes }
-			remove_trait = wounded_1
-		}
-		if = {
-			limit = { scope:wounded_2 = yes }
-			remove_trait = wounded_2
-		}
-		if = {
-			limit = { scope:wounded_3 = yes }
-			remove_trait = wounded_3
-		}
-		if = {
-			limit = { scope:early_great_pox = yes }
-			remove_trait = early_great_pox
-		}
-		if = {
-			limit = { scope:ill = yes }
-			recover_from_disease_effect = { DISEASE = ill }
-		}
-		if = {
-			limit = { scope:pneumonic = yes }
-			recover_from_disease_effect = { DISEASE = pneumonic }
-		}
-		if = {
-			limit = { scope:gout_ridden = yes }
-			recover_from_disease_effect = { DISEASE = gout_ridden }
-		}
-		if = {
-			limit = { scope:typhus = yes }
-			recover_from_disease_effect = { DISEASE = typhus }
-		}
-		if = {
-			limit = { scope:consumption = yes }
-			recover_from_disease_effect = { DISEASE = consumption }
-		}
-		if = {
-			limit = { scope:measles = yes }
-			recover_from_disease_effect = { DISEASE = measles }
-		}
-		if = {
-			limit = { scope:cancer = yes }
-			recover_from_disease_effect = { DISEASE = cancer }
-		}
-		if = {
-			limit = { scope:great_pox = yes }
-			recover_from_disease_effect = { DISEASE = great_pox }
-		}
-		if = {
-			limit = { scope:smallpox = yes }
-			recover_from_disease_effect = { DISEASE = smallpox }
-		}
-		if = {
-			limit = { scope:bubonic_plague = yes }
-			recover_from_disease_effect = { DISEASE = bubonic_plague }
-		}
-		if = {
-			limit = { scope:lovers_pox = yes }
-			recover_from_disease_effect = { DISEASE = lovers_pox }
-		}
-		if = {
-			limit = { scope:dysentery = yes }
-			recover_from_disease_effect = { DISEASE = dysentery }
-		}
-		if = {
-			limit = { scope:ergotism = yes }
-			recover_from_disease_effect = { DISEASE = ergotism }
-		}
-		if = {
-			limit = { scope:albino = yes }
-			remove_trait = albino
-		}
-		if = {
-			limit = { scope:lisping = yes }
-			remove_trait = lisping
-		}
-		if = {
-			limit = { scope:stuttering = yes }
-			remove_trait = stuttering
-		}
-		if = {
-			limit = { scope:giant = yes }
-			remove_trait = giant
-		}
-		if = {
-			limit = { scope:scaly = yes }
-			remove_trait = scaly
-		}
-		if = {
-			limit = { scope:clubfooted = yes }
-			remove_trait = clubfooted
-		}
-		if = {
-			limit = { scope:dwarf = yes }
-			remove_trait = dwarf
-		}
-		if = {
-			limit = { scope:hunchbacked = yes }
-			remove_trait = hunchbacked
-		}
-		if = {
-			limit = { scope:infertile = yes }
-			remove_trait = infertile
-		}
-		if = {
-			limit = { scope:impotent = yes }
-			remove_trait = impotent
-		}
-		if = {
-			limit = { scope:wheezing = yes }
-			remove_trait = wheezing
-		}
-		if = {
-			limit = { scope:spindly = yes }
-			remove_trait = spindly
-		}
-		if = {
-			limit = { scope:bleeder = yes }
-			remove_trait = bleeder
-		}
-		if = {
-			limit = { scope:weak = yes }
-			remove_trait = weak
-		}
-		if = {
-			limit = { scope:dull = yes }
-			remove_trait = dull
-		}
-		if = {
-			limit = { scope:beauty_bad_1 = yes }
-			set_trait_rank = { trait = beauty_bad rank = 0 }
-		}
-		if = {
-			limit = { scope:beauty_bad_2 = yes }
-			set_trait_rank = { trait = beauty_bad rank = 0 }
-		}
-		if = {
-			limit = { scope:beauty_bad_3 = yes }
-			set_trait_rank = { trait = beauty_bad rank = 0 }
-		}
-		if = {
-			limit = { scope:intellect_bad_1 = yes }
-			set_trait_rank = { trait = intellect_bad rank = 0 }
-		}
-		if = {
-			limit = { scope:intellect_bad_2 = yes }
-			set_trait_rank = { trait = intellect_bad rank = 0 }
-		}
-		if = {
-			limit = { scope:intellect_bad_3 = yes }
-			set_trait_rank = { trait = intellect_bad rank = 0 }
-		}
-		if = {
-			limit = { scope:physique_bad_1 = yes }
-			set_trait_rank = { trait = physique_bad rank = 0 }
-		}
-		if = {
-			limit = { scope:physique_bad_2 = yes }
-			set_trait_rank = { trait = physique_bad rank = 0 }
-		}
-		if = {
-			limit = { scope:physique_bad_3 = yes }
-			set_trait_rank = { trait = physique_bad rank = 0 }
-		}
-		if = {
-			limit = { scope:inbred = yes }
-			remove_trait = inbred
-		}
+		dr_deal_heal_trait_effect = { T = drunkard }
+		dr_deal_heal_trait_effect = { T = hashishiyah }
+		dr_deal_heal_trait_effect = { T = rakish }
+		dr_deal_heal_trait_effect = { T = reclusive }
+		dr_deal_heal_trait_effect = { T = irritable }
+		dr_deal_heal_trait_effect = { T = flagellant }
+		dr_deal_heal_trait_effect = { T = profligate }
+		dr_deal_heal_trait_effect = { T = improvident }
+		dr_deal_heal_trait_effect = { T = contrite }
+		dr_deal_heal_trait_effect = { T = comfort_eater }
+		dr_deal_heal_trait_effect = { T = inappetetic }
+		dr_deal_heal_modifier_effect = { T = rejected_from_marriage_bed_modifier }
+		dr_deal_heal_modifier_effect = { T = dr_seal }
+		dr_deal_heal_modifier_effect = { T = dr_debuff }
+		dr_deal_heal_modifier_effect = { T = stanky_modifier }
+		dr_deal_heal_modifier_effect = { T = confused_modifier }
+		dr_deal_heal_modifier_effect = { T = stress_smelling_of_sweat }
+		dr_deal_heal_modifier_effect = { T = party_baron_murdered_the_joy_of_life_modifier }
+		dr_deal_heal_modifier_effect = { T = totally_lost_modifier }
+		dr_deal_heal_modifier_effect = { T = bad_omen_modifier }
+		dr_deal_heal_modifier_effect = { T = lost_in_lust_modifier }
+		dr_deal_heal_modifier_effect = { T = intrigue_starved_and_deprived_modifier }
+		dr_deal_heal_trait_effect = { T = depressed_1 }
+		dr_deal_heal_trait_effect = { T = depressed_genetic }
+		dr_deal_heal_trait_effect = { T = lunatic_1 }
+		dr_deal_heal_trait_effect = { T = lunatic_genetic }
+		dr_deal_heal_trait_effect = { T = possessed_1 }
+		dr_deal_heal_trait_effect = { T = possessed_genetic }
+		dr_deal_heal_trait_effect = { T = scarred }
+		dr_deal_heal_trait_effect = { T = one_eyed }
+		dr_deal_heal_trait_effect = { T = clouded_eyes }
+		dr_deal_heal_trait_effect = { T = faltering_heart }
+		dr_deal_heal_trait_effect = { T = fragile_bones }
+		dr_deal_heal_trait_effect = { T = withering_mind }
+		dr_deal_heal_trait_effect = { T = maimed }
+		dr_deal_heal_trait_effect = { T = one_legged }
+		dr_deal_heal_trait_effect = { T = disfigured }
+		dr_deal_heal_trait_effect = { T = eunuch_1 }
+		dr_deal_heal_trait_effect = { T = beardless_eunuch }
+		dr_deal_heal_trait_effect = { T = blind }
+		dr_deal_heal_trait_effect = { T = sickly }
+		dr_deal_heal_trait_effect = { T = infirm }
+		dr_deal_heal_trait_effect = { T = incapable }
+		dr_deal_heal_trait_effect = { T = leper }
+		dr_deal_heal_trait_effect = { T = wounded_1 }
+		dr_deal_heal_trait_effect = { T = wounded_2 }
+		dr_deal_heal_trait_effect = { T = wounded_3 }
+		dr_deal_heal_trait_effect = { T = early_great_pox }
+		dr_deal_heal_disease_effect = { T = ill }
+		dr_deal_heal_disease_effect = { T = pneumonic }
+		dr_deal_heal_disease_effect = { T = gout_ridden }
+		dr_deal_heal_disease_effect = { T = typhus }
+		dr_deal_heal_disease_effect = { T = consumption }
+		dr_deal_heal_disease_effect = { T = measles }
+		dr_deal_heal_disease_effect = { T = cancer }
+		dr_deal_heal_disease_effect = { T = great_pox }
+		dr_deal_heal_disease_effect = { T = smallpox }
+		dr_deal_heal_disease_effect = { T = bubonic_plague }
+		dr_deal_heal_disease_effect = { T = lovers_pox }
+		dr_deal_heal_disease_effect = { T = dysentery }
+		dr_deal_heal_disease_effect = { T = ergotism }
+		dr_deal_heal_trait_effect = { T = albino }
+		dr_deal_heal_trait_effect = { T = lisping }
+		dr_deal_heal_trait_effect = { T = stuttering }
+		dr_deal_heal_trait_effect = { T = giant }
+		dr_deal_heal_trait_effect = { T = scaly }
+		dr_deal_heal_trait_effect = { T = clubfooted }
+		dr_deal_heal_trait_effect = { T = dwarf }
+		dr_deal_heal_trait_effect = { T = hunchbacked }
+		dr_deal_heal_trait_effect = { T = infertile }
+		dr_deal_heal_trait_effect = { T = impotent }
+		dr_deal_heal_trait_effect = { T = wheezing }
+		dr_deal_heal_trait_effect = { T = spindly }
+		dr_deal_heal_trait_effect = { T = bleeder }
+		dr_deal_heal_trait_effect = { T = weak }
+		dr_deal_heal_trait_effect = { T = dull }
+		dr_deal_heal_rank_effect = { T = beauty_bad }
+		dr_deal_heal_rank_effect = { T = intellect_bad }
+		dr_deal_heal_rank_effect = { T = physique_bad }
+		dr_deal_heal_trait_effect = { T = inbred }
 
 		if = {
 			limit = {
@@ -655,7 +359,7 @@ deal_with_the_devil_healing = {
 					scope:comfort_eater = yes
 					scope:inappetetic = yes
 				}
-				scope:devil = { NOR = { has_trait = dr_true_demon dr_realm_has_brothel_1_trigger = yes } }
+				scope:devil = { NOR = { dr_free_cast_tier_2_trigger = yes dr_realm_has_brothel_1_trigger = yes } }
 				NOT = { has_trait = rakish }
 			}
 			add_trait = rakish
@@ -664,16 +368,7 @@ deal_with_the_devil_healing = {
 }
 
 dr_mind_break_effect = {
-	if = {
-		limit = { NOR = { has_trait = deviant any_secret = { type = secret_deviant } } }
-		if = {
-			limit = { trait_is_shunned_or_criminal_in_faith_or_liege_trigger = { TRAIT = trait:deviant } }
-			add_secret = { type = secret_deviant }
-		}
-		else = {
-			add_trait_force_tooltip = deviant
-		}
-	}
+	give_deviant_secret_or_trait_effect = yes
 	if = {
 		limit = { has_trait = lustful }
 		add_character_modifier = { modifier = dr_buff years = 100 }
@@ -682,133 +377,9 @@ dr_mind_break_effect = {
 		limit = { has_trait = chaste }
 		remove_trait = chaste
 	}
-	else_if = {
-		limit = { has_trait = shy }
-		remove_trait = shy
-	}
-	else_if = {
-		limit = { has_trait = honest }
-		remove_trait = honest
-	}
-	else_if = {
-		limit = { has_trait = temperate }
-		remove_trait = temperate
-	}
-	else_if = {
-		limit = { has_trait = forgiving }
-		remove_trait = forgiving
-	}
-	else_if = {
-		limit = { has_trait = humble }
-		remove_trait = humble
-	}
-	else_if = {
-		limit = { has_trait = trusting }
-		remove_trait = trusting
-	}
-	else_if = {
-		limit = { has_trait = compassionate }
-		remove_trait = compassionate
-	}
-	else_if = {
-		limit = { has_trait = lazy }
-		remove_trait = lazy
-	}
-	else_if = {
-		limit = { has_trait = craven }
-		remove_trait = craven
-	}
-	else_if = {
-		limit = { has_trait = arbitrary }
-		remove_trait = arbitrary
-	}
-	else_if = {
-		limit = { has_trait = stubborn }
-		remove_trait = stubborn
-	}
-	else_if = {
-		limit = { has_trait = fickle }
-		remove_trait = fickle
-	}
-	else_if = {
-		limit = { has_trait = paranoid }
-		remove_trait = paranoid
-	}
-	else_if = {
-		limit = { has_trait = wrathful }
-		remove_trait = wrathful
-	}
-	else_if = {
-		limit = { has_trait = gregarious }
-		remove_trait = gregarious
-	}
-	else_if = {
-		limit = { has_trait = calm }
-		remove_trait = calm
-	}
-	else_if = {
-		limit = { has_trait = content }
-		remove_trait = content
-	}
-	else_if = {
-		limit = { has_trait = arrogant }
-		remove_trait = arrogant
-	}
-	else_if = {
-		limit = { has_trait = cynical }
-		remove_trait = cynical
-	}
-	else_if = {
-		limit = { has_trait = vengeful }
-		remove_trait = vengeful
-	}
-	else_if = {
-		limit = { has_trait = generous }
-		remove_trait = generous
-	}
-	else_if = {
-		limit = { has_trait = just }
-		remove_trait = just
-	}
-	else_if = {
-		limit = { has_trait = patient }
-		remove_trait = patient
-	}
-	else_if = {
-		limit = { has_trait = zealous }
-		remove_trait = zealous
-	}
-	else_if = {
-		limit = { has_trait = diligent }
-		remove_trait = diligent
-	}
-	else_if = {
-		limit = { has_trait = brave }
-		remove_trait = brave
-	}
-	else_if = {
-		limit = { has_trait = callous }
-		remove_trait = callous
-	}
-	else_if = {
-		limit = { has_trait = impatient }
-		remove_trait = impatient
-	}
-	else_if = {
-		limit = { has_trait = gluttonous }
-		remove_trait = gluttonous
-	}
-	else_if = {
-		limit = { has_trait = deceitful }
-		remove_trait = deceitful
-	}
-	else_if = {
-		limit = { has_trait = ambitious }
-		remove_trait = ambitious
-	}
-	else_if = {
-		limit = { has_trait = greedy }
-		remove_trait = greedy
+	else = {
+		# Vanilla list removes one trait; lustful is in it, so only call it without lustful.
+		stress_prison_remove_ordered_personality_trait_effect = yes
 	}
 	if = {
 		limit = { NOT = { has_trait = lustful } }
@@ -818,59 +389,12 @@ dr_mind_break_effect = {
 
 dr_remove_one_bad_habit_effect = {
 	random_character_trait = {
-		limit = {
-			OR = {
-				this = trait:drunkard
-				this = trait:hashishiyah
-				this = trait:rakish
-				this = trait:flagellant
-				this = trait:profligate
-				this = trait:comfort_eater
-				this = trait:inappetetic
-				this = trait:reclusive
-				this = trait:irritable
-			}
-		}
+		limit = { dr_is_bad_habit_trait_trigger = yes }
 		save_scope_as = dr_bad_habit_trait
 	}
 	if = {
 		limit = { exists = scope:dr_bad_habit_trait }
 		remove_trait = scope:dr_bad_habit_trait
-	}
-}
-
-dr_replace_one_sin_effect = {
-	save_scope_as = dr_sinful_character
-	random_character_trait = {
-		limit = {
-			has_trait_category = personality
-			scope:dr_sinful_character.faith = {
-				trait_is_sin = prev
-			}
-		}
-		save_scope_as = dr_sinful_personality_trait
-	}
-	if = {
-		limit = { exists = scope:dr_sinful_personality_trait }
-		remove_trait = scope:dr_sinful_personality_trait
-		random_trait = {
-			limit = {
-				has_trait_category = personality
-				save_temporary_scope_as = dr_candidate_virtue
-				scope:dr_sinful_character.faith = { trait_is_virtue = prev }
-				NOR = {
-					scope:dr_sinful_character = { has_trait = scope:dr_candidate_virtue }
-					any_opposite_trait = {
-						scope:dr_sinful_character = { has_trait = scope:dr_candidate_virtue }
-					}
-				}
-			}
-			save_scope_as = dr_virtuous_personality_trait
-		}
-		if = {
-			limit = { exists = scope:dr_virtuous_personality_trait }
-			add_trait_force_tooltip = scope:dr_virtuous_personality_trait
-		}
 	}
 }
 
@@ -886,24 +410,7 @@ dr_blessing_positive_modifier_effect = {
 
 dr_blessing_heal_one_injury_effect = {
 	random_character_trait = {
-		limit = {
-			OR = {
-				this = trait:ill
-				this = trait:wounded_1
-				this = trait:wounded_2
-				this = trait:wounded_3
-				this = trait:maimed
-				this = trait:one_eyed
-				this = trait:clouded_eyes
-				this = trait:faltering_heart
-				this = trait:fragile_bones
-				this = trait:withering_mind
-				this = trait:one_legged
-				this = trait:disfigured
-				this = trait:blind
-				this = trait:scarred
-			}
-		}
+		limit = { dr_is_injury_trait_trigger = yes }
 		save_scope_as = dr_injury_trait
 	}
 	if = {
@@ -914,34 +421,7 @@ dr_blessing_heal_one_injury_effect = {
 
 dr_blessing_heal_one_physical_issue_effect = {
 	random_character_trait = {
-		limit = {
-			OR = {
-				this = trait:beauty_bad_1
-				this = trait:beauty_bad_2
-				this = trait:beauty_bad_3
-				this = trait:intellect_bad_1
-				this = trait:intellect_bad_2
-				this = trait:intellect_bad_3
-				this = trait:physique_bad_1
-				this = trait:physique_bad_2
-				this = trait:physique_bad_3
-				this = trait:clubfooted
-				this = trait:hunchbacked
-				this = trait:lisping
-				this = trait:stuttering
-				this = trait:dwarf
-				this = trait:inbred
-				this = trait:weak
-				this = trait:dull
-				this = trait:spindly
-				this = trait:scaly
-				this = trait:albino
-				this = trait:wheezing
-				this = trait:bleeder
-				this = trait:infertile
-				this = trait:impotent
-			}
-		}
+		limit = { dr_is_physical_issue_trait_trigger = yes }
 		save_scope_as = dr_physical_issue_trait
 	}
 	if = {
@@ -952,14 +432,7 @@ dr_blessing_heal_one_physical_issue_effect = {
 
 dr_blessing_remove_bad_fame_effect = {
 	random_character_trait = {
-		limit = {
-			OR = {
-				this = trait:deviant
-				this = trait:cannibal
-				this = trait:witch
-				this = trait:excommunicated
-			}
-		}
+		limit = { dr_is_bad_fame_trait_trigger = yes }
 		save_scope_as = dr_bad_fame_trait
 	}
 	if = {
@@ -969,13 +442,11 @@ dr_blessing_remove_bad_fame_effect = {
 }
 
 dr_clear_epidemic_diseases_effect = {
-	if = { limit = { has_trait = smallpox } remove_trait = smallpox }
-	if = { limit = { has_trait = bubonic_plague } remove_trait = bubonic_plague }
-	if = { limit = { has_trait = typhus } remove_trait = typhus }
-	if = { limit = { has_trait = consumption } remove_trait = consumption }
-	if = { limit = { has_trait = measles } remove_trait = measles }
-	if = { limit = { has_trait = dysentery } remove_trait = dysentery }
-	if = { limit = { has_trait = ergotism } remove_trait = ergotism }
+	every_character_trait = {
+		limit = { has_trait_flag = epidemic_disease }
+		save_temporary_scope_as = dr_epidemic_trait
+		prev = { remove_trait = scope:dr_epidemic_trait }
+	}
 }
 
 dr_holy_realm_miracle_effect = {
@@ -1027,7 +498,7 @@ dr_receive_blessing_effect = {
 			scope:dr_blesser = { piety_level >= medium_piety_level }
 			dr_has_sinful_trait_trigger = yes
 		}
-		dr_replace_one_sin_effect = yes
+		replace_sinful_trait_effect = yes
 	}
 	else_if = {
 		limit = {
@@ -1066,97 +537,76 @@ dr_ritual_hard_effect = {
 	add_scheme_modifier = { type = dr_ritual_hard_modifier }
 }
 
+# Scope = the new scheme. Remember SPELL, count it, note its TIER.
+dr_store_spell_effect = {
+	if = {
+		limit = { scope:$SPELL$ ?= yes }
+		set_variable = $SPELL$
+		set_variable = dr_tier_$TIER$
+		change_variable = { name = dr_spell_count add = 1 }
+	}
+}
+
 # Store selected Curse.
 dr_store_curse_effect = {
 	# Every selected spell is stored; the hardest one sets the difficulty.
-	if = { limit = { scope:player ?= yes } set_variable = player }
-	if = { limit = { scope:intrigue_starved_and_deprived_modifier ?= yes } set_variable = intrigue_starved_and_deprived_modifier }
-	if = { limit = { scope:plagued_by_nightmares_modifier ?= yes } set_variable = plagued_by_nightmares_modifier }
-	if = { limit = { scope:county_corruption_bandits_rampant_modifier ?= yes } set_variable = county_corruption_bandits_rampant_modifier }
-	if = { limit = { scope:county_corruption_thieves_guild_modifier ?= yes } set_variable = county_corruption_thieves_guild_modifier }
-	if = { limit = { scope:county_corruption_roaming_bandits_modifier ?= yes } set_variable = county_corruption_roaming_bandits_modifier }
-	if = { limit = { scope:smallpox ?= yes } set_variable = smallpox }
-	if = { limit = { scope:typhus ?= yes } set_variable = typhus }
-	if = { limit = { scope:consumption ?= yes } set_variable = consumption }
-	if = { limit = { scope:bubonic_plague ?= yes } set_variable = bubonic_plague }
-	if = { limit = { scope:measles ?= yes } set_variable = measles }
-	if = { limit = { scope:dysentery ?= yes } set_variable = dysentery }
-	if = { limit = { scope:ergotism ?= yes } set_variable = ergotism }
-	if = { limit = { scope:party_baron_murdered_the_joy_of_life_modifier ?= yes } set_variable = party_baron_murdered_the_joy_of_life_modifier }
-	if = { limit = { scope:totally_lost_modifier ?= yes } set_variable = totally_lost_modifier }
-	if = { limit = { scope:bad_omen_modifier ?= yes } set_variable = bad_omen_modifier }
-	if = { limit = { scope:lost_in_lust_modifier ?= yes } set_variable = lost_in_lust_modifier }
-	if = { limit = { scope:dr_seal ?= yes } set_variable = dr_seal }
-	if = { limit = { scope:dr_debuff ?= yes } set_variable = dr_debuff }
-	if = { limit = { scope:stanky_modifier ?= yes } set_variable = stanky_modifier }
-	if = { limit = { scope:confused_modifier ?= yes } set_variable = confused_modifier }
-	if = { limit = { scope:stress_smelling_of_sweat ?= yes } set_variable = stress_smelling_of_sweat }
-	if = {
-		limit = { OR = { scope:player ?= yes scope:intrigue_starved_and_deprived_modifier ?= yes scope:plagued_by_nightmares_modifier ?= yes scope:county_corruption_bandits_rampant_modifier ?= yes scope:county_corruption_thieves_guild_modifier ?= yes scope:county_corruption_roaming_bandits_modifier ?= yes scope:smallpox ?= yes scope:typhus ?= yes scope:consumption ?= yes scope:bubonic_plague ?= yes scope:measles ?= yes scope:dysentery ?= yes scope:ergotism ?= yes } }
-		dr_ritual_hard_effect = yes
-	}
-	else_if = {
-		limit = { OR = { scope:party_baron_murdered_the_joy_of_life_modifier ?= yes scope:totally_lost_modifier ?= yes scope:bad_omen_modifier ?= yes scope:lost_in_lust_modifier ?= yes } }
-		dr_ritual_medium_effect = yes
-	}
-	else = { dr_ritual_easy_effect = yes }
-	# Each extra spell in the same ritual lowers the success chance.
-	save_temporary_scope_value_as = { name = dr_ritual_option_count value = dr_curse_option_count_value }
-	if = { limit = { scope:dr_ritual_option_count >= 10 } add_scheme_modifier = { type = dr_ritual_extra_9_modifier } }
-	else_if = { limit = { scope:dr_ritual_option_count >= 9 } add_scheme_modifier = { type = dr_ritual_extra_8_modifier } }
-	else_if = { limit = { scope:dr_ritual_option_count >= 8 } add_scheme_modifier = { type = dr_ritual_extra_7_modifier } }
-	else_if = { limit = { scope:dr_ritual_option_count >= 7 } add_scheme_modifier = { type = dr_ritual_extra_6_modifier } }
-	else_if = { limit = { scope:dr_ritual_option_count >= 6 } add_scheme_modifier = { type = dr_ritual_extra_5_modifier } }
-	else_if = { limit = { scope:dr_ritual_option_count >= 5 } add_scheme_modifier = { type = dr_ritual_extra_4_modifier } }
-	else_if = { limit = { scope:dr_ritual_option_count >= 4 } add_scheme_modifier = { type = dr_ritual_extra_3_modifier } }
-	else_if = { limit = { scope:dr_ritual_option_count >= 3 } add_scheme_modifier = { type = dr_ritual_extra_2_modifier } }
-	else_if = { limit = { scope:dr_ritual_option_count >= 2 } add_scheme_modifier = { type = dr_ritual_extra_1_modifier } }
+	set_variable = { name = dr_spell_count value = 0 }
+	dr_store_spell_effect = { SPELL = player TIER = hard }
+	dr_store_spell_effect = { SPELL = intrigue_starved_and_deprived_modifier TIER = hard }
+	dr_store_spell_effect = { SPELL = plagued_by_nightmares_modifier TIER = hard }
+	dr_store_spell_effect = { SPELL = county_corruption_bandits_rampant_modifier TIER = hard }
+	dr_store_spell_effect = { SPELL = county_corruption_thieves_guild_modifier TIER = hard }
+	dr_store_spell_effect = { SPELL = county_corruption_roaming_bandits_modifier TIER = hard }
+	dr_store_spell_effect = { SPELL = smallpox TIER = hard }
+	dr_store_spell_effect = { SPELL = typhus TIER = hard }
+	dr_store_spell_effect = { SPELL = consumption TIER = hard }
+	dr_store_spell_effect = { SPELL = bubonic_plague TIER = hard }
+	dr_store_spell_effect = { SPELL = measles TIER = hard }
+	dr_store_spell_effect = { SPELL = dysentery TIER = hard }
+	dr_store_spell_effect = { SPELL = ergotism TIER = hard }
+	dr_store_spell_effect = { SPELL = party_baron_murdered_the_joy_of_life_modifier TIER = medium }
+	dr_store_spell_effect = { SPELL = totally_lost_modifier TIER = medium }
+	dr_store_spell_effect = { SPELL = bad_omen_modifier TIER = medium }
+	dr_store_spell_effect = { SPELL = lost_in_lust_modifier TIER = medium }
+	dr_store_spell_effect = { SPELL = dr_seal TIER = easy }
+	dr_store_spell_effect = { SPELL = dr_debuff TIER = easy }
+	dr_store_spell_effect = { SPELL = stanky_modifier TIER = easy }
+	dr_store_spell_effect = { SPELL = confused_modifier TIER = easy }
+	dr_store_spell_effect = { SPELL = stress_smelling_of_sweat TIER = easy }
+	# Difficulty goes last, after dr_spell_count is final. ponytail: refresh timing of the success chance is unconfirmed in game.
+	if = { limit = { has_variable = dr_tier_hard } dr_ritual_hard_effect = yes }
+	else_if = { limit = { has_variable = dr_tier_medium } dr_ritual_medium_effect = yes }
+	else_if = { limit = { has_variable = dr_tier_easy } dr_ritual_easy_effect = yes }
 }
 
 # Store selected Devil's Gift.
 dr_store_gift_effect = {
 	# Every selected spell is stored; the hardest one sets the difficulty.
-	if = { limit = { scope:game_concept_ruler ?= yes } set_variable = game_concept_ruler }
-	if = { limit = { scope:intellect_good ?= yes } set_variable = intellect_good }
-	if = { limit = { scope:education_learning ?= yes } set_variable = education_learning }
-	if = { limit = { scope:education_martial ?= yes } set_variable = education_martial }
-	if = { limit = { scope:education_intrigue ?= yes } set_variable = education_intrigue }
-	if = { limit = { scope:education_diplomacy ?= yes } set_variable = education_diplomacy }
-	if = { limit = { scope:education_stewardship ?= yes } set_variable = education_stewardship }
-	if = { limit = { scope:learned_in_demonology ?= yes } set_variable = learned_in_demonology }
-	if = { limit = { scope:possessed_prophetic_visions ?= yes } set_variable = possessed_prophetic_visions }
-	if = { limit = { scope:convert_diplomacy_perk ?= yes } set_variable = convert_diplomacy_perk }
-	if = { limit = { scope:convert_martial_perk ?= yes } set_variable = convert_martial_perk }
-	if = { limit = { scope:convert_stewardship_perk ?= yes } set_variable = convert_stewardship_perk }
-	if = { limit = { scope:convert_intrigue_perk ?= yes } set_variable = convert_intrigue_perk }
-	if = { limit = { scope:convert_learning_perk ?= yes } set_variable = convert_learning_perk }
-	if = { limit = { scope:reset_perks ?= yes } set_variable = reset_perks }
-	if = { limit = { scope:deviant ?= yes } set_variable = deviant }
-	if = { limit = { scope:witch ?= yes } set_variable = witch }
-	if = { limit = { scope:dr_seal ?= yes } set_variable = dr_seal }
-	if = { limit = { scope:possessed_by_lust_demon_modifier ?= yes } set_variable = possessed_by_lust_demon_modifier }
-	if = { limit = { scope:legend_bloodthirsty_warrior ?= yes } set_variable = legend_bloodthirsty_warrior }
-	if = { limit = { scope:dr_buff ?= yes } set_variable = dr_buff }
-	if = {
-		limit = { OR = { scope:game_concept_ruler ?= yes scope:intellect_good ?= yes scope:education_learning ?= yes scope:education_martial ?= yes scope:education_intrigue ?= yes scope:education_diplomacy ?= yes scope:education_stewardship ?= yes } }
-		dr_ritual_hard_effect = yes
-	}
-	else_if = {
-		limit = { OR = { scope:learned_in_demonology ?= yes scope:possessed_prophetic_visions ?= yes scope:convert_diplomacy_perk ?= yes scope:convert_martial_perk ?= yes scope:convert_stewardship_perk ?= yes scope:convert_intrigue_perk ?= yes scope:convert_learning_perk ?= yes scope:reset_perks ?= yes } }
-		dr_ritual_medium_effect = yes
-	}
-	else = { dr_ritual_easy_effect = yes }
-	# Each extra spell in the same ritual lowers the success chance.
-	save_temporary_scope_value_as = { name = dr_ritual_option_count value = dr_gift_option_count_value }
-	if = { limit = { scope:dr_ritual_option_count >= 10 } add_scheme_modifier = { type = dr_ritual_extra_9_modifier } }
-	else_if = { limit = { scope:dr_ritual_option_count >= 9 } add_scheme_modifier = { type = dr_ritual_extra_8_modifier } }
-	else_if = { limit = { scope:dr_ritual_option_count >= 8 } add_scheme_modifier = { type = dr_ritual_extra_7_modifier } }
-	else_if = { limit = { scope:dr_ritual_option_count >= 7 } add_scheme_modifier = { type = dr_ritual_extra_6_modifier } }
-	else_if = { limit = { scope:dr_ritual_option_count >= 6 } add_scheme_modifier = { type = dr_ritual_extra_5_modifier } }
-	else_if = { limit = { scope:dr_ritual_option_count >= 5 } add_scheme_modifier = { type = dr_ritual_extra_4_modifier } }
-	else_if = { limit = { scope:dr_ritual_option_count >= 4 } add_scheme_modifier = { type = dr_ritual_extra_3_modifier } }
-	else_if = { limit = { scope:dr_ritual_option_count >= 3 } add_scheme_modifier = { type = dr_ritual_extra_2_modifier } }
-	else_if = { limit = { scope:dr_ritual_option_count >= 2 } add_scheme_modifier = { type = dr_ritual_extra_1_modifier } }
+	set_variable = { name = dr_spell_count value = 0 }
+	dr_store_spell_effect = { SPELL = intellect_good TIER = hard }
+	dr_store_spell_effect = { SPELL = education_learning TIER = hard }
+	dr_store_spell_effect = { SPELL = education_martial TIER = hard }
+	dr_store_spell_effect = { SPELL = education_intrigue TIER = hard }
+	dr_store_spell_effect = { SPELL = education_diplomacy TIER = hard }
+	dr_store_spell_effect = { SPELL = education_stewardship TIER = hard }
+	dr_store_spell_effect = { SPELL = learned_in_demonology TIER = medium }
+	dr_store_spell_effect = { SPELL = possessed_prophetic_visions TIER = medium }
+	dr_store_spell_effect = { SPELL = convert_diplomacy_perk TIER = medium }
+	dr_store_spell_effect = { SPELL = convert_martial_perk TIER = medium }
+	dr_store_spell_effect = { SPELL = convert_stewardship_perk TIER = medium }
+	dr_store_spell_effect = { SPELL = convert_intrigue_perk TIER = medium }
+	dr_store_spell_effect = { SPELL = convert_learning_perk TIER = medium }
+	dr_store_spell_effect = { SPELL = reset_perks TIER = medium }
+	dr_store_spell_effect = { SPELL = deviant TIER = easy }
+	dr_store_spell_effect = { SPELL = witch TIER = easy }
+	dr_store_spell_effect = { SPELL = dr_seal TIER = easy }
+	dr_store_spell_effect = { SPELL = possessed_by_lust_demon_modifier TIER = easy }
+	dr_store_spell_effect = { SPELL = legend_bloodthirsty_warrior TIER = easy }
+	dr_store_spell_effect = { SPELL = dr_buff TIER = easy }
+	# Difficulty goes last, after dr_spell_count is final. ponytail: refresh timing of the success chance is unconfirmed in game.
+	if = { limit = { has_variable = dr_tier_hard } dr_ritual_hard_effect = yes }
+	else_if = { limit = { has_variable = dr_tier_medium } dr_ritual_medium_effect = yes }
+	else_if = { limit = { has_variable = dr_tier_easy } dr_ritual_easy_effect = yes }
 }
 
 # Apply selected Curse.
@@ -1288,11 +738,6 @@ dr_curse_effect = {
 dr_gift_effect = {
 	scheme_target_character = {
 		if = {
-			limit = { scope:scheme = { has_variable = game_concept_ruler } }
-			# Run from a character-rooted event: the vanilla effect compares root to characters, and root here is the scheme.
-			trigger_event = dr_magic.0001
-		}
-		if = {
 			limit = { scope:scheme = { has_variable = dr_buff } }
 			random_list = {
 				5 = {
@@ -1313,19 +758,11 @@ dr_gift_effect = {
 		}
 		if = {
 			limit = { scope:scheme = { has_variable = deviant } }
-			if = {
-				limit = { trait_is_shunned_or_criminal_in_faith_or_liege_trigger = { TRAIT = trait:deviant } }
-				add_secret = { type = secret_deviant }
-			}
-			else = { add_trait = deviant }
+			give_deviant_secret_or_trait_effect = yes
 		}
 		if = {
 			limit = { scope:scheme = { has_variable = witch } }
-			if = {
-				limit = { trait_is_shunned_or_criminal_in_faith_or_liege_trigger = { TRAIT = trait:witch } }
-				add_secret = { type = secret_witch }
-			}
-			else = { add_trait = witch }
+			give_witch_secret_or_trait_effect = yes
 		}
 		if = {
 			limit = { scope:scheme = { has_variable = possessed_by_lust_demon_modifier } }
@@ -1346,6 +783,10 @@ dr_gift_effect = {
 		if = {
 			limit = { scope:scheme = { has_variable = intellect_good } }
 			if = {
+				limit = { NOT = { has_trait = intellect_good } }
+				set_trait_rank = { trait = intellect_good rank = 1 }
+			}
+			else_if = {
 				limit = { has_trait_rank = { trait = intellect_good rank < 3 } }
 				change_trait_rank = { trait = intellect_good rank = 1 }
 			}
@@ -1405,9 +846,6 @@ dr_gift_effect = {
 	}
 }
 
-# MASTER is the devil. PUPPET is the character paying the small price.
-# With By God Alone, PUPPET becomes the devil's vanilla puppet. Otherwise vanilla deviant trait or secret.
-
 # Shared on_accept of the two deal interactions, after the caster's payment.
 # CUSTOMER is the character healed and paying, CASTER the demon or witch.
 dr_deal_settle_effect = {
@@ -1453,27 +891,16 @@ dr_deal_settle_effect = {
 }
 
 
-dr_make_devil_puppet_effect = {
-	if = {
-		limit = { $MASTER$ = { can_have_external_ruler_puppet_trigger = yes } }
-		$PUPPET$ = {
-			if = {
-				limit = { exists = puppeteer }
-				clear_puppet_status = yes
-			}
+# MASTER is the devil. PUPPET pays the small price and secretly takes the devil's faith.
+dr_devil_secret_faith_effect = {
+	$MASTER$ = {
+		if = {
+			limit = { secret_faith ?= { religion = religion:demonic_religion } }
+			secret_faith = { save_scope_as = dr_deal_faith }
 		}
-		$MASTER$ = {
-			# one puppet per type: free the slot, else set_puppet is a silent no-op
-			puppet:external_ruler_puppet ?= { clear_puppet_status = yes }
-			set_puppet = {
-				target = $PUPPET$
-				type = external_ruler_puppet
-			}
-		}
+		else = { faith = { save_scope_as = dr_deal_faith } }
 	}
-	else = {
-		$PUPPET$ = { give_deviant_secret_or_trait_effect = yes }
-	}
+	$PUPPET$ = { make_character_crypto_religionist_effect = { CRYPTO_RELIGION = scope:dr_deal_faith } }
 }
 
 # NAME = gift / curse / makeup / deal. XP first: the gold value depends on the gold the caster still has.
@@ -1494,4 +921,21 @@ dr_pay_magic_cost_effect = {
 		limit = { dr_$NAME$_gold_cost_value > 0 }
 		remove_short_term_gold = dr_$NAME$_gold_cost_value
 	}
+}
+
+# Character scope: a cultist becomes a lesser demon with every track half full.
+dr_cult_ascend_effect = {
+	if = {
+		limit = { is_female = yes }
+		add_trait = dr_lesser_succubus
+		add_trait_xp = { trait = dr_lesser_succubus track = power value = 50 }
+		add_trait_xp = { trait = dr_lesser_succubus track = daring value = 50 }
+		add_trait_xp = { trait = dr_lesser_succubus track = corruption value = 50 }
+		add_trait_xp = { trait = dr_lesser_succubus track = loyalty value = 50 }
+	}
+	else = {
+		add_trait = dr_lesser_demon
+		add_trait_xp = { trait = dr_lesser_demon value = 50 }
+	}
+	set_immortal_age = 67
 }

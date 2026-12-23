@@ -8,3 +8,8 @@
  seal_the_gates_of_hell.desc: "地狱之门洞开，恶魔即将入侵人类世界。我们必须想办法封锁地狱之门，阻止恶魔入侵。"
  seal_the_gates_of_hell.t: "封印地狱之门"
  seal_the_gates_of_hell.c: "封印地狱之门"
+ dr_declare_faith_decision: "公开隐秘信仰"
+ dr_declare_faith_decision.desc: "你的势力已足够强大，无需再隐藏。向世界宣告你真正的信仰。"
+ dr_declare_faith_decision.c: "让世人看清"
+ dr_declare_faith_decision.t: "宣告你的秘密信仰"
+ dr_declare_faith_decision.tt: "你的秘密信仰成为公开信仰。信奉同一秘密信仰的封臣、廷臣、家人、配偶和后代随你一同公开。"

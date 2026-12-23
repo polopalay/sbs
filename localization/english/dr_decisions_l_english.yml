@@ -8,3 +8,8 @@
  seal_the_gates_of_hell.desc: "The gates of hell are open, and the demons are about to invade the world of humans. You must find a way to seal the gates of hell and prevent the demons from entering the human world."
  seal_the_gates_of_hell.t: "Seal the Gates of Hell"
  seal_the_gates_of_hell.c: "Seal the Gates of Hell"
+ dr_declare_faith_decision: "Declare the Hidden Faith"
+ dr_declare_faith_decision.desc: "You are powerful enough to stop hiding. Proclaim your true faith before the world."
+ dr_declare_faith_decision.c: "Let them all see"
+ dr_declare_faith_decision.t: "Declare your secret faith"
+ dr_declare_faith_decision.tt: "Your secret faith becomes your public faith. Vassals, courtiers, family, consorts and descendants who share it follow you into the open."

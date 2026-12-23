@@ -3,6 +3,7 @@
 	dr_1 = {
 		traits = { dr_lesser_succubus }
 		trigger = {
+			age >= 18
 			has_trait_xp = {
 				trait = dr_lesser_succubus
 				track = corruption
@@ -28,6 +29,7 @@
 	dr_2 = {
 		traits = { dr_lesser_succubus }
 		trigger = {
+			age >= 18
 			has_trait_xp = {
 				trait = dr_lesser_succubus
 				track = corruption
@@ -58,6 +60,7 @@
 	dr_3 = {
 		traits = { dr_lesser_succubus }
 		trigger = {
+			age >= 18
 			has_trait_xp = {
 				trait = dr_lesser_succubus
 				track = corruption
@@ -83,6 +86,7 @@
 	dr_4 = {
 		traits = { dr_lesser_succubus }
 		trigger = {
+			age >= 18
 			has_trait_xp = {
 				trait = dr_lesser_succubus
 				track = corruption
@@ -113,6 +117,7 @@
 	dr_5 = {
 		traits = { dr_lesser_succubus }
 		trigger = {
+			age >= 18
 			has_trait_xp = {
 				trait = dr_lesser_succubus
 				track = corruption
@@ -143,6 +148,7 @@
 	dr_6 = {
 		traits = { dr_lesser_succubus }
 		trigger = {
+			age >= 18
 			has_trait_xp = {
 				trait = dr_lesser_succubus
 				track = corruption
@@ -168,6 +174,7 @@
 	dr_7 = {
 		traits = { dr_lesser_succubus }
 		trigger = {
+			age >= 18
 			has_trait_xp = {
 				trait = dr_lesser_succubus
 				track = corruption
@@ -198,6 +205,7 @@
 	dr_8 = {
 		traits = { dr_lesser_succubus }
 		trigger = {
+			age >= 18
 			has_trait_xp = {
 				trait = dr_lesser_succubus
 				track = corruption
@@ -228,6 +236,7 @@
 	dr_9 = {
 		traits = { dr_lesser_succubus }
 		trigger = {
+			age >= 18
 			has_trait_xp = {
 				trait = dr_lesser_succubus
 				track = corruption
@@ -258,6 +267,7 @@
 	dr_10 = {
 		traits = { dr_lesser_succubus }
 		trigger = {
+			age >= 18
 			has_trait_xp = {
 				trait = dr_lesser_succubus
 				track = corruption
@@ -288,6 +298,7 @@
 	dr_11 = {
 		traits = { dr_lesser_succubus }
 		trigger = {
+			age >= 18
 			AND = {
 				has_trait_xp = { trait = dr_lesser_succubus track = corruption value = 100 }
 				has_trait_xp = { trait = dr_lesser_succubus track = loyalty value = 100 }
@@ -307,6 +318,7 @@
 	dr_demon = {
 		traits = { dr_succubus }
 		trigger = {
+			age >= 18
 			is_female = yes
 			has_character_modifier = dr_true_form
 		}
@@ -324,6 +336,7 @@
 	dr_true_demon = {
 		traits = { dr_true_demon }
 		trigger = {
+			age >= 18
 			is_female = yes
 			has_character_modifier = dr_true_form
 		}

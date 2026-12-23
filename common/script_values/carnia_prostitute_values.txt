@@ -355,6 +355,7 @@ prostitute_price_value = {
 	if = { limit = { dr_market_has_medicaments_trigger = yes } add = 1 }
 	if = { limit = { dr_market_has_incense_trigger = yes } add = 1 }
 	if = { limit = { dr_market_has_herb_trigger = yes } add = 1 }
+	if = { limit = { has_character_modifier = dr_waxed } add = 1 }
 }
 
 prostitute_tips_value = {
@@ -464,10 +465,16 @@ prostitute_broker_value = {
 	}
 }
 
-# Evaluated in the prostitute's scope. Extra charge of a building option grows with the building level (0.5x / 1x / 2x of the normal price).
-dr_fee_tier_1_value = { value = prostitute_price_value multiply = 0.5 }
-dr_fee_tier_2_value = { value = prostitute_price_value multiply = 1 }
-dr_fee_tier_3_value = { value = prostitute_price_value multiply = 2 }
+# Scope = the prostitute. Flat extra per building option: 2 gold, 3 gold from the tier 2 building up.
+dr_bath_fee_value = {
+	value = 2
+	if = { limit = { dr_bath_tier_2_trigger = yes } add = 1 }
+}
+dr_stage_fee_value = {
+	value = 2
+	if = { limit = { dr_stage_tier_2_trigger = yes } add = 1 }
+}
+dr_dome_fee_value = 3
 
 # Scope = the prostitute. One price as actually paid: with a pimp the broker share is charged separately.
 dr_sex_unit_price_value = {
@@ -478,17 +485,12 @@ dr_sex_unit_price_value = {
 	}
 }
 
-# Scope = the prostitute. Worst case the customer pays: price + services (same tiers as dr_prostitute_extras_effect) + tips + pimp.
+# Scope = the prostitute. Worst case the customer pays: price + services (same values as dr_prostitute_extras_effect) + tips + pimp.
 dr_sex_total_cost_value = {
-	value = 1
-	if = { limit = { scope:dr_bathhouse_service ?= yes dr_location_has_building_trigger = { B = bathhouses_3 } } add = 2 }
-	else_if = { limit = { scope:dr_bathhouse_service ?= yes dr_location_has_building_trigger = { B = bathhouses_2 } } add = 1 }
-	else_if = { limit = { scope:dr_bathhouse_service ?= yes } add = 0.5 }
-	if = { limit = { scope:dr_stage_show ?= yes dr_location_has_building_trigger = { B = performance_stage_3 } } add = 2 }
-	else_if = { limit = { scope:dr_stage_show ?= yes dr_location_has_building_trigger = { B = performance_stage_2 } } add = 1 }
-	else_if = { limit = { scope:dr_stage_show ?= yes } add = 0.5 }
-	if = { limit = { scope:dr_pleasure_dome_service ?= yes } add = 2 }
-	multiply = dr_sex_unit_price_value
+	value = dr_sex_unit_price_value
+	if = { limit = { scope:dr_bathhouse_service ?= yes } add = dr_bath_fee_value }
+	if = { limit = { scope:dr_stage_show ?= yes } add = dr_stage_fee_value }
+	if = { limit = { scope:dr_pleasure_dome_service ?= yes } add = dr_dome_fee_value }
 	add = prostitute_tips_value
 	if = {
 		limit = { exists = scope:secondary_recipient scope:actor != this }

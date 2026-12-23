@@ -2,6 +2,7 @@
 	is_shown = {
 		is_ruler = yes
 		is_available_adult = yes
+		age >= 18
 		dr_orgy_rite_allows_trigger = yes
 		has_std_trigger = no
 	}
@@ -15,7 +16,7 @@
 		scope:host = {
 			is_alive = yes
 			is_ruler = yes
-			is_adult = yes
+			age >= 18
 			dr_orgy_rite_allows_trigger = yes
 		}
 		# Any unlanded ruler can only host the outdoor version.
@@ -119,6 +120,7 @@
 
 	can_be_activity_guest = {
 		is_available_adult = yes
+		age >= 18
 		in_diplomatic_range = scope:host
 		has_std_trigger = no
 	}
@@ -396,7 +398,7 @@
 			add = { value = 5 desc = lustful }
 		}
 		if = {
-			limit = { OR = { has_trait = deviant any_secret = { type = secret_deviant } } }
+			limit = { is_deviant_trigger = yes }
 			add = { value = 5 desc = deviant }
 		}
 		if = {

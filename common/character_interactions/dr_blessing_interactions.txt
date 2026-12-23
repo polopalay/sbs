@@ -9,14 +9,8 @@
 	is_shown = {
 		scope:actor = {
 			is_adult = yes
-			has_trait = saint
-			faith = {
-				OR = {
-					religion = religion:christianity_religion
-					religion = religion:islam_religion
-					religion = religion:judaism_religion
-				}
-			}
+			dr_is_religious_leader_trigger = yes
+			faith.religion = { is_in_family = rf_abrahamic }
 		}
 		scope:actor.faith.religion = scope:recipient.faith.religion
 	}
@@ -25,7 +19,6 @@
     	    piety >= medium_piety_value
     	}
 	}
-
 
 	on_accept = {
 		scope:actor = {
@@ -96,18 +89,12 @@ dr_ask_for_blessing_interaction = {
 
 	is_shown = {
 		scope:actor = {
-			NOT = { has_trait = saint }
+			dr_is_religious_leader_trigger = no
 		}
 		scope:recipient = {
 			is_adult = yes
-			has_trait = saint
-			faith = {
-				OR = {
-					religion = religion:christianity_religion
-					religion = religion:islam_religion
-					religion = religion:judaism_religion
-				}
-			}
+			dr_is_religious_leader_trigger = yes
+			faith.religion = { is_in_family = rf_abrahamic }
 		}
 		scope:actor.faith.religion = scope:recipient.faith.religion
 	}
@@ -129,7 +116,7 @@ dr_ask_for_blessing_interaction = {
 
 	auto_accept = {
 		scope:recipient = {
-			has_trait = saint
+			dr_is_religious_leader_trigger = yes
 			opinion = { target = scope:actor value >= 0 }
 		}
 	}

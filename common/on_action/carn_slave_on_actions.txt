@@ -5,28 +5,11 @@
 			limit = { primary_heir ?= { is_alive = yes } scope:target = { is_alive = yes } }
 			# Drop the dead owner first, otherwise the slave keeps two owners.
 			remove_relation_slave = scope:target
-			primary_heir = {
-				# The slave can be the owner's own heir; a character cannot own itself.
-				if = {
-					limit = { NOT = { this = scope:target } }
-					if = {
-						limit = { NOT = { has_relation_slave = scope:target } }
-						set_relation_slave = scope:target
-					}
-					scope:target = {
-						if = {
-							limit = { NOT = { has_relation_slave_owner = prev } }
-							set_relation_slave_owner = prev
-						}
-					}
-					if = {
-						limit = {
-							is_ruler = yes NOT = { highest_held_title_tier = tier_barony }
-							scope:target = { NOT = { court_owner ?= prev } }
-						}
-						add_courtier = scope:target
-					}
-				}
+			primary_heir = { save_scope_as = owner }
+			# The slave can be the owner's own heir; a character cannot own itself.
+			if = {
+				limit = { NOT = { scope:owner = scope:target } }
+				scope:target = { carn_slave_assign_owner_effect = yes }
 			}
 		}
 	}
@@ -66,6 +49,23 @@ random_yearly_everyone_pulse = {
 	on_actions = {
 		delay = { days = { 30 60 } }
 		carn_slave_yearly_pulse
+		carn_slave_ownership_pulse
+		carn_slave_overstock_pulse
+	}
+}
+
+carn_slave_ownership_pulse = {
+	trigger = { has_trait = slave }
+	events = {
+		carn_slave.0007
+	}
+}
+
+# An owner of 7+ slaves sells adult ones to nearby barons.
+carn_slave_overstock_pulse = {
+	trigger = { any_relation = { type = slave count >= 7 } }
+	events = {
+		carn_slave.0008
 	}
 }
 
@@ -74,7 +74,7 @@ carn_slave_yearly_pulse = {
 	trigger = {
 		has_trait = slave
 		is_female = yes
-		is_adult = yes
+		age >= 18
 	}
 	on_actions = {
 		carn_slave_events

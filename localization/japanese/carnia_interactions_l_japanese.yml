@@ -1,7 +1,6 @@
 ﻿l_japanese:
  carn_enslave_interaction: "奴隷にする"
  carn_enslave_interaction.desc: "[recipient.GetShortUINameNoTooltip]を奴隷にする"
- carn_wants_to_be_your_slave: "あなたを所有者にしたいです: $VALUE|=+0$"
  carn_enslave_recipient_is_noble: "[recipient.GetShortUIName|U]は貴[noble|E]です: $VALUE|=+0$"
  carn_enslave_you_have_no_reason: "あなたは[execute_reason|E]を持っていません: $VALUE|=+0$"
 
@@ -10,9 +9,8 @@
  recipient_secondary_carn_buy_slave_on_market_interaction: "奴隷"
 
  carn_sell_slave_interaction: "奴隷を売る"
- carn_sell_slave_interaction.desc: "[recipient.GetShortUINameNoTooltip]を奴隷市場で#high [gold_i]#で売ろう！"
- recipient_secondary_carn_sell_slave_interaction: "買い手"
- carn_buyer_not_enough_gold_for_slave_price_tooltip: "#high [gold_i]#で売れる！"
+ carn_sell_slave_interaction.desc: "[recipient.GetShortUINameNoTooltip]に奴隷を[gold|E]で売る"
+ recipient_secondary_carn_sell_slave_interaction: "奴隷"
  carn_secondary_recipient_is_my_knight_reason: "[secondary_recipient.GetShortUIName|U]は私の[recipient.Custom('KnightCulture')]です: $VALUE|=+0$"
  carn_secondary_recipient_is_my_councillor_reason: "[secondary_recipient.GetShortUIName|U]は私の[councillor|E]です: $VALUE|=+0$"
  carn_secondary_recipient_is_my_friend_reason: "[secondary_recipient.GetShortUIName|U]は私の[friend|E]です: $VALUE|=+0$"
@@ -30,8 +28,6 @@
  carnia_prostitute_interaction.desc: "[recipient.GetShortUIName]に性的サービスの提供を依頼する"
  use_contraception: "避妊を使用する"
  cant_have_sex_without_contraception: "避妊なしではセックスができない: $VALUE|=+0$"
- can_have_sex_without_contraception: "セックスには結果が必要だ: $VALUE|=+0$"
- NOT_IS_IMMORTAL_TRIGGER: "不死ではない"
 
  carnia_offer_carnia_prostitute_interaction: "売春を申し出る"
  carnia_offer_carnia_prostitute_interaction.desc: "[recipient.GetShortUIName]に性的サービスを提供する"
@@ -45,8 +41,8 @@
 
  # === added (translated from English) ===
  carn_demand_free_illegal_slaves_interaction: "解放を要求する"
- carn_demand_free_slaves_interaction_desc: "[recipient.GetShortUINameNoTooltip]に、所有する[illegal|E]な[slaves|E]を解放するよう求める"
- carn_demand_free_illegal_slaves_is_crime: "\\n違法な奴隷の解放を拒むことは[crime|E]である"
+ carn_demand_free_slaves_interaction_desc: "[recipient.GetShortUINameNoTooltip]に、所有する違法な[slaves|E]を解放するよう求める"
+ carn_demand_free_illegal_slaves_is_crime: "\n違法な奴隷の解放を拒むことは[crime|E]である"
  carn_seize_slave_interaction: "奴隷を奪う"
  carn_seize_slave_interaction_desc: "[recipient.GetShortUINameNoTooltip]を自らの[slave|E]とする"
  dr_pray_for_interaction: "のために祈る"

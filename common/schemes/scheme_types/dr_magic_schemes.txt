@@ -47,6 +47,18 @@
 	base_success_chance = {
 		base = 0
 		scheme_type_skill_success_chance_modifier = { SKILL = INTRIGUE }
+		# -10 per spell beyond the first, -90 at most.
+		modifier = {
+			desc = dr_ritual_extra_spells
+			exists = var:dr_spell_count
+			var:dr_spell_count > 1
+			add = {
+				value = var:dr_spell_count
+				subtract = 1
+				multiply = -10
+				min = -90
+			}
+		}
 	}
 
 	on_phase_completed = {
@@ -127,6 +139,18 @@ dr_devils_gift = {
 	base_success_chance = {
 		base = 0
 		scheme_type_skill_success_chance_modifier = { SKILL = LEARNING }
+		# -10 per spell beyond the first, -90 at most.
+		modifier = {
+			desc = dr_ritual_extra_spells
+			exists = var:dr_spell_count
+			var:dr_spell_count > 1
+			add = {
+				value = var:dr_spell_count
+				subtract = 1
+				multiply = -10
+				min = -90
+			}
+		}
 	}
 
 	on_phase_completed = {

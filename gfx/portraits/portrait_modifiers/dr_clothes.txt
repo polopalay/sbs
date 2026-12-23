@@ -15,6 +15,7 @@
 			base = 0
 			modifier = {
 				add = 100
+				age >= 18
 				is_female = yes
 				OR = {
 					has_character_modifier = carn_working_as_prostitute_1_modifier
@@ -25,6 +26,14 @@
 					has_trait = slave
 					has_character_modifier = possessed_by_lust_demon_modifier
 				}
+			}
+			modifier = { # witch true form
+				add = 100
+				age >= 18
+				is_female = yes
+				has_character_modifier = dr_true_form
+				is_witch_trigger = yes
+				NOT = { has_trait_with_flag = dr_demon_trait }
 			}
 		}
 	}
@@ -41,6 +50,7 @@
 			base = 0
 			modifier = {
 				add = 100
+				age >= 18
 				is_female = yes
 				has_character_modifier = dr_seal
 			}
@@ -272,7 +282,7 @@ eyes_color_clothes = {
 			base = 0
 			modifier = {
 				add = 100
-				is_female = yes
+				OR = { is_female = yes NOT = { has_trait_with_flag = dr_demon_trait } }
 				has_character_modifier = dr_true_form
 			}
 		}
@@ -291,7 +301,27 @@ eyes_color_clothes = {
 			modifier = {
 				add = 100
 				is_female = no
+				has_trait_with_flag = dr_demon_trait
 				has_character_modifier = dr_true_form
+			}
+		}
+	}
+}
+
+wax_body = {
+	usage = game
+	priority = 10
+
+	waxed_body = {
+		dna_modifiers = { morph = { mode = add gene = dr_body_wax template = waxed value = 1 } }
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				exists = this
+				is_female = yes
+				age >= 18
+				has_character_modifier = dr_waxed
 			}
 		}
 	}

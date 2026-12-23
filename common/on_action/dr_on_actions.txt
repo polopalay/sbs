@@ -12,10 +12,16 @@ dr_on_action = {
 		OR = {
 			has_trait = dr_lesser_succubus
 			has_trait = dr_lesser_demon
+			has_trait = dr_true_demon
 		}
 	}
 
 	effect = {
+		# Drop the vanilla flag that opens the suicide decision.
+		if = {
+			limit = { has_trait = dr_true_demon }
+			remove_character_flag = make_suicide_available
+		}
 		if = {
 			limit = { has_trait = dr_lesser_succubus }
 			every_relation = {

@@ -1,0 +1,14 @@
+﻿house_dr_suanggi = {
+	name = "dynn_dr_suanggi"
+	dynasty = 888888
+}
+
+house_dr_lilim = {
+	name = "dynn_dr_lilim"
+	dynasty = 666666
+}
+
+house_dr_belphegor = {
+	name = "dynn_dr_belphegor"
+	dynasty = 999999
+}

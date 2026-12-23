@@ -66,19 +66,7 @@ carn_slave.0003 = {
 					exists = scope:owner
 					NOT = { scope:owner = scope:child }
 				}
-				scope:owner = {
-					set_relation_slave = scope:child
-					scope:child = {
-						if = {
-							limit = { NOT = { has_relation_slave_owner = prev } }
-							set_relation_slave_owner = prev
-						}
-					}
-					if = {
-						limit = { is_ruler = yes NOT = { highest_held_title_tier = tier_barony } scope:child = { NOT = { court_owner ?= prev } } }
-						add_courtier = scope:child
-					}
-				}
+				scope:child = { carn_slave_assign_owner_effect = yes }
 			}
 			scope:child = {
 				#set_to_lowborn = yes
@@ -87,7 +75,7 @@ carn_slave.0003 = {
 	}
 }
 
-# 0004. Return slave to owner's court if slave left
+# 0004. A slave left the owner: bring them back, or the new court owner buys them.
 carn_slave.0004 = {
 	hidden = yes
 
@@ -97,15 +85,9 @@ carn_slave.0004 = {
 		exists = scope:old_employer
 		has_relation_slave_owner = scope:old_employer
 		is_alive = yes
-		NOT = { is_courtier_of = scope:old_employer }
 		NOT = { court_owner ?= scope:old_employer }
-		# add_courtier cannot keep a concubine, spouse or prisoner: the engine moves them straight back.
-		is_concubine = no
-		is_married = no
-		is_imprisoned = no
 		# Never re-enter while this event is already moving the slave.
 		NOT = { has_character_flag = carn_slave_returning }
-		scope:old_employer = { is_ruler = yes NOT = { highest_held_title_tier = tier_barony } }
 	}
 
 	immediate = {
@@ -119,11 +101,27 @@ carn_slave.0004 = {
 				remove_relation_slave = root
 			}
 		}
-		add_character_flag = { flag = carn_slave_returning days = 1 }
-		scope:old_employer = { add_courtier = root }
+		if = {
+			# add_courtier cannot keep a concubine, spouse or prisoner: the engine moves them straight back.
+			limit = {
+				is_concubine = no
+				is_married = no
+				is_imprisoned = no
+				scope:old_employer = { is_ruler = yes }
+				NOT = { court_owner ?= scope:old_employer }
+			}
+			add_character_flag = { flag = carn_slave_returning days = 1 }
+			scope:old_employer = { add_courtier = root }
+		}
+		else_if = {
+			limit = { court_owner ?= { NOT = { this = root } NOT = { this = scope:old_employer } NOT = { has_trait = slave } carn_can_own_slave_trigger = { SLAVE = root } } }
+			court_owner = { save_scope_as = host }
+			carn_slave_host_buys_effect = { HOST = scope:host }
+		}
 	}
 }
 
+# 0005. An owner who lost their last title: slaves go to their liege, else a ruler in range. Nobody allowed to own them: they stay.
 carn_slave.0005 = {
 	hidden = yes
 
@@ -137,15 +135,31 @@ carn_slave.0005 = {
 		save_scope_as = seller
 		every_relation = {
 			type = slave
+			save_scope_as = slave
+			clear_saved_scope = buyer
 			if = {
-				limit = { exists = liege }
+				limit = {
+					liege ?= {
+						NOR = { this = scope:seller has_trait = slave }
+						carn_can_own_slave_trigger = { SLAVE = scope:slave }
+					}
+				}
 				liege = { save_scope_as = buyer }
 			}
 			else = {
-				random_ruler = { save_scope_as = buyer }
+				random_ruler = {
+					limit = {
+						NOT = { has_trait = slave }
+						in_diplomatic_range = scope:seller
+						carn_can_own_slave_trigger = { SLAVE = scope:slave }
+					}
+					save_scope_as = buyer
+				}
 			}
-			save_scope_as = slave
-			carn_buy_slave_effect = { SLAVE_PRICE = 0 }
+			if = {
+				limit = { exists = scope:buyer }
+				carn_buy_slave_effect = { SLAVE_PRICE = 0 }
+			}
 		}
 	}
 }
@@ -156,7 +170,7 @@ carn_slave.0006 = {
 	trigger = {
 		has_trait = slave
 		is_female = yes
-		is_adult = yes
+		age >= 18
 		fertility > 0
 		any_relation = { type = slave_owner }
 	}
@@ -169,7 +183,7 @@ carn_slave.0006 = {
 				has_trait = slave
 				this != scope:slave
 				is_female = no
-				is_adult = yes
+				age >= 18
 				NOT = { is_close_or_extended_family_of = scope:slave }
 				has_std_trigger = no
 			}
@@ -182,7 +196,91 @@ carn_slave.0006 = {
 		}
 		if = {
 			limit = { exists = scope:breeder }
+			save_scope_value_as = { name = ignore_cheating_error_check value = yes }
 			had_sex_with_effect = { CHARACTER = scope:breeder PREGNANCY_CHANCE = pregnancy_chance }
+		}
+	}
+}
+
+# 0007. Yearly sweep: ownerless slaves get an owner; slaves kept in another court are bought by it.
+carn_slave.0007 = {
+	hidden = yes
+
+	trigger = {
+		has_trait = slave
+		is_ruler = no
+		is_alive = yes
+	}
+
+	immediate = {
+		save_scope_as = slave
+		if = {
+			limit = { exists = court_owner }
+			court_owner = { save_scope_as = owner }
+		}
+		else = {
+			location ?= {
+				province_owner ?= { save_scope_as = owner }
+			}
+		}
+		if = {
+			limit = {
+				exists = scope:owner
+				NOT = { scope:owner = scope:slave }
+				scope:owner = { NOT = { has_trait = slave } carn_can_own_slave_trigger = { SLAVE = scope:slave } }
+			}
+			if = {
+				limit = { NOT = { any_relation = { type = slave_owner } } }
+				carn_slave_assign_owner_effect = yes
+			}
+			else_if = {
+				# Not bought when the owner lives in the same court.
+				limit = {
+					NOT = { has_relation_slave_owner = scope:owner }
+					NOT = { any_relation = { type = slave_owner court_owner ?= scope:owner } }
+				}
+				carn_slave_host_buys_effect = { HOST = scope:owner }
+			}
+		}
+	}
+}
+
+# 0008. Yearly: an owner of 7+ slaves sells one random adult slave (men favoured) to a baron in range.
+carn_slave.0008 = {
+	hidden = yes
+
+	trigger = {
+		any_relation = { type = slave count >= 7 }
+	}
+
+	immediate = {
+		save_scope_as = seller
+		random_relation = {
+			type = slave
+			limit = { is_adult = yes is_ruler = no }
+			weight = {
+				base = 1
+				modifier = { add = 20 is_male = yes }
+			}
+			save_scope_as = slave
+		}
+		if = {
+			limit = { exists = scope:slave }
+			random_ruler = {
+				limit = {
+					highest_held_title_tier = tier_barony
+					this != scope:seller
+					NOT = { has_trait = slave }
+					in_diplomatic_range = scope:seller
+					NOT = { any_relation = { type = slave count >= 7 } }
+					carn_can_own_slave_trigger = { SLAVE = scope:slave }
+				}
+				save_scope_as = buyer
+			}
+			if = {
+				limit = { exists = scope:buyer }
+				carn_buy_slave_effect = { SLAVE_PRICE = scope:slave.carn_slave_price_value }
+			}
 		}
 	}
 }

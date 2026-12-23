@@ -12,28 +12,13 @@
   dr_create_lesser_demon_interaction.desc: "[recipient.GetShortUIName]가 하위 서큐버스가 됩니다."
   recipient_secondary_dr_create_lesser_demon_interaction: "하나 선택하기"
 
-  recipient_secondary_dr_create_succubus_interaction: "하나 선택하기"
 
   dr_absorb_interaction: "흡수"
   dr_absorb_interaction.desc: "[recipient.GetShortUIName]의 힘을 충성도로 흡수합니다."
 
   dr_makeup_interaction: "메이크업"
   dr_makeup_interaction.desc: "[recipient.GetShortUIName]에게 메이크업을 합니다."
-  dr_no_eyes: "스모키 눈 없음"
-  dr_marking_1: "울고 있는 스모키 눈"
-  dr_marking_2: "긁힌 스모키 눈"
-  dr_marking_3: "긁힌 스모키 눈"
-  dr_marking_4: "꽃 스모키 눈"
-  dr_marking_5: "작은 스모키 눈"
-  dr_marking_6: "아주 작은 스모키 눈"
-  dr_default_eyes: "기본 눈"
-  dr_white_eyes: "흰 눈"
-  dr_red_eyes: "붉은 눈"
-  dr_default_hair: "기본 머리"
-  dr_white_hair: "흰 머리"
-  dr_red_hair: "붉은 머리"
   naked: "나체"
-  glass: "유리"
 
   dr_deal_with_the_devil_interaction: "악마와 거래하기"
   dr_deal_with_the_devil_interaction.desc: "악마와 거래하여 원하는 것을 \"작은\" 대가로 얻으세요."
@@ -43,16 +28,17 @@
   dr_ask_for_become_lesser_demon_interaction.desc: "악마에게 하위 섹시한 악마가 되기를 요청하세요."
   recipient_secondary_dr_ask_for_become_lesser_demon_interaction: "하나 선택하기"
 
-  dr_ask_for_become_succubus_interaction: "섹시한 악마가 되기를 요청하기"
   dr_ask_for_become_succubus_interaction.desc: "악마에게 섹시한 악마가 되기를 요청하세요."
   recipient_secondary_dr_ask_for_become_succubus_interaction: "하나 선택하기"
 
-  dr_looking_new_owner_interaction: "새 주인 찾기"
   dr_looking_new_owner_interaction.desc: "[recipient.GetShortUIName]을 위한 새 주인을 찾습니다."
 
   dr_seal_the_devil_interaction: "악마를 봉인하기"
   dr_seal_the_devil_interaction.desc: "신의 검의 이름으로, 이 이단자들을 봉인하겠습니다, 아멘"
 
-  dr_change_character_interaction: "캐릭터 변경"
   dr_change_character_interaction.desc: "[recipient.GetShortUIName]의 캐릭터를 변경합니다."
 
+ dr_wax_option: "제모"
+ dr_nude_option: "나체"
+ dr_dress_option: "옷 입히기"
+ DR_PROSTITUTE_WAXED: "$dr_waxed$: $VALUE|=+0$"

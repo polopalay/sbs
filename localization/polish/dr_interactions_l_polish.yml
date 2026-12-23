@@ -12,28 +12,13 @@
  dr_create_lesser_demon_interaction.desc: "[recipient.GetShortUIName] stanie się Mniejszym Sukkubem"
  recipient_secondary_dr_create_lesser_demon_interaction: "Wybierz jeden"
 
- recipient_secondary_dr_create_succubus_interaction: "Wybierz jeden"
 
  dr_absorb_interaction: "Absorbuj"
  dr_absorb_interaction.desc: "Przejmij moc od [recipient.GetShortUIName] i lojalność"
 
  dr_makeup_interaction: "Makijaż"
  dr_makeup_interaction.desc: "Nałóż makijaż na [recipient.GetShortUIName]"
- dr_no_eyes: "Bez przydymionych oczu"
- dr_marking_1: "Płaczące, przydymione oczy"
- dr_marking_2: "Zadrapany „dymne oczy"
- dr_marking_3: "Porysowane, dymne oczy"
- dr_marking_4: "Kwiatowe, dymne oczy"
- dr_marking_5: "Małe, dymne oczy"
- dr_marking_6: "Małe, dymne oczy"
- dr_default_eyes: "Domyślne oczy"
- dr_white_eyes: "Białe oczy"
- dr_red_eyes: "Czerwone oczy"
- dr_default_hair: "Domyślne włosy"
- dr_white_hair: "Białe włosy"
- dr_red_hair: "Rude włosy"
  naked: "Nagi"
- glass: "Szkło"
 
  dr_deal_with_the_devil_interaction: "Pakt z diabłem"
  dr_deal_with_the_devil_interaction.desc: "Zrób Dogadaj się z diabłem, zdobądź wszystko, czego chcesz, za \"niską\" cenę"
@@ -43,17 +28,18 @@
  dr_ask_for_become_lesser_demon_interaction.desc: "Poproś diabła o zostanie Mniejszym Sukkubem"
  recipient_secondary_dr_ask_for_become_lesser_demon_interaction: "Wybierz jedno"
 
- dr_ask_for_become_succubus_interaction: "Poproś o zostanie Sukkubem"
  dr_ask_for_become_succubus_interaction.desc: "Poproś diabła o zostanie Sukkubem"
 
  recipient_secondary_dr_ask_for_become_succubus_interaction: "Wybierz jedną opcję"
 
- dr_looking_new_owner_interaction: "Szukam nowego właściciela"
  dr_looking_new_owner_interaction.desc: "Szukam nowego właściciela dla [recipient.GetShortUIName]"
 
  dr_seal_the_devil_interaction: "Zapieczętuj diabła"
  dr_seal_the_devil_interaction.desc: "W imię miecza Bożego zapieczętuję tych heretyków, amen"
 
- dr_change_character_interaction: "Zmień postać"
  dr_change_character_interaction.desc: "Graj jako [recipient.GetShortUIName]"
 
+ dr_wax_option: "Depilacja"
+ dr_nude_option: "Nago"
+ dr_dress_option: "Ubierz"
+ DR_PROSTITUTE_WAXED: "$dr_waxed$: $VALUE|=+0$"

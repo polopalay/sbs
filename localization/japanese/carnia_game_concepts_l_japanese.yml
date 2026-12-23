@@ -20,4 +20,4 @@
  game_concept_slave_owner_desc: "[character|E]が $game_concept_slave_owner$ を所有している場合、そのキャラクターは奴隷の所有者です。奴隷の所有者は、奴隷を売買したり、解放したり、[extramarital_sex|E]を行うことができます。\n\n奴隷の所有者は、奴隷に対して強力なフックを持ち、奴隷の行動を制御することができます。"
 
  game_concept_slave_market: "奴隷市場"
- game_concept_slave_market_desc: "[slaves|E]は財産であるため、他の[characters|E]が$carn_buy_slave_directly_interaction$または$carn_sell_slave_interaction$ [interactions|E]を通じて売買できます。奴隷を購入したキャラクターは、その[slave_owner|E]になります。\n\n優れた[skills|E]、[traits|E]、[claims|E]を持つ奴隷は、はるかに高い価格で売却されます。[noble|E]、若い女性、[GetTrait('eunuch_1').GetName(GetNullCharacter)]は特に高く評価されます。"
+ game_concept_slave_market_desc: "[slaves|E]は財産であるため、他の[characters|E]が$carn_buy_slave_on_market_interaction$または$carn_sell_slave_interaction$ [interactions|E]を通じて売買できます。奴隷を購入したキャラクターは、その[slave_owner|E]になります。\n\n優れた[skills|E]、[traits|E]、[claims|E]を持つ奴隷は、はるかに高い価格で売却されます。[noble|E]、若い女性、[GetTrait('eunuch_1').GetName(GetNullCharacter)]は特に高く評価されます。"

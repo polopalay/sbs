@@ -17,4 +17,4 @@
  game_concept_slave_owners_possessive: "奴隶主们的"
  game_concept_slave_owner_desc: "一名[character|E]可以成为一个或多个[slaves|E]的合法$game_concept_slave_owner$。奴隶主总是对其所有的奴隶有一个[strong_hook|E]，并且可以在[slave_market|E]上买卖他们。此外，奴隶与主人间的[extramarital_sex|E]是合法的。\n\n如果一名奴隶主死亡，奴隶的所有权会交接给他们的[primary_heir|E]。"
  game_concept_slave_market: "奴隶市场"
- game_concept_slave_market_desc: "[slaves|E]，作为财产，可以经由$carn_buy_slave_directly_interaction$或者$carn_sell_slave_interaction$[interactions|E]被其他[characters|E]买卖。购买了奴隶的角色会成为[slave_owner|E]。\n\n一个拥有良好[skills|E]、[traits|E]或者[claims|E]的奴隶可以卖更高的价。[noble|E]出身、年轻女人或[GetTrait('eunuch_1').GetName( GetNullCharacter )]则更为值钱。"
+ game_concept_slave_market_desc: "[slaves|E]，作为财产，可以经由$carn_buy_slave_on_market_interaction$或者$carn_sell_slave_interaction$[interactions|E]被其他[characters|E]买卖。购买了奴隶的角色会成为[slave_owner|E]。\n\n一个拥有良好[skills|E]、[traits|E]或者[claims|E]的奴隶可以卖更高的价。[noble|E]出身、年轻女人或[GetTrait('eunuch_1').GetName( GetNullCharacter )]则更为值钱。"

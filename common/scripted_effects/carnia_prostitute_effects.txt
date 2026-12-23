@@ -63,8 +63,6 @@ carn_update_working_as_prostitute_modifier_effect = {
 prostitute_effect = {
 	save_scope_as = had_sex_root_character
 	$PROSTITUTE$ = { save_scope_as = prostitute }
-	save_scope_as = carn_sex_player
-	$PROSTITUTE$ = { save_scope_as = carn_sex_partner }
 
 	custom_tooltip = prostitute_effect.tt
 
@@ -98,8 +96,8 @@ prostitute_effect = {
 		modifier = { add = 10 scope:had_sex_root_character = { has_trait = lifestyle_reveler } }
 		modifier = {
 			add = 10
-			scope:had_sex_root_character = { OR = { has_trait = deviant any_secret = { type = secret_deviant } } }
-			scope:prostitute = { OR = { has_trait = deviant any_secret = { type = secret_deviant } } }
+			scope:had_sex_root_character = { is_deviant_trigger = yes }
+			scope:prostitute = { is_deviant_trigger = yes }
 		}
 		modifier = { add = -10 scope:prostitute = { has_trait = beauty_bad_1 } }
 		modifier = { add = -25 scope:prostitute = { has_trait = beauty_bad_2 } }
@@ -132,7 +130,6 @@ prostitute_effect = {
 		modifier = { add = -10 scope:prostitute = { has_trait = dull } }
 		modifier = { add = -50 scope:prostitute = { has_trait = disfigured } }
 		modifier = { add = 25 scope:prostitute = { has_trait = lifestyle_poet } }
-		modifier = { add = 20 scope:prostitute = { age <= 18 } }
 		modifier = { add = 10 scope:prostitute = { age <= 20 } }
 		modifier = { add = -20 scope:prostitute = { age >= 30 is_immortal = no } }
 		modifier = { add = -30 scope:prostitute = { age >= 40 is_immortal = no } }
@@ -141,26 +138,27 @@ prostitute_effect = {
 	}
 
 	hidden_effect = {
+		# Pregnancy, STD, secrets, adultery, memory and the carn_on_sex_v2 hook all come from vanilla.
 		if = {
 			limit = {
-				is_female = yes
-				is_adult = yes
-				$PROSTITUTE$ = { is_female = no is_adult = yes }
-				possible_pregnancy_after_sex_with_character_trigger = { CHARACTER = scope:prostitute }
+				age >= 18
+				$PROSTITUTE$ = { age >= 18 }
 			}
-			add_to_variable_list = { name = potential_father_variable_list target = $PROSTITUTE$ }
-			random = { chance = $PREGNANCY_CHANCE$ make_pregnant = { father = $PROSTITUTE$ } }
-		}
-		else_if = {
-			limit = {
-				is_female = no
-				is_adult = yes
-				$PROSTITUTE$ = { is_female = yes is_adult = yes }
-				possible_pregnancy_after_sex_with_character_trigger = { CHARACTER = scope:prostitute }
+			# Paying for sex must not start the peasant affair story (it replaces the pregnancy roll).
+			# The stress flag avoids a second stress relief on top of the one above.
+			if = {
+				limit = { NOT = { has_character_flag = had_story_cycle_peasant_affair } }
+				add_character_flag = had_story_cycle_peasant_affair
+				save_scope_value_as = { name = carn_added_affair_flag value = yes }
 			}
-			$PROSTITUTE$ = {
-				add_to_variable_list = { name = potential_father_variable_list target = scope:had_sex_root_character }
-				random = { chance = $PREGNANCY_CHANCE$ make_pregnant = { father = scope:had_sex_root_character } }
+			add_character_flag = no_sex_stress_loss
+			save_scope_value_as = { name = ignore_cheating_error_check value = yes }
+			had_sex_with_effect = { CHARACTER = $PROSTITUTE$ PREGNANCY_CHANCE = $PREGNANCY_CHANCE$ }
+			remove_character_flag = no_sex_stress_loss
+			if = {
+				limit = { scope:carn_added_affair_flag ?= yes }
+				remove_character_flag = had_story_cycle_peasant_affair
+				clear_saved_scope = carn_added_affair_flag
 			}
 		}
 		$PROSTITUTE$ = {
@@ -205,19 +203,6 @@ prostitute_effect = {
 				}
 			}
 		}
-
-		if = {
-			limit = { NOT = { scope:use_contraception ?= yes } }
-			risk_of_std_from_effect = { PARTNER = $PROSTITUTE$ }
-			$PROSTITUTE$ = { risk_of_std_from_effect = { PARTNER = scope:had_sex_root_character } }
-		}
-		create_character_memory = {
-			type = had_sex
-			participants = {
-				sex_partner = scope:prostitute
-			}
-		}
-		trigger_event = { on_action = carn_on_sex_v2 }
 	}
 }
 

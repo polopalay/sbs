@@ -47,7 +47,10 @@
 	send_option = {
 		flag = demand_conversion
 		localization = "RELEASE_DEMAND_CONVERSION"
-		is_shown = { scope:recipient.faith != scope:actor.faith }
+		is_shown = {
+			scope:recipient.faith != scope:actor.faith
+			dr_can_demand_conversion_trigger = { TARGET = scope:recipient DEMON = scope:actor }
+		}
 		is_valid = {
 			custom_description = {
 				text = cannot_demand_religious_head_conversion
@@ -58,8 +61,7 @@
 			}
 			custom_description = {
 				text = cannot_demand_holy_order_master_conversion
-				NAND = {
-					exists = scope:recipient.faith
+				NOT = {
 					scope:recipient.faith = { any_faith_holy_order = { leader = scope:recipient } }
 				}
 			}
@@ -197,7 +199,10 @@ dr_ask_for_become_lesser_demon_interaction = {
 	send_option = {
 		flag = demand_conversion
 		localization = "RELEASE_DEMAND_CONVERSION"
-		is_shown = { scope:actor.faith != scope:recipient.faith }
+		is_shown = {
+			scope:actor.faith != scope:recipient.faith
+			dr_can_demand_conversion_trigger = { TARGET = scope:actor DEMON = scope:recipient }
+		}
 		is_valid = {
 			custom_description = {
 				text = cannot_demand_religious_head_conversion
@@ -208,8 +213,7 @@ dr_ask_for_become_lesser_demon_interaction = {
 			}
 			custom_description = {
 				text = cannot_demand_holy_order_master_conversion
-				NAND = {
-					exists = scope:actor.faith
+				NOT = {
 					scope:actor.faith = { any_faith_holy_order = { leader = scope:actor } }
 				}
 			}

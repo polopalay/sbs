@@ -8,3 +8,8 @@
  seal_the_gates_of_hell.desc: "Bramy piekła są otwarte, a demony szykują się do inwazji na świat ludzi. Musisz znaleźć sposób na zapieczętowanie bram piekła i uniemożliwienie demonom wejścia do świata ludzi."
  seal_the_gates_of_hell.t: "Zapieczętuj Bramy Piekła"
  seal_the_gates_of_hell.c: "Zapieczętuj Bramy Piekła"
+ dr_declare_faith_decision: "Ogłoś ukrytą wiarę"
+ dr_declare_faith_decision.desc: "Masz dość potęgi, by przestać się ukrywać. Ogłoś światu swoją prawdziwą wiarę."
+ dr_declare_faith_decision.c: "Niech wszyscy zobaczą"
+ dr_declare_faith_decision.t: "Ogłoś swoją tajną wiarę"
+ dr_declare_faith_decision.tt: "Twoja tajna wiara staje się jawna. Wasale, dworzanie, rodzina, małżonkowie i potomkowie, którzy ją dzielą, idą za tobą."

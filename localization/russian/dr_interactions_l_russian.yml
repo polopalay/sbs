@@ -12,28 +12,13 @@
   dr_create_lesser_demon_interaction.desc: "[recipient.GetShortUIName] станет младшим суккубом."
   recipient_secondary_dr_create_lesser_demon_interaction: "Выбрать один"
 
-  recipient_secondary_dr_create_succubus_interaction: "Выбрать один"
 
   dr_absorb_interaction: "Поглотить"
   dr_absorb_interaction.desc: "Поглотить силу от [recipient.GetShortUIName] в верность."
 
   dr_makeup_interaction: "Макияж"
   dr_makeup_interaction.desc: "Нанесите макияж на [recipient.GetShortUIName]."
-  dr_no_eyes: "Нет смоки глаз"
-  dr_marking_1: "Плачущие смоки глаза"
-  dr_marking_2: "Царапанные смоки глаза"
-  dr_marking_3: "Царапанные смоки глаза"
-  dr_marking_4: "Цветочные смоки глаза"
-  dr_marking_5: "Маленькие смоки глаза"
-  dr_marking_6: "Крошечные смоки глаза"
-  dr_default_eyes: "Стандартные глаза"
-  dr_white_eyes: "Белые глаза"
-  dr_red_eyes: "Красные глаза"
-  dr_default_hair: "Стандартные волосы"
-  dr_white_hair: "Белые волосы"
-  dr_red_hair: "Красные волосы"
   naked: "Нагой"
-  glass: "Стекло"
 
   dr_deal_with_the_devil_interaction: "Сделка с дьяволом"
   dr_deal_with_the_devil_interaction.desc: "Заключите сделку с дьяволом и получите все, что хотите, за \"небольшую\" цену."
@@ -43,16 +28,17 @@
   dr_ask_for_become_lesser_demon_interaction.desc: "Попросите дьявола стать меньшим суккубом."
   recipient_secondary_dr_ask_for_become_lesser_demon_interaction: "Выбрать один"
 
-  dr_ask_for_become_succubus_interaction: "Попросить стать суккубом"
   dr_ask_for_become_succubus_interaction.desc: "Попросите дьявола стать суккубом."
   recipient_secondary_dr_ask_for_become_succubus_interaction: "Выбрать один"
 
-  dr_looking_new_owner_interaction: "Поиск нового владельца"
   dr_looking_new_owner_interaction.desc: "Ищите нового владельца для [recipient.GetShortUIName]"
 
   dr_seal_the_devil_interaction: "Запечатать дьявола"
   dr_seal_the_devil_interaction.desc: "Во имя меча Божьего я запечатаю этих еретиков, аминь."
 
-  dr_change_character_interaction: "Сменить персонажа"
   dr_change_character_interaction.desc: "Смените персонажа [recipient.GetShortUIName]"
 
+ dr_wax_option: "Эпиляция"
+ dr_nude_option: "Обнажение"
+ dr_dress_option: "Одеть"
+ DR_PROSTITUTE_WAXED: "$dr_waxed$: $VALUE|=+0$"

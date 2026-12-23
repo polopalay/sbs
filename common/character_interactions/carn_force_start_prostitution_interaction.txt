@@ -9,10 +9,10 @@
 		scope:actor.rite = { NOT = { rite_has_parameter = carn_prostitution_illegal } }
 		scope:actor = {
 			is_ruler = yes
-			is_adult = yes
+			age >= 18
 		}
 		scope:recipient = {
-			is_adult = yes
+			age >= 18
 			carn_has_prostitute_modifier_trigger = no
 			OR = {
 				is_courtier_of = scope:actor
@@ -93,7 +93,7 @@
 		}
 		modifier = { add = 10 scope:recipient = { faith = { has_doctrine = carn_doctrine_prostitution_virtuous } } }
 		modifier = { add = 20 scope:recipient = { has_trait = lustful } }
-		modifier = { add = 40 scope:recipient = { OR = { has_trait = deviant any_secret = { type = secret_deviant } } } }
+		modifier = { add = 40 scope:recipient = { is_deviant_trigger = yes } }
 		modifier = { add = -20 scope:recipient = { has_trait = chaste } }
 		modifier = { add = -10 scope:recipient = { might_cheat_on_every_partner_trigger = no } }
 		modifier = { add = -50 scope:recipient = { is_female = no ai_honor >= medium_positive_ai_value faith = { has_doctrine = doctrine_gender_male_dominated } } }
@@ -114,7 +114,7 @@
 		modifier = { add = 4 scope:recipient = { primary_title.tier = tier_barony } }
 		modifier = { add = 5 scope:actor = { faith = { has_doctrine = carn_doctrine_prostitution_virtuous } } }
 		modifier = { add = 10 scope:actor = { has_trait = lustful } }
-		modifier = { add = 20 scope:actor = { OR = { has_trait = deviant any_secret = { type = secret_deviant } } } }
+		modifier = { add = 20 scope:actor = { is_deviant_trigger = yes } }
 		modifier = { add = -10 scope:recipient = { age > 40 NOT = { has_trait_with_flag = is_immortal } } }
 		modifier = { add = -10 scope:recipient = { primary_title.tier = tier_county is_landless_ruler = no } }
 		modifier = { add = -20 scope:recipient = { primary_title.tier = tier_duchy is_landless_ruler = no } }

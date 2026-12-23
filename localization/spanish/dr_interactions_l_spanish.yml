@@ -12,28 +12,13 @@
   dr_create_lesser_demon_interaction.desc: "[recipient.GetShortUIName] se convertirá en Súcubo Menor"
   recipient_secondary_dr_create_lesser_demon_interaction: "Elegir uno"
 
-  recipient_secondary_dr_create_succubus_interaction: "Elegir uno"
 
   dr_absorb_interaction: "Absorber"
   dr_absorb_interaction.desc: "Absorber el poder de [recipient.GetShortUIName] en lealtad"
 
   dr_makeup_interaction: "Maquillaje"
   dr_makeup_interaction.desc: "Aplicar maquillaje a [recipient.GetShortUIName]"
-  dr_no_eyes: "Sin Ojos Ahumados"
-  dr_marking_1: "Ojos ahumados llorosos"
-  dr_marking_2: "Ojos ahumados arañados"
-  dr_marking_3: "Ojos ahumados arañados"
-  dr_marking_4: "Ojos ahumados florales"
-  dr_marking_5: "Ojos ahumados pequeños"
-  dr_marking_6: "Ojos ahumados diminutos"
-  dr_default_eyes: "Ojos Predeterminados"
-  dr_white_eyes: "Ojos Blancos"
-  dr_red_eyes: "Ojos Rojos"
-  dr_default_hair: "Cabello Predeterminado"
-  dr_white_hair: "Cabello Blanco"
-  dr_red_hair: "Cabello Rojo"
   naked: "Desnudo"
-  glass: "Cristal"
 
   dr_deal_with_the_devil_interaction: "Trato con el Diablo"
   dr_deal_with_the_devil_interaction.desc: "Hacer un trato con el diablo, obtener lo que quieras a cambio de un \"pequeño\" precio"
@@ -43,16 +28,17 @@
   dr_ask_for_become_lesser_demon_interaction.desc: "Pedir al diablo convertirse en un Súcubo Menor"
   recipient_secondary_dr_ask_for_become_lesser_demon_interaction: "Elegir uno"
 
-  dr_ask_for_become_succubus_interaction: "Pedir convertirse en Súcubo"
   dr_ask_for_become_succubus_interaction.desc: "Pedir al diablo convertirse en un Súcubo"
   recipient_secondary_dr_ask_for_become_succubus_interaction: "Elegir uno"
 
-  dr_looking_new_owner_interaction: "Buscando un nuevo dueño"
   dr_looking_new_owner_interaction.desc: "Buscando un nuevo dueño para [recipient.GetShortUIName]"
 
   dr_seal_the_devil_interaction: "Sellar al Diablo"
   dr_seal_the_devil_interaction.desc: "En el nombre de la espada de Dios, sellaré a estos herejes, amén"
 
-  dr_change_character_interaction: "Cambiar personaje"
   dr_change_character_interaction.desc: "Cambiar el personaje de [recipient.GetShortUIName]"
 
+ dr_wax_option: "Depilación"
+ dr_nude_option: "Desnudo"
+ dr_dress_option: "Vestir"
+ DR_PROSTITUTE_WAXED: "$dr_waxed$: $VALUE|=+0$"

@@ -7,10 +7,10 @@
 
 	is_shown = {
 		scope:actor = {
-			is_adult = yes
+			age >= 18
 		}
 		scope:recipient = {
-			is_adult = yes
+			age >= 18
 			has_trait = slave
 			has_relation_slave_owner = scope:actor
 			OR = {
@@ -24,14 +24,20 @@
 		RANSOM_COST = scope:recipient.gold
 	}
 
+	# The default: always available, ticked when the window opens.
+	send_option = {
+		flag = insult
+		localization = rival_insult_opinion
+		starts_enabled = { always = yes }
+	}
+
 	send_option = {
 		is_shown = {
 			scope:actor = {
 				is_attracted_to_gender_of = scope:recipient
 				OR = {
-					has_trait = deviant
+					is_deviant_trigger = yes
 					has_trait = lustful
-					any_secret = { type = secret_deviant }
 				}
 			}
 		}
@@ -59,6 +65,7 @@
 
 	send_option = {
 		is_shown = {
+			scope:actor = { dr_has_torture_building_trigger = yes }
 			scope:recipient = {
 				NOT = { has_character_flag = is_being_tortured }
 				NOT = { has_character_modifier = recently_tortured }
@@ -70,6 +77,7 @@
 
 	send_option = {
 		is_shown = {
+			scope:actor = { dr_has_confinement_building_trigger = yes }
 			scope:recipient = {
 				OR = {
 					is_imprisoned = no
@@ -83,6 +91,7 @@
 
 	send_option = {
 		is_shown = {
+			scope:actor = { dr_has_confinement_building_trigger = yes }
 			scope:recipient = {
 				OR = {
 					is_imprisoned = no
@@ -96,6 +105,7 @@
 
 	send_option = {
 		is_shown = {
+			scope:actor = { dr_has_torture_building_trigger = yes }
 			scope:recipient = {
 				NOT = { has_trait = blind }
 				NOT = { has_character_flag = is_being_tortured }
@@ -107,6 +117,7 @@
 
 	send_option = {
 		is_shown = {
+			scope:actor = { dr_has_torture_building_trigger = yes }
 			scope:recipient = {
 				NOT = { has_trait = disfigured }
 				NOT = { has_character_flag = is_being_tortured }
@@ -118,6 +129,7 @@
 
 	send_option = {
 		is_shown = {
+			scope:actor = { dr_has_torture_building_trigger = yes }
 			scope:recipient = {
 				is_male = yes
 				is_eunuch_trigger = no
@@ -134,6 +146,7 @@
 		if = {
 			limit = { scope:had_sex = yes }
 			scope:recipient = {
+				save_scope_value_as = { name = ignore_cheating_error_check value = yes }
 				had_sex_with_effect = {
 					CHARACTER = scope:actor
 					PREGNANCY_CHANCE = pregnancy_chance
@@ -150,6 +163,16 @@
 					compassionate = medium_stress_impact_gain
 					just = minor_stress_impact_gain
 				}
+			}
+		}
+		else_if = {
+			limit = { scope:insult = yes }
+			scope:recipient = {
+				if = {
+					limit = { NOT = { has_character_modifier = stanky_modifier } }
+					add_character_modifier = { modifier = stanky_modifier years = 5 }
+				}
+				add_prestige = minor_prestige_loss
 			}
 		}
 		else_if = {
@@ -261,7 +284,12 @@
 			limit = { scope:blind = yes }
 			scope:recipient = { add_character_flag = { flag = is_being_tortured months = 6 } }
 			blind_castrate_and_disfigure_effect = yes
-			scope:recipient = { add_trait = blind }
+			# Vanilla blind_recipient_effect without its release_from_prison.
+			scope:recipient = {
+				add_trait = blind
+				torture_memory_effect = { VICTIM = scope:recipient TORTURER = scope:actor TYPE = blind }
+				add_character_modifier = { modifier = recently_blinded years = 1 }
+			}
 			torture_blind_castrate_disfigure_opinion_effect = { VERB = blinded }
 			scope:actor = { add_tyranny = 15 }
 		}
@@ -269,7 +297,12 @@
 			limit = { scope:disfigure = yes }
 			scope:recipient = { add_character_flag = { flag = is_being_tortured months = 6 } }
 			blind_castrate_and_disfigure_effect = yes
-			scope:recipient = { add_trait = disfigured }
+			# Vanilla disfigure_recipient_effect without its release_from_prison.
+			scope:recipient = {
+				add_trait = disfigured
+				torture_memory_effect = { VICTIM = scope:recipient TORTURER = scope:actor TYPE = disfigured }
+				add_character_modifier = { modifier = recently_disfigured years = 1 }
+			}
 			torture_blind_castrate_disfigure_opinion_effect = { VERB = disfigured }
 			scope:actor = { add_tyranny = 15 }
 		}

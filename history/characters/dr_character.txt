@@ -84,7 +84,6 @@ catarina_character = {
 		effect = {
 			add_character_flag = has_scripted_appearance
 			add_character_flag = do_not_generate_starting_family
-			set_landless_government_effect = yes
 			add_piety_level = 6
 			add_prestige_level = 6
 			give_nickname = nick_the_saint
@@ -129,34 +128,43 @@ pleasure_character = {
 	trait = dr_true_demon
 	trait = deviant
 	trait = witch
-	1.1.2 = {
-		birth = "1.1.2"
+	666.6.6 = {
+		birth = "666.6.6"
 		effect = {
+			add_character_flag = converted_culture_this_lifetime
+			add_character_modifier = diplomacy_majesty_4090_no_raiment_modifier
 			add_character_modifier = dr_buff
 			give_nickname = nickname_the_demon_queen
 			add_character_flag = has_scripted_appearance
 			add_character_flag = do_not_generate_starting_family
+			add_character_flag = immune_to_disease
 			add_piety_level = 6
 			add_prestige_level = 6
 			set_immortal_age = 18
-       	    set_relation_friend = { reason = friend_generic_history target = character:violence_character }
-       	    set_relation_friend = { reason = friend_generic_history target = character:nature_character }
-			set_relation_friend = { reason = friend_generic_history target = character:greedy_character }
 		}
 	}
 	867.1.1 = {
 		effect = {
-			dr_reset_and_grant_all_lifestyle_perks_effect = yes
+			set_relation_friend = { reason = friend_generic_history target = character:violence_character }
+			set_relation_friend = { reason = friend_generic_history target = character:nature_character }
+			set_relation_friend = { reason = friend_generic_history target = character:greedy_character }
+			dr_reset_all_lifestyle_perks_effect = yes
+			dr_grant_seducer_branch_effect = yes
+			dr_grant_schemer_branch_effect = yes
 		}
 	}
 	1066.9.15 = {
 		effect = {
-			dr_reset_and_grant_all_lifestyle_perks_effect = yes
+			dr_reset_all_lifestyle_perks_effect = yes
+			dr_grant_seducer_branch_effect = yes
+			dr_grant_schemer_branch_effect = yes
 		}
 	}
 	1178.10.1 = {
 		effect = {
-			dr_reset_and_grant_all_lifestyle_perks_effect = yes
+			dr_reset_all_lifestyle_perks_effect = yes
+			dr_grant_seducer_branch_effect = yes
+			dr_grant_schemer_branch_effect = yes
 		}
 	}
 }
@@ -198,37 +206,45 @@ violence_character = {
 	trait = forest_fighter
 	trait = organizer
 	trait = winter_soldier
-	trait = conqueror
 	trait = deviant
 	trait = witch
 	trait = cannibal
-	1.1.2 = {
-		birth = "1.1.2"
+	666.8.8 = {
+		birth = "666.8.8"
 		effect = {
+			add_character_flag = converted_culture_this_lifetime
+			add_character_modifier = diplomacy_majesty_4090_no_raiment_modifier
 			add_character_modifier = dr_buff
 			give_nickname = nickname_the_demon_king
 			add_character_flag = has_scripted_appearance
 			add_character_flag = do_not_generate_starting_family
+			add_character_flag = immune_to_disease
 			add_piety_level = 6
 			add_prestige_level = 6
 			set_immortal_age = 24
-       	    set_relation_friend = { reason = friend_generic_history target = character:nature_character }
-			set_relation_friend = { reason = friend_generic_history target = character:greedy_character }
 		}
 	}
 	867.1.1 = {
 		effect = {
-			dr_reset_and_grant_all_lifestyle_perks_effect = yes
+			set_relation_friend = { reason = friend_generic_history target = character:nature_character }
+			set_relation_friend = { reason = friend_generic_history target = character:greedy_character }
+			dr_reset_all_lifestyle_perks_effect = yes
+			dr_grant_strategist_branch_effect = yes
+			dr_grant_overseer_branch_effect = yes
 		}
 	}
 	1066.9.15 = {
 		effect = {
-			dr_reset_and_grant_all_lifestyle_perks_effect = yes
+			dr_reset_all_lifestyle_perks_effect = yes
+			dr_grant_strategist_branch_effect = yes
+			dr_grant_overseer_branch_effect = yes
 		}
 	}
 	1178.10.1 = {
 		effect = {
-			dr_reset_and_grant_all_lifestyle_perks_effect = yes
+			dr_reset_all_lifestyle_perks_effect = yes
+			dr_grant_strategist_branch_effect = yes
+			dr_grant_overseer_branch_effect = yes
 		}
 	}
 }
@@ -248,7 +264,7 @@ nature_character = {
 	faith = nature
 	culture = "dr_demonic"
 	trait = callous
-	trait = greedy
+	trait = diligent
 	trait = lustful
 	trait = education_martial_5
 	trait = education_learning_5
@@ -258,32 +274,41 @@ nature_character = {
 	trait = dr_true_demon
 	trait = deviant
 	trait = witch
-	1.1.2 = {
-		birth = "1.1.2"
+	666.7.7 = {
+		birth = "666.7.7"
 		effect = {
+			add_character_flag = converted_culture_this_lifetime
+			add_character_modifier = diplomacy_majesty_4090_no_raiment_modifier
 			add_character_modifier = dr_buff
 			give_nickname = nickname_the_demon_queen
 			add_character_flag = has_scripted_appearance
 			add_character_flag = do_not_generate_starting_family
+			add_character_flag = immune_to_disease
 			add_piety_level = 6
 			add_prestige_level = 6
 			set_immortal_age = 18
-			set_relation_friend = { reason = friend_generic_history target = character:greedy_character }
 		}
 	}
 	867.1.1 = {
 		effect = {
-			dr_reset_and_grant_all_lifestyle_perks_effect = yes
+			set_relation_friend = { reason = friend_generic_history target = character:greedy_character }
+			dr_reset_all_lifestyle_perks_effect = yes
+			dr_grant_theologian_branch_effect = yes
+			dr_grant_scholar_branch_effect = yes
 		}
 	}
 	1066.9.15 = {
 		effect = {
-			dr_reset_and_grant_all_lifestyle_perks_effect = yes
+			dr_reset_all_lifestyle_perks_effect = yes
+			dr_grant_theologian_branch_effect = yes
+			dr_grant_scholar_branch_effect = yes
 		}
 	}
 	1178.10.1 = {
 		effect = {
-			dr_reset_and_grant_all_lifestyle_perks_effect = yes
+			dr_reset_all_lifestyle_perks_effect = yes
+			dr_grant_theologian_branch_effect = yes
+			dr_grant_scholar_branch_effect = yes
 		}
 	}
 }
@@ -295,9 +320,9 @@ greedy_character = {
 	martial = 13
 	diplomacy = 13
 	intrigue = 13
-	stewardship = 13
+	stewardship = 40
 	learning = 13
-	prowess = 40
+	prowess = 13
 	faith = greedy
 	culture = "dr_demonic"
 	trait = greedy
@@ -311,13 +336,16 @@ greedy_character = {
 	trait = dr_true_demon
 	trait = deviant
 	trait = witch
-	1.1.2 = {
-		birth = "1.1.2"
+	666.9.9 = {
+		birth = "666.9.9"
 		effect = {
+			add_character_flag = converted_culture_this_lifetime
+			add_character_modifier = diplomacy_majesty_4090_no_raiment_modifier
 			add_character_modifier = dr_buff
 			give_nickname = nickname_the_demon_king
 			add_character_flag = has_scripted_appearance
 			add_character_flag = do_not_generate_starting_family
+			add_character_flag = immune_to_disease
 			add_piety_level = 6
 			add_prestige_level = 6
 			set_immortal_age = 24
@@ -325,17 +353,23 @@ greedy_character = {
 	}
 	867.1.1 = {
 		effect = {
-			dr_reset_and_grant_all_lifestyle_perks_effect = yes
+			dr_reset_all_lifestyle_perks_effect = yes
+			dr_grant_avaricious_branch_effect = yes
+			dr_grant_administrator_branch_effect = yes
 		}
 	}
 	1066.9.15 = {
 		effect = {
-			dr_reset_and_grant_all_lifestyle_perks_effect = yes
+			dr_reset_all_lifestyle_perks_effect = yes
+			dr_grant_avaricious_branch_effect = yes
+			dr_grant_administrator_branch_effect = yes
 		}
 	}
 	1178.10.1 = {
 		effect = {
-			dr_reset_and_grant_all_lifestyle_perks_effect = yes
+			dr_reset_all_lifestyle_perks_effect = yes
+			dr_grant_avaricious_branch_effect = yes
+			dr_grant_administrator_branch_effect = yes
 		}
 	}
 }
@@ -343,34 +377,34 @@ greedy_character = {
 suanggi_character = {
 	name = "Suanggi"
 	dna = suanggi_dna
-	dynasty = 888888
+	dynasty_house = house_dr_suanggi
 	mother = nature_character
 	father = greedy_character
 	martial = 6
 	diplomacy = 13
 	intrigue = 6
-	stewardship = 13
+	stewardship = 20
 	learning = 13
 	prowess = 6
 	female = yes
 	sexuality = bisexual
-	faith = nature
+	rite = tolotang
 	culture = "dr_demonic"
 	trait = greedy
 	trait = diligent
 	trait = zealous
-	trait = education_learning_3
-	trait = education_stewardship_2
+	trait = education_stewardship_4
 	850.1.1 = {
 		birth = "850.6.13"
 	}
 	860.12.13 = {
 		effect = {
+			add_character_flag = converted_culture_this_lifetime
+			make_character_crypto_religionist_effect = { CRYPTO_RELIGION = faith:nature }
 			add_character_flag = has_scripted_appearance
 			add_character_flag = do_not_generate_starting_family
 			add_character_modifier = dr_buff
 			give_nickname = nickname_the_devil_creation
-			set_landless_government_effect = yes
 			add_trait = dr_lesser_succubus
 		}
 	}
@@ -378,31 +412,24 @@ suanggi_character = {
 		effect = {
 			dr_reset_all_lifestyle_perks_effect = yes
 			dr_grant_avaricious_branch_effect = yes
-			dr_grant_theologian_branch_effect = yes
+			dr_grant_administrator_branch_effect = yes
 		}
 	}
 	1066.1.1 = {
 		effect = {
-			add_trait_xp = { trait = dr_lesser_succubus track = corruption value = 100 }
-			add_trait_xp = { trait = dr_lesser_succubus track = power value = 100 }
-			add_trait_xp = { trait = dr_lesser_succubus track = daring value = 100 }
-			add_character_modifier = dr_true_form
-			add_character_modifier = { modifier = dr_generals years = 100 }
-			dr_reset_all_lifestyle_perks_effect = yes
-			dr_grant_avaricious_branch_effect = yes
-			dr_grant_theologian_branch_effect = yes
-		}
-	}
-	1178.1.1 = {
-		effect = {
-			remove_character_modifier = dr_generals
-			remove_character_modifier = dr_true_form
 			remove_trait = dr_lesser_succubus
 			add_trait = dr_succubus
 			set_immortal_age = 18
 			dr_reset_all_lifestyle_perks_effect = yes
 			dr_grant_avaricious_branch_effect = yes
-			dr_grant_theologian_branch_effect = yes
+			dr_grant_administrator_branch_effect = yes
+		}
+	}
+	1178.1.1 = {
+		effect = {
+			dr_reset_all_lifestyle_perks_effect = yes
+			dr_grant_avaricious_branch_effect = yes
+			dr_grant_administrator_branch_effect = yes
 		}
 	}
 }
@@ -410,7 +437,7 @@ suanggi_character = {
 lilim_character = {
 	name = "Lilim"
 	dna = lilim_dna
-	dynasty = 666666
+	dynasty_house = house_dr_lilim
 	mother = pleasure_character
 	father = violence_character
 	martial = 13
@@ -421,9 +448,9 @@ lilim_character = {
 	prowess = 13
 	female = yes
 	sexuality = bisexual
-	faith = pleasure
+	rite = byzantine_rite
 	culture = "dr_demonic"
-	trait = deceitful
+	trait = zealous
 	trait = sadistic
 	trait = lustful
 	trait = education_intrigue_3
@@ -433,11 +460,12 @@ lilim_character = {
 	}
 	867.1.1 = {
 		effect = {
+			add_character_flag = converted_culture_this_lifetime
+			make_character_crypto_religionist_effect = { CRYPTO_RELIGION = faith:pleasure }
 			add_character_modifier = dr_buff
 			give_nickname = nickname_the_devil_creation
 			add_character_flag = has_scripted_appearance
 			add_character_flag = do_not_generate_starting_family
-			set_landless_government_effect = yes
 			add_trait = dr_lesser_succubus
 			dr_reset_all_lifestyle_perks_effect = yes
 			dr_grant_gallant_branch_effect = yes
@@ -446,11 +474,9 @@ lilim_character = {
 	}
 	1066.1.1 = {
 		effect = {
-			add_trait_xp = { trait = dr_lesser_succubus track = corruption value = 100 }
-			add_trait_xp = { trait = dr_lesser_succubus track = power value = 100 }
-			add_trait_xp = { trait = dr_lesser_succubus track = daring value = 100 }
-			add_character_modifier = dr_true_form
-			add_character_modifier = { modifier = dr_generals years = 100 }
+			remove_trait = dr_lesser_succubus
+			add_trait = dr_succubus
+			set_immortal_age = 18
 			dr_reset_all_lifestyle_perks_effect = yes
 			dr_grant_gallant_branch_effect = yes
 			dr_grant_seducer_branch_effect = yes
@@ -458,14 +484,331 @@ lilim_character = {
 	}
 	1178.1.1 = {
 		effect = {
-			remove_character_modifier = dr_true_form
-			remove_character_modifier = dr_generals
-			remove_trait = dr_lesser_succubus
-			add_trait = dr_succubus
-			set_immortal_age = 18
 			dr_reset_all_lifestyle_perks_effect = yes
 			dr_grant_gallant_branch_effect = yes
 			dr_grant_seducer_branch_effect = yes
+		}
+	}
+}
+
+moloch_character = {
+	name = "Moloch"
+	dna = moloch_dna
+	dynasty = 777777
+	father = violence_character
+	mother = nature_character
+	martial = 13
+	diplomacy = 6
+	intrigue = 6
+	stewardship = 6
+	learning = 13
+	prowess = 6
+	sexuality = bisexual
+	faith = violence
+	culture = "dr_demonic"
+	trait = brave
+	trait = ambitious
+	trait = diligent
+	trait = education_martial_3
+	trait = education_learning_2
+	trait = flexible_leader
+	trait = organizer
+	trait = logistician
+	848.1.1 = {
+		birth = "848.6.6"
+	}
+	867.1.1 = {
+		effect = {
+			add_character_flag = converted_culture_this_lifetime
+			add_character_modifier = dr_buff
+			give_nickname = nickname_the_devil_creation
+			add_character_flag = has_scripted_appearance
+			add_character_flag = do_not_generate_starting_family
+			set_landless_government_effect = yes
+			add_trait = dr_lesser_demon
+			create_maa_regiment = {
+				type = dr_zombie
+				check_can_recruit = no
+				size = 5
+			}
+			create_maa_regiment = {
+				type = dr_skeleton
+				check_can_recruit = no
+				size = 5
+			}
+			dr_reset_all_lifestyle_perks_effect = yes
+			dr_grant_strategist_branch_effect = yes
+		}
+	}
+	1066.1.1 = {
+		effect = {
+			remove_trait = dr_lesser_demon
+			add_trait = dr_demon
+			set_immortal_age = 24
+			dr_reset_all_lifestyle_perks_effect = yes
+			dr_grant_strategist_branch_effect = yes
+		}
+	}
+	1178.1.1 = {
+		effect = {
+			dr_reset_all_lifestyle_perks_effect = yes
+			dr_grant_strategist_branch_effect = yes
+		}
+	}
+}
+
+belphegor_character = {
+	name = "Belphegor"
+	dna = belphegor_dna
+	dynasty_house = house_dr_belphegor
+	father = greedy_character
+	mother = pleasure_character
+	martial = 6
+	diplomacy = 6
+	intrigue = 13
+	stewardship = 20
+	learning = 6
+	prowess = 6
+	sexuality = bisexual
+	rite = zhengyi
+	culture = "dr_demonic"
+	trait = greedy
+	trait = ambitious
+	trait = zealous
+	trait = education_stewardship_4
+	848.1.1 = {
+		birth = "848.9.9"
+	}
+	867.1.1 = {
+		effect = {
+			add_character_flag = converted_culture_this_lifetime
+			make_character_crypto_religionist_effect = { CRYPTO_RELIGION = faith:greedy }
+			add_character_modifier = dr_buff
+			give_nickname = nickname_the_devil_creation
+			add_character_flag = has_scripted_appearance
+			add_character_flag = do_not_generate_starting_family
+			add_trait = dr_lesser_demon
+			dr_reset_all_lifestyle_perks_effect = yes
+			dr_grant_avaricious_branch_effect = yes
+			dr_grant_administrator_branch_effect = yes
+		}
+	}
+	1066.1.1 = {
+		effect = {
+			remove_trait = dr_lesser_demon
+			add_trait = dr_demon
+			set_immortal_age = 24
+			dr_reset_all_lifestyle_perks_effect = yes
+			dr_grant_avaricious_branch_effect = yes
+			dr_grant_administrator_branch_effect = yes
+		}
+	}
+	1178.1.1 = {
+		effect = {
+			dr_reset_all_lifestyle_perks_effect = yes
+			dr_grant_avaricious_branch_effect = yes
+			dr_grant_administrator_branch_effect = yes
+		}
+	}
+}
+
+# Cultist of the headless demonic faith; ascends at 67 (dr_cult_on_actions.txt for games that start earlier).
+hecate_character = {
+	name = "Hecate"
+	dna = hecate_dna
+	dynasty = dr_empusa_dynasty
+	female = yes
+	martial = 6
+	diplomacy = 13
+	intrigue = 13
+	stewardship = 6
+	learning = 6
+	prowess = 6
+	rite = roman_rite
+	culture = "dr_demonic"
+	trait = zealous
+	trait = content
+	trait = diligent
+	trait = education_diplomacy_3
+	1048.1.1 = {
+		birth = "1048.3.3"
+	}
+	1066.1.1 = {
+		effect = {
+			make_character_crypto_religionist_effect = { CRYPTO_RELIGION = faith:demonic }
+			add_character_flag = has_scripted_appearance
+			add_character_flag = do_not_generate_starting_family
+		}
+	}
+	1115.6.1 = {
+		effect = { dr_cult_ascend_effect = yes }
+	}
+}
+
+# Cultist of the headless demonic faith; ascends at 67 (dr_cult_on_actions.txt for games that start earlier).
+nergal_character = {
+	name = "Nergal"
+	dna = nergal_dna
+	dynasty = dr_namtar_dynasty
+	martial = 13
+	diplomacy = 6
+	intrigue = 6
+	stewardship = 6
+	learning = 6
+	prowess = 13
+	rite = dhyana
+	culture = "dr_demonic"
+	trait = brave
+	trait = zealous
+	trait = diligent
+	trait = education_martial_3
+	1048.1.1 = {
+		birth = "1048.3.3"
+	}
+	1066.1.1 = {
+		effect = {
+			make_character_crypto_religionist_effect = { CRYPTO_RELIGION = faith:demonic }
+			add_character_flag = has_scripted_appearance
+			add_character_flag = do_not_generate_starting_family
+		}
+	}
+	1115.6.1 = {
+		effect = { dr_cult_ascend_effect = yes }
+	}
+}
+
+spouse_nature_character = {
+	name = "Behemoth"
+	dna = spouse_nature_dna
+	disallow_random_traits = yes
+	sexuality = bisexual
+	rite = tolotang
+	culture = "dr_demonic"
+	martial = 6
+	diplomacy = 6
+	intrigue = 6
+	stewardship = 6
+	learning = 7
+	prowess = 6
+	trait = callous
+	trait = diligent
+	trait = lustful
+	trait = education_learning_2
+	850.1.1 = {
+		birth = "850.6.13"
+	}
+	866.6.13 = {
+		add_matrilineal_spouse = suanggi_character
+		effect = {
+			add_character_flag = converted_culture_this_lifetime
+			make_character_crypto_religionist_effect = { CRYPTO_RELIGION = faith:nature }
+			add_character_modifier = dr_generals
+			add_trait = dr_demon
+			set_immortal_age = 24
+			add_character_flag = has_scripted_appearance
+		}
+	}
+}
+
+spouse_violence_character = {
+	name = "Samael"
+	dna = spouse_violence_dna
+	disallow_random_traits = yes
+	sexuality = bisexual
+	rite = byzantine_rite
+	culture = "dr_demonic"
+	martial = 7
+	diplomacy = 6
+	intrigue = 6
+	stewardship = 6
+	learning = 6
+	prowess = 6
+	trait = ambitious
+	trait = sadistic
+	trait = vengeful
+	trait = education_martial_2
+	850.1.1 = {
+		birth = "850.6.13"
+	}
+	866.6.13 = {
+		add_matrilineal_spouse = lilim_character
+		effect = {
+			add_character_flag = converted_culture_this_lifetime
+			make_character_crypto_religionist_effect = { CRYPTO_RELIGION = faith:violence }
+			add_character_modifier = dr_generals
+			add_trait = dr_demon
+			set_immortal_age = 24
+			add_character_flag = has_scripted_appearance
+		}
+	}
+}
+
+spouse_greedy_character = {
+	name = "Gremory"
+	dna = spouse_greedy_dna
+	disallow_random_traits = yes
+	female = yes
+	sexuality = bisexual
+	rite = zhengyi
+	culture = "dr_demonic"
+	martial = 6
+	diplomacy = 6
+	intrigue = 6
+	stewardship = 6
+	learning = 6
+	prowess = 7
+	trait = greedy
+	trait = diligent
+	trait = deceitful
+	trait = education_martial_2
+	848.1.1 = {
+		birth = "848.9.9"
+	}
+	864.9.9 = {
+		add_spouse = belphegor_character
+		effect = {
+			add_character_flag = converted_culture_this_lifetime
+			make_character_crypto_religionist_effect = { CRYPTO_RELIGION = faith:greedy }
+			add_character_modifier = dr_generals
+			add_trait = dr_succubus
+			set_immortal_age = 18
+			add_character_flag = has_scripted_appearance
+		}
+	}
+}
+
+spouse_pleasure_character = {
+	name = "Naamah"
+	dna = spouse_pleasure_dna
+	disallow_random_traits = yes
+	female = yes
+	sexuality = bisexual
+	faith = violence
+	culture = "dr_demonic"
+	martial = 6
+	diplomacy = 6
+	intrigue = 7
+	stewardship = 6
+	learning = 6
+	prowess = 6
+	trait = greedy
+	trait = callous
+	trait = lustful
+	trait = education_intrigue_2
+	848.1.1 = {
+		birth = "848.6.6"
+	}
+	864.6.6 = {
+		add_spouse = moloch_character
+		effect = {
+			# The game start camp cleanup moves out non-family courtiers, a spouse included, unless lover, friend or rival.
+			set_relation_lover = character:moloch_character
+			add_character_flag = converted_culture_this_lifetime
+			make_character_crypto_religionist_effect = { CRYPTO_RELIGION = faith:pleasure }
+			add_character_modifier = dr_generals
+			add_trait = dr_succubus
+			set_immortal_age = 18
+			add_character_flag = has_scripted_appearance
 		}
 	}
 }

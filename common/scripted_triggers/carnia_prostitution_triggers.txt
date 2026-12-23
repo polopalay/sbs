@@ -8,7 +8,7 @@ carn_has_prostitute_modifier_trigger = {
 }
 
 carn_is_working_as_prostitute_trigger = {
-	is_adult = yes
+	age >= 18
 	carn_has_prostitute_modifier_trigger = yes
 	is_pregnant = no
 	has_std_trigger = no
@@ -29,9 +29,20 @@ trait_is_shunned_or_criminal_in_faith_or_liege_trigger = {
 	}
 }
 
-# Recipient (prostitute) scope. Checks all provinces of the county the prostitute is in.
+# Scope = a ruler: any province they own, or any province of a county they hold.
+dr_owned_has_building_trigger = {
+	OR = {
+		any_directly_owned_province = { has_building_or_higher = $B$ }
+		any_held_county = { any_county_province = { has_building_or_higher = $B$ } }
+	}
+}
+
+# Scope = the prostitute (or you as broker). Only lands owned by them or by their court owner count, not where they stand.
 dr_location_has_building_trigger = {
-	location ?= { county ?= { any_county_province = { has_building_or_higher = $B$ } } }
+	OR = {
+		dr_owned_has_building_trigger = { B = $B$ }
+		liege_or_court_owner ?= { dr_owned_has_building_trigger = { B = $B$ } }
+	}
 }
 
 # Recipient (prostitute) scope: the county they stand in has a brothel, inn, tavern or stage,
@@ -58,5 +69,75 @@ dr_location_has_sex_work_venue_trigger = {
 			domicile ?= { has_domicile_building = baggage_train_pleasure_tents }
 			liege_or_court_owner ?= { domicile ?= { has_domicile_building = baggage_train_pleasure_tents } }
 		}
+	}
+}
+
+# Own domicile, or the court owner's (estate, manor...).
+dr_domicile_has_building_trigger = {
+	OR = {
+		domicile ?= { has_domicile_building_or_higher = $B$ }
+		liege_or_court_owner ?= { domicile ?= { has_domicile_building_or_higher = $B$ } }
+	}
+}
+
+# Bath / private show tiers (scope = the prostitute): county buildings plus domicile buildings.
+dr_bath_tier_1_trigger = {
+	OR = {
+		dr_location_has_building_trigger = { B = bathhouses_1 }
+		dr_domicile_has_building_trigger = { B = bath_01 }
+		dr_domicile_has_building_trigger = { B = east_asian_estate_bath_01 }
+		dr_domicile_has_building_trigger = { B = east_asian_estate_hot_baths_01 }
+	}
+}
+dr_bath_tier_2_trigger = {
+	OR = {
+		dr_location_has_building_trigger = { B = bathhouses_2 }
+		dr_domicile_has_building_trigger = { B = bath_03 }
+		dr_domicile_has_building_trigger = { B = east_asian_estate_bath_03 }
+		dr_domicile_has_building_trigger = { B = east_asian_estate_hot_baths_03 }
+	}
+}
+dr_bath_tier_3_trigger = {
+	OR = {
+		dr_location_has_building_trigger = { B = bathhouses_3 }
+		dr_domicile_has_building_trigger = { B = bath_04 }
+		dr_domicile_has_building_trigger = { B = east_asian_estate_bath_04 }
+		dr_domicile_has_building_trigger = { B = east_asian_estate_hot_baths_04 }
+	}
+}
+dr_stage_tier_1_trigger = {
+	OR = {
+		dr_location_has_building_trigger = { B = performance_stage_1 }
+		dr_domicile_has_building_trigger = { B = east_asian_estate_performance_stage_01 }
+		dr_domicile_has_building_trigger = { B = japanese_performance_stage_01 }
+		dr_domicile_has_building_trigger = { B = sarugaku_stage_01 }
+	}
+}
+dr_stage_tier_2_trigger = {
+	OR = {
+		dr_location_has_building_trigger = { B = performance_stage_2 }
+		dr_domicile_has_building_trigger = { B = east_asian_estate_performance_stage_03 }
+		dr_domicile_has_building_trigger = { B = japanese_performance_stage_03 }
+		dr_domicile_has_building_trigger = { B = sarugaku_stage_03 }
+	}
+}
+dr_stage_tier_3_trigger = {
+	OR = {
+		dr_location_has_building_trigger = { B = performance_stage_3 }
+		dr_domicile_has_building_trigger = { B = east_asian_estate_performance_stage_04 }
+		dr_domicile_has_building_trigger = { B = japanese_performance_stage_05 }
+		dr_domicile_has_building_trigger = { B = sarugaku_stage_05 }
+	}
+}
+
+# Customer scope: AI ticks the paid extras only with gold to spare, and only rulers or the self-indulgent.
+dr_ai_wants_sex_extras_trigger = {
+	gold >= 50
+	NOT = { has_trait = greedy }
+	OR = {
+		is_ruler = yes
+		has_trait = lustful
+		has_trait = rakish
+		has_trait = profligate
 	}
 }

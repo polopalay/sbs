@@ -5,11 +5,19 @@
 	common_interaction = yes
 
 	is_shown = {
-		scope:actor = { dr_is_magic_user_trigger = yes }
+		OR = {
+			scope:recipient = scope:actor
+			scope:recipient = { is_courtier_of = scope:actor }
+		}
+		OR = {
+			scope:actor = { dr_is_magic_user_trigger = yes }
+			scope:recipient = { age >= 18 }
+		}
 	}
 
 	send_option = {
 		is_shown = {
+			scope:actor = { dr_is_magic_user_trigger = yes }
 			scope:actor = {
 				dr_is_lesser_demon_trigger = yes
 				gold >= dr_witch_gold_tier_1
@@ -21,7 +29,8 @@
 	}
 
 	send_option = {
-		is_shown = { scope:recipient = { has_trait_with_flag = dr_demon_trait } }
+		is_shown = {
+			scope:actor = { dr_is_magic_user_trigger = yes } scope:recipient = { OR = { has_trait_with_flag = dr_demon_trait is_witch_trigger = yes } } }
 		flag = true_form
 		localization = "dr_true_form"
 		starts_enabled = {
@@ -39,26 +48,39 @@
 	send_option = {
 		is_shown = {
 			scope:recipient = {
-				OR = {
-					should_be_naked_trigger = no
-					has_character_modifier = diplomacy_majesty_4090_no_raiment_modifier
-				}
+				age >= 18
+				should_be_naked_trigger = no # vanilla: also true with the no-raiment modifier, so Nude hides once applied
 			}
 		}
 		flag = naked
-		starts_enabled = {
-			scope:actor = { is_ai = yes }
-			scope:recipient = {
-				OR = {
-					AND = { carn_is_working_as_prostitute_trigger = yes should_be_naked_trigger = no }
-					AND = { carn_is_working_as_prostitute_trigger = no has_character_modifier = diplomacy_majesty_4090_no_raiment_modifier }
-				}
-			}
-		}
+		localization = dr_nude_option
 	}
 
 	send_option = {
 		is_shown = {
+			scope:recipient = {
+				has_character_modifier = diplomacy_majesty_4090_no_raiment_modifier # naked for another reason without it: hidden
+			}
+		}
+		flag = dressing
+		localization = dr_dress_option
+	}
+
+	send_option = {
+		is_shown = {
+			scope:recipient = {
+				is_female = yes
+				age >= 18
+			}
+		}
+		flag = wax
+		localization = dr_wax_option
+		starts_enabled = { scope:actor = { is_ai = no } }
+	}
+
+	send_option = {
+		is_shown = {
+			scope:actor = { dr_is_magic_user_trigger = yes }
 			scope:recipient = {
 				is_female = yes
 				age >= 18
@@ -70,6 +92,7 @@
 
 	send_option = {
 		is_shown = {
+			scope:actor = { dr_is_magic_user_trigger = yes }
 			scope:recipient = {
 				is_male = yes
 				age >= 18
@@ -86,6 +109,7 @@
 
 	send_option = {
 		is_shown = {
+			scope:actor = { dr_is_magic_user_trigger = yes }
 			scope:actor = { dr_show_makeup_2_trigger = yes }
 		}
 		is_valid = {
@@ -97,10 +121,11 @@
 
 	send_option = {
 		is_shown = {
+			scope:actor = { dr_is_magic_user_trigger = yes }
 			scope:actor = { dr_show_makeup_2_trigger = yes }
 		}
 		is_valid = {
-			scope:actor = { dr_cast_makeup_2_honey_trigger = yes }
+			scope:actor = { dr_cast_makeup_2_wine_trigger = yes }
 		}
 		flag = beauty_good
 		localization = trait_beauty_good
@@ -108,6 +133,7 @@
 
 	send_option = {
 		is_shown = {
+			scope:actor = { dr_is_magic_user_trigger = yes }
 			scope:actor = {
 				is_ai = no
 				dr_has_custom_model_trigger = no
@@ -127,6 +153,7 @@
 
 	send_option = {
 		is_shown = {
+			scope:actor = { dr_is_magic_user_trigger = yes }
 			scope:actor = { is_ai = no }
 			exists = character:andalusian_0003
 			scope:recipient = {
@@ -145,6 +172,7 @@
 
 	send_option = {
 		is_shown = {
+			scope:actor = { dr_is_magic_user_trigger = yes }
 			scope:actor = { is_ai = no }
 			exists = character:japanese_taira_kanmu_134
 			scope:recipient = {
@@ -163,6 +191,7 @@
 
 	send_option = {
 		is_shown = {
+			scope:actor = { dr_is_magic_user_trigger = yes }
 			scope:actor = { is_ai = no }
 			exists = character:131
 			scope:recipient = {
@@ -180,6 +209,7 @@
 	}
 	send_option = {
 		is_shown = {
+			scope:actor = { dr_is_magic_user_trigger = yes }
 			scope:actor = { is_ai = no }
 			exists = character:367
 			scope:recipient = {
@@ -198,6 +228,7 @@
 
 	send_option = {
 		is_shown = {
+			scope:actor = { dr_is_magic_user_trigger = yes }
 			scope:actor = { is_ai = no }
 			exists = character:1183
 			scope:recipient = {
@@ -216,6 +247,7 @@
 
 	send_option = {
 		is_shown = {
+			scope:actor = { dr_is_magic_user_trigger = yes }
 			scope:actor = { is_ai = no }
 			exists = character:41552
 			scope:recipient = {
@@ -234,6 +266,7 @@
 
 	send_option = {
 		is_shown = {
+			scope:actor = { dr_is_magic_user_trigger = yes }
 			scope:actor = { is_ai = no }
 			exists = character:7757
 			scope:recipient = {
@@ -252,6 +285,7 @@
 
 	send_option = {
 		is_shown = {
+			scope:actor = { dr_is_magic_user_trigger = yes }
 			scope:actor = { is_ai = no }
 			exists = character:1128
 			scope:recipient = {
@@ -270,6 +304,7 @@
 
 	send_option = {
 		is_shown = {
+			scope:actor = { dr_is_magic_user_trigger = yes }
 			scope:actor = { is_ai = no }
 			exists = character:466517
 			scope:recipient = {
@@ -288,6 +323,7 @@
 
 	send_option = {
 		is_shown = {
+			scope:actor = { dr_is_magic_user_trigger = yes }
 			scope:actor = { is_ai = no }
 			exists = character:223541
 			scope:recipient = {
@@ -306,6 +342,7 @@
 
 	send_option = {
 		is_shown = {
+			scope:actor = { dr_is_magic_user_trigger = yes }
 			scope:actor = { is_ai = no }
 			exists = character:168314
 			scope:recipient = {
@@ -324,6 +361,7 @@
 
 	send_option = {
 		is_shown = {
+			scope:actor = { dr_is_magic_user_trigger = yes }
 			scope:actor = { is_ai = no }
 			exists = character:212501
 			scope:recipient = {
@@ -342,6 +380,7 @@
 
 	send_option = {
 		is_shown = {
+			scope:actor = { dr_is_magic_user_trigger = yes }
 			scope:actor = { is_ai = no }
 			exists = character:140
 			scope:recipient = {
@@ -360,6 +399,7 @@
 
 	send_option = {
 		is_shown = {
+			scope:actor = { dr_is_magic_user_trigger = yes }
 			scope:actor = { is_ai = no }
 			exists = character:102531
 			scope:recipient = {
@@ -378,6 +418,7 @@
 
 	send_option = {
 		is_shown = {
+			scope:actor = { dr_is_magic_user_trigger = yes }
 			scope:actor = { is_ai = no }
 			exists = character:226000
 			scope:recipient = {
@@ -396,6 +437,7 @@
 
 	send_option = {
 		is_shown = {
+			scope:actor = { dr_is_magic_user_trigger = yes }
 			scope:actor = { is_ai = no }
 			exists = character:215530
 			scope:recipient = {
@@ -414,6 +456,7 @@
 
 	send_option = {
 		is_shown = {
+			scope:actor = { dr_is_magic_user_trigger = yes }
 			scope:actor = { is_ai = no }
 			exists = character:7627
 			scope:recipient = {
@@ -432,6 +475,7 @@
 
 	send_option = {
 		is_shown = {
+			scope:actor = { dr_is_magic_user_trigger = yes }
 			scope:actor = { is_ai = no }
 			exists = character:107590
 			scope:recipient = {
@@ -450,6 +494,7 @@
 
 	send_option = {
 		is_shown = {
+			scope:actor = { dr_is_magic_user_trigger = yes }
 			scope:actor = { is_ai = no }
 			exists = character:125501
 			scope:recipient = {
@@ -473,6 +518,8 @@
 			OR = {
 				scope:true_form = yes
 				scope:naked = yes
+				scope:dressing = yes
+				scope:wax = yes
 				scope:tits_big_good = yes
 				scope:dick_big_good = yes
 				scope:physique_good = yes
@@ -509,7 +556,7 @@
 			trigger_if = {
 				limit = { dr_is_lesser_demon_trigger = yes }
 				trigger_if = { limit = { scope:physique_good ?= yes } OR = { dr_xp_cast_makeup_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_makeup_2_oil_trigger = yes } } }
-				trigger_if = { limit = { scope:beauty_good ?= yes } OR = { dr_xp_cast_makeup_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_makeup_2_honey_trigger = yes } } }
+				trigger_if = { limit = { scope:beauty_good ?= yes } OR = { dr_xp_cast_makeup_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_makeup_2_wine_trigger = yes } } }
 				trigger_if = { limit = { scope:dna ?= yes } OR = { dr_xp_cast_makeup_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_makeup_2_dyes_trigger = yes } } }
 				trigger_if = { limit = { scope:andalusian_0003 ?= yes } OR = { dr_xp_cast_makeup_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_makeup_construction_2_trigger = yes } } }
 				trigger_if = { limit = { scope:japanese_taira_kanmu_134 ?= yes } OR = { dr_xp_cast_makeup_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_makeup_construction_2_trigger = yes } } }
@@ -596,17 +643,23 @@
 			}
 			if = {
 				limit = { scope:naked = yes }
-				if = {
-					limit = { has_character_modifier = diplomacy_majesty_4090_no_raiment_modifier }
-					remove_character_modifier = diplomacy_majesty_4090_no_raiment_modifier
-				}
-				else = {
-					add_character_modifier = diplomacy_majesty_4090_no_raiment_modifier
-				}
+				add_character_modifier = diplomacy_majesty_4090_no_raiment_modifier
+			}
+			if = {
+				limit = { scope:dressing = yes }
+				remove_character_modifier = diplomacy_majesty_4090_no_raiment_modifier
+			}
+			if = {
+				limit = { scope:wax = yes }
+				add_character_modifier = { modifier = dr_waxed years = 5 }
 			}
 			if = {
 				limit = { scope:physique_good = yes }
 				if = {
+					limit = { NOT = { has_trait = physique_good } }
+					set_trait_rank = { trait = physique_good rank = 1 }
+				}
+				else_if = {
 					limit = { has_trait_rank = { trait = physique_good rank < 3 } }
 					change_trait_rank = { trait = physique_good rank = 1 }
 				}
@@ -618,6 +671,10 @@
 				limit = { scope:beauty_good = yes }
 
 				if = {
+					limit = { NOT = { has_trait = beauty_good } }
+					set_trait_rank = { trait = beauty_good rank = 1 }
+				}
+				else_if = {
 					limit = { has_trait_rank = { trait = beauty_good rank < 3 } }
 					change_trait_rank = { trait = beauty_good rank = 1 }
 				}
@@ -820,13 +877,12 @@
 
 	ai_targets = {
 		ai_recipients = self
-		ai_recipients = vassals
 		ai_recipients = courtiers
 		max = 5
 	}
 
 	ai_potential = {
-		always = yes
+		dr_is_magic_user_trigger = yes
 	}
 
 	ai_will_do = {
@@ -840,7 +896,7 @@
 
 		modifier = {
 			add = 5
-			scope:naked = yes
+			scope:dressing = yes
 			scope:recipient = { carn_is_working_as_prostitute_trigger = no has_character_modifier = diplomacy_majesty_4090_no_raiment_modifier }
 		}
 

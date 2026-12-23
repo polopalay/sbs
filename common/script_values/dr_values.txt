@@ -360,6 +360,15 @@ dr_deal_fee_and_price_value = {
 	add = deal_price_value
 }
 
+# Same two for dr_devil_dead_interaction, where the caster is the actor.
+dr_devil_fee_value = {
+	value = scope:actor.dr_deal_gold_cost_value
+}
+dr_devil_fee_and_price_value = {
+	value = dr_devil_fee_value
+	add = deal_price_value
+}
+
 deal_price_value = {
 	value = dr_contract_value
 	multiply = 5
@@ -367,6 +376,7 @@ deal_price_value = {
 
 
 # Base points per magic tier: lesser demons spend this much trait XP; witches pay it x5 in gold.
+dr_cost_tier_0 = 25
 dr_cost_tier_1 = 25
 dr_cost_tier_2 = 50
 dr_cost_tier_3 = 100
@@ -386,57 +396,6 @@ dr_realm_brothel_level_value = {
 	if = { limit = { dr_realm_has_brothel_5_trigger = yes } add = 1 }
 }
 
-
-dr_gift_option_count_value = {
-	value = 0
-	if = { limit = { scope:game_concept_ruler ?= yes } add = 1 }
-	if = { limit = { scope:deviant ?= yes } add = 1 }
-	if = { limit = { scope:witch ?= yes } add = 1 }
-	if = { limit = { scope:dr_seal ?= yes } add = 1 }
-	if = { limit = { scope:dr_buff ?= yes } add = 1 }
-	if = { limit = { scope:possessed_by_lust_demon_modifier ?= yes } add = 1 }
-	if = { limit = { scope:legend_bloodthirsty_warrior ?= yes } add = 1 }
-	if = { limit = { scope:learned_in_demonology ?= yes } add = 1 }
-	if = { limit = { scope:possessed_prophetic_visions ?= yes } add = 1 }
-	if = { limit = { scope:intellect_good ?= yes } add = 1 }
-	if = { limit = { scope:convert_diplomacy_perk ?= yes } add = 1 }
-	if = { limit = { scope:convert_martial_perk ?= yes } add = 1 }
-	if = { limit = { scope:convert_stewardship_perk ?= yes } add = 1 }
-	if = { limit = { scope:convert_intrigue_perk ?= yes } add = 1 }
-	if = { limit = { scope:convert_learning_perk ?= yes } add = 1 }
-	if = { limit = { scope:reset_perks ?= yes } add = 1 }
-	if = { limit = { scope:education_learning ?= yes } add = 1 }
-	if = { limit = { scope:education_martial ?= yes } add = 1 }
-	if = { limit = { scope:education_intrigue ?= yes } add = 1 }
-	if = { limit = { scope:education_diplomacy ?= yes } add = 1 }
-	if = { limit = { scope:education_stewardship ?= yes } add = 1 }
-}
-
-dr_curse_option_count_value = {
-	value = 0
-	if = { limit = { scope:dr_seal ?= yes } add = 1 }
-	if = { limit = { scope:player ?= yes } add = 1 }
-	if = { limit = { scope:dr_debuff ?= yes } add = 1 }
-	if = { limit = { scope:stanky_modifier ?= yes } add = 1 }
-	if = { limit = { scope:confused_modifier ?= yes } add = 1 }
-	if = { limit = { scope:stress_smelling_of_sweat ?= yes } add = 1 }
-	if = { limit = { scope:party_baron_murdered_the_joy_of_life_modifier ?= yes } add = 1 }
-	if = { limit = { scope:totally_lost_modifier ?= yes } add = 1 }
-	if = { limit = { scope:bad_omen_modifier ?= yes } add = 1 }
-	if = { limit = { scope:lost_in_lust_modifier ?= yes } add = 1 }
-	if = { limit = { scope:intrigue_starved_and_deprived_modifier ?= yes } add = 1 }
-	if = { limit = { scope:plagued_by_nightmares_modifier ?= yes } add = 1 }
-	if = { limit = { scope:county_corruption_bandits_rampant_modifier ?= yes } add = 1 }
-	if = { limit = { scope:county_corruption_thieves_guild_modifier ?= yes } add = 1 }
-	if = { limit = { scope:county_corruption_roaming_bandits_modifier ?= yes } add = 1 }
-	if = { limit = { scope:smallpox ?= yes } add = 1 }
-	if = { limit = { scope:typhus ?= yes } add = 1 }
-	if = { limit = { scope:consumption ?= yes } add = 1 }
-	if = { limit = { scope:bubonic_plague ?= yes } add = 1 }
-	if = { limit = { scope:measles ?= yes } add = 1 }
-	if = { limit = { scope:dysentery ?= yes } add = 1 }
-	if = { limit = { scope:ergotism ?= yes } add = 1 }
-}
 
 dr_makeup_look_count_value = {
 	value = 0
@@ -465,21 +424,20 @@ dr_makeup_look_count_value = {
 # COST: what the caster actually pays (gold the witch way, XP the lesser demon way); free casters get 0.
 dr_gift_gold_cost_value = {
 	value = 0
-	if = { limit = { scope:game_concept_ruler ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_buff_0_incense_trigger = yes } } } add = { value = dr_cost_tier_3 multiply = 5 } }
 	if = { limit = { scope:deviant ?= yes NOT = { has_trait_with_flag = dr_demon_trait } } add = { value = dr_cost_tier_1 multiply = 5 } }
 	if = { limit = { scope:witch ?= yes NOT = { has_trait_with_flag = dr_demon_trait } } add = { value = dr_cost_tier_1 multiply = 5 } }
 	if = { limit = { scope:dr_seal ?= yes NOT = { has_trait_with_flag = dr_demon_trait } } add = { value = dr_cost_tier_1 multiply = 5 } }
 	if = { limit = { scope:dr_buff ?= yes NOT = { has_trait_with_flag = dr_demon_trait } } add = { value = dr_cost_tier_1 multiply = 5 } }
 	if = { limit = { scope:possessed_by_lust_demon_modifier ?= yes NOT = { has_trait_with_flag = dr_demon_trait } } add = { value = dr_cost_tier_1 multiply = 5 } }
 	if = { limit = { scope:legend_bloodthirsty_warrior ?= yes NOT = { has_trait_with_flag = dr_demon_trait } } add = { value = dr_cost_tier_1 multiply = 5 } }
-	if = { limit = { scope:learned_in_demonology ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_buff_1_incense_trigger = yes } } } add = { value = dr_cost_tier_2 multiply = 5 } }
+	if = { limit = { scope:learned_in_demonology ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_buff_01_incense_trigger = yes } } } add = { value = dr_cost_tier_2 multiply = 5 } }
 	if = { limit = { scope:possessed_prophetic_visions ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_buff_1_hemp_trigger = yes } } } add = { value = dr_cost_tier_2 multiply = 5 } }
 	if = { limit = { scope:intellect_good ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_buff_3_amber_trigger = yes } } } add = { value = dr_cost_tier_3 multiply = 5 } }
 	if = { limit = { scope:convert_diplomacy_perk ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_buff_2_sugar_trigger = yes } } } add = { value = dr_cost_tier_2 multiply = 5 } }
 	if = { limit = { scope:convert_martial_perk ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_buff_2_spices_trigger = yes } } } add = { value = dr_cost_tier_2 multiply = 5 } }
 	if = { limit = { scope:convert_stewardship_perk ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_buff_2_tea_trigger = yes } } } add = { value = dr_cost_tier_2 multiply = 5 } }
 	if = { limit = { scope:convert_intrigue_perk ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_buff_2_incense_trigger = yes } } } add = { value = dr_cost_tier_2 multiply = 5 } }
-	if = { limit = { scope:convert_learning_perk ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_buff_2_honey_trigger = yes } } } add = { value = dr_cost_tier_2 multiply = 5 } }
+	if = { limit = { scope:convert_learning_perk ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_buff_2_oil_trigger = yes } } } add = { value = dr_cost_tier_2 multiply = 5 } }
 	if = { limit = { scope:reset_perks ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_buff_1_tea_trigger = yes } } } add = { value = dr_cost_tier_2 multiply = 5 } }
 	if = { limit = { scope:education_learning ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_buff_3_incense_trigger = yes } } } add = { value = dr_cost_tier_3 multiply = 5 } }
 	if = { limit = { scope:education_martial ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_buff_3_spices_trigger = yes } } } add = { value = dr_cost_tier_3 multiply = 5 } }
@@ -489,15 +447,14 @@ dr_gift_gold_cost_value = {
 }
 dr_gift_xp_cost_value = {
 	value = 0
-	if = { limit = { scope:game_concept_ruler ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_buff_0_incense_trigger = yes } } } add = 3 }
-	if = { limit = { scope:learned_in_demonology ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_buff_1_incense_trigger = yes } } } add = 2 }
+	if = { limit = { scope:learned_in_demonology ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_buff_01_incense_trigger = yes } } } add = 2 }
 	if = { limit = { scope:possessed_prophetic_visions ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_buff_1_hemp_trigger = yes } } } add = 2 }
 	if = { limit = { scope:intellect_good ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_buff_3_amber_trigger = yes } } } add = 3 }
 	if = { limit = { scope:convert_diplomacy_perk ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_buff_2_sugar_trigger = yes } } } add = 2 }
 	if = { limit = { scope:convert_martial_perk ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_buff_2_spices_trigger = yes } } } add = 2 }
 	if = { limit = { scope:convert_stewardship_perk ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_buff_2_tea_trigger = yes } } } add = 2 }
 	if = { limit = { scope:convert_intrigue_perk ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_buff_2_incense_trigger = yes } } } add = 2 }
-	if = { limit = { scope:convert_learning_perk ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_buff_2_honey_trigger = yes } } } add = 2 }
+	if = { limit = { scope:convert_learning_perk ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_buff_2_oil_trigger = yes } } } add = 2 }
 	if = { limit = { scope:reset_perks ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_buff_1_tea_trigger = yes } } } add = 2 }
 	if = { limit = { scope:education_learning ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_buff_3_incense_trigger = yes } } } add = 3 }
 	if = { limit = { scope:education_martial ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_buff_3_spices_trigger = yes } } } add = 3 }
@@ -513,7 +470,7 @@ dr_curse_gold_cost_value = {
 	if = { limit = { scope:stanky_modifier ?= yes NOT = { has_trait_with_flag = dr_demon_trait } } add = { value = dr_cost_tier_1 multiply = 5 } }
 	if = { limit = { scope:confused_modifier ?= yes NOT = { has_trait_with_flag = dr_demon_trait } } add = { value = dr_cost_tier_1 multiply = 5 } }
 	if = { limit = { scope:stress_smelling_of_sweat ?= yes NOT = { has_trait_with_flag = dr_demon_trait } } add = { value = dr_cost_tier_1 multiply = 5 } }
-	if = { limit = { scope:party_baron_murdered_the_joy_of_life_modifier ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_curse_2_alum_trigger = yes } } } add = { value = dr_cost_tier_2 multiply = 5 } }
+	if = { limit = { scope:party_baron_murdered_the_joy_of_life_modifier ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_curse_2_salt_trigger = yes } } } add = { value = dr_cost_tier_2 multiply = 5 } }
 	if = { limit = { scope:totally_lost_modifier ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_curse_2_glass_trigger = yes } } } add = { value = dr_cost_tier_2 multiply = 5 } }
 	if = { limit = { scope:bad_omen_modifier ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_curse_2_ceramics_trigger = yes } } } add = { value = dr_cost_tier_2 multiply = 5 } }
 	if = { limit = { scope:lost_in_lust_modifier ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_curse_2_dyes_trigger = yes } } } add = { value = dr_cost_tier_2 multiply = 5 } }
@@ -522,7 +479,7 @@ dr_curse_gold_cost_value = {
 	if = { limit = { scope:county_corruption_bandits_rampant_modifier ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_curse_3_iron_trigger = yes } } } add = { value = dr_cost_tier_3 multiply = 5 } }
 	if = { limit = { scope:county_corruption_thieves_guild_modifier ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_curse_3_gold_trigger = yes } } } add = { value = dr_cost_tier_3 multiply = 5 } }
 	if = { limit = { scope:county_corruption_roaming_bandits_modifier ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_curse_3_silver_trigger = yes } } } add = { value = dr_cost_tier_3 multiply = 5 } }
-	if = { limit = { scope:smallpox ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_curse_3_alum_trigger = yes } } } add = { value = dr_cost_tier_3 multiply = 5 } }
+	if = { limit = { scope:smallpox ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_curse_3_ivory_trigger = yes } } } add = { value = dr_cost_tier_3 multiply = 5 } }
 	if = { limit = { scope:typhus ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_curse_3_ceramics_trigger = yes } } } add = { value = dr_cost_tier_3 multiply = 5 } }
 	if = { limit = { scope:consumption ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_curse_3_lacquerware_trigger = yes } } } add = { value = dr_cost_tier_3 multiply = 5 } }
 	if = { limit = { scope:bubonic_plague ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_curse_3_gold_trigger = yes } } } add = { value = dr_cost_tier_3 multiply = 5 } }
@@ -533,7 +490,7 @@ dr_curse_gold_cost_value = {
 dr_curse_xp_cost_value = {
 	value = 0
 	if = { limit = { scope:player ?= yes dr_is_lesser_demon_trigger = yes NOT = { scope:dr_alchemy ?= yes } } add = 3 }
-	if = { limit = { scope:party_baron_murdered_the_joy_of_life_modifier ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_curse_2_alum_trigger = yes } } } add = 2 }
+	if = { limit = { scope:party_baron_murdered_the_joy_of_life_modifier ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_curse_2_salt_trigger = yes } } } add = 2 }
 	if = { limit = { scope:totally_lost_modifier ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_curse_2_glass_trigger = yes } } } add = 2 }
 	if = { limit = { scope:bad_omen_modifier ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_curse_2_ceramics_trigger = yes } } } add = 2 }
 	if = { limit = { scope:lost_in_lust_modifier ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_curse_2_dyes_trigger = yes } } } add = 2 }
@@ -542,7 +499,7 @@ dr_curse_xp_cost_value = {
 	if = { limit = { scope:county_corruption_bandits_rampant_modifier ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_curse_3_iron_trigger = yes } } } add = 3 }
 	if = { limit = { scope:county_corruption_thieves_guild_modifier ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_curse_3_gold_trigger = yes } } } add = 3 }
 	if = { limit = { scope:county_corruption_roaming_bandits_modifier ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_curse_3_silver_trigger = yes } } } add = 3 }
-	if = { limit = { scope:smallpox ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_curse_3_alum_trigger = yes } } } add = 3 }
+	if = { limit = { scope:smallpox ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_curse_3_ivory_trigger = yes } } } add = 3 }
 	if = { limit = { scope:typhus ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_curse_3_ceramics_trigger = yes } } } add = 3 }
 	if = { limit = { scope:consumption ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_curse_3_lacquerware_trigger = yes } } } add = 3 }
 	if = { limit = { scope:bubonic_plague ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_curse_3_gold_trigger = yes } } } add = 3 }
@@ -553,11 +510,13 @@ dr_curse_xp_cost_value = {
 dr_makeup_gold_cost_value = {
 	value = 0
 	if = { limit = { scope:true_form ?= yes NOT = { has_trait_with_flag = dr_demon_trait } } add = { value = dr_cost_tier_1 multiply = 5 } }
-	if = { limit = { scope:naked ?= yes NOT = { has_trait_with_flag = dr_demon_trait } } add = { value = dr_cost_tier_1 multiply = 5 } }
+	if = { limit = { scope:naked ?= yes NOT = { has_trait_with_flag = dr_demon_trait } } add = dr_cost_tier_0 }
+	if = { limit = { scope:dressing ?= yes NOT = { has_trait_with_flag = dr_demon_trait } } add = dr_cost_tier_0 }
+	if = { limit = { scope:wax ?= yes NOT = { has_trait_with_flag = dr_demon_trait } } add = dr_cost_tier_0 }
 	if = { limit = { scope:tits_big_good ?= yes NOT = { has_trait_with_flag = dr_demon_trait } } add = { value = dr_cost_tier_1 multiply = 5 } }
 	if = { limit = { scope:dick_big_good ?= yes NOT = { has_trait_with_flag = dr_demon_trait } } add = { value = dr_cost_tier_1 multiply = 5 } }
 	if = { limit = { scope:physique_good ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_makeup_2_oil_trigger = yes } } } add = { value = dr_cost_tier_2 multiply = 5 } }
-	if = { limit = { scope:beauty_good ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_makeup_2_honey_trigger = yes } } } add = { value = dr_cost_tier_2 multiply = 5 } }
+	if = { limit = { scope:beauty_good ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_makeup_2_wine_trigger = yes } } } add = { value = dr_cost_tier_2 multiply = 5 } }
 	if = { limit = { scope:dna ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_makeup_2_dyes_trigger = yes } } } add = { value = dr_cost_tier_2 multiply = 5 } }
 	if = { limit = { scope:andalusian_0003 ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_makeup_construction_2_trigger = yes } } } add = { value = dr_cost_tier_2 multiply = 5 } }
 	if = { limit = { scope:japanese_taira_kanmu_134 ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_makeup_construction_2_trigger = yes } } } add = { value = dr_cost_tier_2 multiply = 5 } }
@@ -582,7 +541,7 @@ dr_makeup_gold_cost_value = {
 dr_makeup_xp_cost_value = {
 	value = 0
 	if = { limit = { scope:physique_good ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_makeup_2_oil_trigger = yes } } } add = 2 }
-	if = { limit = { scope:beauty_good ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_makeup_2_honey_trigger = yes } } } add = 2 }
+	if = { limit = { scope:beauty_good ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_makeup_2_wine_trigger = yes } } } add = 2 }
 	if = { limit = { scope:dna ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_makeup_2_dyes_trigger = yes } } } add = 2 }
 	if = { limit = { scope:andalusian_0003 ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_makeup_construction_2_trigger = yes } } } add = 2 }
 	if = { limit = { scope:japanese_taira_kanmu_134 ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_makeup_construction_2_trigger = yes } } } add = 2 }
@@ -604,132 +563,96 @@ dr_makeup_xp_cost_value = {
 	if = { limit = { scope:107590 ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_makeup_construction_2_trigger = yes } } } add = 2 }
 	if = { limit = { scope:125501 ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_makeup_construction_2_trigger = yes } } } add = 2 }
 }
+# Spell fee of a deal, evaluated on the caster. Full demons cast free; witches and lesser demons pay.
 dr_deal_gold_cost_value = {
 	value = 0
-	if = { limit = { scope:drunkard ?= yes NOT = { has_trait_with_flag = dr_demon_trait } } add = 10 }
-	if = { limit = { scope:hashishiyah ?= yes NOT = { has_trait_with_flag = dr_demon_trait } } add = 10 }
-	if = { limit = { scope:rakish ?= yes NOT = { has_trait_with_flag = dr_demon_trait } } add = 10 }
-	if = { limit = { scope:reclusive ?= yes NOT = { has_trait_with_flag = dr_demon_trait } } add = 10 }
-	if = { limit = { scope:irritable ?= yes NOT = { has_trait_with_flag = dr_demon_trait } } add = 10 }
-	if = { limit = { scope:flagellant ?= yes NOT = { has_trait_with_flag = dr_demon_trait } } add = 10 }
-	if = { limit = { scope:profligate ?= yes NOT = { has_trait_with_flag = dr_demon_trait } } add = 10 }
-	if = { limit = { scope:improvident ?= yes NOT = { has_trait_with_flag = dr_demon_trait } } add = 10 }
-	if = { limit = { scope:contrite ?= yes NOT = { has_trait_with_flag = dr_demon_trait } } add = 10 }
-	if = { limit = { scope:comfort_eater ?= yes NOT = { has_trait_with_flag = dr_demon_trait } } add = 10 }
-	if = { limit = { scope:inappetetic ?= yes NOT = { has_trait_with_flag = dr_demon_trait } } add = 10 }
-	if = { limit = { scope:rejected_from_marriage_bed_modifier ?= yes NOT = { has_trait_with_flag = dr_demon_trait } } add = 10 }
-	if = { limit = { scope:depressed_1 ?= yes NOT = { has_trait_with_flag = dr_demon_trait } } add = 10 }
-	if = { limit = { scope:depressed_genetic ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_2_tea_trigger = yes } } } add = 10 }
-	if = { limit = { scope:lunatic_1 ?= yes NOT = { has_trait_with_flag = dr_demon_trait } } add = 10 }
-	if = { limit = { scope:lunatic_genetic ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_2_tea_trigger = yes } } } add = 10 }
-	if = { limit = { scope:possessed_1 ?= yes NOT = { has_trait_with_flag = dr_demon_trait } } add = 10 }
-	if = { limit = { scope:possessed_genetic ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_2_medicaments_trigger = yes } } } add = 10 }
-	if = { limit = { scope:scarred ?= yes NOT = { has_trait_with_flag = dr_demon_trait } } add = 10 }
-	if = { limit = { scope:one_eyed ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_3_glass_trigger = yes } } } add = 20 }
-	if = { limit = { scope:clouded_eyes ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_3_glass_trigger = yes } } } add = 20 }
-	if = { limit = { scope:faltering_heart ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_3_gold_trigger = yes } } } add = 20 }
-	if = { limit = { scope:fragile_bones ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_3_ivory_trigger = yes } } } add = 20 }
-	if = { limit = { scope:withering_mind ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_3_medicaments_trigger = yes } } } add = 20 }
-	if = { limit = { scope:maimed ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_3_ivory_trigger = yes } } } add = 20 }
-	if = { limit = { scope:one_legged ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_3_jade_trigger = yes } } } add = 20 }
-	if = { limit = { scope:disfigured ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_3_ivory_trigger = yes } } } add = 30 }
-	if = { limit = { scope:eunuch_1 ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_3_jade_trigger = yes } } } add = 50 }
-	if = { limit = { scope:beardless_eunuch ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_3_medicaments_trigger = yes } } } add = 50 }
-	if = { limit = { scope:blind ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_3_glass_trigger = yes } } } add = 30 }
-	if = { limit = { scope:sickly ?= yes NOT = { has_trait_with_flag = dr_demon_trait } } add = 20 }
-	if = { limit = { scope:infirm ?= yes NOT = { has_trait_with_flag = dr_demon_trait } } add = 20 }
-	if = { limit = { scope:incapable ?= yes NOT = { has_trait_with_flag = dr_demon_trait } } add = 50 }
-	if = { limit = { scope:leper ?= yes NOT = { has_trait_with_flag = dr_demon_trait } } add = 50 }
-	if = { limit = { scope:wounded_1 ?= yes NOT = { has_trait_with_flag = dr_demon_trait } } add = 10 }
-	if = { limit = { scope:wounded_2 ?= yes NOT = { has_trait_with_flag = dr_demon_trait } } add = 20 }
-	if = { limit = { scope:wounded_3 ?= yes NOT = { has_trait_with_flag = dr_demon_trait } } add = 30 }
-	if = { limit = { scope:early_great_pox ?= yes NOT = { has_trait_with_flag = dr_demon_trait } } add = 30 }
-	if = { limit = { scope:ill ?= yes NOT = { has_trait_with_flag = dr_demon_trait } } add = 10 }
-	if = { limit = { scope:pneumonic ?= yes NOT = { has_trait_with_flag = dr_demon_trait } } add = 50 }
-	if = { limit = { scope:gout_ridden ?= yes NOT = { has_trait_with_flag = dr_demon_trait } } add = 30 }
-	if = { limit = { scope:typhus ?= yes NOT = { has_trait_with_flag = dr_demon_trait } } add = 50 }
-	if = { limit = { scope:consumption ?= yes NOT = { has_trait_with_flag = dr_demon_trait } } add = 50 }
-	if = { limit = { scope:measles ?= yes NOT = { has_trait_with_flag = dr_demon_trait } } add = 50 }
-	if = { limit = { scope:cancer ?= yes NOT = { has_trait_with_flag = dr_demon_trait } } add = 50 }
-	if = { limit = { scope:great_pox ?= yes NOT = { has_trait_with_flag = dr_demon_trait } } add = 50 }
-	if = { limit = { scope:smallpox ?= yes NOT = { has_trait_with_flag = dr_demon_trait } } add = 30 }
-	if = { limit = { scope:bubonic_plague ?= yes NOT = { has_trait_with_flag = dr_demon_trait } } add = 50 }
-	if = { limit = { scope:lovers_pox ?= yes NOT = { has_trait_with_flag = dr_demon_trait } } add = 30 }
-	if = { limit = { scope:dysentery ?= yes NOT = { has_trait_with_flag = dr_demon_trait } } add = 50 }
-	if = { limit = { scope:ergotism ?= yes NOT = { has_trait_with_flag = dr_demon_trait } } add = 50 }
-	if = { limit = { scope:albino ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_2_medicaments_trigger = yes } } } add = 50 }
-	if = { limit = { scope:lisping ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_2_honey_trigger = yes } } } add = 50 }
-	if = { limit = { scope:stuttering ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_2_honey_trigger = yes } } } add = 50 }
-	if = { limit = { scope:giant ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_2_grain_trigger = yes } } } add = 50 }
-	if = { limit = { scope:scaly ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_2_oil_trigger = yes } } } add = 50 }
-	if = { limit = { scope:clubfooted ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_2_leather_trigger = yes } } } add = 50 }
-	if = { limit = { scope:dwarf ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_2_cattle_trigger = yes } } } add = 50 }
-	if = { limit = { scope:hunchbacked ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_2_wood_trigger = yes } } } add = 50 }
-	if = { limit = { scope:infertile ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_2_medicaments_trigger = yes } } } add = 50 }
-	if = { limit = { scope:impotent ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_2_medicaments_trigger = yes } } } add = 50 }
-	if = { limit = { scope:wheezing ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_2_hemp_trigger = yes } } } add = 50 }
-	if = { limit = { scope:spindly ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_2_meat_trigger = yes } } } add = 50 }
-	if = { limit = { scope:bleeder ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_2_medicaments_trigger = yes } } } add = 50 }
-	if = { limit = { scope:weak ?= yes NOT = { has_trait_with_flag = dr_demon_trait } } add = 50 }
-	if = { limit = { scope:dull ?= yes NOT = { has_trait_with_flag = dr_demon_trait } } add = 50 }
-	if = { limit = { scope:beauty_bad_1 ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_2_textiles_trigger = yes } } } add = 50 }
-	if = { limit = { scope:beauty_bad_2 ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_2_cotton_trigger = yes } } } add = 70 }
-	if = { limit = { scope:beauty_bad_3 ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_2_medicaments_trigger = yes } } } add = 100 }
-	if = { limit = { scope:intellect_bad_1 ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_2_tea_trigger = yes } } } add = 50 }
-	if = { limit = { scope:intellect_bad_2 ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_2_sugar_trigger = yes } } } add = 70 }
-	if = { limit = { scope:intellect_bad_3 ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_2_medicaments_trigger = yes } } } add = 100 }
-	if = { limit = { scope:physique_bad_1 ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_2_meat_trigger = yes } } } add = 50 }
-	if = { limit = { scope:physique_bad_2 ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_2_cattle_trigger = yes } } } add = 70 }
-	if = { limit = { scope:physique_bad_3 ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_2_medicaments_trigger = yes } } } add = 100 }
-	if = { limit = { scope:inbred ?= yes NOT = { dr_free_cast_tier_2_trigger = yes } OR = { NOT = { dr_is_lesser_demon_trigger = yes } AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_2_medicaments_trigger = yes } } } add = 50 }
-	if = { limit = { scope:dr_seal ?= yes NOT = { has_trait_with_flag = dr_demon_trait } } add = 10 }
-	if = { limit = { scope:dr_debuff ?= yes NOT = { has_trait_with_flag = dr_demon_trait } } add = 10 }
-	if = { limit = { scope:stanky_modifier ?= yes NOT = { has_trait_with_flag = dr_demon_trait } } add = 10 }
-	if = { limit = { scope:confused_modifier ?= yes NOT = { has_trait_with_flag = dr_demon_trait } } add = 10 }
-	if = { limit = { scope:stress_smelling_of_sweat ?= yes NOT = { has_trait_with_flag = dr_demon_trait } } add = 10 }
-	if = { limit = { scope:party_baron_murdered_the_joy_of_life_modifier ?= yes NOT = { has_trait_with_flag = dr_demon_trait } } add = 10 }
-	if = { limit = { scope:totally_lost_modifier ?= yes NOT = { has_trait_with_flag = dr_demon_trait } } add = 10 }
-	if = { limit = { scope:bad_omen_modifier ?= yes NOT = { has_trait_with_flag = dr_demon_trait } } add = 10 }
-	if = { limit = { scope:lost_in_lust_modifier ?= yes NOT = { has_trait_with_flag = dr_demon_trait } } add = 10 }
-	if = { limit = { scope:intrigue_starved_and_deprived_modifier ?= yes NOT = { has_trait_with_flag = dr_demon_trait } } add = 10 }
-}
-dr_deal_xp_cost_value = {
-	value = 0
-	if = { limit = { scope:depressed_genetic ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_2_tea_trigger = yes } } } add = 1 }
-	if = { limit = { scope:lunatic_genetic ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_2_tea_trigger = yes } } } add = 1 }
-	if = { limit = { scope:possessed_genetic ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_2_medicaments_trigger = yes } } } add = 1 }
-	if = { limit = { scope:one_eyed ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_3_glass_trigger = yes } } } add = 1 }
-	if = { limit = { scope:clouded_eyes ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_3_glass_trigger = yes } } } add = 1 }
-	if = { limit = { scope:faltering_heart ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_3_gold_trigger = yes } } } add = 1 }
-	if = { limit = { scope:fragile_bones ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_3_ivory_trigger = yes } } } add = 1 }
-	if = { limit = { scope:withering_mind ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_3_medicaments_trigger = yes } } } add = 1 }
-	if = { limit = { scope:maimed ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_3_ivory_trigger = yes } } } add = 1 }
-	if = { limit = { scope:one_legged ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_3_jade_trigger = yes } } } add = 1 }
-	if = { limit = { scope:disfigured ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_3_ivory_trigger = yes } } } add = 1 }
-	if = { limit = { scope:eunuch_1 ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_3_jade_trigger = yes } } } add = 2 }
-	if = { limit = { scope:beardless_eunuch ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_3_medicaments_trigger = yes } } } add = 2 }
-	if = { limit = { scope:blind ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_3_glass_trigger = yes } } } add = 1 }
-	if = { limit = { scope:albino ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_2_medicaments_trigger = yes } } } add = 2 }
-	if = { limit = { scope:lisping ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_2_honey_trigger = yes } } } add = 2 }
-	if = { limit = { scope:stuttering ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_2_honey_trigger = yes } } } add = 2 }
-	if = { limit = { scope:giant ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_2_grain_trigger = yes } } } add = 2 }
-	if = { limit = { scope:scaly ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_2_oil_trigger = yes } } } add = 2 }
-	if = { limit = { scope:clubfooted ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_2_leather_trigger = yes } } } add = 2 }
-	if = { limit = { scope:dwarf ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_2_cattle_trigger = yes } } } add = 2 }
-	if = { limit = { scope:hunchbacked ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_2_wood_trigger = yes } } } add = 2 }
-	if = { limit = { scope:infertile ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_2_medicaments_trigger = yes } } } add = 2 }
-	if = { limit = { scope:impotent ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_2_medicaments_trigger = yes } } } add = 2 }
-	if = { limit = { scope:wheezing ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_2_hemp_trigger = yes } } } add = 2 }
-	if = { limit = { scope:spindly ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_2_meat_trigger = yes } } } add = 2 }
-	if = { limit = { scope:bleeder ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_2_medicaments_trigger = yes } } } add = 2 }
-	if = { limit = { scope:beauty_bad_1 ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_2_textiles_trigger = yes } } } add = 2 }
-	if = { limit = { scope:beauty_bad_2 ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_2_cotton_trigger = yes } } } add = 3 }
-	if = { limit = { scope:beauty_bad_3 ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_2_medicaments_trigger = yes } } } add = 3 }
-	if = { limit = { scope:intellect_bad_1 ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_2_tea_trigger = yes } } } add = 2 }
-	if = { limit = { scope:intellect_bad_2 ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_2_sugar_trigger = yes } } } add = 3 }
-	if = { limit = { scope:intellect_bad_3 ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_2_medicaments_trigger = yes } } } add = 3 }
-	if = { limit = { scope:physique_bad_1 ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_2_meat_trigger = yes } } } add = 2 }
-	if = { limit = { scope:physique_bad_2 ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_2_cattle_trigger = yes } } } add = 3 }
-	if = { limit = { scope:physique_bad_3 ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_2_medicaments_trigger = yes } } } add = 3 }
-	if = { limit = { scope:inbred ?= yes dr_is_lesser_demon_trigger = yes NOT = { AND = { scope:dr_alchemy ?= yes dr_witch_path_cast_heal_2_medicaments_trigger = yes } } } add = 2 }
+	if = {
+		limit = { NOT = { dr_free_cast_tier_2_trigger = yes } }
+		if = { limit = { scope:drunkard ?= yes } add = 10 }
+		if = { limit = { scope:hashishiyah ?= yes } add = 10 }
+		if = { limit = { scope:rakish ?= yes } add = 10 }
+		if = { limit = { scope:reclusive ?= yes } add = 10 }
+		if = { limit = { scope:irritable ?= yes } add = 10 }
+		if = { limit = { scope:flagellant ?= yes } add = 10 }
+		if = { limit = { scope:profligate ?= yes } add = 10 }
+		if = { limit = { scope:improvident ?= yes } add = 10 }
+		if = { limit = { scope:contrite ?= yes } add = 10 }
+		if = { limit = { scope:comfort_eater ?= yes } add = 10 }
+		if = { limit = { scope:inappetetic ?= yes } add = 10 }
+		if = { limit = { scope:rejected_from_marriage_bed_modifier ?= yes } add = 10 }
+		if = { limit = { scope:depressed_1 ?= yes } add = 10 }
+		if = { limit = { scope:depressed_genetic ?= yes } add = 10 }
+		if = { limit = { scope:lunatic_1 ?= yes } add = 10 }
+		if = { limit = { scope:lunatic_genetic ?= yes } add = 10 }
+		if = { limit = { scope:possessed_1 ?= yes } add = 10 }
+		if = { limit = { scope:possessed_genetic ?= yes } add = 10 }
+		if = { limit = { scope:scarred ?= yes } add = 10 }
+		if = { limit = { scope:one_eyed ?= yes } add = 20 }
+		if = { limit = { scope:clouded_eyes ?= yes } add = 20 }
+		if = { limit = { scope:faltering_heart ?= yes } add = 20 }
+		if = { limit = { scope:fragile_bones ?= yes } add = 20 }
+		if = { limit = { scope:withering_mind ?= yes } add = 20 }
+		if = { limit = { scope:maimed ?= yes } add = 20 }
+		if = { limit = { scope:one_legged ?= yes } add = 20 }
+		if = { limit = { scope:disfigured ?= yes } add = 30 }
+		if = { limit = { scope:eunuch_1 ?= yes } add = 50 }
+		if = { limit = { scope:beardless_eunuch ?= yes } add = 50 }
+		if = { limit = { scope:blind ?= yes } add = 30 }
+		if = { limit = { scope:sickly ?= yes } add = 20 }
+		if = { limit = { scope:infirm ?= yes } add = 20 }
+		if = { limit = { scope:incapable ?= yes } add = 50 }
+		if = { limit = { scope:leper ?= yes } add = 50 }
+		if = { limit = { scope:wounded_1 ?= yes } add = 10 }
+		if = { limit = { scope:wounded_2 ?= yes } add = 20 }
+		if = { limit = { scope:wounded_3 ?= yes } add = 30 }
+		if = { limit = { scope:early_great_pox ?= yes } add = 30 }
+		if = { limit = { scope:ill ?= yes } add = 10 }
+		if = { limit = { scope:pneumonic ?= yes } add = 50 }
+		if = { limit = { scope:gout_ridden ?= yes } add = 30 }
+		if = { limit = { scope:typhus ?= yes } add = 50 }
+		if = { limit = { scope:consumption ?= yes } add = 50 }
+		if = { limit = { scope:measles ?= yes } add = 50 }
+		if = { limit = { scope:cancer ?= yes } add = 50 }
+		if = { limit = { scope:great_pox ?= yes } add = 50 }
+		if = { limit = { scope:smallpox ?= yes } add = 30 }
+		if = { limit = { scope:bubonic_plague ?= yes } add = 50 }
+		if = { limit = { scope:lovers_pox ?= yes } add = 30 }
+		if = { limit = { scope:dysentery ?= yes } add = 50 }
+		if = { limit = { scope:ergotism ?= yes } add = 50 }
+		if = { limit = { scope:albino ?= yes } add = 50 }
+		if = { limit = { scope:lisping ?= yes } add = 50 }
+		if = { limit = { scope:stuttering ?= yes } add = 50 }
+		if = { limit = { scope:giant ?= yes } add = 50 }
+		if = { limit = { scope:scaly ?= yes } add = 50 }
+		if = { limit = { scope:clubfooted ?= yes } add = 50 }
+		if = { limit = { scope:dwarf ?= yes } add = 50 }
+		if = { limit = { scope:hunchbacked ?= yes } add = 50 }
+		if = { limit = { scope:infertile ?= yes } add = 50 }
+		if = { limit = { scope:impotent ?= yes } add = 50 }
+		if = { limit = { scope:wheezing ?= yes } add = 50 }
+		if = { limit = { scope:spindly ?= yes } add = 50 }
+		if = { limit = { scope:bleeder ?= yes } add = 50 }
+		if = { limit = { scope:weak ?= yes } add = 50 }
+		if = { limit = { scope:dull ?= yes } add = 50 }
+		if = { limit = { scope:beauty_bad_1 ?= yes } add = 50 }
+		if = { limit = { scope:beauty_bad_2 ?= yes } add = 70 }
+		if = { limit = { scope:beauty_bad_3 ?= yes } add = 100 }
+		if = { limit = { scope:intellect_bad_1 ?= yes } add = 50 }
+		if = { limit = { scope:intellect_bad_2 ?= yes } add = 70 }
+		if = { limit = { scope:intellect_bad_3 ?= yes } add = 100 }
+		if = { limit = { scope:physique_bad_1 ?= yes } add = 50 }
+		if = { limit = { scope:physique_bad_2 ?= yes } add = 70 }
+		if = { limit = { scope:physique_bad_3 ?= yes } add = 100 }
+		if = { limit = { scope:inbred ?= yes } add = 50 }
+		if = { limit = { scope:dr_seal ?= yes } add = 10 }
+		if = { limit = { scope:dr_debuff ?= yes } add = 10 }
+		if = { limit = { scope:stanky_modifier ?= yes } add = 10 }
+		if = { limit = { scope:confused_modifier ?= yes } add = 10 }
+		if = { limit = { scope:stress_smelling_of_sweat ?= yes } add = 10 }
+		if = { limit = { scope:party_baron_murdered_the_joy_of_life_modifier ?= yes } add = 10 }
+		if = { limit = { scope:totally_lost_modifier ?= yes } add = 10 }
+		if = { limit = { scope:bad_omen_modifier ?= yes } add = 10 }
+		if = { limit = { scope:lost_in_lust_modifier ?= yes } add = 10 }
+		if = { limit = { scope:intrigue_starved_and_deprived_modifier ?= yes } add = 10 }
+	}
 }

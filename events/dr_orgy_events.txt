@@ -21,7 +21,7 @@ dr_orgy.0001 = {
 			6 = {
 				trigger = {
 					involved_activity = {
-						any_attending_character = { this != root is_adult = yes }
+						any_attending_character = { this != root age >= 18 }
 					}
 				}
 				trigger_event = dr_orgy.1100
@@ -31,7 +31,7 @@ dr_orgy.0001 = {
 			6 = {
 				trigger = {
 					involved_activity = {
-						any_attending_character = { count >= 2 this != root is_adult = yes }
+						any_attending_character = { count >= 2 this != root age >= 18 }
 					}
 				}
 				trigger_event = dr_orgy.1200
@@ -42,7 +42,7 @@ dr_orgy.0001 = {
 				trigger = {
 					involved_activity = {
 						dr_orgy_is_outdoor_trigger = no
-						any_attending_character = { this != root is_adult = yes }
+						any_attending_character = { this != root age >= 18 }
 					}
 				}
 				trigger_event = dr_orgy.4100
@@ -51,7 +51,7 @@ dr_orgy.0001 = {
 				trigger = {
 					involved_activity = {
 						dr_orgy_is_outdoor_trigger = no
-						any_attending_character = { count >= 4 this != root is_adult = yes }
+						any_attending_character = { count >= 4 this != root age >= 18 }
 					}
 				}
 				trigger_event = dr_orgy.4200
@@ -61,8 +61,8 @@ dr_orgy.0001 = {
 			5 = {
 				trigger = {
 					involved_activity = {
-						any_attending_character = { count >= 2 this != root is_adult = yes }
-						any_attending_character = { this != root is_adult = yes is_male = yes }
+						any_attending_character = { count >= 2 this != root age >= 18 }
+						any_attending_character = { this != root age >= 18 is_male = yes }
 					}
 				}
 				trigger_event = dr_orgy.3100
@@ -70,7 +70,7 @@ dr_orgy.0001 = {
 			5 = {
 				trigger = {
 					involved_activity = {
-						any_attending_character = { count >= 2 this != root is_adult = yes }
+						any_attending_character = { count >= 2 this != root age >= 18 }
 					}
 				}
 				trigger_event = dr_orgy.3200
@@ -78,7 +78,7 @@ dr_orgy.0001 = {
 			5 = {
 				trigger = {
 					involved_activity = {
-						any_attending_character = { count >= 2 this != root is_adult = yes }
+						any_attending_character = { count >= 2 this != root age >= 18 }
 					}
 				}
 				trigger_event = dr_orgy.3300
@@ -86,7 +86,7 @@ dr_orgy.0001 = {
 			5 = {
 				trigger = {
 					involved_activity = {
-						any_attending_character = { count >= 2 this != root is_adult = yes }
+						any_attending_character = { count >= 2 this != root age >= 18 }
 					}
 				}
 				trigger_event = dr_orgy.3400
@@ -94,8 +94,8 @@ dr_orgy.0001 = {
 			5 = {
 				trigger = {
 					involved_activity = {
-						any_attending_character = { count >= 2 this != root is_adult = yes }
-						any_attending_character = { this != root is_adult = yes is_female = yes }
+						any_attending_character = { count >= 2 this != root age >= 18 }
+						any_attending_character = { this != root age >= 18 is_female = yes }
 					}
 				}
 				trigger_event = dr_orgy.3500
@@ -116,7 +116,7 @@ dr_orgy.0001 = {
 					is_female = yes
 					involved_activity = {
 						dr_orgy_is_outdoor_trigger = yes
-						any_attending_character = { this != root is_adult = yes }
+						any_attending_character = { this != root age >= 18 }
 					}
 				}
 				trigger_event = dr_orgy.6200
@@ -126,7 +126,7 @@ dr_orgy.0001 = {
 					is_female = yes
 					involved_activity = {
 						dr_orgy_is_outdoor_trigger = yes
-						any_attending_character = { this != root is_adult = yes is_female = yes }
+						any_attending_character = { this != root age >= 18 is_female = yes }
 					}
 				}
 				trigger_event = dr_orgy.6300
@@ -136,8 +136,8 @@ dr_orgy.0001 = {
 					is_female = yes
 					involved_activity = {
 						dr_orgy_is_outdoor_trigger = yes
-						any_attending_character = { count >= 1 this != root is_adult = yes is_female = yes }
-						any_attending_character = { count >= 2 this != root is_adult = yes is_male = yes }
+						any_attending_character = { count >= 1 this != root age >= 18 is_female = yes }
+						any_attending_character = { count >= 2 this != root age >= 18 is_male = yes }
 					}
 				}
 				trigger_event = dr_orgy.6400
@@ -146,7 +146,7 @@ dr_orgy.0001 = {
 				trigger = {
 					is_female = yes
 					involved_activity = {
-						any_attending_character = { this != root is_adult = yes is_female = yes }
+						any_attending_character = { this != root age >= 18 is_female = yes }
 					}
 				}
 				trigger_event = dr_orgy.3600
@@ -158,7 +158,7 @@ dr_orgy.0001 = {
 						involved_activity = {
 							any_attending_character = {
 								this != root
-								is_adult = yes
+								age >= 18
 
 								any_parent = { this = root }
 							}
@@ -171,7 +171,7 @@ dr_orgy.0001 = {
 						involved_activity = {
 							any_attending_character = {
 								this != root
-								is_adult = yes
+								age >= 18
 
 								any_spouse = { any_parent = { this = root } }
 							}
@@ -184,7 +184,7 @@ dr_orgy.0001 = {
 						involved_activity = {
 							any_attending_character = {
 								this != root
-								is_adult = yes
+								age >= 18
 
 								NOT = { is_spouse_of = root }
 								NOT = { is_close_or_extended_family_of = root }
@@ -207,7 +207,7 @@ dr_orgy.0001 = {
 						involved_activity = {
 							any_attending_character = {
 								this != root
-								is_adult = yes
+								age >= 18
 
 								NOT = { is_spouse_of = root }
 								NOT = { is_close_or_extended_family_of = root }
@@ -226,7 +226,7 @@ dr_orgy.0001 = {
 						involved_activity = {
 							any_attending_character = {
 								this != root
-								is_adult = yes
+								age >= 18
 
 								NOT = { is_spouse_of = root }
 								NOT = { is_close_or_extended_family_of = root }
@@ -247,7 +247,7 @@ dr_orgy.0001 = {
 				9 = {
 					trigger = {
 						involved_activity = {
-							any_attending_character = { this != root is_adult = yes is_spouse_of = root }
+							any_attending_character = { this != root age >= 18 is_spouse_of = root }
 						}
 					}
 					trigger_event = dr_orgy.2600
@@ -257,7 +257,7 @@ dr_orgy.0001 = {
 						involved_activity = {
 							any_attending_character = {
 								this != root
-								is_adult = yes
+								age >= 18
 
 								NOT = { is_spouse_of = root }
 								NOT = { is_close_or_extended_family_of = root }
@@ -280,7 +280,7 @@ dr_orgy.0001 = {
 						involved_activity = {
 							any_attending_character = {
 								this != root
-								is_adult = yes
+								age >= 18
 
 								NOT = { is_spouse_of = root }
 								NOT = { is_close_or_extended_family_of = root }
@@ -304,7 +304,7 @@ dr_orgy.0001 = {
 						exists = root.liege
 						root.liege != root
 						involved_activity = {
-							any_attending_character = { this = root.liege is_adult = yes }
+							any_attending_character = { this = root.liege age >= 18 }
 						}
 					}
 					trigger_event = dr_orgy.2900
@@ -314,7 +314,7 @@ dr_orgy.0001 = {
 				7 = {
 					trigger = {
 						involved_activity = {
-							any_attending_character = { this != root is_adult = yes has_trait = slave }
+							any_attending_character = { this != root age >= 18 has_trait = slave }
 						}
 					}
 					trigger_event = dr_orgy.2920
@@ -325,7 +325,7 @@ dr_orgy.0001 = {
 					trigger = {
 						involved_activity = {
 							dr_orgy_is_outdoor_trigger = no
-							any_attending_character = { this != root is_adult = yes }
+							any_attending_character = { this != root age >= 18 }
 						}
 					}
 					trigger_event = dr_orgy.1300
@@ -334,7 +334,7 @@ dr_orgy.0001 = {
 					trigger = {
 						involved_activity = {
 							dr_orgy_is_outdoor_trigger = no
-							any_attending_character = { this != root is_adult = yes }
+							any_attending_character = { this != root age >= 18 }
 						}
 					}
 					trigger_event = dr_orgy.1400
@@ -353,7 +353,7 @@ dr_orgy.0001 = {
 					trigger = {
 						involved_activity = {
 							dr_orgy_is_outdoor_trigger = yes
-							any_attending_character = { count >= 2 this != root is_adult = yes }
+							any_attending_character = { count >= 2 this != root age >= 18 }
 						}
 					}
 					trigger_event = dr_orgy.5200
@@ -363,7 +363,7 @@ dr_orgy.0001 = {
 						is_female = yes
 						involved_activity = {
 							dr_orgy_is_outdoor_trigger = yes
-							any_attending_character = { this != root is_adult = yes is_male = yes }
+							any_attending_character = { this != root age >= 18 is_male = yes }
 						}
 					}
 					trigger_event = dr_orgy.5300
@@ -373,7 +373,7 @@ dr_orgy.0001 = {
 						is_male = yes
 						involved_activity = {
 							dr_orgy_is_outdoor_trigger = yes
-							any_attending_character = { this != root is_adult = yes is_female = yes }
+							any_attending_character = { this != root age >= 18 is_female = yes }
 						}
 					}
 					trigger_event = dr_orgy.5400
@@ -475,14 +475,14 @@ dr_orgy.1100 = {
 
 	trigger = {
 		involved_activity = {
-			any_attending_character = { this != root is_adult = yes }
+			any_attending_character = { this != root age >= 18 }
 		}
 	}
 
 	immediate = {
 		involved_activity = {
 			random_attending_character = {
-				limit = { this != root is_adult = yes }
+				limit = { this != root age >= 18 }
 				save_scope_as = dr_orgy_guest
 			}
 		}
@@ -499,10 +499,11 @@ dr_orgy.1100 = {
 			dr_orgy_sex_positive_trigger = yes
 			scope:dr_orgy_guest = { dr_orgy_sex_positive_trigger = yes }
 		}
+		save_scope_value_as = { name = ignore_cheating_error_check value = yes }
 		had_sex_with_effect = { CHARACTER = scope:dr_orgy_guest PREGNANCY_CHANCE = pregnancy_chance }
 		ai_chance = {
 			base = 0
-			modifier = { OR = { has_trait = deviant any_secret = { type = secret_deviant } } add = 100 }
+			modifier = { is_deviant_trigger = yes add = 100 }
 		}
 	}
 
@@ -514,12 +515,13 @@ dr_orgy.1100 = {
 			dr_orgy_sex_positive_trigger = yes
 			scope:dr_orgy_guest = { dr_orgy_sex_positive_trigger = yes }
 		}
+		save_scope_value_as = { name = ignore_cheating_error_check value = yes }
 		had_sex_with_effect = { CHARACTER = scope:dr_orgy_guest PREGNANCY_CHANCE = 1 }
 		ai_chance = {
 			base = 50
 			dr_orgy_lust_ai_modifier = { ADD = 20 }
 			modifier = { scope:dr_orgy_guest = { has_trait = lustful } add = 5 }
-			modifier = { scope:dr_orgy_guest = { OR = { has_trait = deviant any_secret = { type = secret_deviant } } } add = 8 }
+			modifier = { scope:dr_orgy_guest = { is_deviant_trigger = yes } add = 8 }
 			modifier = { scope:dr_orgy_guest = { has_trait = rakish } add = 5 }
 			modifier = { scope:dr_orgy_guest = { rite = { rite_has_tenet = tenet_polyamory } } add = 3 }
 			modifier = { scope:dr_orgy_guest = { has_trait = chaste } add = -8 }
@@ -535,6 +537,7 @@ dr_orgy.1100 = {
 			scope:dr_orgy_guest = { dr_orgy_sex_positive_trigger = yes }
 			can_set_relation_lover_trigger = { CHARACTER = scope:dr_orgy_guest }
 		}
+		save_scope_value_as = { name = ignore_cheating_error_check value = yes }
 		had_sex_with_effect = { CHARACTER = scope:dr_orgy_guest PREGNANCY_CHANCE = 1 }
 		random_list = {
 			40 = { }
@@ -544,9 +547,9 @@ dr_orgy.1100 = {
 				modifier = { rite = { rite_has_tenet = tenet_polyamory } add = 20 }
 				modifier = { scope:dr_orgy_guest = { rite = { rite_has_tenet = tenet_polyamory } } add = 20 }
 				modifier = { has_trait = lustful add = 3 }
-				modifier = { OR = { has_trait = deviant any_secret = { type = secret_deviant } } add = 3 }
+				modifier = { is_deviant_trigger = yes add = 3 }
 				modifier = { scope:dr_orgy_guest = { has_trait = lustful } add = 3 }
-				modifier = { scope:dr_orgy_guest = { OR = { has_trait = deviant any_secret = { type = secret_deviant } } } add = 3 }
+				modifier = { scope:dr_orgy_guest = { is_deviant_trigger = yes } add = 3 }
 				set_relation_lover = { target = scope:dr_orgy_guest }
 				if = {
 					limit = { has_activity_intent = woo_attendee_intent intent_target ?= scope:dr_orgy_guest }
@@ -560,7 +563,7 @@ dr_orgy.1100 = {
 			dr_orgy_lust_ai_modifier = { ADD = 20 }
 			modifier = { rite = { rite_has_tenet = tenet_polyamory } add = 20 }
 			modifier = { scope:dr_orgy_guest = { has_trait = lustful } add = 5 }
-			modifier = { scope:dr_orgy_guest = { OR = { has_trait = deviant any_secret = { type = secret_deviant } } } add = 8 }
+			modifier = { scope:dr_orgy_guest = { is_deviant_trigger = yes } add = 8 }
 			modifier = { scope:dr_orgy_guest = { has_trait = rakish } add = 5 }
 			modifier = { scope:dr_orgy_guest = { rite = { rite_has_tenet = tenet_polyamory } } add = 3 }
 			modifier = { scope:dr_orgy_guest = { has_trait = chaste } add = -8 }
@@ -773,18 +776,18 @@ dr_orgy.1200 = {
 
 	trigger = {
 		involved_activity = {
-			any_attending_character = { count >= 2 this != root is_adult = yes }
+			any_attending_character = { count >= 2 this != root age >= 18 }
 		}
 	}
 
 	immediate = {
 		involved_activity = {
 			random_attending_character = {
-				limit = { this != root is_adult = yes }
+				limit = { this != root age >= 18 }
 				save_scope_as = dr_orgy_guest_a
 			}
 			random_attending_character = {
-				limit = { this != root this != scope:dr_orgy_guest_a is_adult = yes }
+				limit = { this != root this != scope:dr_orgy_guest_a age >= 18 }
 				save_scope_as = dr_orgy_guest_b
 			}
 		}
@@ -801,6 +804,7 @@ dr_orgy.1200 = {
 			dr_orgy_sex_positive_trigger = yes
 			scope:dr_orgy_guest_a = { dr_orgy_sex_positive_trigger = yes }
 		}
+		save_scope_value_as = { name = ignore_cheating_error_check value = yes }
 		had_sex_with_effect = { CHARACTER = scope:dr_orgy_guest_a PREGNANCY_CHANCE = 1 }
 		scope:dr_orgy_guest_b = {
 			add_opinion = { target = root modifier = feast_rejected_dalliance_opinion }
@@ -818,6 +822,7 @@ dr_orgy.1200 = {
 			dr_orgy_sex_positive_trigger = yes
 			scope:dr_orgy_guest_b = { dr_orgy_sex_positive_trigger = yes }
 		}
+		save_scope_value_as = { name = ignore_cheating_error_check value = yes }
 		had_sex_with_effect = { CHARACTER = scope:dr_orgy_guest_b PREGNANCY_CHANCE = 1 }
 		scope:dr_orgy_guest_a = {
 			add_opinion = { target = root modifier = feast_rejected_dalliance_opinion }
@@ -843,9 +848,12 @@ dr_orgy.1200 = {
 			}
 			scope:dr_orgy_guest_b = { dr_orgy_sex_positive_trigger = yes }
 		}
+		save_scope_value_as = { name = ignore_cheating_error_check value = yes }
 		had_sex_with_effect = { CHARACTER = scope:dr_orgy_guest_a PREGNANCY_CHANCE = 1 }
+		save_scope_value_as = { name = ignore_cheating_error_check value = yes }
 		had_sex_with_effect = { CHARACTER = scope:dr_orgy_guest_b PREGNANCY_CHANCE = 1 }
 		scope:dr_orgy_guest_a = {
+			save_scope_value_as = { name = ignore_cheating_error_check value = yes }
 			had_sex_with_effect = { CHARACTER = scope:dr_orgy_guest_b PREGNANCY_CHANCE = 1 }
 		}
 		ai_chance = {
@@ -924,14 +932,14 @@ dr_orgy.1300 = {
 	trigger = {
 		involved_activity = {
 			NOT = { dr_orgy_is_outdoor_trigger = yes }
-			any_attending_character = { this != root is_adult = yes }
+			any_attending_character = { this != root age >= 18 }
 		}
 	}
 
 	immediate = {
 		involved_activity = {
 			random_attending_character = {
-				limit = { this != root is_adult = yes }
+				limit = { this != root age >= 18 }
 				save_scope_as = dr_orgy_guest
 			}
 		}
@@ -947,6 +955,7 @@ dr_orgy.1300 = {
 			dr_orgy_sex_positive_trigger = yes
 			scope:dr_orgy_guest = { dr_orgy_sex_positive_trigger = yes }
 		}
+		save_scope_value_as = { name = ignore_cheating_error_check value = yes }
 		had_sex_with_effect = { CHARACTER = scope:dr_orgy_guest PREGNANCY_CHANCE = 1 }
 		scope:dr_orgy_guest = {
 			add_opinion = { target = root modifier = feast_had_good_talk }
@@ -988,14 +997,14 @@ dr_orgy.1400 = {
 	trigger = {
 		involved_activity = {
 			NOT = { dr_orgy_is_outdoor_trigger = yes }
-			any_attending_character = { this != root is_adult = yes }
+			any_attending_character = { this != root age >= 18 }
 		}
 	}
 
 	immediate = {
 		involved_activity = {
 			random_attending_character = {
-				limit = { this != root is_adult = yes }
+				limit = { this != root age >= 18 }
 				save_scope_as = dr_orgy_guest
 			}
 		}
@@ -1011,6 +1020,7 @@ dr_orgy.1400 = {
 			dr_orgy_sex_positive_trigger = yes
 			scope:dr_orgy_guest = { dr_orgy_sex_positive_trigger = yes }
 		}
+		save_scope_value_as = { name = ignore_cheating_error_check value = yes }
 		had_sex_with_effect = { CHARACTER = scope:dr_orgy_guest PREGNANCY_CHANCE = 1 }
 		scope:dr_orgy_guest = {
 			add_opinion = { target = root modifier = feast_had_good_talk }
@@ -1027,6 +1037,7 @@ dr_orgy.1400 = {
 			dr_orgy_sex_positive_trigger = yes
 			scope:dr_orgy_guest = { dr_orgy_sex_positive_trigger = yes }
 		}
+		save_scope_value_as = { name = ignore_cheating_error_check value = yes }
 		had_sex_with_effect = { CHARACTER = scope:dr_orgy_guest PREGNANCY_CHANCE = 1 }
 		stress_impact = { base = minor_stress_impact_loss }
 		scope:dr_orgy_guest = {
@@ -1045,6 +1056,7 @@ dr_orgy.1400 = {
 			dr_orgy_sex_positive_trigger = yes
 			scope:dr_orgy_guest = { dr_orgy_sex_positive_trigger = yes }
 		}
+		save_scope_value_as = { name = ignore_cheating_error_check value = yes }
 		had_sex_with_effect = { CHARACTER = scope:dr_orgy_guest PREGNANCY_CHANCE = pregnancy_chance }
 		ai_chance = {
 			base = 40
@@ -1087,7 +1099,7 @@ dr_orgy.2100 = {
 			random_attending_character = {
 				limit = {
 					this != root
-					is_adult = yes
+					age >= 18
 
 					any_parent = { this = root }
 				}
@@ -1106,10 +1118,11 @@ dr_orgy.2100 = {
 			dr_orgy_sex_positive_trigger = yes
 			scope:dr_orgy_guest = { dr_orgy_sex_positive_trigger = yes }
 		}
+		save_scope_value_as = { name = ignore_cheating_error_check value = yes }
 		had_sex_with_effect = { CHARACTER = scope:dr_orgy_guest PREGNANCY_CHANCE = pregnancy_chance }
 		ai_chance = {
 			base = 0
-			modifier = { OR = { has_trait = deviant any_secret = { type = secret_deviant } } add = 100 }
+			modifier = { is_deviant_trigger = yes add = 100 }
 		}
 	}
 	option = {
@@ -1119,10 +1132,11 @@ dr_orgy.2100 = {
 			dr_orgy_sex_positive_trigger = yes
 			scope:dr_orgy_guest = { dr_orgy_sex_positive_trigger = yes }
 		}
+		save_scope_value_as = { name = ignore_cheating_error_check value = yes }
 		had_sex_with_effect = { CHARACTER = scope:dr_orgy_guest PREGNANCY_CHANCE = 1 }
 		ai_chance = {
 			base = 0
-			modifier = { OR = { has_trait = deviant any_secret = { type = secret_deviant } } add = 100 }
+			modifier = { is_deviant_trigger = yes add = 100 }
 		}
 	}
 	option = {
@@ -1133,6 +1147,7 @@ dr_orgy.2100 = {
 			scope:dr_orgy_guest = { dr_orgy_sex_positive_trigger = yes }
 			can_set_relation_lover_trigger = { CHARACTER = scope:dr_orgy_guest }
 		}
+		save_scope_value_as = { name = ignore_cheating_error_check value = yes }
 		had_sex_with_effect = { CHARACTER = scope:dr_orgy_guest PREGNANCY_CHANCE = 1 }
 		random_list = {
 			40 = { }
@@ -1140,15 +1155,15 @@ dr_orgy.2100 = {
 				modifier = { rite = { rite_has_tenet = tenet_polyamory } add = 20 }
 				modifier = { scope:dr_orgy_guest = { rite = { rite_has_tenet = tenet_polyamory } } add = 20 }
 				modifier = { has_trait = lustful add = 3 }
-				modifier = { OR = { has_trait = deviant any_secret = { type = secret_deviant } } add = 3 }
+				modifier = { is_deviant_trigger = yes add = 3 }
 				modifier = { scope:dr_orgy_guest = { has_trait = lustful } add = 3 }
-				modifier = { scope:dr_orgy_guest = { OR = { has_trait = deviant any_secret = { type = secret_deviant } } } add = 3 }
+				modifier = { scope:dr_orgy_guest = { is_deviant_trigger = yes } add = 3 }
 				set_relation_lover = { target = scope:dr_orgy_guest }
 			}
 		}
 		ai_chance = {
 			base = 0
-			modifier = { OR = { has_trait = deviant any_secret = { type = secret_deviant } } add = 100 }
+			modifier = { is_deviant_trigger = yes add = 100 }
 			modifier = { rite = { rite_has_tenet = tenet_polyamory } add = 10 }
 		}
 	}
@@ -1205,7 +1220,7 @@ dr_orgy.2200 = {
 			random_attending_character = {
 				limit = {
 					this != root
-					is_adult = yes
+					age >= 18
 
 					any_spouse = { any_parent = { this = root } }
 				}
@@ -1235,10 +1250,11 @@ dr_orgy.2200 = {
 			dr_orgy_sex_positive_trigger = yes
 			scope:dr_orgy_guest = { dr_orgy_sex_positive_trigger = yes }
 		}
+		save_scope_value_as = { name = ignore_cheating_error_check value = yes }
 		had_sex_with_effect = { CHARACTER = scope:dr_orgy_guest PREGNANCY_CHANCE = pregnancy_chance }
 		ai_chance = {
 			base = 0
-			modifier = { OR = { has_trait = deviant any_secret = { type = secret_deviant } } add = 100 }
+			modifier = { is_deviant_trigger = yes add = 100 }
 		}
 	}
 	option = {
@@ -1248,6 +1264,7 @@ dr_orgy.2200 = {
 			dr_orgy_sex_positive_trigger = yes
 			scope:dr_orgy_guest = { dr_orgy_sex_positive_trigger = yes }
 		}
+		save_scope_value_as = { name = ignore_cheating_error_check value = yes }
 		had_sex_with_effect = { CHARACTER = scope:dr_orgy_guest PREGNANCY_CHANCE = 1 }
 		ai_chance = {
 			base = 35
@@ -1311,7 +1328,7 @@ dr_orgy.2300 = {
 			random_attending_character = {
 				limit = {
 					this != root
-					is_adult = yes
+					age >= 18
 
 					NOT = { is_spouse_of = root }
 					NOT = { is_close_or_extended_family_of = root }
@@ -1341,13 +1358,14 @@ dr_orgy.2300 = {
 			dr_orgy_sex_positive_trigger = yes
 			scope:dr_orgy_guest = { dr_orgy_sex_positive_trigger = yes }
 		}
+		save_scope_value_as = { name = ignore_cheating_error_check value = yes }
 		had_sex_with_effect = { CHARACTER = scope:dr_orgy_guest PREGNANCY_CHANCE = pregnancy_chance }
 		scope:dr_orgy_guest = {
 			add_opinion = { target = root modifier = feast_had_good_talk }
 		}
 		ai_chance = {
 			base = 10
-			modifier = { OR = { has_trait = deviant any_secret = { type = secret_deviant } } add = 60 }
+			modifier = { is_deviant_trigger = yes add = 60 }
 		}
 	}
 
@@ -1359,6 +1377,7 @@ dr_orgy.2300 = {
 			dr_orgy_sex_positive_trigger = yes
 			scope:dr_orgy_guest = { dr_orgy_sex_positive_trigger = yes }
 		}
+		save_scope_value_as = { name = ignore_cheating_error_check value = yes }
 		had_sex_with_effect = { CHARACTER = scope:dr_orgy_guest PREGNANCY_CHANCE = 1 }
 		scope:dr_orgy_guest = {
 			add_opinion = { target = root modifier = feast_had_good_talk }
@@ -1379,6 +1398,7 @@ dr_orgy.2300 = {
 			scope:dr_orgy_guest = { dr_orgy_sex_positive_trigger = yes }
 			can_set_relation_lover_trigger = { CHARACTER = scope:dr_orgy_guest }
 		}
+		save_scope_value_as = { name = ignore_cheating_error_check value = yes }
 		had_sex_with_effect = { CHARACTER = scope:dr_orgy_guest PREGNANCY_CHANCE = 1 }
 		random_list = {
 			40 = { }
@@ -1446,7 +1466,7 @@ dr_orgy.2400 = {
 			random_attending_character = {
 				limit = {
 					this != root
-					is_adult = yes
+					age >= 18
 
 					NOT = { is_spouse_of = root }
 					NOT = { is_close_or_extended_family_of = root }
@@ -1471,6 +1491,7 @@ dr_orgy.2400 = {
 			dr_orgy_sex_positive_trigger = yes
 			scope:dr_orgy_guest = { dr_orgy_sex_positive_trigger = yes }
 		}
+		save_scope_value_as = { name = ignore_cheating_error_check value = yes }
 		had_sex_with_effect = { CHARACTER = scope:dr_orgy_guest PREGNANCY_CHANCE = 1 }
 		random = {
 			chance = 50
@@ -1495,6 +1516,7 @@ dr_orgy.2400 = {
 			dr_orgy_sex_positive_trigger = yes
 			scope:dr_orgy_guest = { dr_orgy_sex_positive_trigger = yes }
 		}
+		save_scope_value_as = { name = ignore_cheating_error_check value = yes }
 		had_sex_with_effect = { CHARACTER = scope:dr_orgy_guest PREGNANCY_CHANCE = pregnancy_chance }
 		if = {
 			limit = { has_relation_rival = scope:dr_orgy_guest }
@@ -1506,7 +1528,7 @@ dr_orgy.2400 = {
 		}
 		ai_chance = {
 			base = 0
-			modifier = { OR = { has_trait = deviant any_secret = { type = secret_deviant } } add = 100 }
+			modifier = { is_deviant_trigger = yes add = 100 }
 		}
 	}
 	option = {
@@ -1550,7 +1572,7 @@ dr_orgy.2500 = {
 			random_attending_character = {
 				limit = {
 					this != root
-					is_adult = yes
+					age >= 18
 
 					NOT = { is_spouse_of = root }
 					NOT = { is_close_or_extended_family_of = root }
@@ -1579,6 +1601,7 @@ dr_orgy.2500 = {
 			dr_orgy_sex_positive_trigger = yes
 			scope:dr_orgy_guest = { dr_orgy_sex_positive_trigger = yes }
 		}
+		save_scope_value_as = { name = ignore_cheating_error_check value = yes }
 		had_sex_with_effect = { CHARACTER = scope:dr_orgy_guest PREGNANCY_CHANCE = 1 }
 		ai_chance = {
 			base = 20
@@ -1592,6 +1615,7 @@ dr_orgy.2500 = {
 			dr_orgy_sex_positive_trigger = yes
 			scope:dr_orgy_guest = { dr_orgy_sex_positive_trigger = yes }
 		}
+		save_scope_value_as = { name = ignore_cheating_error_check value = yes }
 		had_sex_with_effect = {
 			CHARACTER = scope:dr_orgy_guest
 			PREGNANCY_CHANCE = 0
@@ -1615,6 +1639,7 @@ dr_orgy.2500 = {
 			target = scope:dr_orgy_guest
 			gold = scope:dr_orgy_guest.prostitute_price_value
 		}
+		save_scope_value_as = { name = ignore_cheating_error_check value = yes }
 		had_sex_with_effect = { CHARACTER = scope:dr_orgy_guest PREGNANCY_CHANCE = 1 }
 		ai_chance = {
 			base = 10
@@ -1671,7 +1696,7 @@ dr_orgy.2600 = {
 	immediate = {
 		involved_activity = {
 			random_attending_character = {
-				limit = { this != root is_adult = yes is_spouse_of = root }
+				limit = { this != root age >= 18 is_spouse_of = root }
 				save_scope_as = dr_orgy_guest
 			}
 		}
@@ -1687,13 +1712,14 @@ dr_orgy.2600 = {
 			dr_orgy_sex_positive_trigger = yes
 			scope:dr_orgy_guest = { dr_orgy_sex_positive_trigger = yes }
 		}
+		save_scope_value_as = { name = ignore_cheating_error_check value = yes }
 		had_sex_with_effect = { CHARACTER = scope:dr_orgy_guest PREGNANCY_CHANCE = pregnancy_chance }
 		scope:dr_orgy_guest = {
 			add_opinion = { target = root modifier = feast_had_good_talk }
 		}
 		ai_chance = {
 			base = 0
-			modifier = { OR = { has_trait = deviant any_secret = { type = secret_deviant } } add = 100 }
+			modifier = { is_deviant_trigger = yes add = 100 }
 		}
 	}
 	option = {
@@ -1734,7 +1760,7 @@ dr_orgy.2700 = {
 			random_attending_character = {
 				limit = {
 					this != root
-					is_adult = yes
+					age >= 18
 
 					NOT = { is_spouse_of = root }
 					NOT = { is_close_or_extended_family_of = root }
@@ -1832,7 +1858,7 @@ dr_orgy.2800 = {
 			random_attending_character = {
 				limit = {
 					this != root
-					is_adult = yes
+					age >= 18
 
 					NOT = { is_spouse_of = root }
 					NOT = { is_close_or_extended_family_of = root }
@@ -1874,6 +1900,7 @@ dr_orgy.2800 = {
 			dr_orgy_sex_positive_trigger = yes
 			scope:dr_orgy_guest = { dr_orgy_sex_positive_trigger = yes }
 		}
+		save_scope_value_as = { name = ignore_cheating_error_check value = yes }
 		had_sex_with_effect = { CHARACTER = scope:dr_orgy_guest PREGNANCY_CHANCE = 1 }
 		ai_chance = {
 			base = 25
@@ -1887,10 +1914,11 @@ dr_orgy.2800 = {
 			dr_orgy_sex_positive_trigger = yes
 			scope:dr_orgy_guest = { dr_orgy_sex_positive_trigger = yes }
 		}
+		save_scope_value_as = { name = ignore_cheating_error_check value = yes }
 		had_sex_with_effect = { CHARACTER = scope:dr_orgy_guest PREGNANCY_CHANCE = pregnancy_chance }
 		ai_chance = {
 			base = 0
-			modifier = { OR = { has_trait = deviant any_secret = { type = secret_deviant } } add = 100 }
+			modifier = { is_deviant_trigger = yes add = 100 }
 		}
 	}
 	option = {
@@ -1903,6 +1931,7 @@ dr_orgy.2800 = {
 			# are not the same character, and are not already Lovers.
 			can_set_relation_lover_trigger = { CHARACTER = scope:dr_orgy_guest }
 		}
+		save_scope_value_as = { name = ignore_cheating_error_check value = yes }
 		had_sex_with_effect = { CHARACTER = scope:dr_orgy_guest PREGNANCY_CHANCE = 1 }
 		random_list = {
 			40 = { }
@@ -1910,9 +1939,9 @@ dr_orgy.2800 = {
 				modifier = { rite = { rite_has_tenet = tenet_polyamory } add = 20 }
 				modifier = { scope:dr_orgy_guest = { rite = { rite_has_tenet = tenet_polyamory } } add = 20 }
 				modifier = { has_trait = lustful add = 3 }
-				modifier = { OR = { has_trait = deviant any_secret = { type = secret_deviant } } add = 3 }
+				modifier = { is_deviant_trigger = yes add = 3 }
 				modifier = { scope:dr_orgy_guest = { has_trait = lustful } add = 3 }
-				modifier = { scope:dr_orgy_guest = { OR = { has_trait = deviant any_secret = { type = secret_deviant } } } add = 3 }
+				modifier = { scope:dr_orgy_guest = { is_deviant_trigger = yes } add = 3 }
 				set_relation_lover = { target = scope:dr_orgy_guest }
 			}
 		}
@@ -1932,6 +1961,7 @@ dr_orgy.2800 = {
 			scope:dr_orgy_vassal_spouse_owner = { dr_orgy_sex_positive_trigger = yes }
 		}
 		scope:dr_orgy_guest = {
+			save_scope_value_as = { name = ignore_cheating_error_check value = yes }
 			had_sex_with_effect = { CHARACTER = scope:dr_orgy_vassal_spouse_owner PREGNANCY_CHANCE = pregnancy_chance }
 			add_opinion = { target = root modifier = feast_had_good_talk }
 		}
@@ -1985,7 +2015,7 @@ dr_orgy.2900 = {
 	immediate = {
 		involved_activity = {
 			random_attending_character = {
-				limit = { this = root.liege this != root is_adult = yes }
+				limit = { this = root.liege this != root age >= 18 }
 				save_scope_as = dr_orgy_guest
 			}
 		}
@@ -2001,6 +2031,7 @@ dr_orgy.2900 = {
 			dr_orgy_sex_positive_trigger = yes
 			scope:dr_orgy_guest = { dr_orgy_sex_positive_trigger = yes }
 		}
+		save_scope_value_as = { name = ignore_cheating_error_check value = yes }
 		had_sex_with_effect = { CHARACTER = scope:dr_orgy_guest PREGNANCY_CHANCE = 1 }
 		ai_chance = {
 			base = 20
@@ -2026,6 +2057,7 @@ dr_orgy.2900 = {
 						gold = root.prostitute_price_value
 					}
 				}
+				save_scope_value_as = { name = ignore_cheating_error_check value = yes }
 				had_sex_with_effect = { CHARACTER = scope:dr_orgy_guest PREGNANCY_CHANCE = 1 }
 				desc = dr_orgy.2900.b.success
 			}
@@ -2088,7 +2120,7 @@ dr_orgy.2920 = {
 	immediate = {
 		involved_activity = {
 			random_attending_character = {
-				limit = { this != root is_adult = yes has_trait = slave }
+				limit = { this != root age >= 18 has_trait = slave }
 				save_scope_as = dr_orgy_guest
 			}
 		}
@@ -2101,6 +2133,7 @@ dr_orgy.2920 = {
 		name = dr_orgy.2920.a
 		custom_tooltip = dr_orgy.2920.a.tt
 		trigger = { dr_orgy_sex_positive_trigger = yes }
+		save_scope_value_as = { name = ignore_cheating_error_check value = yes }
 		had_sex_with_effect = {
 			CHARACTER = scope:dr_orgy_guest
 			PREGNANCY_CHANCE = 0
@@ -2119,7 +2152,7 @@ dr_orgy.2920 = {
 		stress_impact = { base = medium_stress_impact_loss }
 		ai_chance = {
 			base = 5
-			modifier = { OR = { has_trait = deviant any_secret = { type = secret_deviant } } add = 60 }
+			modifier = { is_deviant_trigger = yes add = 60 }
 			modifier = { has_trait = sadistic add = 30 }
 			modifier = { has_trait = compassionate add = -100 }
 		}
@@ -2129,6 +2162,7 @@ dr_orgy.2920 = {
 		name = dr_orgy.2920.c
 		custom_tooltip = dr_orgy.2920.c.tt
 		trigger = { dr_orgy_sex_positive_trigger = yes }
+		save_scope_value_as = { name = ignore_cheating_error_check value = yes }
 		had_sex_with_effect = { CHARACTER = scope:dr_orgy_guest PREGNANCY_CHANCE = 1 }
 		ai_chance = {
 			base = 20
@@ -2181,19 +2215,19 @@ dr_orgy.3100 = {
 
 	trigger = {
 		involved_activity = {
-			any_attending_character = { count >= 2 this != root is_adult = yes }
-			any_attending_character = { this != root is_adult = yes is_male = yes }
+			any_attending_character = { count >= 2 this != root age >= 18 }
+			any_attending_character = { this != root age >= 18 is_male = yes }
 		}
 	}
 
 	immediate = {
 		involved_activity = {
 			random_attending_character = {
-				limit = { this != root is_adult = yes is_male = yes }
+				limit = { this != root age >= 18 is_male = yes }
 				save_scope_as = dr_orgy_contest_partner
 			}
 			random_attending_character = {
-				limit = { this != root this != scope:dr_orgy_contest_partner is_adult = yes }
+				limit = { this != root this != scope:dr_orgy_contest_partner age >= 18 }
 				save_scope_as = dr_orgy_contest_rival
 			}
 		}
@@ -2211,6 +2245,7 @@ dr_orgy.3100 = {
 		custom_tooltip = dr_orgy.3100.a.tt
 		trigger = { exists = scope:dr_orgy_contest_partner exists = scope:dr_orgy_contest_rival }
 		# The offered male is the sexual partner; the rival is only the opposing contestant.
+		save_scope_value_as = { name = ignore_cheating_error_check value = yes }
 		had_sex_with_effect = { CHARACTER = scope:dr_orgy_contest_partner PREGNANCY_CHANCE = 0 }
 		duel = {
 			skill = prowess
@@ -2266,18 +2301,18 @@ dr_orgy.3200 = {
 
 	trigger = {
 		involved_activity = {
-			any_attending_character = { count >= 2 this != root is_adult = yes }
+			any_attending_character = { count >= 2 this != root age >= 18 }
 		}
 	}
 
 	immediate = {
 		involved_activity = {
 			random_attending_character = {
-				limit = { this != root is_adult = yes }
+				limit = { this != root age >= 18 }
 				save_scope_as = dr_orgy_contest_partner
 			}
 			random_attending_character = {
-				limit = { this != root this != scope:dr_orgy_contest_partner is_adult = yes }
+				limit = { this != root this != scope:dr_orgy_contest_partner age >= 18 }
 				save_scope_as = dr_orgy_contest_rival
 			}
 		}
@@ -2295,6 +2330,7 @@ dr_orgy.3200 = {
 		custom_tooltip = dr_orgy.3200.a.tt
 		trigger = { exists = scope:dr_orgy_contest_partner exists = scope:dr_orgy_contest_rival }
 		# Actual sex with the chosen partner for the endurance contest
+		save_scope_value_as = { name = ignore_cheating_error_check value = yes }
 		had_sex_with_effect = { CHARACTER = scope:dr_orgy_contest_partner PREGNANCY_CHANCE = pregnancy_chance }
 		duel = {
 			skill = prowess
@@ -2350,14 +2386,14 @@ dr_orgy.3300 = {
 
 	trigger = {
 		involved_activity = {
-			any_attending_character = { count >= 2 this != root is_adult = yes }
+			any_attending_character = { count >= 2 this != root age >= 18 }
 		}
 	}
 
 	immediate = {
 		involved_activity = {
 			random_attending_character = {
-				limit = { this != root is_adult = yes }
+				limit = { this != root age >= 18 }
 				save_scope_as = dr_orgy_contest_rival
 			}
 		}
@@ -2377,11 +2413,13 @@ dr_orgy.3300 = {
 		# The rival is only the opposing contestant. Every other adult attendee is a round partner.
 		involved_activity = {
 			every_attending_character = {
-				limit = { this != root is_adult = yes }
+				limit = { this != root age >= 18 }
+				save_scope_value_as = { name = ignore_cheating_error_check value = yes }
 				had_sex_with_effect = { CHARACTER = root PREGNANCY_CHANCE = pregnancy_chance }
 			}
 			every_attending_character = {
-				limit = { this != scope:dr_orgy_contest_rival is_adult = yes }
+				limit = { this != scope:dr_orgy_contest_rival age >= 18 }
+				save_scope_value_as = { name = ignore_cheating_error_check value = yes }
 				had_sex_with_effect = { CHARACTER = scope:dr_orgy_contest_rival PREGNANCY_CHANCE = pregnancy_chance }
 			}
 		}
@@ -2439,18 +2477,18 @@ dr_orgy.3400 = {
 
 	trigger = {
 		involved_activity = {
-			any_attending_character = { count >= 2 this != root is_adult = yes }
+			any_attending_character = { count >= 2 this != root age >= 18 }
 		}
 	}
 
 	immediate = {
 		involved_activity = {
 			random_attending_character = {
-				limit = { this != root is_adult = yes }
+				limit = { this != root age >= 18 }
 				save_scope_as = dr_orgy_contest_partner
 			}
 			random_attending_character = {
-				limit = { this != root this != scope:dr_orgy_contest_partner is_adult = yes }
+				limit = { this != root this != scope:dr_orgy_contest_partner age >= 18 }
 				save_scope_as = dr_orgy_contest_rival
 			}
 		}
@@ -2468,6 +2506,7 @@ dr_orgy.3400 = {
 		custom_tooltip = dr_orgy.3400.a.tt
 		trigger = { exists = scope:dr_orgy_contest_partner exists = scope:dr_orgy_contest_rival }
 		# The partner provides the stimulation; the rival is only the opposing contestant.
+		save_scope_value_as = { name = ignore_cheating_error_check value = yes }
 		had_sex_with_effect = { CHARACTER = scope:dr_orgy_contest_partner PREGNANCY_CHANCE = 0 }
 		duel = {
 			skill = prowess
@@ -2523,19 +2562,19 @@ dr_orgy.3500 = {
 
 	trigger = {
 		involved_activity = {
-			any_attending_character = { count >= 2 this != root is_adult = yes }
-			any_attending_character = { this != root is_adult = yes is_female = yes }
+			any_attending_character = { count >= 2 this != root age >= 18 }
+			any_attending_character = { this != root age >= 18 is_female = yes }
 		}
 	}
 
 	immediate = {
 		involved_activity = {
 			random_attending_character = {
-				limit = { this != root is_adult = yes is_female = yes }
+				limit = { this != root age >= 18 is_female = yes }
 				save_scope_as = dr_orgy_contest_partner
 			}
 			random_attending_character = {
-				limit = { this != root this != scope:dr_orgy_contest_partner is_adult = yes }
+				limit = { this != root this != scope:dr_orgy_contest_partner age >= 18 }
 				save_scope_as = dr_orgy_contest_rival
 			}
 		}
@@ -2553,6 +2592,7 @@ dr_orgy.3500 = {
 		custom_tooltip = dr_orgy.3500.a.tt
 		trigger = { exists = scope:dr_orgy_contest_partner exists = scope:dr_orgy_contest_rival }
 		# The offered woman is the sexual partner; the rival is only the opposing contestant.
+		save_scope_value_as = { name = ignore_cheating_error_check value = yes }
 		had_sex_with_effect = { CHARACTER = scope:dr_orgy_contest_partner PREGNANCY_CHANCE = 0 }
 		duel = {
 			skill = prowess
@@ -2605,15 +2645,15 @@ dr_orgy.3600 = {
 	trigger = {
 		is_female = yes
 		involved_activity = {
-			any_attending_character = { this != root is_adult = yes is_female = yes }
-			any_attending_character = { this != root is_adult = yes is_male = yes }
+			any_attending_character = { this != root age >= 18 is_female = yes }
+			any_attending_character = { this != root age >= 18 is_male = yes }
 		}
 	}
 
 	immediate = {
 		involved_activity = {
 			random_attending_character = {
-				limit = { this != root is_adult = yes is_female = yes }
+				limit = { this != root age >= 18 is_female = yes }
 				save_scope_as = dr_orgy_contest_rival
 			}
 		}
@@ -2652,8 +2692,10 @@ dr_orgy.3600 = {
 			limit = { has_variable = dr_orgy_3600_duel_failed }
 			involved_activity = {
 				every_attending_character = {
-					limit = { this != root this != scope:dr_orgy_contest_rival is_adult = yes is_male = yes }
+					limit = { this != root this != scope:dr_orgy_contest_rival age >= 18 is_male = yes }
+					save_scope_value_as = { name = ignore_cheating_error_check value = yes }
 					had_sex_with_effect = { CHARACTER = root PREGNANCY_CHANCE = pregnancy_chance }
+					save_scope_value_as = { name = ignore_cheating_error_check value = yes }
 					had_sex_with_effect = { CHARACTER = scope:dr_orgy_contest_rival PREGNANCY_CHANCE = pregnancy_chance }
 				}
 			}
@@ -2693,14 +2735,14 @@ dr_orgy.4100 = {
 		# Indoor-only nudity scene.
 		involved_activity = {
 			dr_orgy_is_outdoor_trigger = no
-			any_attending_character = { this != root is_adult = yes }
+			any_attending_character = { this != root age >= 18 }
 		}
 	}
 
 	immediate = {
 		involved_activity = {
 			random_attending_character = {
-				limit = { this != root is_adult = yes }
+				limit = { this != root age >= 18 }
 				save_scope_as = dr_orgy_nudity_guest
 			}
 		}
@@ -2712,7 +2754,7 @@ dr_orgy.4100 = {
 	option = {
 		name = dr_orgy.4100.a
 		custom_tooltip = dr_orgy.4100.a.tt
-		trigger = { OR = { has_trait = deviant any_secret = { type = secret_deviant } } }
+		trigger = { is_deviant_trigger = yes }
 		add_prestige = minor_prestige_gain
 		ai_chance = { base = 25 }
 	}
@@ -2758,26 +2800,26 @@ dr_orgy.4200 = {
 	trigger = {
 		involved_activity = {
 			dr_orgy_is_outdoor_trigger = no
-			any_attending_character = { count >= 4 this != root is_adult = yes }
+			any_attending_character = { count >= 4 this != root age >= 18 }
 		}
 	}
 
 	immediate = {
 		involved_activity = {
 			random_attending_character = {
-				limit = { this != root is_adult = yes  }
+				limit = { this != root age >= 18  }
 				save_scope_as = dr_orgy_body_a
 			}
 			random_attending_character = {
-				limit = { this != root this != scope:dr_orgy_body_a is_adult = yes }
+				limit = { this != root this != scope:dr_orgy_body_a age >= 18 }
 				save_scope_as = dr_orgy_body_b
 			}
 			random_attending_character = {
-				limit = { this != root this != scope:dr_orgy_body_a this != scope:dr_orgy_body_b is_adult = yes }
+				limit = { this != root this != scope:dr_orgy_body_a this != scope:dr_orgy_body_b age >= 18 }
 				save_scope_as = dr_orgy_body_c
 			}
 			random_attending_character = {
-				limit = { this != root this != scope:dr_orgy_body_a this != scope:dr_orgy_body_b this != scope:dr_orgy_body_c is_adult = yes }
+				limit = { this != root this != scope:dr_orgy_body_a this != scope:dr_orgy_body_b this != scope:dr_orgy_body_c age >= 18 }
 				save_scope_as = dr_orgy_body_d
 			}
 		}
@@ -2831,9 +2873,13 @@ dr_orgy.4200 = {
 	option = {
 		name = dr_orgy.4200.d
 		custom_tooltip = dr_orgy.4200.d.tt
+		save_scope_value_as = { name = ignore_cheating_error_check value = yes }
 		had_sex_with_effect = { CHARACTER = scope:dr_orgy_body_a PREGNANCY_CHANCE = 1 }
+		save_scope_value_as = { name = ignore_cheating_error_check value = yes }
 		had_sex_with_effect = { CHARACTER = scope:dr_orgy_body_b PREGNANCY_CHANCE = 1 }
+		save_scope_value_as = { name = ignore_cheating_error_check value = yes }
 		had_sex_with_effect = { CHARACTER = scope:dr_orgy_body_c PREGNANCY_CHANCE = 1 }
+		save_scope_value_as = { name = ignore_cheating_error_check value = yes }
 		had_sex_with_effect = { CHARACTER = scope:dr_orgy_body_d PREGNANCY_CHANCE = 1 }
 		stress_impact = { base = medium_stress_impact_loss }
 		ai_chance = {
@@ -2892,18 +2938,18 @@ dr_orgy.5200 = {
 	trigger = {
 		involved_activity = {
 			dr_orgy_is_outdoor_trigger = yes
-			any_attending_character = { count >= 2 this != root is_adult = yes }
+			any_attending_character = { count >= 2 this != root age >= 18 }
 		}
 	}
 
 	immediate = {
 		involved_activity = {
 			random_attending_character = {
-				limit = { this != root is_adult = yes }
+				limit = { this != root age >= 18 }
 				save_scope_as = dr_orgy_guest_a
 			}
 			random_attending_character = {
-				limit = { this != root this != scope:dr_orgy_guest_a is_adult = yes }
+				limit = { this != root this != scope:dr_orgy_guest_a age >= 18 }
 				save_scope_as = dr_orgy_guest_b
 			}
 		}
@@ -2933,7 +2979,9 @@ dr_orgy.5200 = {
 			scope:dr_orgy_guest_a = { dr_orgy_sex_positive_trigger = yes }
 			scope:dr_orgy_guest_b = { dr_orgy_sex_positive_trigger = yes }
 		}
+		save_scope_value_as = { name = ignore_cheating_error_check value = yes }
 		had_sex_with_effect = { CHARACTER = scope:dr_orgy_guest_a PREGNANCY_CHANCE = 1 }
+		save_scope_value_as = { name = ignore_cheating_error_check value = yes }
 		had_sex_with_effect = { CHARACTER = scope:dr_orgy_guest_b PREGNANCY_CHANCE = 1 }
 		add_piety = miniscule_piety_loss
 		stress_impact = { base = medium_stress_impact_loss }
@@ -2961,14 +3009,14 @@ dr_orgy.5300 = {
 		is_female = yes
 		involved_activity = {
 			dr_orgy_is_outdoor_trigger = yes
-			any_attending_character = { this != root is_adult = yes is_male = yes }
+			any_attending_character = { this != root age >= 18 is_male = yes }
 		}
 	}
 
 	immediate = {
 		involved_activity = {
 			random_attending_character = {
-				limit = { this != root is_adult = yes is_male = yes }
+				limit = { this != root age >= 18 is_male = yes }
 				save_scope_as = dr_orgy_guest
 			}
 		}
@@ -3028,14 +3076,14 @@ dr_orgy.5400 = {
 		is_male = yes
 		involved_activity = {
 			dr_orgy_is_outdoor_trigger = yes
-			any_attending_character = { this != root is_adult = yes is_female = yes }
+			any_attending_character = { this != root age >= 18 is_female = yes }
 		}
 	}
 
 	immediate = {
 		involved_activity = {
 			random_attending_character = {
-				limit = { this != root is_adult = yes is_female = yes }
+				limit = { this != root age >= 18 is_female = yes }
 				save_scope_as = dr_orgy_guest
 			}
 		}
@@ -3063,6 +3111,7 @@ dr_orgy.5400 = {
 			dr_orgy_sex_positive_trigger = yes
 			scope:dr_orgy_guest = { dr_orgy_sex_positive_trigger = yes }
 		}
+		save_scope_value_as = { name = ignore_cheating_error_check value = yes }
 		had_sex_with_effect = { CHARACTER = scope:dr_orgy_guest PREGNANCY_CHANCE = pregnancy_chance }
 		scope:dr_orgy_guest = {
 			add_opinion = { target = root modifier = feast_rejected_dalliance_opinion }
@@ -3123,7 +3172,7 @@ dr_orgy.6100 = {
 		ai_chance = {
 			base = 40
 			modifier = { has_trait = lustful add = 30 }
-			modifier = { OR = { has_trait = deviant any_secret = { type = secret_deviant } } add = 50 }
+			modifier = { is_deviant_trigger = yes add = 50 }
 			modifier = { has_trait = chaste add = -40 }
 		}
 	}
@@ -3159,14 +3208,14 @@ dr_orgy.6200 = {
 		is_female = yes
 		involved_activity = {
 			dr_orgy_is_outdoor_trigger = yes
-			any_attending_character = { this != root is_adult = yes }
+			any_attending_character = { this != root age >= 18 }
 		}
 	}
 
 	immediate = {
 		involved_activity = {
 			random_attending_character = {
-				limit = { this != root is_adult = yes }
+				limit = { this != root age >= 18 }
 				save_scope_as = dr_orgy_guest
 			}
 		}
@@ -3189,7 +3238,7 @@ dr_orgy.6200 = {
 		ai_chance = {
 			base = 25
 			modifier = { has_trait = lustful add = 20 }
-			modifier = { OR = { has_trait = deviant any_secret = { type = secret_deviant } } add = 40 }
+			modifier = { is_deviant_trigger = yes add = 40 }
 			modifier = { has_trait = chaste add = -50 }
 		}
 	}
@@ -3202,6 +3251,7 @@ dr_orgy.6200 = {
 			dr_orgy_sex_positive_trigger = yes
 			scope:dr_orgy_guest = { dr_orgy_sex_positive_trigger = yes }
 		}
+		save_scope_value_as = { name = ignore_cheating_error_check value = yes }
 		had_sex_with_effect = { CHARACTER = scope:dr_orgy_guest PREGNANCY_CHANCE = pregnancy_chance }
 		scope:dr_orgy_guest = {
 			add_opinion = { target = root modifier = pleased_opinion opinion = 10 }
@@ -3247,14 +3297,14 @@ dr_orgy.6300 = {
 		is_female = yes
 		involved_activity = {
 			dr_orgy_is_outdoor_trigger = yes
-			any_attending_character = { this != root is_adult = yes is_female = yes }
+			any_attending_character = { this != root age >= 18 is_female = yes }
 		}
 	}
 
 	immediate = {
 		involved_activity = {
 			random_attending_character = {
-				limit = { this != root is_adult = yes is_female = yes }
+				limit = { this != root age >= 18 is_female = yes }
 				save_scope_as = dr_orgy_guest
 			}
 		}
@@ -3274,7 +3324,7 @@ dr_orgy.6300 = {
 		ai_chance = {
 			base = 30
 			modifier = { has_trait = sadistic add = 40 }
-			modifier = { OR = { has_trait = deviant any_secret = { type = secret_deviant } } add = 30 }
+			modifier = { is_deviant_trigger = yes add = 30 }
 			modifier = { has_trait = compassionate add = -40 }
 		}
 	}
@@ -3308,15 +3358,15 @@ dr_orgy.6400 = {
 		is_female = yes
 		involved_activity = {
 			dr_orgy_is_outdoor_trigger = yes
-			any_attending_character = { count >= 1 this != root is_adult = yes is_female = yes }
-			any_attending_character = { count >= 2 this != root is_adult = yes is_male = yes }
+			any_attending_character = { count >= 1 this != root age >= 18 is_female = yes }
+			any_attending_character = { count >= 2 this != root age >= 18 is_male = yes }
 		}
 	}
 
 	immediate = {
 		involved_activity = {
 			random_attending_character = {
-				limit = { this != root is_adult = yes is_female = yes }
+				limit = { this != root age >= 18 is_female = yes }
 				save_scope_as = dr_orgy_horse_girl
 			}
 		}
@@ -3345,7 +3395,8 @@ dr_orgy.6400 = {
 		}
 		involved_activity = {
 			every_attending_character = {
-				limit = { this != root is_adult = yes is_male = yes }
+				limit = { this != root age >= 18 is_male = yes }
+				save_scope_value_as = { name = ignore_cheating_error_check value = yes }
 				had_sex_with_effect = { CHARACTER = root PREGNANCY_CHANCE = 1 }
 				#prostitute_effect = { PROSTITUTE = root PREGNANCY_CHANCE = 1 }
 			}

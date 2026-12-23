@@ -7,24 +7,11 @@
 	capital = c_roma
 
 	destroy_if_invalid_heir = yes
+	destroy_on_succession = yes
 	no_automatic_claims = yes
 	always_follows_primary_heir = yes
 	de_jure_drift_disabled = yes
 }
-
-# k_satan = {
-# 	color = { 139 0 0 }
-# 	definite_form = yes
-# 	ruler_uses_title_name = no
-# 	landless = yes
-#
-# 	capital = c_roma
-#
-# 	destroy_if_invalid_heir = yes
-# 	no_automatic_claims = yes
-# 	always_follows_primary_heir = yes
-# 	de_jure_drift_disabled = yes
-# }
 
 k_pleasure = {
 	color = { 225 105 180 }
@@ -35,6 +22,7 @@ k_pleasure = {
 	capital = c_daura
 
 	destroy_if_invalid_heir = yes
+	destroy_on_succession = yes
 	no_automatic_claims = yes
 	always_follows_primary_heir = yes
 	de_jure_drift_disabled = yes
@@ -49,6 +37,7 @@ k_nature = {
 	capital = c_SuMa_ajatappareng
 
 	destroy_if_invalid_heir = yes
+	destroy_on_succession = yes
 	no_automatic_claims = yes
 	always_follows_primary_heir = yes
 	de_jure_drift_disabled = yes
@@ -63,6 +52,7 @@ k_greedy = {
 	capital = c_jingzhao
 
 	destroy_if_invalid_heir = yes
+	destroy_on_succession = yes
 	no_automatic_claims = yes
 	always_follows_primary_heir = yes
 	de_jure_drift_disabled = yes
@@ -80,54 +70,70 @@ d_laamp_dr_jeanne = {
 	destroy_if_invalid_heir = yes
 	no_automatic_claims = yes
 
-	dlc_feature = roads_to_power
+	dlc_feature = landless_adventurer
 	ai_primary_priority = { add = -1000 }
 }
 
-d_laamp_dr_catarina = {
+c_merchant_dr_catarina = {
 	color = { 180 180 180 }
-	definite_form = yes
-	ruler_uses_title_name = no
-	landless = yes
-	require_landless = yes
-
 	capital = c_pisa
 
-	destroy_if_invalid_heir = yes
-	no_automatic_claims = yes
-
-	dlc_feature = roads_to_power
+	dlc_feature = silk_and_silver
 	ai_primary_priority = { add = -1000 }
 }
 
-d_laamp_dr_suanggi = {
+c_merchant_dr_suanggi = {
 	color = { 50 120 50 }
-	definite_form = yes
-	ruler_uses_title_name = no
-	landless = yes
-	require_landless = yes
-
 	capital = c_SuMa_ajatappareng
 
-	destroy_if_invalid_heir = yes
-	no_automatic_claims = yes
+	dlc_feature = silk_and_silver
+	ai_primary_priority = { add = -1000 }
+}
+
+c_nf_dr_belphegor = {
+	color = { 170 140 30 }
+	capital = c_jingzhao
+
+	dlc_feature = all_under_heaven
+	ai_primary_priority = { add = -1000 }
+}
+
+c_merchant_dr_hecate = {
+	color = { 90 40 110 }
+	capital = c_praha
+
+	dlc_feature = silk_and_silver
+	ai_primary_priority = { add = -1000 }
+}
+
+c_nf_dr_lilim = {
+	color = { 140 40 80 }
+	capital = c_byzantion
 
 	dlc_feature = roads_to_power
 	ai_primary_priority = { add = -1000 }
 }
 
-d_laamp_dr_lilim = {
-	color = { 140 40 80 }
+c_nf_dr_nergal = {
+	color = { 120 20 20 }
+	capital = c_xiangyang
+
+	dlc_feature = all_under_heaven
+	ai_primary_priority = { add = -1000 }
+}
+
+d_laamp_dr_moloch = {
+	color = { 100 30 30 }
 	definite_form = yes
 	ruler_uses_title_name = no
 	landless = yes
 	require_landless = yes
 
-	capital = c_daura
+	capital = c_inari
 
 	destroy_if_invalid_heir = yes
 	no_automatic_claims = yes
 
-	dlc_feature = roads_to_power
+	dlc_feature = landless_adventurer
 	ai_primary_priority = { add = -1000 }
 }

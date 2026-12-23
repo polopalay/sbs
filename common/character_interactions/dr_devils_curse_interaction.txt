@@ -52,7 +52,7 @@
 			}
 		}
 		is_valid = {
-			scope:actor = { dr_cast_curse_0_salt_trigger = yes }
+			scope:actor = { dr_cast_0_salt_trigger = yes }
 		}
 		flag = dr_seal
 		localization = dr_seal
@@ -74,7 +74,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				OR = { has_trait = dr_true_demon dr_realm_has_brothel_1_trigger = yes }
+				OR = { dr_free_cast_tier_2_trigger = yes dr_realm_has_brothel_1_trigger = yes }
 			}
 		}
 		flag = player
@@ -117,7 +117,7 @@
 			scope:recipient = { NOT = { has_character_modifier = stress_smelling_of_sweat } }
 		}
 		is_valid = {
-			scope:actor = { dr_cast_curse_0_stone_trigger = yes }
+			scope:actor = { dr_cast_curse_0_iron_trigger = yes }
 		}
 		flag = stress_smelling_of_sweat
 		localization = stress_smelling_of_sweat
@@ -130,7 +130,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				dr_cast_curse_2_alum_trigger = yes
+				dr_cast_curse_2_salt_trigger = yes
 			}
 		}
 		flag = party_baron_murdered_the_joy_of_life_modifier
@@ -287,7 +287,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				dr_cast_curse_3_alum_trigger = yes
+				dr_cast_curse_3_ivory_trigger = yes
 			}
 		}
 		flag = smallpox
@@ -430,7 +430,7 @@
 			trigger_if = {
 				limit = { dr_is_lesser_demon_trigger = yes }
 				trigger_if = { limit = { scope:player ?= yes } OR = { dr_xp_cast_curse_3_trigger = yes scope:dr_alchemy ?= yes } }
-				trigger_if = { limit = { scope:party_baron_murdered_the_joy_of_life_modifier ?= yes } OR = { dr_xp_cast_curse_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_curse_2_alum_trigger = yes } } }
+				trigger_if = { limit = { scope:party_baron_murdered_the_joy_of_life_modifier ?= yes } OR = { dr_xp_cast_curse_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_curse_2_salt_trigger = yes } } }
 				trigger_if = { limit = { scope:totally_lost_modifier ?= yes } OR = { dr_xp_cast_curse_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_curse_2_glass_trigger = yes } } }
 				trigger_if = { limit = { scope:bad_omen_modifier ?= yes } OR = { dr_xp_cast_curse_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_curse_2_ceramics_trigger = yes } } }
 				trigger_if = { limit = { scope:lost_in_lust_modifier ?= yes } OR = { dr_xp_cast_curse_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_curse_2_dyes_trigger = yes } } }
@@ -439,7 +439,7 @@
 				trigger_if = { limit = { scope:county_corruption_bandits_rampant_modifier ?= yes } OR = { dr_xp_cast_curse_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_curse_3_iron_trigger = yes } } }
 				trigger_if = { limit = { scope:county_corruption_thieves_guild_modifier ?= yes } OR = { dr_xp_cast_curse_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_curse_3_gold_trigger = yes } } }
 				trigger_if = { limit = { scope:county_corruption_roaming_bandits_modifier ?= yes } OR = { dr_xp_cast_curse_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_curse_3_silver_trigger = yes } } }
-				trigger_if = { limit = { scope:smallpox ?= yes } OR = { dr_xp_cast_curse_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_curse_3_alum_trigger = yes } } }
+				trigger_if = { limit = { scope:smallpox ?= yes } OR = { dr_xp_cast_curse_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_curse_3_ivory_trigger = yes } } }
 				trigger_if = { limit = { scope:typhus ?= yes } OR = { dr_xp_cast_curse_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_curse_3_ceramics_trigger = yes } } }
 				trigger_if = { limit = { scope:consumption ?= yes } OR = { dr_xp_cast_curse_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_curse_3_lacquerware_trigger = yes } } }
 				trigger_if = { limit = { scope:bubonic_plague ?= yes } OR = { dr_xp_cast_curse_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_curse_3_gold_trigger = yes } } }

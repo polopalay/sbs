@@ -1,7 +1,6 @@
 ﻿l_russian:
   carn_enslave_interaction: "Порабощение"
   carn_enslave_interaction.desc: "Превратите [recipient.GetShortUINameNoTooltip] в своего раба."
-  carn_wants_to_be_your_slave: "Хотят, чтобы вы были их хозяином: $VALUE|=+0$"
   carn_enslave_recipient_is_noble: "[recipient.GetShortUIName|U] является [noble|E]: $VALUE|=+0$"
   carn_enslave_you_have_no_reason: "У вас нет [execute_reason|E]: $VALUE|=+0$"
 
@@ -10,9 +9,8 @@
   recipient_secondary_carn_buy_slave_on_market_interaction: "Раб"
 
   carn_sell_slave_interaction: "Продать раба"
-  carn_sell_slave_interaction.desc: "Продайте [recipient.GetShortUINameNoTooltip] на рынке рабов за #high [gold_i]#!"
-  recipient_secondary_carn_sell_slave_interaction: "Покупатель"
-  carn_buyer_not_enough_gold_for_slave_price_tooltip: "Платит #high [gold_i]#!"
+  carn_sell_slave_interaction.desc: "Продайте одного из своих рабов персонажу [recipient.GetShortUINameNoTooltip] за [gold|E]"
+  recipient_secondary_carn_sell_slave_interaction: "Раб"
   carn_secondary_recipient_is_my_knight_reason: "[secondary_recipient.GetShortUIName|U] является моим [recipient.Custom('KnightCulture')]: $VALUE|=+0$"
   carn_secondary_recipient_is_my_councillor_reason: "[secondary_recipient.GetShortUIName|U] является моим [councillor|E]: $VALUE|=+0$"
   carn_secondary_recipient_is_my_friend_reason: "[secondary_recipient.GetShortUIName|U] является моим [friend|E]: $VALUE|=+0$"
@@ -30,8 +28,6 @@
   carnia_prostitute_interaction.desc: "Запросите [recipient.GetShortUIName] предоставить сексуальные услуги."
   use_contraception: "Использовать контрацепцию"
   cant_have_sex_without_contraception: "Невозможно иметь секс без использования контрацепции: $VALUE|=+0$"
-  can_have_sex_without_contraception: "Секс требует результатов: $VALUE|=+0$"
-  NOT_IS_IMMORTAL_TRIGGER: "Не является бессмертным"
 
   carnia_offer_carnia_prostitute_interaction: "Предложить проституцию"
   carnia_offer_carnia_prostitute_interaction.desc: "Предложите [recipient.GetShortUIName] сексуальные услуги."
@@ -44,8 +40,8 @@
   carn_force_stop_prostitution_interaction.desc: "Прекратите заставлять [recipient.GetShortUINameNoTooltip] зарабатывать [gold|E] для вас как проститутка."
 
   carn_demand_free_illegal_slaves_interaction: "Потребовать освобождения"
-  carn_demand_free_slaves_interaction_desc: "Потребовать, чтобы [recipient.GetShortUINameNoTooltip] освободил[recipient.GetSheHe] принадлежащих [recipient.GetHerHim] [illegal|E] [slaves|E]"
-  carn_demand_free_illegal_slaves_is_crime: "\\nОтказ освободить незаконных рабов — это [crime|E]"
+  carn_demand_free_slaves_interaction_desc: "Потребовать, чтобы [recipient.GetShortUINameNoTooltip] освободил[recipient.GetSheHe] принадлежащих [recipient.GetHerHim] незаконных [slaves|E]"
+  carn_demand_free_illegal_slaves_is_crime: "\nОтказ освободить незаконных рабов — это [crime|E]"
   carn_seize_slave_interaction: "Захватить раба"
   carn_seize_slave_interaction_desc: "Сделать [recipient.GetShortUINameNoTooltip] своим [slave|E]"
   dr_pray_for_interaction: "Молиться за"

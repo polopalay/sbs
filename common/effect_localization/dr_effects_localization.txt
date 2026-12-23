@@ -7,25 +7,9 @@ dr_curse_effect = { global = dr_curse_effect first = dr_curse_effect third = dr_
 dr_gift_effect = { global = dr_gift_effect first = dr_gift_effect third = dr_gift_effect }
 dr_receive_blessing_effect = { global = dr_receive_blessing_effect first = dr_receive_blessing_effect third = dr_receive_blessing_effect }
 dr_mind_break_effect = { global = dr_mind_break_effect first = dr_mind_break_effect third = dr_mind_break_effect }
-dr_make_devil_puppet_effect = { global = dr_make_devil_puppet_effect first = dr_make_devil_puppet_effect third = dr_make_devil_puppet_effect }
+dr_devil_secret_faith_effect = { global = dr_devil_secret_faith_effect first = dr_devil_secret_faith_effect third = dr_devil_secret_faith_effect }
 dr_pay_magic_cost_effect = { global = dr_pay_magic_cost_effect first = dr_pay_magic_cost_effect third = dr_pay_magic_cost_effect }
 
-seal_nature = {
-	global = seal_nature
-	first = seal_nature
-}
-seal_pleasure = {
-	global = seal_pleasure
-	first = seal_pleasure
-}
-seal_violence = {
-	global = seal_violence
-	first = seal_violence
-}
-seal_greedy = {
-	global = seal_greedy
-	first = seal_greedy
-}
 seal_the_gates_of_hell = {
 	global = seal_the_gates_of_hell
 	first = seal_the_gates_of_hell

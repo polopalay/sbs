@@ -27,3 +27,13 @@
 	name = "benincasa"
 	culture = "italian"
 }
+
+dr_empusa_dynasty = {
+	name = "dynn_dr_empusa"
+	culture = "dr_demonic"
+}
+
+dr_namtar_dynasty = {
+	name = "dynn_dr_namtar"
+	culture = "dr_demonic"
+}

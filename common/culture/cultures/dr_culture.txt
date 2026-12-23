@@ -25,7 +25,7 @@
 	# western/mediterranean are complete base sets, so entries after them were never reached anyway.
 	coa_gfx = { latin_group_coa_gfx western_coa_gfx }
 	building_gfx = { mediterranean_building_gfx }
-	clothing_gfx = { western_clothing_gfx }
+	clothing_gfx = { demon_clothing_gfx }
 	unit_gfx = { western_unit_gfx }
 	
 	ethnicities = {

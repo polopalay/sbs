@@ -286,14 +286,9 @@ carnia_slave_market.0005 = {
 		trigger = { gold >= minor_gold_value }
 		remove_short_term_gold = minor_gold_value
 		carn_enslave_effect = { SLAVE = scope:carnia_slave_a OWNER = root DRAMA = no }
-		if = {
-			limit = {
-				any_ruler = { this != root is_alive = yes in_diplomatic_range = root }
-			}
-			random_ruler = {
-				limit = { this != root is_alive = yes in_diplomatic_range = root }
-				save_scope_as = carnia_other_buyer
-			}
+		random_ruler = {
+			limit = { this != root in_diplomatic_range = root }
+			save_scope_as = carnia_other_buyer
 			carn_enslave_effect = { SLAVE = scope:carnia_slave_b OWNER = scope:carnia_other_buyer DRAMA = no }
 		}
 		ai_chance = {
@@ -306,14 +301,9 @@ carnia_slave_market.0005 = {
 		trigger = { gold >= minor_gold_value }
 		remove_short_term_gold = minor_gold_value
 		carn_enslave_effect = { SLAVE = scope:carnia_slave_b OWNER = root DRAMA = no }
-		if = {
-			limit = {
-				any_ruler = { this != root is_alive = yes in_diplomatic_range = root }
-			}
-			random_ruler = {
-				limit = { this != root is_alive = yes in_diplomatic_range = root }
-				save_scope_as = carnia_other_buyer
-			}
+		random_ruler = {
+			limit = { this != root in_diplomatic_range = root }
+			save_scope_as = carnia_other_buyer
 			carn_enslave_effect = { SLAVE = scope:carnia_slave_a OWNER = scope:carnia_other_buyer DRAMA = no }
 		}
 		ai_chance = {
@@ -381,14 +371,9 @@ carnia_slave_market.0006 = {
 		trigger = { gold >= minor_gold_value }
 		remove_short_term_gold = minor_gold_value
 		carn_enslave_effect = { SLAVE = scope:carnia_slave_mother OWNER = root DRAMA = no }
-		if = {
-			limit = {
-				any_ruler = { this != root is_alive = yes in_diplomatic_range = root }
-			}
-			random_ruler = {
-				limit = { this != root is_alive = yes in_diplomatic_range = root }
-				save_scope_as = carnia_other_buyer
-			}
+		random_ruler = {
+			limit = { this != root in_diplomatic_range = root }
+			save_scope_as = carnia_other_buyer
 			carn_enslave_effect = { SLAVE = scope:carnia_slave_child OWNER = scope:carnia_other_buyer DRAMA = no }
 		}
 		ai_chance = {
@@ -402,14 +387,9 @@ carnia_slave_market.0006 = {
 		trigger = { gold >= minor_gold_value }
 		remove_short_term_gold = minor_gold_value
 		carn_enslave_effect = { SLAVE = scope:carnia_slave_child OWNER = root DRAMA = no }
-		if = {
-			limit = {
-				any_ruler = { this != root is_alive = yes in_diplomatic_range = root }
-			}
-			random_ruler = {
-				limit = { this != root is_alive = yes in_diplomatic_range = root }
-				save_scope_as = carnia_other_buyer
-			}
+		random_ruler = {
+			limit = { this != root in_diplomatic_range = root }
+			save_scope_as = carnia_other_buyer
 			carn_enslave_effect = { SLAVE = scope:carnia_slave_mother OWNER = scope:carnia_other_buyer DRAMA = no }
 		}
 		ai_chance = {
@@ -476,14 +456,9 @@ carnia_slave_market.0007 = {
 		trigger = { gold >= minor_gold_value }
 		remove_short_term_gold = minor_gold_value
 		carn_enslave_effect = { SLAVE = scope:carnia_slave_lover_a OWNER = root DRAMA = no }
-		if = {
-			limit = {
-				any_ruler = { this != root is_alive = yes in_diplomatic_range = root }
-			}
-			random_ruler = {
-				limit = { this != root is_alive = yes in_diplomatic_range = root }
-				save_scope_as = carnia_other_buyer
-			}
+		random_ruler = {
+			limit = { this != root in_diplomatic_range = root }
+			save_scope_as = carnia_other_buyer
 			carn_enslave_effect = { SLAVE = scope:carnia_slave_lover_b OWNER = scope:carnia_other_buyer DRAMA = no }
 		}
 		ai_chance = {
@@ -496,14 +471,9 @@ carnia_slave_market.0007 = {
 		trigger = { gold >= minor_gold_value }
 		remove_short_term_gold = minor_gold_value
 		carn_enslave_effect = { SLAVE = scope:carnia_slave_lover_b OWNER = root DRAMA = no }
-		if = {
-			limit = {
-				any_ruler = { this != root is_alive = yes in_diplomatic_range = root }
-			}
-			random_ruler = {
-				limit = { this != root is_alive = yes in_diplomatic_range = root }
-				save_scope_as = carnia_other_buyer
-			}
+		random_ruler = {
+			limit = { this != root in_diplomatic_range = root }
+			save_scope_as = carnia_other_buyer
 			carn_enslave_effect = { SLAVE = scope:carnia_slave_lover_a OWNER = scope:carnia_other_buyer DRAMA = no }
 		}
 		ai_chance = {

@@ -17,4 +17,4 @@
   game_concept_slave_owners_possessive: "주인의"
   game_concept_slave_owner_desc: "[slaves|E]를 소유한 [character|E]은 $game_concept_slave_owner$이 됩니다. 주인은 노예에게 항상 [strong_hook|E]을 보유하며, [slave_market|E]에서 노예를 사고 팔 수 있습니다. 주종 간의 [extramarital_sex|E]는 합법입니다.\n\n주인이 사망한다면, 노예는 [primary_heir|E]에게 상속됩니다."
  game_concept_slave_market: "노예 시장"
- game_concept_slave_market_desc: "[slaves|E]는 재산으로, $carn_buy_slave_directly_interaction$ 혹은 $carn_sell_slave_interaction$ [interactions|E]을 통해 다른 [characters|E]이 사고 팔 수 있습니다. 노예를 구매한 인물은 [slave_owner|E]이 됩니다.\n\n노예의 가격은 [skills|E], [traits|E], [claims|E]에 따라 달라집니다. [noble|E], 젊은 여성, [GetTrait('eunuch_1').GetName( GetNullCharacter )] 등은 특히 비싸게 팔립니다."
+ game_concept_slave_market_desc: "[slaves|E]는 재산으로, $carn_buy_slave_on_market_interaction$ 혹은 $carn_sell_slave_interaction$ [interactions|E]을 통해 다른 [characters|E]이 사고 팔 수 있습니다. 노예를 구매한 인물은 [slave_owner|E]이 됩니다.\n\n노예의 가격은 [skills|E], [traits|E], [claims|E]에 따라 달라집니다. [noble|E], 젊은 여성, [GetTrait('eunuch_1').GetName( GetNullCharacter )] 등은 특히 비싸게 팔립니다."

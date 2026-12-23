@@ -33,31 +33,12 @@
 		starts_enabled = { scope:actor = { is_ai = yes } }
 	}
 
-	send_option = {
-		is_shown = {
-			scope:actor = {
-				has_trait = dr_true_demon
-			}
-			scope:recipient = {
-				is_adult = yes
-				is_ruler = no
-			}
-		}
-		is_valid = {
-			scope:actor = { dr_cast_buff_0_incense_trigger = yes }
-		}
-		flag = game_concept_ruler
-		localization = game_concept_ruler
-	}
 
 	send_option = {
 		is_shown = {
 			scope:recipient = {
 				is_adult = yes
-				NOR = {
-					any_secret = { secret_type = secret_deviant }
-					has_trait = deviant
-				}
+				is_deviant_trigger = no
 			}
 		}
 		is_valid = {
@@ -88,7 +69,7 @@
 		is_shown = { scope:recipient = { has_character_modifier = dr_seal }
 		}
 		is_valid = {
-			scope:actor = { dr_cast_buff_0_honey_trigger = yes }
+			scope:actor = { dr_cast_buff_0_oil_trigger = yes }
 		}
 		flag = dr_seal
 		localization = dr_seal
@@ -107,7 +88,7 @@
 			}
 		}
 		is_valid = {
-			scope:actor = { dr_cast_buff_0_fruit_trigger = yes }
+			scope:actor = { dr_cast_0_salt_trigger = yes }
 		}
 		flag = possessed_by_lust_demon_modifier
 		localization = possessed_by_lust_demon_modifier
@@ -230,7 +211,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				dr_cast_buff_2_honey_trigger = yes
+				dr_cast_buff_2_oil_trigger = yes
 			}
 		}
 		flag = convert_learning_perk
@@ -255,7 +236,7 @@
 				}
 			}
 			scope:actor = {
-				faith.religion = religion:demonic_religion
+				dr_follows_demonic_religion_trigger = yes
 			}
 			scope:actor = { dr_show_lab_3_trigger = yes }
 		}
@@ -278,7 +259,7 @@
 				}
 			}
 			scope:actor = {
-				faith.religion = religion:demonic_religion
+				dr_follows_demonic_religion_trigger = yes
 			}
 			scope:actor = { dr_show_lab_3_trigger = yes }
 		}
@@ -301,7 +282,7 @@
 				}
 			}
 			scope:actor = {
-				faith.religion = religion:demonic_religion
+				dr_follows_demonic_religion_trigger = yes
 			}
 			scope:actor = { dr_show_lab_3_trigger = yes }
 		}
@@ -324,7 +305,7 @@
 				}
 			}
 			scope:actor = {
-				faith.religion = religion:demonic_religion
+				dr_follows_demonic_religion_trigger = yes
 			}
 			scope:actor = { dr_show_lab_3_trigger = yes }
 		}
@@ -347,7 +328,7 @@
 				}
 			}
 			scope:actor = {
-				faith.religion = religion:demonic_religion
+				dr_follows_demonic_religion_trigger = yes
 			}
 			scope:actor = { dr_show_lab_3_trigger = yes }
 		}
@@ -365,7 +346,6 @@
 		custom_tooltip = {
 			text = dr_must_choose_spell_tt
 			OR = {
-				scope:game_concept_ruler = yes
 				scope:deviant = yes
 				scope:witch = yes
 				scope:dr_seal = yes
@@ -392,15 +372,14 @@
 		scope:actor = {
 			trigger_if = {
 				limit = { dr_is_lesser_demon_trigger = yes }
-				trigger_if = { limit = { scope:game_concept_ruler ?= yes } OR = { dr_xp_cast_gift_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_buff_0_incense_trigger = yes } } }
-				trigger_if = { limit = { scope:learned_in_demonology ?= yes } OR = { dr_xp_cast_gift_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_buff_1_incense_trigger = yes } } }
+				trigger_if = { limit = { scope:learned_in_demonology ?= yes } OR = { dr_xp_cast_gift_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_buff_01_incense_trigger = yes } } }
 				trigger_if = { limit = { scope:possessed_prophetic_visions ?= yes } OR = { dr_xp_cast_gift_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_buff_1_hemp_trigger = yes } } }
 				trigger_if = { limit = { scope:intellect_good ?= yes } OR = { dr_xp_cast_gift_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_buff_3_amber_trigger = yes } } }
 				trigger_if = { limit = { scope:convert_diplomacy_perk ?= yes } OR = { dr_xp_cast_gift_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_buff_2_sugar_trigger = yes } } }
 				trigger_if = { limit = { scope:convert_martial_perk ?= yes } OR = { dr_xp_cast_gift_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_buff_2_spices_trigger = yes } } }
 				trigger_if = { limit = { scope:convert_stewardship_perk ?= yes } OR = { dr_xp_cast_gift_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_buff_2_tea_trigger = yes } } }
 				trigger_if = { limit = { scope:convert_intrigue_perk ?= yes } OR = { dr_xp_cast_gift_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_buff_2_incense_trigger = yes } } }
-				trigger_if = { limit = { scope:convert_learning_perk ?= yes } OR = { dr_xp_cast_gift_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_buff_2_honey_trigger = yes } } }
+				trigger_if = { limit = { scope:convert_learning_perk ?= yes } OR = { dr_xp_cast_gift_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_buff_2_oil_trigger = yes } } }
 				trigger_if = { limit = { scope:reset_perks ?= yes } OR = { dr_xp_cast_gift_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_buff_1_tea_trigger = yes } } }
 				trigger_if = { limit = { scope:education_learning ?= yes } OR = { dr_xp_cast_gift_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_buff_3_incense_trigger = yes } } }
 				trigger_if = { limit = { scope:education_martial ?= yes } OR = { dr_xp_cast_gift_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_buff_3_spices_trigger = yes } } }
@@ -452,19 +431,5 @@
 	ai_will_do = {
 		base = 1
 
-		modifier = {
-			add = 5
-			scope:actor = { has_trait = dr_true_demon }
-			scope:recipient.dynasty = scope:actor.dynasty
-			scope:recipient != scope:actor
-			average_of_all_skills_and_prowess >= very_high_skill_rating	
-		}
-		modifier = {
-			add = 5
-			scope:actor = { has_trait = dr_true_demon }
-			scope:recipient.dynasty = scope:actor.dynasty
-			scope:recipient != scope:actor
-			average_of_all_skills_and_prowess >= extremely_high_skill_rating	
-		}
 	}
 }

@@ -22,3 +22,82 @@ dr_demon_no_baldness = {
 		}
 	}
 }
+
+# demon_clothing_gfx matches no vanilla hair/beard rule. Hair: males use the vanilla Norse sets, females the western ones
+# (the family of female_hair_western_09), each by hair gene type.
+# priority 1: over the vanilla base groups, under religious / custom / situational hair.
+dr_demon_hair = {
+	usage = game
+	selection_behavior = weighted_random
+	priority = 1
+
+	# Moloch and Naamah are a matching couple: both long and wavy. Everyone else gets the random sets below.
+	dr_demon_hair_moloch = {
+		dna_modifiers = { accessory = { mode = add gene = hairstyles template = all_hairstyles accessory = male_hair_northern_01 type = male } }
+		weight = { base = 0 modifier = { add = 100 exists = this this = character:moloch_character } }
+	}
+	dr_demon_hair_naamah = {
+		dna_modifiers = { accessory = { mode = add gene = hairstyles template = all_hairstyles accessory = female_hair_western_02 type = female } }
+		weight = { base = 0 modifier = { add = 100 exists = this this = character:spouse_pleasure_character } }
+	}
+	dr_demon_hair_m_straight = {
+		dna_modifiers = { accessory = { mode = add gene = hairstyles template = northern_hairstyles_straight range = { 0 1 } } }
+		weight = { base = 0 modifier = { add = 100 dr_demon_hair_trigger = yes is_female = no NOR = { has_gene = { category = gene_hair_type template = hair_wavy } has_gene = { category = gene_hair_type template = hair_curly } has_gene = { category = gene_hair_type template = hair_afro } } } }
+	}
+	dr_demon_hair_m_wavy = {
+		dna_modifiers = { accessory = { mode = add gene = hairstyles template = northern_hairstyles_wavy range = { 0 1 } } }
+		weight = { base = 0 modifier = { add = 100 dr_demon_hair_trigger = yes is_female = no has_gene = { category = gene_hair_type template = hair_wavy } } }
+	}
+	dr_demon_hair_m_curly = {
+		dna_modifiers = { accessory = { mode = add gene = hairstyles template = northern_hairstyles_curly range = { 0 1 } } }
+		weight = { base = 0 modifier = { add = 100 dr_demon_hair_trigger = yes is_female = no has_gene = { category = gene_hair_type template = hair_curly } } }
+	}
+	dr_demon_hair_m_afro = {
+		dna_modifiers = { accessory = { mode = add gene = hairstyles template = northern_hairstyles_afro range = { 0 1 } } }
+		weight = { base = 0 modifier = { add = 100 dr_demon_hair_trigger = yes is_female = no has_gene = { category = gene_hair_type template = hair_afro } } }
+	}
+	dr_demon_hair_f_straight = {
+		dna_modifiers = { accessory = { mode = add gene = hairstyles template = western_hairstyles_straight range = { 0 1 } } }
+		weight = { base = 0 modifier = { add = 100 dr_demon_hair_trigger = yes is_female = yes NOR = { has_gene = { category = gene_hair_type template = hair_wavy } has_gene = { category = gene_hair_type template = hair_curly } has_gene = { category = gene_hair_type template = hair_afro } } } }
+	}
+	dr_demon_hair_f_wavy = {
+		dna_modifiers = { accessory = { mode = add gene = hairstyles template = western_hairstyles_wavy range = { 0 1 } } }
+		weight = { base = 0 modifier = { add = 100 dr_demon_hair_trigger = yes is_female = yes has_gene = { category = gene_hair_type template = hair_wavy } } }
+	}
+	dr_demon_hair_f_curly = {
+		dna_modifiers = { accessory = { mode = add gene = hairstyles template = western_hairstyles_curly range = { 0 1 } } }
+		weight = { base = 0 modifier = { add = 100 dr_demon_hair_trigger = yes is_female = yes has_gene = { category = gene_hair_type template = hair_curly } } }
+	}
+	dr_demon_hair_f_afro = {
+		dna_modifiers = { accessory = { mode = add gene = hairstyles template = western_hairstyles_afro range = { 0 1 } } }
+		weight = { base = 0 modifier = { add = 100 dr_demon_hair_trigger = yes is_female = yes has_gene = { category = gene_hair_type template = hair_afro } } }
+	}
+}
+
+# Western European beards.
+dr_demon_beards = {
+	usage = game
+	selection_behavior = weighted_random
+	priority = 1
+
+	dr_demon_beard_straight = {
+		dna_modifiers = { accessory = { mode = add gene = beards template = western_beards_straight range = { 0 1 } } }
+		weight = { base = 0 modifier = { add = 70 dr_demon_beard_trigger = yes NOT = { OR = { has_gene = { category = gene_hair_type template = hair_curly } has_gene = { category = gene_hair_type template = hair_afro } } } } }
+	}
+	dr_demon_beard_curly = {
+		dna_modifiers = { accessory = { mode = add gene = beards template = western_beards_curly range = { 0 1 } } }
+		weight = { base = 0 modifier = { add = 70 dr_demon_beard_trigger = yes OR = { has_gene = { category = gene_hair_type template = hair_curly } has_gene = { category = gene_hair_type template = hair_afro } } } }
+	}
+}
+
+# Mammon always wears the Chinese imperial crown.
+dr_mammon_headgear = {
+	usage = game
+	selection_behavior = weighted_random
+	priority = 20
+
+	dr_mammon_crown = {
+		dna_modifiers = { accessory = { mode = add gene = headgear template = tgp_chinese_era2_imperial accessory = m_headgear_sec_tgp_chinese_imp_01 type = male } }
+		weight = { base = 0 modifier = { add = 100 exists = this this = character:greedy_character } }
+	}
+}

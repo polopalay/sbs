@@ -8,3 +8,8 @@
  seal_the_gates_of_hell.desc: "Les portes de l'enfer sont ouvertes, et les démons s'apprêtent à envahir le monde des humains. Vous devez trouver un moyen de sceller les portes de l'enfer et d'empêcher les démons d'entrer dans le monde des humains."
  seal_the_gates_of_hell.t: "Sceller les Portes de l'Enfer"
  seal_the_gates_of_hell.c: "Sceller les Portes de l'Enfer"
+ dr_declare_faith_decision: "Proclamer la foi cachée"
+ dr_declare_faith_decision.desc: "Vous êtes assez puissant pour ne plus vous cacher. Proclamez votre vraie foi devant le monde."
+ dr_declare_faith_decision.c: "Que tous la voient"
+ dr_declare_faith_decision.t: "Proclamer votre foi secrète"
+ dr_declare_faith_decision.tt: "Votre foi secrète devient votre foi publique. Les vassaux, courtisans, parents, conjoints et descendants qui la partagent vous suivent au grand jour."

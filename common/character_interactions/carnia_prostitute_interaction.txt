@@ -13,19 +13,22 @@
 	}
 
 	send_option = {
-		is_shown = { scope:recipient = { dr_location_has_building_trigger = { B = bathhouses_1 } } }
+		is_shown = { scope:recipient = { dr_bath_tier_1_trigger = yes } }
+		starts_enabled = { scope:actor = { is_ai = yes dr_ai_wants_sex_extras_trigger = yes } }
 		flag = dr_bathhouse_service
 		localization = dr_bathhouse_service
 	}
 
 	send_option = {
 		is_shown = { scope:recipient = { dr_location_has_building_trigger = { B = pleasure_dome } } }
+		starts_enabled = { scope:actor = { is_ai = yes dr_ai_wants_sex_extras_trigger = yes } }
 		flag = dr_pleasure_dome_service
 		localization = dr_pleasure_dome_service
 	}
 
 	send_option = {
-		is_shown = { scope:recipient = { dr_location_has_building_trigger = { B = performance_stage_1 } } }
+		is_shown = { scope:recipient = { dr_stage_tier_1_trigger = yes } }
+		starts_enabled = { scope:actor = { is_ai = yes dr_ai_wants_sex_extras_trigger = yes } }
 		flag = dr_stage_show
 		localization = dr_stage_show
 	}
@@ -40,7 +43,7 @@
 	is_shown = {
 		scope:recipient != scope:actor
 		scope:actor = {
-			is_adult = yes
+			age >= 18
 			is_incapable = no
 			is_imprisoned = no
 			NOT = { is_at_war_with = scope:recipient }
@@ -51,8 +54,7 @@
 				has_trait = lustful
 				has_trait = profligate
 				has_trait = seducer
-				has_trait = deviant
-				any_secret = { type = secret_deviant }
+				is_deviant_trigger = yes
 			}
 			has_std_trigger = no
 			is_attracted_to_gender_of = scope:recipient
@@ -135,13 +137,12 @@
 		modifier = { add = -3 scope:recipient = { has_trait = giant } }
 		modifier = { add = -3 scope:recipient = { has_trait = weak } }
 		modifier = { add = -3 scope:recipient = { has_trait = dull } }
-		modifier = { add = 3 scope:recipient = { age < 18 } }
 		modifier = { add = 1 scope:recipient = { age < 20 } }
 		modifier = { add = -5 scope:recipient = { age > 30 } }
 		modifier = { add = -5 scope:recipient = { age > 40 } }
 		modifier = { add = -10 scope:recipient = { has_trait = disfigured } }
 		modifier = { add = 1 scope:recipient = { should_be_naked_trigger = yes } }
-		modifier = { add = 5 scope:actor = {  NOR = { has_trait = deviant any_secret = { type = secret_deviant } } } scope:use_contraception = yes }
+		modifier = { add = 5 scope:actor = {  is_deviant_trigger = no } scope:use_contraception = yes }
 		modifier = { add = -10 scope:actor = { is_close_family_of = scope:recipient rite = { NOT = { rite_has_tenet = tenet_divine_marriage } } } }
 		modifier = { add = -5 scope:recipient = { might_cheat_on_every_partner_trigger = yes } }
 	}

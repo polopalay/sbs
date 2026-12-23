@@ -9,7 +9,7 @@
 		}
 	}
 	localization_values = {
-		EXTORTIONATE_RANSOM_COST = scope:recipient.carn_slave_price_value
+		EXTORTIONATE_RANSOM_COST = scope:recipient.carn_slave_ransom_extortionate_value
 		RANSOM_COST = scope:recipient.carn_slave_price_value
 		CURRENT_GOLD = scope:recipient.gold
 	}
@@ -18,29 +18,23 @@
 			scope:recipient != scope:actor
 			scope:actor = { dynasty ?= { has_dynasty_perk = fp1_pillage_legacy_3 } }
 			scope:recipient ?= {
-				gold >= {
-					value = scope:recipient.carn_slave_price_value
-					multiply = 1.5
-				}
+				gold >= scope:recipient.carn_slave_ransom_extortionate_value
 			}
 		}
 		flag = extortionate_gold
-		localization = "RANSOM_EXTORTIONATE_GOLD_OPTION"
+		localization = "RANSOM_EXTORTIONATE_GOLD_IMPRISONED_PERSPECTIVE_OPTION"
 	}
 	send_option = {
 		is_shown = {
 			scope:recipient != scope:actor
 			scope:actor = { dynasty ?= { has_dynasty_perk = fp1_pillage_legacy_3 } }
 			scope:recipient ?= {
-				gold < {
-					value = scope:recipient.carn_slave_price_value
-					multiply = 1.5
-				}
+				gold < scope:recipient.carn_slave_ransom_extortionate_value
 				gold >= 1
 			}
 		}
 		flag = extortionate_current_gold
-		localization = "RANSOM_EXTORTIONATE_CURRENT_GOLD_OPTION"
+		localization = "RANSOM_EXTORTIONATE_CURRENT_GOLD_IMPRISONED_PERSPECTIVE_OPTION"
 	}
 	send_option = {
 		is_shown = {
@@ -108,8 +102,7 @@
 			}
 			custom_description = {
 				text = cannot_demand_holy_order_master_conversion
-				NAND = {
-					exists = scope:recipient.faith
+				NOT = {
 					scope:recipient.faith = {
 						any_faith_holy_order = { leader = scope:recipient }
 					}
@@ -134,10 +127,7 @@
 				limit = { scope:extortionate_gold = yes }
 				pay_short_term_gold = {
 					target = scope:actor
-					gold = {
-						value = scope:recipient.carn_slave_price_value
-						multiply = 1.5
-					}
+					gold = scope:recipient.carn_slave_ransom_extortionate_value
 				}
 			}
 			if = {

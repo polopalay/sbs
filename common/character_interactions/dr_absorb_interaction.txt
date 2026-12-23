@@ -127,8 +127,7 @@
 			}
 			custom_description = {
 				text = cannot_demand_holy_order_master_conversion
-				NAND = {
-					exists = scope:actor.faith
+				NOT = {
 					scope:actor.faith = {
 						any_faith_holy_order = {
 							leader = scope:actor

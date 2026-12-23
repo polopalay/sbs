@@ -8,3 +8,8 @@
  seal_the_gates_of_hell.desc: "Las puertas del infierno se han abierto, los demonios están a punto de invadir el mundo humano. Debes encontrar una manera de sellar las puertas del infierno y evitar que los demonios invadan el mundo humano."
  seal_the_gates_of_hell.t: "Sellando las Puertas del Infierno"
  seal_the_gates_of_hell.c: "Sellando las Puertas del Infierno"
+ dr_declare_faith_decision: "Declarar la fe oculta"
+ dr_declare_faith_decision.desc: "Sois lo bastante poderoso para dejar de esconderos. Proclamad vuestra verdadera fe ante el mundo."
+ dr_declare_faith_decision.c: "Que todos la vean"
+ dr_declare_faith_decision.t: "Declarar vuestra fe secreta"
+ dr_declare_faith_decision.tt: "Vuestra fe secreta pasa a ser vuestra fe pública. Los vasallos, cortesanos, familiares, consortes y descendientes que la comparten os siguen."
