@@ -171,6 +171,7 @@ carn_slave.0006 = {
 		has_trait = slave
 		is_female = yes
 		age >= 18
+		age <= 30
 		fertility > 0
 		any_relation = { type = slave_owner }
 	}
@@ -178,22 +179,7 @@ carn_slave.0006 = {
 	immediate = {
 		save_scope_as = slave
 		random_relation = { type = slave_owner save_scope_as = slave_owner }
-		random_living_character = {
-			limit = {
-				has_trait = slave
-				this != scope:slave
-				is_female = no
-				age >= 18
-				NOT = { is_close_or_extended_family_of = scope:slave }
-				has_std_trigger = no
-			}
-			weight = {
-				base = 1
-				modifier = { is_at_same_location = scope:slave add = 1000 }
-				modifier = { in_diplomatic_range = scope:slave_owner add = 1000 }
-			}
-			save_scope_as = breeder
-		}
+		carn_pick_breeder_effect = yes
 		if = {
 			limit = { exists = scope:breeder }
 			save_scope_value_as = { name = ignore_cheating_error_check value = yes }

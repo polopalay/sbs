@@ -129,7 +129,7 @@ d_laamp_dr_moloch = {
 	landless = yes
 	require_landless = yes
 
-	capital = c_inari
+	capital = c_cheboksary
 
 	destroy_if_invalid_heir = yes
 	no_automatic_claims = yes

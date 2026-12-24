@@ -393,7 +393,8 @@ suanggi_character = {
 	trait = greedy
 	trait = diligent
 	trait = zealous
-	trait = education_stewardship_4
+	trait = education_learning_3
+	trait = education_stewardship_2
 	850.1.1 = {
 		birth = "850.6.13"
 	}
@@ -526,16 +527,6 @@ moloch_character = {
 			add_character_flag = do_not_generate_starting_family
 			set_landless_government_effect = yes
 			add_trait = dr_lesser_demon
-			create_maa_regiment = {
-				type = dr_zombie
-				check_can_recruit = no
-				size = 5
-			}
-			create_maa_regiment = {
-				type = dr_skeleton
-				check_can_recruit = no
-				size = 5
-			}
 			dr_reset_all_lifestyle_perks_effect = yes
 			dr_grant_strategist_branch_effect = yes
 		}
@@ -575,7 +566,8 @@ belphegor_character = {
 	trait = greedy
 	trait = ambitious
 	trait = zealous
-	trait = education_stewardship_4
+	trait = education_stewardship_3
+	trait = education_intrigue_2
 	848.1.1 = {
 		birth = "848.9.9"
 	}
@@ -612,7 +604,7 @@ belphegor_character = {
 	}
 }
 
-# Cultist of the headless demonic faith; ascends at 67 (dr_cult_on_actions.txt for games that start earlier).
+# Cultist of the headless demonic faith: lesser demon at 1066, full demon at 67 (1115).
 hecate_character = {
 	name = "Hecate"
 	dna = hecate_dna
@@ -638,6 +630,9 @@ hecate_character = {
 			make_character_crypto_religionist_effect = { CRYPTO_RELIGION = faith:demonic }
 			add_character_flag = has_scripted_appearance
 			add_character_flag = do_not_generate_starting_family
+			add_trait = dr_lesser_succubus
+			add_trait = immortal
+			set_immortal_age = 18
 		}
 	}
 	1115.6.1 = {
@@ -645,7 +640,7 @@ hecate_character = {
 	}
 }
 
-# Cultist of the headless demonic faith; ascends at 67 (dr_cult_on_actions.txt for games that start earlier).
+# Cultist of the headless demonic faith: lesser demon at 1066, full demon at 67 (1115).
 nergal_character = {
 	name = "Nergal"
 	dna = nergal_dna
@@ -670,6 +665,9 @@ nergal_character = {
 			make_character_crypto_religionist_effect = { CRYPTO_RELIGION = faith:demonic }
 			add_character_flag = has_scripted_appearance
 			add_character_flag = do_not_generate_starting_family
+			add_trait = dr_lesser_demon
+			add_trait = immortal
+			set_immortal_age = 24
 		}
 	}
 	1115.6.1 = {

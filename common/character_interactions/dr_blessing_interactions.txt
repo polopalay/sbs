@@ -9,7 +9,7 @@
 	is_shown = {
 		scope:actor = {
 			is_adult = yes
-			dr_is_religious_leader_trigger = yes
+			has_trait = saint
 			faith.religion = { is_in_family = rf_abrahamic }
 		}
 		scope:actor.faith.religion = scope:recipient.faith.religion
@@ -89,11 +89,11 @@ dr_ask_for_blessing_interaction = {
 
 	is_shown = {
 		scope:actor = {
-			dr_is_religious_leader_trigger = no
+			NOT = { has_trait = saint }
 		}
 		scope:recipient = {
 			is_adult = yes
-			dr_is_religious_leader_trigger = yes
+			has_trait = saint
 			faith.religion = { is_in_family = rf_abrahamic }
 		}
 		scope:actor.faith.religion = scope:recipient.faith.religion
@@ -116,7 +116,7 @@ dr_ask_for_blessing_interaction = {
 
 	auto_accept = {
 		scope:recipient = {
-			dr_is_religious_leader_trigger = yes
+			has_trait = saint
 			opinion = { target = scope:actor value >= 0 }
 		}
 	}

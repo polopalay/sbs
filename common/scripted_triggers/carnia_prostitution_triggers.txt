@@ -141,3 +141,90 @@ dr_ai_wants_sex_extras_trigger = {
 		has_trait = profligate
 	}
 }
+
+# --- merged from carnia_overwrites_trigger.txt ---
+
+portrait_prisoner_trigger = {
+	exists = this
+	OR = {
+		AND = {
+			is_alive = no
+			death_reason = death_dungeon
+		}
+		AND = {
+			is_imprisoned = yes
+			is_in_prison_type = dungeon
+		}
+		has_trait = slave
+	}
+}
+
+# --- merged from carnia_slave_market_triggers.txt ---
+
+# Candidates for the slave market events (events/carnia_slave_market_events.txt).
+# Used inside *_living_character iterators, so is_alive is not checked. root is the event's root.
+
+# An adult free character with no land and no court to protect them.
+carn_market_captive_base_trigger = {
+	is_adult = yes
+	this != root
+	is_ruler = no
+	is_landed = no
+	NOT = { has_trait = slave }
+	OR = {
+		is_pool_character = yes
+		NOT = { exists = liege }
+	}
+}
+
+# A noble of a faith hostile to root, without ruling close family.
+carn_market_hostile_noble_captive_trigger = {
+	carn_market_captive_base_trigger = yes
+	is_lowborn = no
+	faith = {
+		faith_hostility_level = {
+			target = root.faith
+			value >= faith_hostile_level
+		}
+	}
+	NOT = {
+		any_close_family_member = { is_ruler = yes }
+	}
+}
+
+# Out of root's diplomatic range.
+carn_market_far_captive_trigger = {
+	carn_market_captive_base_trigger = yes
+	NOT = { in_diplomatic_range = root }
+}
+
+# Scope = a would-be owner. Same crime rule as carn_enslave_interaction: their faith does not ban holding $SLAVE$.
+carn_can_own_slave_trigger = {
+	NOT = {
+		faith = {
+			has_doctrine = carn_doctrine_same_slavery_crime
+			faith_hostility_level = { target = $SLAVE$.faith value < faith_hostile_level }
+		}
+	}
+	NOT = {
+		faith = {
+			has_doctrine = carn_doctrine_other_slavery_crime
+			faith_hostility_level = { target = $SLAVE$.faith value >= faith_hostile_level }
+		}
+	}
+}
+
+# A man of low standing (slave or lowborn) who can father a child with scope:slave.
+carn_can_breed_with_slave_trigger = {
+	OR = {
+		has_trait = slave
+		is_lowborn = yes
+	}
+	this != scope:slave
+	is_female = no
+	age >= 18
+	age <= 60
+	fertility > 0
+	NOT = { is_close_or_extended_family_of = scope:slave }
+	has_std_trigger = no
+}

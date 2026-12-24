@@ -782,10 +782,241 @@ dr_can_demand_conversion_trigger = {
 	}
 }
 
-# Head of faith or head of rite.
-dr_is_religious_leader_trigger = {
-	OR = {
-		faith.religious_head ?= this
-		rite.head_of_rite ?= this
+# ==============================================================================
+# Witch market requirements & spell branch triggers (merged from
+# dr_witch_market_triggers.txt and dr_branch_triggers.txt)
+# ==============================================================================
+
+dr_witch_can_pay_trigger = {
+	custom_tooltip = {
+		text = dr_witch_pay_$TIER$_tt
+		gold >= dr_witch_gold_tier_$TIER$
 	}
+}
+
+dr_witch_lab_2_trigger = {
+	custom_tooltip = {
+		text = dr_witch_lab_2_tt
+		OR = {
+			any_directly_owned_province = { has_building_or_higher = theriac_workshop_3 }
+			any_directly_owned_province = { has_building_or_higher = temple_sanctuary_3 }
+			domicile ?= { OR = { has_domicile_building_or_higher = sorcerous_metallurgy_yurt_03 has_domicile_building_or_higher = barber_tent_03 } }
+			liege_or_court_owner ?= { domicile ?= { OR = { has_domicile_building_or_higher = sorcerous_metallurgy_yurt_03 has_domicile_building_or_higher = barber_tent_03 } } }
+		}
+	}
+}
+dr_witch_lab_3_trigger = {
+	custom_tooltip = {
+		text = dr_witch_lab_3_tt
+		OR = {
+			any_directly_owned_province = { has_building_or_higher = theriac_workshop_5 }
+			any_directly_owned_province = { has_building_or_higher = temple_sanctuary_5 }
+			domicile ?= { OR = { has_domicile_building_or_higher = sorcerous_metallurgy_yurt_05 has_domicile_building_or_higher = barber_tent_05 } }
+			liege_or_court_owner ?= { domicile ?= { OR = { has_domicile_building_or_higher = sorcerous_metallurgy_yurt_05 has_domicile_building_or_higher = barber_tent_05 } } }
+		}
+	}
+}
+dr_witch_brothel_2_trigger = {
+	custom_tooltip = {
+		text = dr_witch_brothel_2_tt
+		OR = {
+			dr_realm_has_brothel_2_trigger = yes
+			liege_or_court_owner ?= { dr_realm_has_brothel_2_trigger = yes }
+		}
+	}
+}
+dr_witch_heal_lab_2_trigger = {
+	custom_tooltip = {
+		text = dr_witch_heal_lab_2_tt
+		OR = {
+			any_directly_owned_province = { has_building_or_higher = guild_apothecaries_3 }
+			any_directly_owned_province = { has_building_or_higher = foraging_storage_3 }
+			domicile ?= { OR = { has_domicile_building_or_higher = sorcerous_metallurgy_yurt_03 has_domicile_building_or_higher = barber_tent_03 } }
+			liege_or_court_owner ?= { domicile ?= { OR = { has_domicile_building_or_higher = sorcerous_metallurgy_yurt_03 has_domicile_building_or_higher = barber_tent_03 } } }
+		}
+	}
+}
+dr_witch_heal_lab_3_trigger = {
+	custom_tooltip = {
+		text = dr_witch_heal_lab_3_tt
+		OR = {
+			any_directly_owned_province = { has_building_or_higher = guild_apothecaries_5 }
+			any_directly_owned_province = { has_building_or_higher = foraging_storage_5 }
+			domicile ?= { OR = { has_domicile_building_or_higher = sorcerous_metallurgy_yurt_05 has_domicile_building_or_higher = barber_tent_05 } }
+			liege_or_court_owner ?= { domicile ?= { OR = { has_domicile_building_or_higher = sorcerous_metallurgy_yurt_05 has_domicile_building_or_higher = barber_tent_05 } } }
+		}
+	}
+}
+
+# Local market carries the good (produced or in surplus); herb variant also accepts camp herbalists (hemp, oil, wine).
+dr_witch_ing_trigger = {
+	custom_tooltip = {
+		text = dr_witch_ing_$GOOD$_tt
+		OR = {
+			location.barony.trade_market ?= { trade_market_production_of_trade_good_type = { target = trade_good_type:trade_good_$GOOD$ value > 0 } }
+			location.barony.trade_market ?= { trade_market_surplus_of_trade_good_type = { target = trade_good_type:trade_good_$GOOD$ value > 0 } }
+		}
+	}
+}
+dr_witch_herb_ing_trigger = {
+	custom_tooltip = {
+		text = dr_witch_ing_$GOOD$_tt
+		OR = {
+			domicile ?= { has_domicile_building = mess_tent_herbalists }
+			liege_or_court_owner ?= { domicile ?= { has_domicile_building = mess_tent_herbalists } }
+			location.barony.trade_market ?= { trade_market_production_of_trade_good_type = { target = trade_good_type:trade_good_$GOOD$ value > 0 } }
+			location.barony.trade_market ?= { trade_market_surplus_of_trade_good_type = { target = trade_good_type:trade_good_$GOOD$ value > 0 } }
+		}
+	}
+}
+
+# Parameterized branch cast triggers (demons/XP pass free; witches pay gold + need market good).
+dr_cast_basic_trigger = {
+	OR = {
+		has_trait_with_flag = dr_demon_trait
+		AND = { dr_witch_ing_trigger = { GOOD = $GOOD$ } dr_witch_can_pay_trigger = { TIER = $PAY$ } }
+	}
+}
+dr_cast_basic_herb_trigger = {
+	OR = {
+		has_trait_with_flag = dr_demon_trait
+		AND = { dr_witch_herb_ing_trigger = { GOOD = $GOOD$ } dr_witch_can_pay_trigger = { TIER = $PAY$ } }
+	}
+}
+dr_cast_xp_trigger = {
+	OR = {
+		dr_free_cast_tier_2_trigger = yes
+		dr_xp_cast_$XP$_trigger = yes
+		AND = { dr_witch_ing_trigger = { GOOD = $GOOD$ } dr_witch_can_pay_trigger = { TIER = $PAY$ } }
+	}
+}
+dr_cast_xp_herb_trigger = {
+	OR = {
+		dr_free_cast_tier_2_trigger = yes
+		dr_xp_cast_$XP$_trigger = yes
+		AND = { dr_witch_herb_ing_trigger = { GOOD = $GOOD$ } dr_witch_can_pay_trigger = { TIER = $PAY$ } }
+	}
+}
+dr_cast_heal_trigger = {
+	OR = {
+		dr_free_cast_tier_2_trigger = yes
+		dr_witch_ing_trigger = { GOOD = $GOOD$ }
+	}
+}
+dr_cast_heal_herb_trigger = {
+	OR = {
+		dr_free_cast_tier_2_trigger = yes
+		dr_witch_herb_ing_trigger = { GOOD = $GOOD$ }
+	}
+}
+
+# Witch path triggers (gold, goods, buildings) used by script_values/costs.
+dr_witch_path_pay_trigger = {
+	dr_witch_ing_trigger = { GOOD = $GOOD$ } dr_witch_can_pay_trigger = { TIER = $PAY$ }
+}
+dr_witch_path_pay_herb_trigger = {
+	dr_witch_herb_ing_trigger = { GOOD = $GOOD$ } dr_witch_can_pay_trigger = { TIER = $PAY$ }
+}
+dr_witch_path_lab_trigger = {
+	dr_witch_ing_trigger = { GOOD = $GOOD$ } dr_witch_lab_$LAB$_trigger = yes dr_witch_can_pay_trigger = { TIER = $PAY$ }
+}
+dr_witch_path_lab_herb_trigger = {
+	dr_witch_herb_ing_trigger = { GOOD = $GOOD$ } dr_witch_lab_$LAB$_trigger = yes dr_witch_can_pay_trigger = { TIER = $PAY$ }
+}
+dr_witch_path_brothel_trigger = {
+	dr_witch_ing_trigger = { GOOD = $GOOD$ } dr_witch_brothel_2_trigger = yes dr_witch_can_pay_trigger = { TIER = $PAY$ }
+}
+dr_witch_path_brothel_herb_trigger = {
+	dr_witch_herb_ing_trigger = { GOOD = $GOOD$ } dr_witch_brothel_2_trigger = yes dr_witch_can_pay_trigger = { TIER = $PAY$ }
+}
+
+# Dual-ingredient construction makeup triggers.
+dr_makeup_construction_2_trigger = {
+	OR = {
+		dr_free_cast_tier_2_trigger = yes
+		dr_xp_cast_makeup_2_trigger = yes
+		AND = { dr_witch_ing_trigger = { GOOD = dyes } dr_witch_ing_trigger = { GOOD = silk } dr_witch_can_pay_trigger = { TIER = 2 } }
+	}
+}
+dr_witch_path_makeup_construction_2_trigger = {
+	dr_witch_ing_trigger = { GOOD = dyes } dr_witch_ing_trigger = { GOOD = silk } dr_witch_brothel_2_trigger = yes dr_witch_can_pay_trigger = { TIER = 2 }
+}
+
+# Building requirement of a spell tier, checked in is_shown. Demons pass on their trait alone.
+dr_show_heal_2_trigger = {
+	OR = {
+		dr_free_cast_tier_2_trigger = yes
+		dr_witch_heal_lab_2_trigger = yes
+	}
+}
+dr_show_heal_3_trigger = {
+	OR = {
+		dr_free_cast_tier_2_trigger = yes
+		dr_witch_heal_lab_3_trigger = yes
+	}
+}
+dr_show_lab_2_trigger = {
+	OR = {
+		has_trait_with_flag = dr_demon_trait
+		dr_witch_lab_2_trigger = yes
+	}
+}
+dr_show_lab_3_trigger = {
+	OR = {
+		has_trait_with_flag = dr_demon_trait
+		dr_witch_lab_3_trigger = yes
+	}
+}
+dr_show_makeup_2_trigger = {
+	OR = {
+		has_trait_with_flag = dr_demon_trait
+		dr_witch_brothel_2_trigger = yes
+	}
+}
+dr_show_construction_trigger = {
+	OR = {
+		dr_free_cast_tier_2_trigger = yes
+		dr_witch_brothel_2_trigger = yes
+	}
+}
+
+# Market bonuses used by the prostitution interactions.
+dr_market_has_medicaments_trigger = {
+	location.barony.trade_market ?= {
+		trade_market_surplus_of_trade_good_type = { target = trade_good_type:trade_good_medicaments value > 0 }
+	}
+}
+dr_market_has_incense_trigger = {
+	location.barony.trade_market ?= {
+		trade_market_surplus_of_trade_good_type = { target = trade_good_type:trade_good_incense value > 0 }
+	}
+}
+dr_market_has_herb_trigger = {
+	location.barony.trade_market ?= {
+		OR = {
+			trade_market_surplus_of_trade_good_type = { target = trade_good_type:trade_good_spices value > 0 }
+			trade_market_surplus_of_trade_good_type = { target = trade_good_type:trade_good_tea value > 0 }
+			trade_market_surplus_of_trade_good_type = { target = trade_good_type:trade_good_honey value > 0 }
+			trade_market_surplus_of_trade_good_type = { target = trade_good_type:trade_good_hemp value > 0 }
+			trade_market_surplus_of_trade_good_type = { target = trade_good_type:trade_good_fruit value > 0 }
+			trade_market_surplus_of_trade_good_type = { target = trade_good_type:trade_good_oil value > 0 }
+			trade_market_surplus_of_trade_good_type = { target = trade_good_type:trade_good_wine value > 0 }
+		}
+	}
+}
+
+# --- merged from dr_orgy_triggers.txt ---
+
+# Character scope. The faith accepts adultery for both genders and prostitution.
+dr_orgy_rite_allows_trigger = {
+	rite = {
+		rite_has_parameter = adultery_female_accepted
+		rite_has_parameter = adultery_male_accepted
+		rite_has_parameter = carn_prostitution_accepted
+	}
+}
+
+# Activity scope. The orgy was set up outdoors.
+dr_orgy_is_outdoor_trigger = {
+	has_activity_option = { category = dr_orgy_option_location option = dr_orgy_location_outdoor }
 }

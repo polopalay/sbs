@@ -219,3 +219,62 @@ carn_slave_assign_owner_effect = {
 		scope:owner = { add_courtier = prev }
 	}
 }
+
+# Saves scope:breeder for scope:slave from the owner's own courtiers; nobody suitable there means no sex.
+carn_pick_breeder_effect = {
+	scope:slave_owner = {
+		random_courtier = {
+			limit = { carn_can_breed_with_slave_trigger = yes }
+			weight = {
+				base = 1
+				modifier = { has_trait = slave add = 100 }
+				modifier = { is_lowborn = yes add = 100 }
+			}
+			save_scope_as = breeder
+		}
+	}
+}
+
+# --- merged from carn_slavery_doctrine_seeding_effects.txt ---
+
+# carn_seed_slavery_doctrines_effect
+# if game rule is off, removes slavery doctrines from all faiths
+# otherwise, seeds a faith's religious doctrines for slavery
+carn_seed_slavery_doctrines_effect = {
+	if = {
+		limit = {
+			NOR = {
+				has_doctrine = carn_doctrine_same_slavery_crime
+				has_doctrine = carn_doctrine_same_slavery_shunned
+				has_doctrine = carn_doctrine_same_slavery_accepted
+			}
+		}
+		if = {
+			limit = { religion = { is_in_family = rf_pagan } }
+			add_doctrine = carn_doctrine_same_slavery_accepted
+		}
+		else_if = {
+			limit = { religion = religion:islam_religion }
+			add_doctrine = carn_doctrine_same_slavery_shunned
+		}
+		else = {
+			add_doctrine = carn_doctrine_same_slavery_crime
+		}
+	}
+	if = {
+		limit = {
+			NOR = {
+				has_doctrine = carn_doctrine_other_slavery_crime
+				has_doctrine = carn_doctrine_other_slavery_shunned
+				has_doctrine = carn_doctrine_other_slavery_accepted
+			}
+		}
+		if = {
+			limit = { religion = { is_in_family = rf_pagan } }
+			add_doctrine = carn_doctrine_other_slavery_accepted
+		}
+		else = {
+			add_doctrine = carn_doctrine_other_slavery_shunned
+		}
+	}
+}

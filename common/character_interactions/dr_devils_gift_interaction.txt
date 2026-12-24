@@ -42,7 +42,7 @@
 			}
 		}
 		is_valid = {
-			scope:actor = { dr_cast_buff_0_wine_trigger = yes }
+			scope:actor = { dr_cast_basic_herb_trigger = { GOOD = wine PAY = 1 } }
 		}
 		flag = deviant
 		localization = trait_deviant
@@ -59,7 +59,7 @@
 			}
 		}
 		is_valid = {
-			scope:actor = { dr_cast_buff_0_hemp_trigger = yes }
+			scope:actor = { dr_cast_basic_herb_trigger = { GOOD = hemp PAY = 1 } }
 		}
 		flag = witch
 		localization = trait_witch
@@ -69,7 +69,7 @@
 		is_shown = { scope:recipient = { has_character_modifier = dr_seal }
 		}
 		is_valid = {
-			scope:actor = { dr_cast_buff_0_oil_trigger = yes }
+			scope:actor = { dr_cast_basic_herb_trigger = { GOOD = oil PAY = 1 } }
 		}
 		flag = dr_seal
 		localization = dr_seal
@@ -88,7 +88,7 @@
 			}
 		}
 		is_valid = {
-			scope:actor = { dr_cast_0_salt_trigger = yes }
+			scope:actor = { dr_cast_basic_trigger = { GOOD = salt PAY = 1 } }
 		}
 		flag = possessed_by_lust_demon_modifier
 		localization = possessed_by_lust_demon_modifier
@@ -101,7 +101,7 @@
 			}
 		}
 		is_valid = {
-			scope:actor = { dr_cast_buff_0_spices_trigger = yes }
+			scope:actor = { dr_cast_basic_trigger = { GOOD = spices PAY = 1 } }
 		}
 		flag = legend_bloodthirsty_warrior
 		localization = legend_bloodthirsty_warrior
@@ -115,7 +115,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				dr_cast_buff_1_incense_trigger = yes
+				dr_cast_xp_trigger = { XP = gift_2 GOOD = incense PAY = 1 }
 			}
 		}
 		flag = learned_in_demonology
@@ -130,7 +130,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				dr_cast_buff_1_hemp_trigger = yes
+				dr_cast_xp_herb_trigger = { XP = gift_2 GOOD = hemp PAY = 1 }
 			}
 		}
 		flag = possessed_prophetic_visions
@@ -142,7 +142,7 @@
 			scope:actor = { dr_show_lab_3_trigger = yes }
 		}
 		is_valid = {
-			scope:actor = { dr_cast_buff_3_amber_trigger = yes }
+			scope:actor = { dr_cast_xp_trigger = { XP = gift_3 GOOD = amber PAY = 3 } }
 		}
 		flag = intellect_good
 		localization = trait_intellect_good
@@ -155,7 +155,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				dr_cast_buff_2_sugar_trigger = yes
+				dr_cast_xp_trigger = { XP = gift_2 GOOD = sugar PAY = 2 }
 			}
 		}
 		flag = convert_diplomacy_perk
@@ -169,7 +169,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				dr_cast_buff_2_spices_trigger = yes
+				dr_cast_xp_trigger = { XP = gift_2 GOOD = spices PAY = 2 }
 			}
 		}
 		flag = convert_martial_perk
@@ -183,7 +183,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				dr_cast_buff_2_tea_trigger = yes
+				dr_cast_xp_trigger = { XP = gift_2 GOOD = tea PAY = 2 }
 			}
 		}
 		flag = convert_stewardship_perk
@@ -197,7 +197,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				dr_cast_buff_2_incense_trigger = yes
+				dr_cast_xp_trigger = { XP = gift_2 GOOD = incense PAY = 2 }
 			}
 		}
 		flag = convert_intrigue_perk
@@ -211,7 +211,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				dr_cast_buff_2_oil_trigger = yes
+				dr_cast_xp_herb_trigger = { XP = gift_2 GOOD = oil PAY = 2 }
 			}
 		}
 		flag = convert_learning_perk
@@ -220,7 +220,7 @@
 
 	send_option = {
 		is_shown = {
-			scope:actor = { dr_cast_buff_1_tea_trigger = yes }
+			scope:actor = { dr_cast_xp_trigger = { XP = gift_2 GOOD = tea PAY = 1 } }
 		}
 		flag = reset_perks
 		localization = REFUND_PERKS
@@ -242,7 +242,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				dr_cast_buff_3_incense_trigger = yes
+				dr_cast_xp_trigger = { XP = gift_3 GOOD = incense PAY = 3 }
 			}
 		}
 		flag = education_learning
@@ -265,7 +265,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				dr_cast_buff_3_spices_trigger = yes
+				dr_cast_xp_trigger = { XP = gift_3 GOOD = spices PAY = 3 }
 			}
 		}
 		flag = education_martial
@@ -288,7 +288,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				dr_cast_buff_3_amber_trigger = yes
+				dr_cast_xp_trigger = { XP = gift_3 GOOD = amber PAY = 3 }
 			}
 		}
 		flag = education_intrigue
@@ -311,7 +311,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				dr_cast_buff_3_sugar_trigger = yes
+				dr_cast_xp_trigger = { XP = gift_3 GOOD = sugar PAY = 3 }
 			}
 		}
 		flag = education_diplomacy
@@ -334,7 +334,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				dr_cast_buff_3_tea_trigger = yes
+				dr_cast_xp_trigger = { XP = gift_3 GOOD = tea PAY = 3 }
 			}
 		}
 		flag = education_stewardship
@@ -372,20 +372,20 @@
 		scope:actor = {
 			trigger_if = {
 				limit = { dr_is_lesser_demon_trigger = yes }
-				trigger_if = { limit = { scope:learned_in_demonology ?= yes } OR = { dr_xp_cast_gift_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_buff_01_incense_trigger = yes } } }
-				trigger_if = { limit = { scope:possessed_prophetic_visions ?= yes } OR = { dr_xp_cast_gift_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_buff_1_hemp_trigger = yes } } }
-				trigger_if = { limit = { scope:intellect_good ?= yes } OR = { dr_xp_cast_gift_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_buff_3_amber_trigger = yes } } }
-				trigger_if = { limit = { scope:convert_diplomacy_perk ?= yes } OR = { dr_xp_cast_gift_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_buff_2_sugar_trigger = yes } } }
-				trigger_if = { limit = { scope:convert_martial_perk ?= yes } OR = { dr_xp_cast_gift_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_buff_2_spices_trigger = yes } } }
-				trigger_if = { limit = { scope:convert_stewardship_perk ?= yes } OR = { dr_xp_cast_gift_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_buff_2_tea_trigger = yes } } }
-				trigger_if = { limit = { scope:convert_intrigue_perk ?= yes } OR = { dr_xp_cast_gift_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_buff_2_incense_trigger = yes } } }
-				trigger_if = { limit = { scope:convert_learning_perk ?= yes } OR = { dr_xp_cast_gift_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_buff_2_oil_trigger = yes } } }
-				trigger_if = { limit = { scope:reset_perks ?= yes } OR = { dr_xp_cast_gift_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_buff_1_tea_trigger = yes } } }
-				trigger_if = { limit = { scope:education_learning ?= yes } OR = { dr_xp_cast_gift_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_buff_3_incense_trigger = yes } } }
-				trigger_if = { limit = { scope:education_martial ?= yes } OR = { dr_xp_cast_gift_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_buff_3_spices_trigger = yes } } }
-				trigger_if = { limit = { scope:education_intrigue ?= yes } OR = { dr_xp_cast_gift_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_buff_3_amber_trigger = yes } } }
-				trigger_if = { limit = { scope:education_diplomacy ?= yes } OR = { dr_xp_cast_gift_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_buff_3_sugar_trigger = yes } } }
-				trigger_if = { limit = { scope:education_stewardship ?= yes } OR = { dr_xp_cast_gift_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_buff_3_tea_trigger = yes } } }
+				trigger_if = { limit = { scope:learned_in_demonology ?= yes } OR = { dr_xp_cast_gift_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_pay_trigger = { GOOD = incense PAY = 1 } } } }
+				trigger_if = { limit = { scope:possessed_prophetic_visions ?= yes } OR = { dr_xp_cast_gift_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_pay_herb_trigger = { GOOD = hemp PAY = 1 } } } }
+				trigger_if = { limit = { scope:intellect_good ?= yes } OR = { dr_xp_cast_gift_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_lab_trigger = { GOOD = amber LAB = 3 PAY = 3 } } } }
+				trigger_if = { limit = { scope:convert_diplomacy_perk ?= yes } OR = { dr_xp_cast_gift_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_lab_trigger = { GOOD = sugar LAB = 2 PAY = 2 } } } }
+				trigger_if = { limit = { scope:convert_martial_perk ?= yes } OR = { dr_xp_cast_gift_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_lab_trigger = { GOOD = spices LAB = 2 PAY = 2 } } } }
+				trigger_if = { limit = { scope:convert_stewardship_perk ?= yes } OR = { dr_xp_cast_gift_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_lab_trigger = { GOOD = tea LAB = 2 PAY = 2 } } } }
+				trigger_if = { limit = { scope:convert_intrigue_perk ?= yes } OR = { dr_xp_cast_gift_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_lab_trigger = { GOOD = incense LAB = 2 PAY = 2 } } } }
+				trigger_if = { limit = { scope:convert_learning_perk ?= yes } OR = { dr_xp_cast_gift_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_lab_herb_trigger = { GOOD = oil LAB = 2 PAY = 2 } } } }
+				trigger_if = { limit = { scope:reset_perks ?= yes } OR = { dr_xp_cast_gift_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_pay_trigger = { GOOD = tea PAY = 1 } } } }
+				trigger_if = { limit = { scope:education_learning ?= yes } OR = { dr_xp_cast_gift_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_lab_trigger = { GOOD = incense LAB = 3 PAY = 3 } } } }
+				trigger_if = { limit = { scope:education_martial ?= yes } OR = { dr_xp_cast_gift_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_lab_trigger = { GOOD = spices LAB = 3 PAY = 3 } } } }
+				trigger_if = { limit = { scope:education_intrigue ?= yes } OR = { dr_xp_cast_gift_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_lab_trigger = { GOOD = amber LAB = 3 PAY = 3 } } } }
+				trigger_if = { limit = { scope:education_diplomacy ?= yes } OR = { dr_xp_cast_gift_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_lab_trigger = { GOOD = sugar LAB = 3 PAY = 3 } } } }
+				trigger_if = { limit = { scope:education_stewardship ?= yes } OR = { dr_xp_cast_gift_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_lab_trigger = { GOOD = tea LAB = 3 PAY = 3 } } } }
 			}
 		}
 		scope:actor = {

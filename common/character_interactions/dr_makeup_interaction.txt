@@ -113,7 +113,7 @@
 			scope:actor = { dr_show_makeup_2_trigger = yes }
 		}
 		is_valid = {
-			scope:actor = { dr_cast_makeup_2_oil_trigger = yes }
+			scope:actor = { dr_cast_xp_herb_trigger = { XP = makeup_2 GOOD = oil PAY = 2 } }
 		}
 		flag = physique_good
 		localization = trait_physique_good
@@ -125,7 +125,7 @@
 			scope:actor = { dr_show_makeup_2_trigger = yes }
 		}
 		is_valid = {
-			scope:actor = { dr_cast_makeup_2_wine_trigger = yes }
+			scope:actor = { dr_cast_xp_herb_trigger = { XP = makeup_2 GOOD = wine PAY = 2 } }
 		}
 		flag = beauty_good
 		localization = trait_beauty_good
@@ -145,7 +145,7 @@
 			scope:actor = { dr_show_makeup_2_trigger = yes }
 		}
 		is_valid = {
-			scope:actor = { dr_cast_makeup_2_dyes_trigger = yes }
+			scope:actor = { dr_cast_xp_trigger = { XP = makeup_2 GOOD = dyes PAY = 2 } }
 		}
 		flag = dna
 		localization = DNA_MODIFIERS
@@ -555,9 +555,9 @@
 		scope:actor = {
 			trigger_if = {
 				limit = { dr_is_lesser_demon_trigger = yes }
-				trigger_if = { limit = { scope:physique_good ?= yes } OR = { dr_xp_cast_makeup_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_makeup_2_oil_trigger = yes } } }
-				trigger_if = { limit = { scope:beauty_good ?= yes } OR = { dr_xp_cast_makeup_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_makeup_2_wine_trigger = yes } } }
-				trigger_if = { limit = { scope:dna ?= yes } OR = { dr_xp_cast_makeup_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_makeup_2_dyes_trigger = yes } } }
+				trigger_if = { limit = { scope:physique_good ?= yes } OR = { dr_xp_cast_makeup_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_brothel_herb_trigger = { GOOD = oil PAY = 2 } } } }
+				trigger_if = { limit = { scope:beauty_good ?= yes } OR = { dr_xp_cast_makeup_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_brothel_herb_trigger = { GOOD = wine PAY = 2 } } } }
+				trigger_if = { limit = { scope:dna ?= yes } OR = { dr_xp_cast_makeup_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_brothel_trigger = { GOOD = dyes PAY = 2 } } } }
 				trigger_if = { limit = { scope:andalusian_0003 ?= yes } OR = { dr_xp_cast_makeup_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_makeup_construction_2_trigger = yes } } }
 				trigger_if = { limit = { scope:japanese_taira_kanmu_134 ?= yes } OR = { dr_xp_cast_makeup_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_makeup_construction_2_trigger = yes } } }
 				trigger_if = { limit = { scope:131 ?= yes } OR = { dr_xp_cast_makeup_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_makeup_construction_2_trigger = yes } } }

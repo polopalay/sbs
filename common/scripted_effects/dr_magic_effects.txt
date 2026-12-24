@@ -387,14 +387,15 @@ dr_mind_break_effect = {
 	}
 }
 
-dr_remove_one_bad_habit_effect = {
+dr_remove_one_matching_trait_effect = {
 	random_character_trait = {
-		limit = { dr_is_bad_habit_trait_trigger = yes }
-		save_scope_as = dr_bad_habit_trait
+		limit = { $TRIGGER$ = yes }
+		save_scope_as = dr_removed_trait
 	}
 	if = {
-		limit = { exists = scope:dr_bad_habit_trait }
-		remove_trait = scope:dr_bad_habit_trait
+		limit = { exists = scope:dr_removed_trait }
+		remove_trait = scope:dr_removed_trait
+		clear_saved_scope = dr_removed_trait
 	}
 }
 
@@ -405,39 +406,6 @@ dr_blessing_positive_modifier_effect = {
 		10 = { add_character_modifier = { modifier = pam_blessed_passing_modifier years = 5 } }
 		10 = { add_character_modifier = { modifier = pilgrimage_touched_divine_modifier years = 5 } }
 		10 = { add_character_modifier = { modifier = divine_springs_modifier years = 5 } }
-	}
-}
-
-dr_blessing_heal_one_injury_effect = {
-	random_character_trait = {
-		limit = { dr_is_injury_trait_trigger = yes }
-		save_scope_as = dr_injury_trait
-	}
-	if = {
-		limit = { exists = scope:dr_injury_trait }
-		remove_trait = scope:dr_injury_trait
-	}
-}
-
-dr_blessing_heal_one_physical_issue_effect = {
-	random_character_trait = {
-		limit = { dr_is_physical_issue_trait_trigger = yes }
-		save_scope_as = dr_physical_issue_trait
-	}
-	if = {
-		limit = { exists = scope:dr_physical_issue_trait }
-		remove_trait = scope:dr_physical_issue_trait
-	}
-}
-
-dr_blessing_remove_bad_fame_effect = {
-	random_character_trait = {
-		limit = { dr_is_bad_fame_trait_trigger = yes }
-		save_scope_as = dr_bad_fame_trait
-	}
-	if = {
-		limit = { exists = scope:dr_bad_fame_trait }
-		remove_trait = scope:dr_bad_fame_trait
 	}
 }
 
@@ -477,21 +445,21 @@ dr_receive_blessing_effect = {
 			scope:dr_blesser = { piety_level >= very_high_piety_level }
 			dr_has_physical_issue_trait_trigger = yes
 		}
-		dr_blessing_heal_one_physical_issue_effect = yes
+		dr_remove_one_matching_trait_effect = { TRIGGER = dr_is_physical_issue_trait_trigger }
 	}
 	else_if = {
 		limit = {
 			scope:dr_blesser = { piety_level >= very_high_piety_level }
 			dr_has_injury_trait_trigger = yes
 		}
-		dr_blessing_heal_one_injury_effect = yes
+		dr_remove_one_matching_trait_effect = { TRIGGER = dr_is_injury_trait_trigger }
 	}
 	else_if = {
 		limit = {
 			scope:dr_blesser = { piety_level >= high_piety_level }
 			dr_has_bad_fame_trait_trigger = yes
 		}
-		dr_blessing_remove_bad_fame_effect = yes
+		dr_remove_one_matching_trait_effect = { TRIGGER = dr_is_bad_fame_trait_trigger }
 	}
 	else_if = {
 		limit = {
@@ -505,7 +473,7 @@ dr_receive_blessing_effect = {
 			scope:dr_blesser = { piety_level >= medium_piety_level }
 			dr_has_bad_habit_trait_trigger = yes
 		}
-		dr_remove_one_bad_habit_effect = yes
+		dr_remove_one_matching_trait_effect = { TRIGGER = dr_is_bad_habit_trait_trigger }
 	}
 	else_if = {
 		limit = { scope:dr_blesser = { piety_level >= medium_piety_level } }
@@ -890,7 +858,6 @@ dr_deal_settle_effect = {
 	}
 }
 
-
 # MASTER is the devil. PUPPET pays the small price and secretly takes the devil's faith.
 dr_devil_secret_faith_effect = {
 	$MASTER$ = {
@@ -923,19 +890,45 @@ dr_pay_magic_cost_effect = {
 	}
 }
 
-# Character scope: a cultist becomes a lesser demon with every track half full.
+# Character scope: a lesser demon/succubus ascends to the full trait.
 dr_cult_ascend_effect = {
 	if = {
-		limit = { is_female = yes }
-		add_trait = dr_lesser_succubus
-		add_trait_xp = { trait = dr_lesser_succubus track = power value = 50 }
-		add_trait_xp = { trait = dr_lesser_succubus track = daring value = 50 }
-		add_trait_xp = { trait = dr_lesser_succubus track = corruption value = 50 }
-		add_trait_xp = { trait = dr_lesser_succubus track = loyalty value = 50 }
+		limit = { has_trait = dr_lesser_succubus }
+		remove_trait = dr_lesser_succubus
+		add_trait = dr_succubus
 	}
-	else = {
-		add_trait = dr_lesser_demon
-		add_trait_xp = { trait = dr_lesser_demon value = 50 }
+	else_if = {
+		limit = { has_trait = dr_lesser_demon }
+		remove_trait = dr_lesser_demon
+		add_trait = dr_demon
 	}
-	set_immortal_age = 67
+}
+
+# --- merged from dr_orgy_effects.txt ---
+
+# Character scope. Undress for the orgy unless already naked; the forced flag marks who to dress again.
+dr_orgy_undress_effect = {
+	if = {
+		limit = { NOT = { has_character_flag = is_naked } }
+		add_character_flag = dr_orgy_forced_naked
+		add_character_flag = is_naked
+	}
+}
+
+# Character scope. Clears the orgy round state and dresses characters the orgy undressed.
+dr_orgy_cleanup_effect = {
+	remove_character_flag = dr_orgy_active
+	if = {
+		limit = { has_variable = dr_orgy_round }
+		remove_variable = dr_orgy_round
+	}
+	if = {
+		limit = { has_variable = dr_orgy_target_rounds }
+		remove_variable = dr_orgy_target_rounds
+	}
+	if = {
+		limit = { has_character_flag = dr_orgy_forced_naked }
+		remove_character_flag = is_naked
+		remove_character_flag = dr_orgy_forced_naked
+	}
 }

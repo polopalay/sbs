@@ -90,3 +90,55 @@ rejected_from_marriage_bed_modifier = {
 dr_waxed = {
 	icon = health_positive
 }
+
+# --- merged from carnia_modifiers.txt ---
+
+carn_working_as_prostitute_1_modifier = {
+	icon = prostitute_positive
+	spouse_opinion = -10
+	monthly_income = 0.5
+	monthly_prestige = -0.25
+	dread_loss_mult = 0.5
+	dread_gain_mult = -0.5
+	opinion_of_vassal = -5
+}
+
+carn_working_as_prostitute_2_modifier = {
+	icon = prostitute_positive
+	spouse_opinion = -20
+	monthly_income = 1.0
+	monthly_prestige = -0.5
+	dread_loss_mult = 1.0
+	dread_gain_mult = -1.0
+	opinion_of_vassal = -10
+}
+
+carn_working_as_prostitute_3_modifier = {
+	icon = prostitute_positive
+	spouse_opinion = -50
+	monthly_income = 2.0
+	monthly_prestige = -1
+	dread_loss_mult = 2.0
+	dread_gain_mult = -2.0
+	opinion_of_vassal = -25
+}
+
+face_cum = {
+	icon = prostitute_positive
+	health = -0.1
+}
+
+body_cum = {
+	icon = prostitute_positive
+	health = -0.1
+}
+
+ass_cum = {
+	icon = prostitute_positive
+	health = -0.1
+}
+
+pussy_cum = {
+	icon = prostitute_positive
+	health = -0.1
+}

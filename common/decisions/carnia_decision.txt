@@ -31,7 +31,7 @@
 		base = 40
 		modifier = {
 			factor = 0
-			any_relation = { type = slave }
+			any_relation = { type = slave is_female = no is_adult = yes }
 		}
 		modifier = {
 			factor = 0

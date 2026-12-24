@@ -49,3 +49,65 @@ dr_on_action = {
 		}
 	}
 }
+
+# --- merged from dr_cult_on_actions.txt ---
+
+# The two cultists go from lesser to full demon at 67 in games that start before 1115.
+on_birthday = {
+	on_actions = { dr_cult_birthday }
+}
+
+dr_cult_birthday = {
+	trigger = {
+		age >= 67
+		OR = {
+			this = character:hecate_character
+			this = character:nergal_character
+		}
+		OR = {
+			has_trait = dr_lesser_succubus
+			has_trait = dr_lesser_demon
+		}
+	}
+	effect = { dr_cult_ascend_effect = yes }
+}
+
+# --- merged from dr_secret_faith_on_actions.txt ---
+
+# A newborn inherits the secret demonic faith when:
+# 1. it has a demon ancestor,
+# 2. its liege is a parent,
+# 3. that parent secretly follows the demonic religion.
+on_birth_child = {
+	on_actions = { dr_inherit_secret_faith }
+}
+
+# root = the newborn
+dr_inherit_secret_faith = {
+	effect = {
+		if = {
+			limit = {
+				NOT = { faith = { religion = religion:demonic_religion } }
+				any_ancestor = {
+					OR = {
+						has_trait = dr_true_demon
+						has_trait = dr_demon
+						has_trait = dr_succubus
+						has_trait = dr_lesser_demon
+						has_trait = dr_lesser_succubus
+					}
+				}
+				liege ?= {
+					OR = {
+						this = root.father
+						this = root.mother
+						this = root.real_father
+					}
+					secret_faith ?= { religion = religion:demonic_religion }
+				}
+			}
+			liege.secret_faith = { save_scope_as = dr_faith }
+			make_character_crypto_religionist_effect = { CRYPTO_RELIGION = scope:dr_faith }
+		}
+	}
+}

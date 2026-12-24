@@ -226,3 +226,115 @@ carn_after_sex_effect = {
 		random = { chance = 25 add_trait_xp = { trait = dr_lesser_succubus track = daring value = 2 } }
 	}
 }
+
+# --- merged from dr_prostitute_building_effects.txt ---
+
+# Scope = the paying customer. Params: CUSTOMER, PROSTITUTE (scopes). Runs only after acceptance. Service flags are scope:dr_* send options.
+# Pleasure dome = special building, flat top tier. All options: customer pays the prostitute a flat dr_*_fee_value.
+dr_prostitute_extras_effect = {
+	if = {
+		limit = { scope:dr_bathhouse_service ?= yes }
+		$PROSTITUTE$ = { add_opinion = { target = $CUSTOMER$ modifier = dr_bathhouse_opinion opinion = 5 } }
+		pay_short_term_gold = { target = $PROSTITUTE$ gold = $PROSTITUTE$.dr_bath_fee_value }
+		if = {
+			limit = { $PROSTITUTE$ = { dr_bath_tier_3_trigger = yes } }
+			add_stress = major_stress_loss
+			add_prestige = medium_prestige_gain
+		}
+		else_if = {
+			limit = { $PROSTITUTE$ = { dr_bath_tier_2_trigger = yes } }
+			add_stress = medium_stress_loss
+			add_prestige = minor_prestige_gain
+		}
+		else = {
+			add_stress = minor_stress_loss
+		}
+	}
+	if = {
+		limit = { scope:dr_stage_show ?= yes }
+		$PROSTITUTE$ = { add_opinion = { target = $CUSTOMER$ modifier = dr_stage_opinion opinion = 5 } }
+		pay_short_term_gold = { target = $PROSTITUTE$ gold = $PROSTITUTE$.dr_stage_fee_value }
+		if = {
+			limit = { $PROSTITUTE$ = { dr_stage_tier_3_trigger = yes } }
+			add_stress = major_stress_loss
+			add_prestige = medium_prestige_gain
+		}
+		else_if = {
+			limit = { $PROSTITUTE$ = { dr_stage_tier_2_trigger = yes } }
+			add_stress = medium_stress_loss
+			add_prestige = minor_prestige_gain
+		}
+		else = {
+			add_stress = minor_stress_loss
+			add_prestige = miniscule_prestige_gain
+		}
+	}
+	if = {
+		limit = { scope:dr_pleasure_dome_service ?= yes }
+		$PROSTITUTE$ = { add_opinion = { target = $CUSTOMER$ modifier = dr_bathhouse_opinion opinion = 10 } }
+		pay_short_term_gold = { target = $PROSTITUTE$ gold = $PROSTITUTE$.dr_dome_fee_value }
+		add_stress = major_stress_loss
+		add_prestige = major_prestige_gain
+	}
+
+	# Runs after every payment so the message shows the full amount earned.
+	hidden_effect = {
+		scope:prostitute = {
+			save_scope_value_as = { name = prostitute_earned value = { value = gold subtract = scope:prostitute_gold_before } }
+			send_interface_message = {
+				type = carn_prostitute_random_event_good
+				title = carnia_prostitute_interaction
+				left_icon = scope:prostitute
+				right_icon = $CUSTOMER$
+				show_as_tooltip = { add_gold = scope:prostitute_earned }
+				if = {
+					limit = { scope:use_contraception ?= yes }
+					custom_tooltip = carn_msg_protected_tt
+				}
+				else = { custom_tooltip = carn_msg_unprotected_tt }
+				if = { limit = { scope:dr_bathhouse_service ?= yes } custom_tooltip = dr_bathhouse_service }
+				if = { limit = { scope:dr_stage_show ?= yes } custom_tooltip = dr_stage_show }
+				if = { limit = { scope:dr_pleasure_dome_service ?= yes } custom_tooltip = dr_pleasure_dome_service }
+			}
+		}
+	}
+}
+
+# --- merged from carn_prostitution_doctrine_seeding_effects.txt ---
+
+# carn_seed_prostitution_doctrines_effect
+# if game rule is off, removes prostitution doctrines from all faiths
+# otherwise, seeds a faith's religious doctrines for prostitution
+carn_seed_prostitution_doctrines_effect = {
+	if = {
+		limit = {
+			NOR = {
+				has_doctrine = carn_doctrine_prostitution_crime
+				has_doctrine = carn_doctrine_prostitution_shunned
+				has_doctrine = carn_doctrine_prostitution_accepted
+				has_doctrine = carn_doctrine_prostitution_virtuous
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					main_rite = { rite_has_parameter = adultery_female_crime }
+					main_rite = { rite_has_parameter = adultery_male_crime }
+				}
+			}
+			add_doctrine = carn_doctrine_prostitution_crime
+		}
+		else_if = {
+			limit = {
+				OR = {
+					main_rite = { rite_has_parameter = adultery_male_shunned }
+					main_rite = { rite_has_parameter = adultery_female_shunned }
+				}
+			}
+			add_doctrine = carn_doctrine_prostitution_shunned
+		}
+		else = {
+			add_doctrine = carn_doctrine_prostitution_accepted
+		}
+	}
+}

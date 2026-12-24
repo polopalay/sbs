@@ -52,7 +52,7 @@
 			}
 		}
 		is_valid = {
-			scope:actor = { dr_cast_0_salt_trigger = yes }
+			scope:actor = { dr_cast_basic_trigger = { GOOD = salt PAY = 1 } }
 		}
 		flag = dr_seal
 		localization = dr_seal
@@ -95,7 +95,7 @@
 			scope:recipient = { NOT = { has_character_modifier = stanky_modifier } }
 		}
 		is_valid = {
-			scope:actor = { dr_cast_curse_0_leather_trigger = yes }
+			scope:actor = { dr_cast_basic_trigger = { GOOD = leather PAY = 1 } }
 		}
 		flag = stanky_modifier
 		localization = stanky_modifier
@@ -106,7 +106,7 @@
 			scope:recipient = { NOT = { has_character_modifier = confused_modifier } }
 		}
 		is_valid = {
-			scope:actor = { dr_cast_curse_0_beer_trigger = yes }
+			scope:actor = { dr_cast_basic_trigger = { GOOD = beer PAY = 1 } }
 		}
 		flag = confused_modifier
 		localization = confused_modifier
@@ -117,7 +117,7 @@
 			scope:recipient = { NOT = { has_character_modifier = stress_smelling_of_sweat } }
 		}
 		is_valid = {
-			scope:actor = { dr_cast_curse_0_iron_trigger = yes }
+			scope:actor = { dr_cast_basic_trigger = { GOOD = iron PAY = 1 } }
 		}
 		flag = stress_smelling_of_sweat
 		localization = stress_smelling_of_sweat
@@ -130,7 +130,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				dr_cast_curse_2_salt_trigger = yes
+				dr_cast_xp_trigger = { XP = curse_2 GOOD = salt PAY = 2 }
 			}
 		}
 		flag = party_baron_murdered_the_joy_of_life_modifier
@@ -144,7 +144,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				dr_cast_curse_2_glass_trigger = yes
+				dr_cast_xp_trigger = { XP = curse_2 GOOD = glass PAY = 2 }
 			}
 		}
 		flag = totally_lost_modifier
@@ -158,7 +158,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				dr_cast_curse_2_ceramics_trigger = yes
+				dr_cast_xp_trigger = { XP = curse_2 GOOD = ceramics PAY = 2 }
 			}
 		}
 		flag = bad_omen_modifier
@@ -172,7 +172,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				dr_cast_curse_2_dyes_trigger = yes
+				dr_cast_xp_trigger = { XP = curse_2 GOOD = dyes PAY = 2 }
 			}
 		}
 		flag = lost_in_lust_modifier
@@ -186,7 +186,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				dr_cast_curse_3_copper_trigger = yes
+				dr_cast_xp_trigger = { XP = curse_3 GOOD = copper PAY = 3 }
 			}
 		}
 		flag = intrigue_starved_and_deprived_modifier
@@ -204,7 +204,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				dr_cast_curse_3_lacquerware_trigger = yes
+				dr_cast_xp_trigger = { XP = curse_3 GOOD = lacquerware PAY = 3 }
 			}
 		}
 		flag = plagued_by_nightmares_modifier
@@ -226,7 +226,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				dr_cast_curse_3_iron_trigger = yes
+				dr_cast_xp_trigger = { XP = curse_3 GOOD = iron PAY = 3 }
 			}
 		}
 		flag = county_corruption_bandits_rampant_modifier
@@ -248,7 +248,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				dr_cast_curse_3_gold_trigger = yes
+				dr_cast_xp_trigger = { XP = curse_3 GOOD = gold PAY = 3 }
 			}
 		}
 		flag = county_corruption_thieves_guild_modifier
@@ -270,7 +270,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				dr_cast_curse_3_silver_trigger = yes
+				dr_cast_xp_trigger = { XP = curse_3 GOOD = silver PAY = 3 }
 			}
 		}
 		flag = county_corruption_roaming_bandits_modifier
@@ -287,7 +287,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				dr_cast_curse_3_ivory_trigger = yes
+				dr_cast_xp_trigger = { XP = curse_3 GOOD = ivory PAY = 3 }
 			}
 		}
 		flag = smallpox
@@ -304,7 +304,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				dr_cast_curse_3_ceramics_trigger = yes
+				dr_cast_xp_trigger = { XP = curse_3 GOOD = ceramics PAY = 3 }
 			}
 		}
 		flag = typhus
@@ -321,7 +321,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				dr_cast_curse_3_lacquerware_trigger = yes
+				dr_cast_xp_trigger = { XP = curse_3 GOOD = lacquerware PAY = 3 }
 			}
 		}
 		flag = consumption
@@ -338,7 +338,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				dr_cast_curse_3_gold_trigger = yes
+				dr_cast_xp_trigger = { XP = curse_3 GOOD = gold PAY = 3 }
 			}
 		}
 		flag = bubonic_plague
@@ -355,7 +355,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				dr_cast_curse_3_dyes_trigger = yes
+				dr_cast_xp_trigger = { XP = curse_3 GOOD = dyes PAY = 3 }
 			}
 		}
 		flag = measles
@@ -372,7 +372,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				dr_cast_curse_3_copper_trigger = yes
+				dr_cast_xp_trigger = { XP = curse_3 GOOD = copper PAY = 3 }
 			}
 		}
 		flag = dysentery
@@ -389,7 +389,7 @@
 		}
 		is_valid = {
 			scope:actor = {
-				dr_cast_curse_3_silver_trigger = yes
+				dr_cast_xp_trigger = { XP = curse_3 GOOD = silver PAY = 3 }
 			}
 		}
 		flag = ergotism
@@ -430,22 +430,22 @@
 			trigger_if = {
 				limit = { dr_is_lesser_demon_trigger = yes }
 				trigger_if = { limit = { scope:player ?= yes } OR = { dr_xp_cast_curse_3_trigger = yes scope:dr_alchemy ?= yes } }
-				trigger_if = { limit = { scope:party_baron_murdered_the_joy_of_life_modifier ?= yes } OR = { dr_xp_cast_curse_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_curse_2_salt_trigger = yes } } }
-				trigger_if = { limit = { scope:totally_lost_modifier ?= yes } OR = { dr_xp_cast_curse_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_curse_2_glass_trigger = yes } } }
-				trigger_if = { limit = { scope:bad_omen_modifier ?= yes } OR = { dr_xp_cast_curse_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_curse_2_ceramics_trigger = yes } } }
-				trigger_if = { limit = { scope:lost_in_lust_modifier ?= yes } OR = { dr_xp_cast_curse_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_curse_2_dyes_trigger = yes } } }
-				trigger_if = { limit = { scope:intrigue_starved_and_deprived_modifier ?= yes } OR = { dr_xp_cast_curse_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_curse_3_copper_trigger = yes } } }
-				trigger_if = { limit = { scope:plagued_by_nightmares_modifier ?= yes } OR = { dr_xp_cast_curse_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_curse_3_lacquerware_trigger = yes } } }
-				trigger_if = { limit = { scope:county_corruption_bandits_rampant_modifier ?= yes } OR = { dr_xp_cast_curse_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_curse_3_iron_trigger = yes } } }
-				trigger_if = { limit = { scope:county_corruption_thieves_guild_modifier ?= yes } OR = { dr_xp_cast_curse_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_curse_3_gold_trigger = yes } } }
-				trigger_if = { limit = { scope:county_corruption_roaming_bandits_modifier ?= yes } OR = { dr_xp_cast_curse_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_curse_3_silver_trigger = yes } } }
-				trigger_if = { limit = { scope:smallpox ?= yes } OR = { dr_xp_cast_curse_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_curse_3_ivory_trigger = yes } } }
-				trigger_if = { limit = { scope:typhus ?= yes } OR = { dr_xp_cast_curse_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_curse_3_ceramics_trigger = yes } } }
-				trigger_if = { limit = { scope:consumption ?= yes } OR = { dr_xp_cast_curse_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_curse_3_lacquerware_trigger = yes } } }
-				trigger_if = { limit = { scope:bubonic_plague ?= yes } OR = { dr_xp_cast_curse_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_curse_3_gold_trigger = yes } } }
-				trigger_if = { limit = { scope:measles ?= yes } OR = { dr_xp_cast_curse_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_curse_3_dyes_trigger = yes } } }
-				trigger_if = { limit = { scope:dysentery ?= yes } OR = { dr_xp_cast_curse_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_curse_3_copper_trigger = yes } } }
-				trigger_if = { limit = { scope:ergotism ?= yes } OR = { dr_xp_cast_curse_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_cast_curse_3_silver_trigger = yes } } }
+				trigger_if = { limit = { scope:party_baron_murdered_the_joy_of_life_modifier ?= yes } OR = { dr_xp_cast_curse_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_lab_trigger = { GOOD = salt LAB = 2 PAY = 2 } } } }
+				trigger_if = { limit = { scope:totally_lost_modifier ?= yes } OR = { dr_xp_cast_curse_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_lab_trigger = { GOOD = glass LAB = 2 PAY = 2 } } } }
+				trigger_if = { limit = { scope:bad_omen_modifier ?= yes } OR = { dr_xp_cast_curse_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_lab_trigger = { GOOD = ceramics LAB = 2 PAY = 2 } } } }
+				trigger_if = { limit = { scope:lost_in_lust_modifier ?= yes } OR = { dr_xp_cast_curse_2_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_lab_trigger = { GOOD = dyes LAB = 2 PAY = 2 } } } }
+				trigger_if = { limit = { scope:intrigue_starved_and_deprived_modifier ?= yes } OR = { dr_xp_cast_curse_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_lab_trigger = { GOOD = copper LAB = 3 PAY = 3 } } } }
+				trigger_if = { limit = { scope:plagued_by_nightmares_modifier ?= yes } OR = { dr_xp_cast_curse_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_lab_trigger = { GOOD = lacquerware LAB = 3 PAY = 3 } } } }
+				trigger_if = { limit = { scope:county_corruption_bandits_rampant_modifier ?= yes } OR = { dr_xp_cast_curse_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_lab_trigger = { GOOD = iron LAB = 3 PAY = 3 } } } }
+				trigger_if = { limit = { scope:county_corruption_thieves_guild_modifier ?= yes } OR = { dr_xp_cast_curse_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_lab_trigger = { GOOD = gold LAB = 3 PAY = 3 } } } }
+				trigger_if = { limit = { scope:county_corruption_roaming_bandits_modifier ?= yes } OR = { dr_xp_cast_curse_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_lab_trigger = { GOOD = silver LAB = 3 PAY = 3 } } } }
+				trigger_if = { limit = { scope:smallpox ?= yes } OR = { dr_xp_cast_curse_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_lab_trigger = { GOOD = ivory LAB = 3 PAY = 3 } } } }
+				trigger_if = { limit = { scope:typhus ?= yes } OR = { dr_xp_cast_curse_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_lab_trigger = { GOOD = ceramics LAB = 3 PAY = 3 } } } }
+				trigger_if = { limit = { scope:consumption ?= yes } OR = { dr_xp_cast_curse_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_lab_trigger = { GOOD = lacquerware LAB = 3 PAY = 3 } } } }
+				trigger_if = { limit = { scope:bubonic_plague ?= yes } OR = { dr_xp_cast_curse_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_lab_trigger = { GOOD = gold LAB = 3 PAY = 3 } } } }
+				trigger_if = { limit = { scope:measles ?= yes } OR = { dr_xp_cast_curse_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_lab_trigger = { GOOD = dyes LAB = 3 PAY = 3 } } } }
+				trigger_if = { limit = { scope:dysentery ?= yes } OR = { dr_xp_cast_curse_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_lab_trigger = { GOOD = copper LAB = 3 PAY = 3 } } } }
+				trigger_if = { limit = { scope:ergotism ?= yes } OR = { dr_xp_cast_curse_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_lab_trigger = { GOOD = silver LAB = 3 PAY = 3 } } } }
 			}
 		}
 		scope:actor = {

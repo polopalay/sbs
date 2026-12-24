@@ -4,29 +4,46 @@ carnia_slave_market.0001 = {
 	hidden = yes
 	type = character_event
 	immediate = {
-		random_list = {
-			40 = { trigger_event = carnia_slave_market.0002 }
-			8 = { trigger_event = carnia_slave_market.0005 }
-			8 = { trigger_event = carnia_slave_market.0006 }
-			8 = { trigger_event = carnia_slave_market.0007 }
-			6 = { trigger_event = carnia_slave_market.0008 }
-			0 = {
-				modifier = {
-					any_living_character = {
-						carn_market_hostile_noble_captive_trigger = yes
-					}
-					add = 3
-				}
-				trigger_event = carnia_slave_market.0003
+		if = {
+			# Has female slaves but no grown male one: the broker leads with men, then couples.
+			limit = {
+				any_relation = { type = slave is_female = yes }
+				NOT = { any_relation = { type = slave is_female = no is_adult = yes } }
 			}
-			0 = {
-				modifier = {
-					any_living_character = {
-						carn_market_far_captive_trigger = yes
+			random_list = {
+				70 = { trigger_event = carnia_slave_market.0009 }
+				15 = { trigger_event = carnia_slave_market.0005 }
+				15 = { trigger_event = carnia_slave_market.0007 }
+			}
+		}
+		else = {
+			# Couples first.
+			random_list = {
+				30 = { trigger_event = carnia_slave_market.0005 }
+				30 = { trigger_event = carnia_slave_market.0007 }
+				10 = { trigger_event = carnia_slave_market.0002 }
+				8 = { trigger_event = carnia_slave_market.0009 }
+				8 = { trigger_event = carnia_slave_market.0010 }
+				8 = { trigger_event = carnia_slave_market.0006 }
+				6 = { trigger_event = carnia_slave_market.0008 }
+				0 = {
+					modifier = {
+						any_living_character = {
+							carn_market_hostile_noble_captive_trigger = yes
+						}
+						add = 3
 					}
-					add = 3
+					trigger_event = carnia_slave_market.0003
 				}
-				trigger_event = carnia_slave_market.0004
+				0 = {
+					modifier = {
+						any_living_character = {
+							carn_market_far_captive_trigger = yes
+						}
+						add = 3
+					}
+					trigger_event = carnia_slave_market.0004
+				}
 			}
 		}
 	}
@@ -247,7 +264,7 @@ carnia_slave_market.0005 = {
 	immediate = {
 		create_character = {
 			gender = male
-			age = { 18 35 }
+			age = { 18 20 }
 			culture = root.culture
 			faith = root.faith
 			location = root.location
@@ -256,7 +273,7 @@ carnia_slave_market.0005 = {
 		}
 		create_character = {
 			gender = female
-			age = { 18 35 }
+			age = { 18 20 }
 			culture = root.culture
 			faith = root.faith
 			location = root.location
@@ -417,7 +434,7 @@ carnia_slave_market.0007 = {
 	immediate = {
 		create_character = {
 			gender = male
-			age = { 18 35 }
+			age = { 18 20 }
 			culture = root.culture
 			faith = root.faith
 			location = root.location
@@ -426,7 +443,7 @@ carnia_slave_market.0007 = {
 		}
 		create_character = {
 			gender = female
-			age = { 18 35 }
+			age = { 18 20 }
 			culture = root.culture
 			faith = root.faith
 			location = root.location
@@ -536,5 +553,123 @@ carnia_slave_market.0008 = {
 			base = 30
 			modifier = { has_trait = temperate add = 10 }
 		}
+	}
+}
+
+# Two men.
+carnia_slave_market.0009 = {
+	type = character_event
+	title = carnia_slave_market.0009.t
+	desc = carnia_slave_market.0009.desc
+	theme = diplomacy
+	override_background = { reference = market }
+
+	immediate = {
+		create_character = {
+			gender = male
+			age = { 18 20 }
+			culture = root.culture
+			faith = root.faith
+			location = root.location
+			dynasty = none
+			save_scope_as = carnia_slave_first
+		}
+		create_character = {
+			gender = male
+			age = { 18 20 }
+			culture = root.culture
+			faith = root.faith
+			location = root.location
+			dynasty = none
+			save_scope_as = carnia_slave_second
+		}
+	}
+
+	left_portrait = { character = scope:carnia_slave_first animation = personality_content }
+	right_portrait = { character = root animation = personality_greedy }
+	lower_right_portrait = { character = scope:carnia_slave_second animation = personality_content }
+
+	option = {
+		name = carnia_slave_market.0009.a
+		trigger = { gold >= minor_gold_value }
+		remove_short_term_gold = minor_gold_value
+		carn_enslave_effect = { SLAVE = scope:carnia_slave_first OWNER = root DRAMA = no }
+		ai_chance = {
+			base = 40
+			modifier = { gold < minor_gold_value add = -100 }
+		}
+	}
+	option = {
+		name = carnia_slave_market.0009.b
+		trigger = { gold >= minor_gold_value }
+		remove_short_term_gold = minor_gold_value
+		carn_enslave_effect = { SLAVE = scope:carnia_slave_second OWNER = root DRAMA = no }
+		ai_chance = {
+			base = 40
+			modifier = { gold < minor_gold_value add = -100 }
+		}
+	}
+	option = {
+		name = carnia_slave_market.0009.c
+		ai_chance = { base = 20 }
+	}
+}
+
+# Two women.
+carnia_slave_market.0010 = {
+	type = character_event
+	title = carnia_slave_market.0010.t
+	desc = carnia_slave_market.0010.desc
+	theme = diplomacy
+	override_background = { reference = market }
+
+	immediate = {
+		create_character = {
+			gender = female
+			age = { 18 20 }
+			culture = root.culture
+			faith = root.faith
+			location = root.location
+			dynasty = none
+			save_scope_as = carnia_slave_first
+		}
+		create_character = {
+			gender = female
+			age = { 18 20 }
+			culture = root.culture
+			faith = root.faith
+			location = root.location
+			dynasty = none
+			save_scope_as = carnia_slave_second
+		}
+	}
+
+	left_portrait = { character = scope:carnia_slave_first animation = personality_content }
+	right_portrait = { character = root animation = personality_greedy }
+	lower_right_portrait = { character = scope:carnia_slave_second animation = personality_content }
+
+	option = {
+		name = carnia_slave_market.0010.a
+		trigger = { gold >= minor_gold_value }
+		remove_short_term_gold = minor_gold_value
+		carn_enslave_effect = { SLAVE = scope:carnia_slave_first OWNER = root DRAMA = no }
+		ai_chance = {
+			base = 40
+			modifier = { gold < minor_gold_value add = -100 }
+		}
+	}
+	option = {
+		name = carnia_slave_market.0010.b
+		trigger = { gold >= minor_gold_value }
+		remove_short_term_gold = minor_gold_value
+		carn_enslave_effect = { SLAVE = scope:carnia_slave_second OWNER = root DRAMA = no }
+		ai_chance = {
+			base = 40
+			modifier = { gold < minor_gold_value add = -100 }
+		}
+	}
+	option = {
+		name = carnia_slave_market.0010.c
+		ai_chance = { base = 20 }
 	}
 }
