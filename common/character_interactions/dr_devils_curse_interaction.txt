@@ -277,124 +277,124 @@
 		localization = county_corruption_roaming_bandits_modifier
 	}
 
-	send_option = {
-		is_shown = {
-			scope:recipient = {
-				exists = capital_province
-				capital_province = { any_province_epidemic = { count <= 0 } }
-			}
-			scope:actor = { dr_show_lab_3_trigger = yes }
-		}
-		is_valid = {
-			scope:actor = {
-				dr_cast_xp_trigger = { XP = curse_3 GOOD = ivory PAY = 3 }
-			}
-		}
-		flag = smallpox
-		localization = trait_smallpox
-	}
+# TEMP 	send_option = {
+# TEMP 		is_shown = {
+# TEMP 			scope:recipient = {
+# TEMP 				exists = capital_province
+# TEMP 				capital_province = { any_province_epidemic = { count <= 0 } }
+# TEMP 			}
+# TEMP 			scope:actor = { dr_show_lab_3_trigger = yes }
+# TEMP 		}
+# TEMP 		is_valid = {
+# TEMP 			scope:actor = {
+# TEMP 				dr_cast_xp_trigger = { XP = curse_3 GOOD = ivory PAY = 3 }
+# TEMP 			}
+# TEMP 		}
+# TEMP 		flag = smallpox
+# TEMP 		localization = trait_smallpox
+# TEMP 	}
 
-	send_option = {
-		is_shown = {
-			scope:recipient = {
-				exists = capital_province
-				capital_province = { any_province_epidemic = { count <= 0 } }
-			}
-			scope:actor = { dr_show_lab_3_trigger = yes }
-		}
-		is_valid = {
-			scope:actor = {
-				dr_cast_xp_trigger = { XP = curse_3 GOOD = ceramics PAY = 3 }
-			}
-		}
-		flag = typhus
-		localization = trait_typhus
-	}
+# TEMP 	send_option = {
+# TEMP 		is_shown = {
+# TEMP 			scope:recipient = {
+# TEMP 				exists = capital_province
+# TEMP 				capital_province = { any_province_epidemic = { count <= 0 } }
+# TEMP 			}
+# TEMP 			scope:actor = { dr_show_lab_3_trigger = yes }
+# TEMP 		}
+# TEMP 		is_valid = {
+# TEMP 			scope:actor = {
+# TEMP 				dr_cast_xp_trigger = { XP = curse_3 GOOD = ceramics PAY = 3 }
+# TEMP 			}
+# TEMP 		}
+# TEMP 		flag = typhus
+# TEMP 		localization = trait_typhus
+# TEMP 	}
 
-	send_option = {
-		is_shown = {
-			scope:recipient = {
-				exists = capital_province
-				capital_province = { any_province_epidemic = { count <= 0 } }
-			}
-			scope:actor = { dr_show_lab_3_trigger = yes }
-		}
-		is_valid = {
-			scope:actor = {
-				dr_cast_xp_trigger = { XP = curse_3 GOOD = lacquerware PAY = 3 }
-			}
-		}
-		flag = consumption
-		localization = trait_consumption
-	}
+# TEMP 	send_option = {
+# TEMP 		is_shown = {
+# TEMP 			scope:recipient = {
+# TEMP 				exists = capital_province
+# TEMP 				capital_province = { any_province_epidemic = { count <= 0 } }
+# TEMP 			}
+# TEMP 			scope:actor = { dr_show_lab_3_trigger = yes }
+# TEMP 		}
+# TEMP 		is_valid = {
+# TEMP 			scope:actor = {
+# TEMP 				dr_cast_xp_trigger = { XP = curse_3 GOOD = lacquerware PAY = 3 }
+# TEMP 			}
+# TEMP 		}
+# TEMP 		flag = consumption
+# TEMP 		localization = trait_consumption
+# TEMP 	}
 
-	send_option = {
-		is_shown = {
-			scope:recipient = {
-				exists = capital_province
-				capital_province = { any_province_epidemic = { count <= 0 } }
-			}
-			scope:actor = { dr_show_lab_3_trigger = yes }
-		}
-		is_valid = {
-			scope:actor = {
-				dr_cast_xp_trigger = { XP = curse_3 GOOD = gold PAY = 3 }
-			}
-		}
-		flag = bubonic_plague
-		localization = trait_bubonic_plague
-	}
+# TEMP 	send_option = {
+# TEMP 		is_shown = {
+# TEMP 			scope:recipient = {
+# TEMP 				exists = capital_province
+# TEMP 				capital_province = { any_province_epidemic = { count <= 0 } }
+# TEMP 			}
+# TEMP 			scope:actor = { dr_show_lab_3_trigger = yes }
+# TEMP 		}
+# TEMP 		is_valid = {
+# TEMP 			scope:actor = {
+# TEMP 				dr_cast_xp_trigger = { XP = curse_3 GOOD = gold PAY = 3 }
+# TEMP 			}
+# TEMP 		}
+# TEMP 		flag = bubonic_plague
+# TEMP 		localization = trait_bubonic_plague
+# TEMP 	}
 
-	send_option = {
-		is_shown = {
-			scope:recipient = {
-				exists = capital_province
-				capital_province = { any_province_epidemic = { count <= 0 } }
-			}
-			scope:actor = { dr_show_lab_3_trigger = yes }
-		}
-		is_valid = {
-			scope:actor = {
-				dr_cast_xp_trigger = { XP = curse_3 GOOD = dyes PAY = 3 }
-			}
-		}
-		flag = measles
-		localization = trait_measles
-	}
+# TEMP 	send_option = {
+# TEMP 		is_shown = {
+# TEMP 			scope:recipient = {
+# TEMP 				exists = capital_province
+# TEMP 				capital_province = { any_province_epidemic = { count <= 0 } }
+# TEMP 			}
+# TEMP 			scope:actor = { dr_show_lab_3_trigger = yes }
+# TEMP 		}
+# TEMP 		is_valid = {
+# TEMP 			scope:actor = {
+# TEMP 				dr_cast_xp_trigger = { XP = curse_3 GOOD = dyes PAY = 3 }
+# TEMP 			}
+# TEMP 		}
+# TEMP 		flag = measles
+# TEMP 		localization = trait_measles
+# TEMP 	}
 
-	send_option = {
-		is_shown = {
-			scope:recipient = {
-				exists = capital_province
-				capital_province = { any_province_epidemic = { count <= 0 } }
-			}
-			scope:actor = { dr_show_lab_3_trigger = yes }
-		}
-		is_valid = {
-			scope:actor = {
-				dr_cast_xp_trigger = { XP = curse_3 GOOD = copper PAY = 3 }
-			}
-		}
-		flag = dysentery
-		localization = trait_dysentery
-	}
+# TEMP 	send_option = {
+# TEMP 		is_shown = {
+# TEMP 			scope:recipient = {
+# TEMP 				exists = capital_province
+# TEMP 				capital_province = { any_province_epidemic = { count <= 0 } }
+# TEMP 			}
+# TEMP 			scope:actor = { dr_show_lab_3_trigger = yes }
+# TEMP 		}
+# TEMP 		is_valid = {
+# TEMP 			scope:actor = {
+# TEMP 				dr_cast_xp_trigger = { XP = curse_3 GOOD = copper PAY = 3 }
+# TEMP 			}
+# TEMP 		}
+# TEMP 		flag = dysentery
+# TEMP 		localization = trait_dysentery
+# TEMP 	}
 
-	send_option = {
-		is_shown = {
-			scope:recipient = {
-				exists = capital_province
-				capital_province = { any_province_epidemic = { count <= 0 } }
-			}
-			scope:actor = { dr_show_lab_3_trigger = yes }
-		}
-		is_valid = {
-			scope:actor = {
-				dr_cast_xp_trigger = { XP = curse_3 GOOD = silver PAY = 3 }
-			}
-		}
-		flag = ergotism
-		localization = trait_ergotism
-	}
+# TEMP 	send_option = {
+# TEMP 		is_shown = {
+# TEMP 			scope:recipient = {
+# TEMP 				exists = capital_province
+# TEMP 				capital_province = { any_province_epidemic = { count <= 0 } }
+# TEMP 			}
+# TEMP 			scope:actor = { dr_show_lab_3_trigger = yes }
+# TEMP 		}
+# TEMP 		is_valid = {
+# TEMP 			scope:actor = {
+# TEMP 				dr_cast_xp_trigger = { XP = curse_3 GOOD = silver PAY = 3 }
+# TEMP 			}
+# TEMP 		}
+# TEMP 		flag = ergotism
+# TEMP 		localization = trait_ergotism
+# TEMP 	}
 
 	# Without this the interaction can be sent with no option when none is available.
 	can_send = {
@@ -416,13 +416,13 @@
 				scope:county_corruption_bandits_rampant_modifier = yes
 				scope:county_corruption_thieves_guild_modifier = yes
 				scope:county_corruption_roaming_bandits_modifier = yes
-				scope:smallpox = yes
-				scope:typhus = yes
-				scope:consumption = yes
-				scope:bubonic_plague = yes
-				scope:measles = yes
-				scope:dysentery = yes
-				scope:ergotism = yes
+# TEMP 				scope:smallpox = yes
+# TEMP 				scope:typhus = yes
+# TEMP 				scope:consumption = yes
+# TEMP 				scope:bubonic_plague = yes
+# TEMP 				scope:measles = yes
+# TEMP 				scope:dysentery = yes
+# TEMP 				scope:ergotism = yes
 			}
 		}
 		# Tier 2/3 spells of a lesser demon need the XP milestone, or alchemy with its requirements.
@@ -439,13 +439,13 @@
 				trigger_if = { limit = { scope:county_corruption_bandits_rampant_modifier ?= yes } OR = { dr_xp_cast_curse_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_lab_trigger = { GOOD = iron LAB = 3 PAY = 3 } } } }
 				trigger_if = { limit = { scope:county_corruption_thieves_guild_modifier ?= yes } OR = { dr_xp_cast_curse_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_lab_trigger = { GOOD = gold LAB = 3 PAY = 3 } } } }
 				trigger_if = { limit = { scope:county_corruption_roaming_bandits_modifier ?= yes } OR = { dr_xp_cast_curse_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_lab_trigger = { GOOD = silver LAB = 3 PAY = 3 } } } }
-				trigger_if = { limit = { scope:smallpox ?= yes } OR = { dr_xp_cast_curse_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_lab_trigger = { GOOD = ivory LAB = 3 PAY = 3 } } } }
-				trigger_if = { limit = { scope:typhus ?= yes } OR = { dr_xp_cast_curse_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_lab_trigger = { GOOD = ceramics LAB = 3 PAY = 3 } } } }
-				trigger_if = { limit = { scope:consumption ?= yes } OR = { dr_xp_cast_curse_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_lab_trigger = { GOOD = lacquerware LAB = 3 PAY = 3 } } } }
-				trigger_if = { limit = { scope:bubonic_plague ?= yes } OR = { dr_xp_cast_curse_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_lab_trigger = { GOOD = gold LAB = 3 PAY = 3 } } } }
-				trigger_if = { limit = { scope:measles ?= yes } OR = { dr_xp_cast_curse_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_lab_trigger = { GOOD = dyes LAB = 3 PAY = 3 } } } }
-				trigger_if = { limit = { scope:dysentery ?= yes } OR = { dr_xp_cast_curse_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_lab_trigger = { GOOD = copper LAB = 3 PAY = 3 } } } }
-				trigger_if = { limit = { scope:ergotism ?= yes } OR = { dr_xp_cast_curse_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_lab_trigger = { GOOD = silver LAB = 3 PAY = 3 } } } }
+# TEMP 				trigger_if = { limit = { scope:smallpox ?= yes } OR = { dr_xp_cast_curse_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_lab_trigger = { GOOD = ivory LAB = 3 PAY = 3 } } } }
+# TEMP 				trigger_if = { limit = { scope:typhus ?= yes } OR = { dr_xp_cast_curse_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_lab_trigger = { GOOD = ceramics LAB = 3 PAY = 3 } } } }
+# TEMP 				trigger_if = { limit = { scope:consumption ?= yes } OR = { dr_xp_cast_curse_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_lab_trigger = { GOOD = lacquerware LAB = 3 PAY = 3 } } } }
+# TEMP 				trigger_if = { limit = { scope:bubonic_plague ?= yes } OR = { dr_xp_cast_curse_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_lab_trigger = { GOOD = gold LAB = 3 PAY = 3 } } } }
+# TEMP 				trigger_if = { limit = { scope:measles ?= yes } OR = { dr_xp_cast_curse_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_lab_trigger = { GOOD = dyes LAB = 3 PAY = 3 } } } }
+# TEMP 				trigger_if = { limit = { scope:dysentery ?= yes } OR = { dr_xp_cast_curse_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_lab_trigger = { GOOD = copper LAB = 3 PAY = 3 } } } }
+# TEMP 				trigger_if = { limit = { scope:ergotism ?= yes } OR = { dr_xp_cast_curse_3_trigger = yes AND = { dr_alchemy_ticked_trigger = yes dr_witch_path_lab_trigger = { GOOD = silver LAB = 3 PAY = 3 } } } }
 			}
 		}
 		scope:actor = {

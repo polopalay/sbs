@@ -525,13 +525,13 @@ dr_store_curse_effect = {
 	dr_store_spell_effect = { SPELL = county_corruption_bandits_rampant_modifier TIER = hard }
 	dr_store_spell_effect = { SPELL = county_corruption_thieves_guild_modifier TIER = hard }
 	dr_store_spell_effect = { SPELL = county_corruption_roaming_bandits_modifier TIER = hard }
-	dr_store_spell_effect = { SPELL = smallpox TIER = hard }
-	dr_store_spell_effect = { SPELL = typhus TIER = hard }
-	dr_store_spell_effect = { SPELL = consumption TIER = hard }
-	dr_store_spell_effect = { SPELL = bubonic_plague TIER = hard }
-	dr_store_spell_effect = { SPELL = measles TIER = hard }
-	dr_store_spell_effect = { SPELL = dysentery TIER = hard }
-	dr_store_spell_effect = { SPELL = ergotism TIER = hard }
+# TEMP 	dr_store_spell_effect = { SPELL = smallpox TIER = hard }
+# TEMP 	dr_store_spell_effect = { SPELL = typhus TIER = hard }
+# TEMP 	dr_store_spell_effect = { SPELL = consumption TIER = hard }
+# TEMP 	dr_store_spell_effect = { SPELL = bubonic_plague TIER = hard }
+# TEMP 	dr_store_spell_effect = { SPELL = measles TIER = hard }
+# TEMP 	dr_store_spell_effect = { SPELL = dysentery TIER = hard }
+# TEMP 	dr_store_spell_effect = { SPELL = ergotism TIER = hard }
 	dr_store_spell_effect = { SPELL = party_baron_murdered_the_joy_of_life_modifier TIER = medium }
 	dr_store_spell_effect = { SPELL = totally_lost_modifier TIER = medium }
 	dr_store_spell_effect = { SPELL = bad_omen_modifier TIER = medium }
@@ -666,34 +666,34 @@ dr_curse_effect = {
 				add_county_modifier = { modifier = county_corruption_roaming_bandits_modifier years = 10 }
 			}
 		}
-		if = {
-			limit = { scope:scheme = { has_variable = smallpox } }
-			capital_province = { create_epidemic_outbreak = { type = smallpox intensity = minor } }
-		}
-		if = {
-			limit = { scope:scheme = { has_variable = typhus } }
-			capital_province = { create_epidemic_outbreak = { type = typhus intensity = minor } }
-		}
-		if = {
-			limit = { scope:scheme = { has_variable = consumption } }
-			capital_province = { create_epidemic_outbreak = { type = consumption intensity = minor } }
-		}
-		if = {
-			limit = { scope:scheme = { has_variable = bubonic_plague } }
-			capital_province = { create_epidemic_outbreak = { type = bubonic_plague intensity = minor } }
-		}
-		if = {
-			limit = { scope:scheme = { has_variable = measles } }
-			capital_province = { create_epidemic_outbreak = { type = measles intensity = minor } }
-		}
-		if = {
-			limit = { scope:scheme = { has_variable = dysentery } }
-			capital_province = { create_epidemic_outbreak = { type = dysentery intensity = minor } }
-		}
-		if = {
-			limit = { scope:scheme = { has_variable = ergotism } }
-			capital_province = { create_epidemic_outbreak = { type = ergotism intensity = minor } }
-		}
+# TEMP 		if = {
+# TEMP 			limit = { scope:scheme = { has_variable = smallpox } }
+# TEMP 			capital_province = { create_epidemic_outbreak = { type = smallpox intensity = minor } }
+# TEMP 		}
+# TEMP 		if = {
+# TEMP 			limit = { scope:scheme = { has_variable = typhus } }
+# TEMP 			capital_province = { create_epidemic_outbreak = { type = typhus intensity = minor } }
+# TEMP 		}
+# TEMP 		if = {
+# TEMP 			limit = { scope:scheme = { has_variable = consumption } }
+# TEMP 			capital_province = { create_epidemic_outbreak = { type = consumption intensity = minor } }
+# TEMP 		}
+# TEMP 		if = {
+# TEMP 			limit = { scope:scheme = { has_variable = bubonic_plague } }
+# TEMP 			capital_province = { create_epidemic_outbreak = { type = bubonic_plague intensity = minor } }
+# TEMP 		}
+# TEMP 		if = {
+# TEMP 			limit = { scope:scheme = { has_variable = measles } }
+# TEMP 			capital_province = { create_epidemic_outbreak = { type = measles intensity = minor } }
+# TEMP 		}
+# TEMP 		if = {
+# TEMP 			limit = { scope:scheme = { has_variable = dysentery } }
+# TEMP 			capital_province = { create_epidemic_outbreak = { type = dysentery intensity = minor } }
+# TEMP 		}
+# TEMP 		if = {
+# TEMP 			limit = { scope:scheme = { has_variable = ergotism } }
+# TEMP 			capital_province = { create_epidemic_outbreak = { type = ergotism intensity = minor } }
+# TEMP 		}
 		# Body swap goes last so the other curses still hit the original target.
 		if = {
 			limit = { scope:scheme = { has_variable = player } }
